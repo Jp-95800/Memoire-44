@@ -1,0 +1,287 @@
+{
+ "id": "sainte-mere-eglise",
+ "name": "Sainte Mère-Église — 6 juin 1944",
+ "source": "Mémoire 44, livret de scénarios de base, scénario 2 (p.20). Coordonnées doublées. Terrain transcrit depuis la carte ; la haie verte de l'unité alliée à gauche est bien des sacs de sable sur une colline (confirmé).",
+ "board": "campagne",
+ "modules": {
+  "required": [],
+  "optional": []
+ },
+ "firstPlayer": "allies",
+ "medalsToWin": 4,
+ "handSize": {
+  "allies": 5,
+  "axis": 4
+ },
+ "homeEdge": {
+  "allies": "bottom",
+  "axis": "top"
+ },
+ "paradrop": {
+  "side": "allies",
+  "count": 4,
+  "figures": 4,
+  "missChance": 0.1
+ },
+ "hexes": [
+  {
+   "x": 4,
+   "y": 0,
+   "terrain": "forest"
+  },
+  {
+   "x": 6,
+   "y": 0,
+   "terrain": "forest"
+  },
+  {
+   "x": 8,
+   "y": 0,
+   "terrain": "forest"
+  },
+  {
+   "x": 16,
+   "y": 0,
+   "terrain": "forest"
+  },
+  {
+   "x": 18,
+   "y": 0,
+   "terrain": "forest"
+  },
+  {
+   "x": 5,
+   "y": 1,
+   "terrain": "forest"
+  },
+  {
+   "x": 7,
+   "y": 1,
+   "terrain": "forest"
+  },
+  {
+   "x": 15,
+   "y": 1,
+   "terrain": "forest"
+  },
+  {
+   "x": 17,
+   "y": 1,
+   "terrain": "forest"
+  },
+  {
+   "x": 19,
+   "y": 1,
+   "terrain": "forest"
+  },
+  {
+   "x": 8,
+   "y": 2,
+   "terrain": "forest"
+  },
+  {
+   "x": 18,
+   "y": 2,
+   "terrain": "forest"
+  },
+  {
+   "x": 22,
+   "y": 2,
+   "terrain": "forest"
+  },
+  {
+   "x": 22,
+   "y": 4,
+   "terrain": "forest"
+  },
+  {
+   "x": 7,
+   "y": 7,
+   "terrain": "forest"
+  },
+  {
+   "x": 13,
+   "y": 7,
+   "terrain": "forest"
+  },
+  {
+   "x": 6,
+   "y": 2,
+   "terrain": "village"
+  },
+  {
+   "x": 5,
+   "y": 3,
+   "terrain": "village"
+  },
+  {
+   "x": 13,
+   "y": 3,
+   "terrain": "village"
+  },
+  {
+   "x": 12,
+   "y": 4,
+   "terrain": "village"
+  },
+  {
+   "x": 14,
+   "y": 4,
+   "terrain": "village"
+  },
+  {
+   "x": 24,
+   "y": 2,
+   "terrain": "village"
+  },
+  {
+   "x": 8,
+   "y": 4,
+   "terrain": "bocage"
+  },
+  {
+   "x": 19,
+   "y": 5,
+   "terrain": "bocage"
+  },
+  {
+   "x": 17,
+   "y": 7,
+   "terrain": "bocage"
+  },
+  {
+   "x": 3,
+   "y": 5,
+   "terrain": "hill",
+   "obstacles": [
+    "sandbags"
+   ]
+  }
+ ],
+ "units": [
+  {
+   "id": "a1",
+   "side": "allies",
+   "type": "infantry",
+   "x": 3,
+   "y": 5
+  },
+  {
+   "id": "a2",
+   "side": "allies",
+   "type": "infantry",
+   "x": 12,
+   "y": 6
+  },
+  {
+   "id": "a3",
+   "side": "allies",
+   "type": "infantry",
+   "x": 15,
+   "y": 7
+  },
+  {
+   "id": "a4",
+   "side": "allies",
+   "type": "infantry",
+   "x": 21,
+   "y": 7
+  },
+  {
+   "id": "a5",
+   "side": "allies",
+   "type": "infantry",
+   "x": 8,
+   "y": 8
+  },
+  {
+   "id": "a6",
+   "side": "allies",
+   "type": "infantry",
+   "x": 14,
+   "y": 8
+  },
+  {
+   "id": "x1",
+   "side": "axis",
+   "type": "infantry",
+   "x": 0,
+   "y": 0
+  },
+  {
+   "id": "x2",
+   "side": "axis",
+   "type": "infantry",
+   "x": 2,
+   "y": 0
+  },
+  {
+   "id": "x3",
+   "side": "axis",
+   "type": "infantry",
+   "x": 1,
+   "y": 1
+  },
+  {
+   "id": "x4",
+   "side": "axis",
+   "type": "infantry",
+   "x": 0,
+   "y": 2
+  },
+  {
+   "id": "x5",
+   "side": "axis",
+   "type": "infantry",
+   "x": 22,
+   "y": 0
+  },
+  {
+   "id": "x6",
+   "side": "axis",
+   "type": "infantry",
+   "x": 21,
+   "y": 1
+  },
+  {
+   "id": "x7",
+   "side": "axis",
+   "type": "infantry",
+   "x": 23,
+   "y": 1
+  },
+  {
+   "id": "x8",
+   "side": "axis",
+   "type": "infantry",
+   "x": 20,
+   "y": 2
+  },
+  {
+   "id": "x9",
+   "side": "axis",
+   "type": "infantry",
+   "x": 12,
+   "y": 4
+  },
+  {
+   "id": "x10",
+   "side": "axis",
+   "type": "armor",
+   "x": 24,
+   "y": 0
+  }
+ ],
+ "briefing": {
+  "allies": [
+   "Vous prenez 5 cartes de Commandement.",
+   "Vous jouez en premier.",
+   "Avant votre premier tour : parachutage supplémentaire (4 figurines lâchées au hasard, voir règles spéciales)."
+  ],
+  "axis": [
+   "Vous prenez 4 cartes de Commandement."
+  ]
+ },
+ "victory": "4 médailles.",
+ "rules": "Avant que le joueur allié ne commence, il bénéficie d'un parachutage supplémentaire : 4 figurines d'infanterie lâchées d'environ 30 cm. Une figurine qui tombe hors du plateau, ou sur un hexagone déjà occupé, est perdue (aucune médaille pour les Allemands). Sinon, elle est complétée à 4 figurines et forme une unité prête à agir. Ici, le tirage est fait au hasard par l'ordinateur."
+}

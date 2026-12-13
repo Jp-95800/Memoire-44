@@ -1,0 +1,158 @@
+// Catalogue des terrains et obstacles du jeu de base (livret, annexe 2).
+// Chaque terrain est décrit par des attributs, pas par du code : les extensions
+// ajouteront d'autres entrées (jungle, rizière, oasis...) dans les mêmes champs.
+//
+// Champs :
+//   stopOnEnter      : l'unité qui entre doit s'arrêter
+//   noCombatOnEnter  : l'unité qui entre ne peut pas combattre ce tour-ci
+//   defense          : dés retirés à l'attaquant { infantry, armor } (artillerie : jamais)
+//   blocksLOS        : bloque la ligne de mire ('unlessViewerOnHill' pour les collines)
+//   armorAttackPenalty : dés retirés aux blindés qui attaquent DEPUIS ce terrain
+//   infantryOnly     : seules les unités d'infanterie peuvent y entrer
+//   impassableUnless : infranchissable sauf si l'hexagone porte cet obstacle (pont)
+
+export const TERRAINS = {
+  plain: { name: 'Plaine' },
+  forest: {
+    name: 'Forêt',
+    stopOnEnter: true,
+    noCombatOnEnter: true,
+    defense: { infantry: 1, armor: 2 },
+    blocksLOS: true,
+  },
+  oasis: { // Terrain Pack p. 3 : arrêt, combat permis en entrant, -1 dé (infanterie, blindés), ignore le 1er drapeau, bloque la vue
+    name: 'Oasis',
+    stopOnEnter: true,
+    defense: { infantry: 1, armor: 1 },
+    ignoreFirstFlag: true,
+    blocksLOS: true,
+  },
+  bocage: {
+    name: 'Bocage normand',
+    stopOnEnter: true,
+    noCombatOnEnter: true,
+    // entrée seulement depuis un hexagone adjacent au départ du tour,
+    // et sortie obligatoirement sur 1 seul hexagone
+    enterOnlyFromStart: true,
+    leaveStops: true,
+    defense: { infantry: 1, armor: 2 },
+    blocksLOS: true,
+  },
+  hill: {
+    name: 'Colline',
+    // protège contre une attaque venant de la plaine (voir rules.js, hillAdvantage)
+    hillAdvantage: true,
+    blocksLOS: 'unlessViewerOnHill',
+  },
+  village: {
+    name: 'Ville & village',
+    stopOnEnter: true,
+    noCombatOnEnter: true,
+    defense: { infantry: 1, armor: 2 },
+    armorAttackPenalty: 2,
+    blocksLOS: true,
+  },
+  jungle: { // Pacifique p. 5 : arrêt obligatoire, combat seulement si l'on vient d'un hexagone adjacent, aucune protection
+    name: 'Jungle',
+    stopOnEnter: true,
+    jungle: true,
+    blocksLOS: true,
+  },
+  river: {
+    name: 'Rivière',
+    fordable: true,
+    impassableUnless: 'bridge',
+    // ne bloque jamais la ligne de mire
+  },
+  frozenRiver: { // Front de l'Est p. 3 : franchissable, mais 2 dés à l'entrée (une perte par étoile)
+    name: 'Rivière gelée',
+    iceDice: 2,
+  },
+  road: { // Théâtre méditerranéen p. 6 : +1 hexagone si tout le déplacement se fait sur la route
+    name: 'Route',
+    road: true,
+  },
+  rail: { // Terrain Pack p. 5 : les blindés et l'artillerie s'arrêtent en arrivant sur la voie ferrée
+    name: 'Voie ferrée',
+    stopTypes: ['armor', 'artillery'],
+  },
+  railRoad: { // Terrain Pack p. 6 : croisement route / voie ferrée = route normale
+    name: 'Passage à niveau',
+    road: true,
+  },
+  airfield: { // Théâtre méditerranéen p. 4 : aucun effet sans les règles aériennes
+    name: 'Aérodrome',
+  },
+  escarpment: { // Théâtre méditerranéen p. 5 : infranchissable, bloque la ligne de mire
+    name: 'Escarpement rocheux',
+    impassableUnless: 'escarpment-never',
+    blocksLOS: true,
+  },
+  pond: {
+    name: 'Étang',
+    impassableUnless: 'pond-never', // infranchissable, aucun pont possible
+    // ne bloque pas la ligne de mire
+  },
+  sea: {
+    name: 'Mer',
+    isSea: true, // 1 hexagone par tour, aucun combat, pas de retraite dedans
+  },
+  beach: {
+    name: 'Plage',
+    isBeach: true, // 2 hexagones maximum dans le sable
+  },
+};
+
+export const OBSTACLES = {
+  bunker: {
+    name: 'Bunker',
+    fixed: true,
+    infantryOnly: true,
+    defense: { infantry: 1, armor: 2 },
+    ignoreFirstFlag: true,
+    blocksLOS: true,
+  },
+  casemate: { // Pacifique p. 9 : effets d'un bunker, utilisable par les deux camps
+    name: 'Casemate',
+    fixed: true,
+    infantryOnly: true,
+    defense: { infantry: 1, armor: 2 },
+    ignoreFirstFlag: true,
+    blocksLOS: true,
+  },
+  antitank: {
+    name: 'Obstacle antichar',
+    fixed: true,
+    infantryOnly: true,
+    ignoreFirstFlag: true,
+  },
+  sandbags: {
+    name: 'Sacs de sable',
+    removable: true,
+    removeOnLeave: true,
+    // « si le terrain n'apporte pas de défense, -1 dé contre infanterie et blindés »
+    defense: { infantry: 1, armor: 1 },
+    ignoreFirstFlag: true,
+  },
+  seawall: {
+    name: 'Digue',
+    fixed: true, // permanente, se traverse sans effet sur le déplacement (Omaha)
+    defense: { infantry: 1, armor: 1 },
+    ignoreFirstFlag: true,
+  },
+  barbed: {
+    name: 'Barbelés',
+    removable: true,
+    stopOnEnter: true,
+    infantryAttackPenalty: 1,
+    armorRemoves: true,
+  },
+  mines: { // Terrain Pack p. 10 : arrêt obligatoire ; jeton révélé par l'ennemi (voir Game._mineCheck)
+    name: 'Champ de mines',
+    stopOnEnter: true,
+  },
+  bridge: {
+    name: 'Pont',
+    fixed: true,
+  },
+};

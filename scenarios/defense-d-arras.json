@@ -1,0 +1,458 @@
+{
+ "id": "defense-d-arras",
+ "name": "[Fall Gelb] Défense d'Arras — 20 mai 1940",
+ "source": "Mémoire 44 — Equipment Pack, scénario bonus 2 / 10921 (« mm_equipement pack_bonus.pdf », p. 3). Carte relevée sur une grille. Légende : villes ×3, haies ×5, collines ×11, forêts ×10, pions Exit ×2 (coins du bord allié).",
+ "sides": {
+  "allies": {
+   "name": "Français (et renforts britanniques)",
+   "adj": "alliée"
+  },
+  "axis": {
+   "name": "Allemands",
+   "adj": "allemande"
+  }
+ },
+ "modules": {
+  "required": [],
+  "optional": []
+ },
+ "firstPlayer": "axis",
+ "medalsToWin": 6,
+ "handSize": {
+  "allies": 5,
+  "axis": 6
+ },
+ "objectives": [],
+ "hexes": [
+  {
+   "x": 2,
+   "y": 0,
+   "terrain": "forest"
+  },
+  {
+   "x": 10,
+   "y": 0,
+   "terrain": "forest"
+  },
+  {
+   "x": 22,
+   "y": 0,
+   "terrain": "hill"
+  },
+  {
+   "x": 5,
+   "y": 1,
+   "terrain": "forest"
+  },
+  {
+   "x": 9,
+   "y": 1,
+   "terrain": "forest"
+  },
+  {
+   "x": 14,
+   "y": 2,
+   "terrain": "hill"
+  },
+  {
+   "x": 18,
+   "y": 2,
+   "terrain": "village"
+  },
+  {
+   "x": 20,
+   "y": 2,
+   "terrain": "village"
+  },
+  {
+   "x": 1,
+   "y": 3,
+   "terrain": "forest"
+  },
+  {
+   "x": 7,
+   "y": 3,
+   "terrain": "forest"
+  },
+  {
+   "x": 17,
+   "y": 3,
+   "terrain": "hill"
+  },
+  {
+   "x": 6,
+   "y": 4,
+   "terrain": "hill"
+  },
+  {
+   "x": 8,
+   "y": 4,
+   "terrain": "hill"
+  },
+  {
+   "x": 14,
+   "y": 4,
+   "terrain": "bocage"
+  },
+  {
+   "x": 18,
+   "y": 4,
+   "terrain": "bocage"
+  },
+  {
+   "x": 22,
+   "y": 4,
+   "terrain": "hill"
+  },
+  {
+   "x": 1,
+   "y": 5,
+   "terrain": "hill"
+  },
+  {
+   "x": 5,
+   "y": 5,
+   "terrain": "bocage"
+  },
+  {
+   "x": 23,
+   "y": 5,
+   "terrain": "hill"
+  },
+  {
+   "x": 0,
+   "y": 6,
+   "terrain": "bocage"
+  },
+  {
+   "x": 10,
+   "y": 6,
+   "terrain": "bocage"
+  },
+  {
+   "x": 20,
+   "y": 6,
+   "terrain": "village"
+  },
+  {
+   "x": 1,
+   "y": 7,
+   "terrain": "hill"
+  },
+  {
+   "x": 7,
+   "y": 7,
+   "terrain": "forest"
+  },
+  {
+   "x": 15,
+   "y": 7,
+   "terrain": "forest"
+  },
+  {
+   "x": 17,
+   "y": 7,
+   "terrain": "hill"
+  },
+  {
+   "x": 6,
+   "y": 8,
+   "terrain": "forest"
+  },
+  {
+   "x": 14,
+   "y": 8,
+   "terrain": "hill"
+  },
+  {
+   "x": 16,
+   "y": 8,
+   "terrain": "forest"
+  }
+ ],
+ "units": [
+  {
+   "id": "g1",
+   "side": "axis",
+   "type": "artillery",
+   "x": 2,
+   "y": 0
+  },
+  {
+   "id": "g2",
+   "side": "axis",
+   "type": "artillery",
+   "x": 9,
+   "y": 1
+  },
+  {
+   "id": "g3",
+   "side": "axis",
+   "type": "artillery",
+   "x": 22,
+   "y": 0
+  },
+  {
+   "id": "g4",
+   "side": "axis",
+   "type": "infantry",
+   "x": 1,
+   "y": 1
+  },
+  {
+   "id": "g5",
+   "side": "axis",
+   "type": "infantry",
+   "x": 3,
+   "y": 1
+  },
+  {
+   "id": "g6",
+   "side": "axis",
+   "type": "infantry",
+   "x": 2,
+   "y": 2
+  },
+  {
+   "id": "g7",
+   "side": "axis",
+   "type": "infantry",
+   "x": 6,
+   "y": 2
+  },
+  {
+   "id": "g8",
+   "side": "axis",
+   "type": "infantry",
+   "x": 7,
+   "y": 1
+  },
+  {
+   "id": "g9",
+   "side": "axis",
+   "type": "infantry",
+   "x": 17,
+   "y": 1
+  },
+  {
+   "id": "g10",
+   "side": "axis",
+   "type": "infantry",
+   "x": 21,
+   "y": 1
+  },
+  {
+   "id": "g11",
+   "side": "axis",
+   "type": "infantry",
+   "x": 23,
+   "y": 1
+  },
+  {
+   "id": "g12",
+   "side": "axis",
+   "type": "infantry",
+   "x": 18,
+   "y": 2
+  },
+  {
+   "id": "g13",
+   "side": "axis",
+   "type": "infantry",
+   "x": 20,
+   "y": 2
+  },
+  {
+   "id": "g14",
+   "side": "axis",
+   "type": "armor",
+   "x": 14,
+   "y": 0
+  },
+  {
+   "id": "g15",
+   "side": "axis",
+   "type": "armor",
+   "x": 16,
+   "y": 0
+  },
+  {
+   "id": "g16",
+   "side": "axis",
+   "type": "armor",
+   "x": 11,
+   "y": 1
+  },
+  {
+   "id": "g17",
+   "side": "axis",
+   "type": "armor",
+   "x": 13,
+   "y": 1
+  },
+  {
+   "id": "g18",
+   "side": "axis",
+   "type": "armor",
+   "x": 15,
+   "y": 1
+  },
+  {
+   "id": "f19",
+   "side": "allies",
+   "type": "infantry",
+   "x": 5,
+   "y": 5,
+   "nation": "fr"
+  },
+  {
+   "id": "f20",
+   "side": "allies",
+   "type": "infantry",
+   "x": 7,
+   "y": 7,
+   "nation": "fr"
+  },
+  {
+   "id": "f21",
+   "side": "allies",
+   "type": "infantry",
+   "x": 17,
+   "y": 7,
+   "nation": "fr"
+  },
+  {
+   "id": "f22",
+   "side": "allies",
+   "type": "infantry",
+   "x": 20,
+   "y": 6,
+   "nation": "fr"
+  },
+  {
+   "id": "f23",
+   "side": "allies",
+   "type": "armor",
+   "x": 1,
+   "y": 7,
+   "nation": "fr",
+   "figs": 4
+  },
+  {
+   "id": "f24",
+   "side": "allies",
+   "type": "armor",
+   "x": 8,
+   "y": 8,
+   "nation": "fr",
+   "figs": 4
+  },
+  {
+   "id": "f25",
+   "side": "allies",
+   "type": "armor",
+   "x": 18,
+   "y": 6,
+   "nation": "fr",
+   "figs": 4
+  },
+  {
+   "id": "f26",
+   "side": "allies",
+   "type": "artillery",
+   "x": 10,
+   "y": 6,
+   "nation": "fr"
+  }
+ ],
+ "rules": {
+  "blitz": true,
+  "airPowerDice": {
+   "axis": 2,
+   "allies": 1
+  },
+  "bcf": "allies",
+  "bcfNation": "gb",
+  "frenchArmy": "allies",
+  "reinforceRoll": {
+   "side": "allies",
+   "nation": "gb"
+  },
+  "exit": {
+   "side": "axis",
+   "hexes": [
+    [
+     0,
+     8
+    ],
+    [
+     2,
+     8
+    ],
+    [
+     4,
+     8
+    ],
+    [
+     6,
+     8
+    ],
+    [
+     8,
+     8
+    ],
+    [
+     10,
+     8
+    ],
+    [
+     12,
+     8
+    ],
+    [
+     14,
+     8
+    ],
+    [
+     16,
+     8
+    ],
+    [
+     18,
+     8
+    ],
+    [
+     20,
+     8
+    ],
+    [
+     22,
+     8
+    ],
+    [
+     24,
+     8
+    ]
+   ],
+   "fullStrengthOnly": true,
+   "medals": 1
+  }
+ },
+ "briefing": {
+  "axis": [
+   "7e Panzerdivision de Rommel.",
+   "Vous prenez 6 cartes de Commandement. Vous jouez en premier.",
+   "Chaque unité à plein effectif qui quitte le plateau par le bord allié (rangée du bas) rapporte une médaille ; une unité réduite peut sortir, sans médaille.",
+   "Blitz : vous pouvez jouer une carte Reconnaissance comme une Attaque aérienne dans sa section. L'Attaque aérienne lance 2 dés par hexagone pour vous."
+  ],
+  "allies": [
+   "3e DLM française sous commandement britannique.",
+   "Vous prenez 5 cartes de Commandement.",
+   "Furia Francese : une infanterie française qui élimine ou fait reculer une unité au contact peut, au lieu de prendre le terrain, attaquer une autre unité au contact avec 1 dé (sans protection du terrain).",
+   "Renforts : au début de chacun de vos tours, si vous n'avez pas plus de médailles que l'adversaire, un dé appelle une unité britannique (fantassin = infanterie, char = blindés, étoile = artillerie) sur votre ligne de départ.",
+   "Vos blindés (élite, 4 figurines) ne se déplacent que de 2 hexagones. Les unités britanniques ont le flegme britannique (riposte)."
+  ]
+ },
+ "victory": "6 médailles. Chaque unité allemande à plein effectif qui sort par le bord allié rapporte une médaille.",
+ "note": "Haies = bocage (comme à Saint-Roche). Pas de règles aériennes (aucune carte Sortie aérienne dans le paquet du jeu)."
+}

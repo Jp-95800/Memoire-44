@@ -1,0 +1,460 @@
+{
+ "id": "mignano-monte-lungo",
+ "name": "Mignano Monte Lungo — 5-13 novembre 1943",
+ "source": "Livret « Audie Murphy » (jdrommel), scénario 3 (p. 7). Carte lue image par image dans le PDF (positions exactes). Légende : collines ×18, forêts ×14, villages ×3, sacs de sable ×7 (sous les unités allemandes), barbelés ×6, médailles ×2.",
+ "board": "campagne",
+ "modules": {
+  "required": [],
+  "optional": []
+ },
+ "firstPlayer": "allies",
+ "medalsToWin": 6,
+ "handSize": {
+  "allies": 6,
+  "axis": 5
+ },
+ "homeEdge": {
+  "allies": "bottom",
+  "axis": "top"
+ },
+ "objectives": [
+  {
+   "id": "monte-lungo",
+   "name": "Monte Lungo",
+   "side": "allies",
+   "x": 5,
+   "y": 1,
+   "medals": 1,
+   "permanent": false
+  },
+  {
+   "id": "monte-rotondo",
+   "name": "Monte Rotondo",
+   "side": "allies",
+   "x": 18,
+   "y": 2,
+   "medals": 1,
+   "permanent": false
+  }
+ ],
+ "hexes": [
+  {
+   "x": 4,
+   "y": 0,
+   "terrain": "hill"
+  },
+  {
+   "x": 6,
+   "y": 0,
+   "terrain": "hill"
+  },
+  {
+   "x": 12,
+   "y": 0,
+   "terrain": "forest"
+  },
+  {
+   "x": 14,
+   "y": 0,
+   "terrain": "forest"
+  },
+  {
+   "x": 22,
+   "y": 0,
+   "terrain": "forest"
+  },
+  {
+   "x": 3,
+   "y": 1,
+   "terrain": "hill",
+   "obstacles": [
+    "sandbags"
+   ]
+  },
+  {
+   "x": 5,
+   "y": 1,
+   "terrain": "hill"
+  },
+  {
+   "x": 7,
+   "y": 1,
+   "terrain": "hill",
+   "obstacles": [
+    "sandbags"
+   ]
+  },
+  {
+   "x": 17,
+   "y": 1,
+   "terrain": "hill"
+  },
+  {
+   "x": 19,
+   "y": 1,
+   "terrain": "hill"
+  },
+  {
+   "x": 4,
+   "y": 2,
+   "terrain": "hill"
+  },
+  {
+   "x": 6,
+   "y": 2,
+   "terrain": "hill"
+  },
+  {
+   "x": 8,
+   "y": 2,
+   "terrain": "hill",
+   "obstacles": [
+    "sandbags"
+   ]
+  },
+  {
+   "x": 14,
+   "y": 2,
+   "terrain": "forest"
+  },
+  {
+   "x": 16,
+   "y": 2,
+   "terrain": "hill",
+   "obstacles": [
+    "sandbags"
+   ]
+  },
+  {
+   "x": 18,
+   "y": 2,
+   "terrain": "hill"
+  },
+  {
+   "x": 20,
+   "y": 2,
+   "terrain": "hill",
+   "obstacles": [
+    "sandbags"
+   ]
+  },
+  {
+   "x": 1,
+   "y": 3,
+   "obstacles": [
+    "barbed"
+   ]
+  },
+  {
+   "x": 3,
+   "y": 3,
+   "obstacles": [
+    "barbed"
+   ]
+  },
+  {
+   "x": 5,
+   "y": 3,
+   "terrain": "hill",
+   "obstacles": [
+    "sandbags"
+   ]
+  },
+  {
+   "x": 7,
+   "y": 3,
+   "terrain": "hill"
+  },
+  {
+   "x": 9,
+   "y": 3,
+   "obstacles": [
+    "barbed"
+   ]
+  },
+  {
+   "x": 11,
+   "y": 3,
+   "obstacles": [
+    "barbed"
+   ]
+  },
+  {
+   "x": 13,
+   "y": 3,
+   "terrain": "hill"
+  },
+  {
+   "x": 15,
+   "y": 3,
+   "terrain": "forest"
+  },
+  {
+   "x": 17,
+   "y": 3,
+   "terrain": "hill"
+  },
+  {
+   "x": 19,
+   "y": 3,
+   "terrain": "hill",
+   "obstacles": [
+    "sandbags"
+   ]
+  },
+  {
+   "x": 21,
+   "y": 3,
+   "obstacles": [
+    "barbed"
+   ]
+  },
+  {
+   "x": 23,
+   "y": 3,
+   "obstacles": [
+    "barbed"
+   ]
+  },
+  {
+   "x": 0,
+   "y": 4,
+   "terrain": "forest"
+  },
+  {
+   "x": 4,
+   "y": 6,
+   "terrain": "forest"
+  },
+  {
+   "x": 12,
+   "y": 6,
+   "terrain": "village"
+  },
+  {
+   "x": 14,
+   "y": 6,
+   "terrain": "village"
+  },
+  {
+   "x": 20,
+   "y": 6,
+   "terrain": "forest"
+  },
+  {
+   "x": 5,
+   "y": 7,
+   "terrain": "forest"
+  },
+  {
+   "x": 7,
+   "y": 7,
+   "terrain": "forest"
+  },
+  {
+   "x": 9,
+   "y": 7,
+   "terrain": "forest"
+  },
+  {
+   "x": 13,
+   "y": 7,
+   "terrain": "village"
+  },
+  {
+   "x": 23,
+   "y": 7,
+   "terrain": "forest"
+  },
+  {
+   "x": 10,
+   "y": 8,
+   "terrain": "forest"
+  },
+  {
+   "x": 18,
+   "y": 8,
+   "terrain": "forest"
+  }
+ ],
+ "units": [
+  {
+   "id": "ax1",
+   "side": "axis",
+   "type": "infantry",
+   "x": 14,
+   "y": 0,
+   "badge": "elite"
+  },
+  {
+   "id": "ax2",
+   "side": "axis",
+   "type": "infantry",
+   "x": 3,
+   "y": 1
+  },
+  {
+   "id": "ax3",
+   "side": "axis",
+   "type": "infantry",
+   "x": 8,
+   "y": 2
+  },
+  {
+   "id": "ax4",
+   "side": "axis",
+   "type": "infantry",
+   "x": 16,
+   "y": 2
+  },
+  {
+   "id": "ax5",
+   "side": "axis",
+   "type": "infantry",
+   "x": 20,
+   "y": 2
+  },
+  {
+   "id": "ax6",
+   "side": "axis",
+   "type": "infantry",
+   "x": 5,
+   "y": 3
+  },
+  {
+   "id": "ax7",
+   "side": "axis",
+   "type": "infantry",
+   "x": 19,
+   "y": 3
+  },
+  {
+   "id": "ax8",
+   "side": "axis",
+   "type": "armor",
+   "x": 12,
+   "y": 0
+  },
+  {
+   "id": "ax9",
+   "side": "axis",
+   "type": "armor",
+   "x": 22,
+   "y": 0
+  },
+  {
+   "id": "ax10",
+   "side": "axis",
+   "type": "artillery",
+   "x": 7,
+   "y": 1
+  },
+  {
+   "id": "al11",
+   "side": "allies",
+   "type": "infantry",
+   "x": 4,
+   "y": 6
+  },
+  {
+   "id": "al12",
+   "side": "allies",
+   "type": "infantry",
+   "x": 12,
+   "y": 6
+  },
+  {
+   "id": "al13",
+   "side": "allies",
+   "type": "infantry",
+   "x": 14,
+   "y": 6
+  },
+  {
+   "id": "al14",
+   "side": "allies",
+   "type": "infantry",
+   "x": 20,
+   "y": 6
+  },
+  {
+   "id": "al15",
+   "side": "allies",
+   "type": "infantry",
+   "x": 5,
+   "y": 7
+  },
+  {
+   "id": "al16",
+   "side": "allies",
+   "type": "infantry",
+   "x": 7,
+   "y": 7
+  },
+  {
+   "id": "al17",
+   "side": "allies",
+   "type": "infantry",
+   "x": 9,
+   "y": 7
+  },
+  {
+   "id": "al18",
+   "side": "allies",
+   "type": "infantry",
+   "x": 19,
+   "y": 7
+  },
+  {
+   "id": "al19",
+   "side": "allies",
+   "type": "infantry",
+   "x": 23,
+   "y": 7
+  },
+  {
+   "id": "al20",
+   "side": "allies",
+   "type": "infantry",
+   "x": 10,
+   "y": 8
+  },
+  {
+   "id": "al21",
+   "side": "allies",
+   "type": "artillery",
+   "x": 13,
+   "y": 7
+  },
+  {
+   "id": "al22",
+   "side": "allies",
+   "type": "armor",
+   "x": 2,
+   "y": 8
+  },
+  {
+   "id": "al23",
+   "side": "allies",
+   "type": "armor",
+   "x": 18,
+   "y": 8
+  }
+ ],
+ "rules": {},
+ "briefing": {
+  "allies": [
+   "3e Division d'infanterie US (le sergent Audie Murphy est sur la Cote 193).",
+   "Vous prenez 6 cartes de Commandement.",
+   "Vous jouez en premier.",
+   "Le Monte Lungo et le Monte Rotondo vous rapportent chacun une médaille tant que vous les occupez."
+  ],
+  "axis": [
+   "15e Panzergrenadier-Division, retranchée sur la ligne « Barbara ».",
+   "Vous prenez 5 cartes de Commandement.",
+   "Votre unité d'infanterie d'élite (badge) peut se déplacer de 2 hexagones et combattre (Troupes 2 - Unités spécialisées)."
+  ]
+ },
+ "victory": "6 médailles. Le Monte Lungo et le Monte Rotondo rapportent chacun une médaille-objectif temporaire au joueur allié.",
+ "note": "Les règles avancées de la campagne (bonus du vainqueur précédent) ne sont pas appliquées : le scénario se joue seul."
+}

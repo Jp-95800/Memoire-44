@@ -1,0 +1,9 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 512 512">
+  <rect width="512" height="512" fill="#1d2a1c"/>
+  <!-- hexagone du plateau, dans la zone sûre des icônes adaptatives -->
+  <polygon points="256,86 403,171 403,341 256,426 109,341 109,171" fill="#31472c" stroke="#e6b94a" stroke-width="14" stroke-linejoin="round"/>
+  <polygon points="256,128 366,192 366,320 256,384 146,320 146,192" fill="none" stroke="#6fae45" stroke-width="5" opacity=".7"/>
+  <!-- étoile -->
+  <polygon points="256,150 270,190 312,190 278,214 291,254 256,230 221,254 234,214 200,190 242,190" fill="#e6b94a"/>
+  <text x="256" y="338" text-anchor="middle" font-family="Arial Black, Arial, Helvetica, sans-serif" font-weight="900" font-size="92" fill="#f2f0e4" letter-spacing="2">44</text>
+</svg>

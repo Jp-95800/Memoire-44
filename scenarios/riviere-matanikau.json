@@ -1,0 +1,537 @@
+{
+ "id": "riviere-matanikau",
+ "name": "[Guadalcanal] Rivière Matanikau — 23 octobre 1942",
+ "source": "Mémoire 44 — Guerre du Pacifique, scénario 50 (p. 14-15). Carte relevée sur une grille. Légende : plages ×8, embouchure ×1, jungles ×21, rivière 6 courbes + 7 droites, sacs de sable ×8, médailles japonaises ×2 (bord des Marines, en 8,8 et 24,8).",
+ "sides": {
+  "allies": {
+   "name": "US Marines",
+   "adj": "américaine"
+  },
+  "axis": {
+   "name": "Japonais",
+   "adj": "japonaise"
+  }
+ },
+ "modules": {
+  "required": [],
+  "optional": []
+ },
+ "firstPlayer": "axis",
+ "medalsToWin": 5,
+ "handSize": {
+  "allies": 6,
+  "axis": 6
+ },
+ "homeEdge": {
+  "allies": "bottom",
+  "axis": "top"
+ },
+ "objectives": [],
+ "hexes": [
+  {
+   "x": 23,
+   "y": 1,
+   "terrain": "beach"
+  },
+  {
+   "x": 6,
+   "y": 2,
+   "terrain": "jungle"
+  },
+  {
+   "x": 16,
+   "y": 2,
+   "terrain": "jungle"
+  },
+  {
+   "x": 20,
+   "y": 2,
+   "terrain": "jungle"
+  },
+  {
+   "x": 22,
+   "y": 2,
+   "terrain": "beach"
+  },
+  {
+   "x": 24,
+   "y": 2,
+   "terrain": "beach"
+  },
+  {
+   "x": 7,
+   "y": 3,
+   "terrain": "jungle"
+  },
+  {
+   "x": 11,
+   "y": 3,
+   "terrain": "jungle"
+  },
+  {
+   "x": 13,
+   "y": 3,
+   "terrain": "jungle"
+  },
+  {
+   "x": 23,
+   "y": 3,
+   "terrain": "beach"
+  },
+  {
+   "x": 2,
+   "y": 4,
+   "terrain": "jungle"
+  },
+  {
+   "x": 8,
+   "y": 4,
+   "terrain": "river"
+  },
+  {
+   "x": 10,
+   "y": 4,
+   "terrain": "river"
+  },
+  {
+   "x": 12,
+   "y": 4,
+   "terrain": "river"
+  },
+  {
+   "x": 14,
+   "y": 4,
+   "terrain": "river"
+  },
+  {
+   "x": 16,
+   "y": 4,
+   "terrain": "river"
+  },
+  {
+   "x": 18,
+   "y": 4,
+   "terrain": "jungle"
+  },
+  {
+   "x": 20,
+   "y": 4,
+   "terrain": "jungle"
+  },
+  {
+   "x": 22,
+   "y": 4,
+   "terrain": "river"
+  },
+  {
+   "x": 24,
+   "y": 4,
+   "terrain": "river"
+  },
+  {
+   "x": 1,
+   "y": 5,
+   "terrain": "river"
+  },
+  {
+   "x": 3,
+   "y": 5,
+   "terrain": "river"
+  },
+  {
+   "x": 5,
+   "y": 5,
+   "terrain": "river"
+  },
+  {
+   "x": 7,
+   "y": 5,
+   "terrain": "river"
+  },
+  {
+   "x": 9,
+   "y": 5,
+   "terrain": "jungle",
+   "obstacles": [
+    "sandbags"
+   ]
+  },
+  {
+   "x": 11,
+   "y": 5,
+   "terrain": "jungle"
+  },
+  {
+   "x": 13,
+   "y": 5,
+   "terrain": "jungle"
+  },
+  {
+   "x": 15,
+   "y": 5,
+   "terrain": "jungle",
+   "obstacles": [
+    "sandbags"
+   ]
+  },
+  {
+   "x": 17,
+   "y": 5,
+   "terrain": "river"
+  },
+  {
+   "x": 19,
+   "y": 5,
+   "terrain": "river"
+  },
+  {
+   "x": 21,
+   "y": 5,
+   "terrain": "river"
+  },
+  {
+   "x": 23,
+   "y": 5,
+   "terrain": "beach"
+  },
+  {
+   "x": 4,
+   "y": 6,
+   "terrain": "jungle",
+   "obstacles": [
+    "sandbags"
+   ]
+  },
+  {
+   "x": 6,
+   "y": 6,
+   "terrain": "jungle"
+  },
+  {
+   "x": 8,
+   "y": 6,
+   "terrain": "jungle"
+  },
+  {
+   "x": 16,
+   "y": 6,
+   "terrain": "jungle"
+  },
+  {
+   "x": 18,
+   "y": 6,
+   "terrain": "jungle",
+   "obstacles": [
+    "sandbags"
+   ]
+  },
+  {
+   "x": 22,
+   "y": 6,
+   "terrain": "jungle",
+   "obstacles": [
+    "sandbags"
+   ]
+  },
+  {
+   "x": 24,
+   "y": 6,
+   "terrain": "beach"
+  },
+  {
+   "x": 7,
+   "y": 7,
+   "obstacles": [
+    "sandbags"
+   ]
+  },
+  {
+   "x": 13,
+   "y": 7,
+   "terrain": "jungle"
+  },
+  {
+   "x": 17,
+   "y": 7,
+   "obstacles": [
+    "sandbags"
+   ]
+  },
+  {
+   "x": 21,
+   "y": 7,
+   "terrain": "jungle",
+   "obstacles": [
+    "sandbags"
+   ]
+  },
+  {
+   "x": 23,
+   "y": 7,
+   "terrain": "beach"
+  },
+  {
+   "x": 24,
+   "y": 8,
+   "terrain": "beach"
+  }
+ ],
+ "units": [
+  {
+   "id": "j1",
+   "side": "axis",
+   "type": "infantry",
+   "x": 11,
+   "y": 1,
+   "nation": "jp"
+  },
+  {
+   "id": "j2",
+   "side": "axis",
+   "type": "infantry",
+   "x": 13,
+   "y": 1,
+   "nation": "jp"
+  },
+  {
+   "id": "j3",
+   "side": "axis",
+   "type": "infantry",
+   "x": 0,
+   "y": 2,
+   "nation": "jp"
+  },
+  {
+   "id": "j4",
+   "side": "axis",
+   "type": "infantry",
+   "x": 2,
+   "y": 2,
+   "nation": "jp"
+  },
+  {
+   "id": "j5",
+   "side": "axis",
+   "type": "infantry",
+   "x": 4,
+   "y": 2,
+   "nation": "jp"
+  },
+  {
+   "id": "j6",
+   "side": "axis",
+   "type": "infantry",
+   "x": 6,
+   "y": 2,
+   "nation": "jp"
+  },
+  {
+   "id": "j7",
+   "side": "axis",
+   "type": "infantry",
+   "x": 12,
+   "y": 2,
+   "nation": "jp"
+  },
+  {
+   "id": "j8",
+   "side": "axis",
+   "type": "infantry",
+   "x": 18,
+   "y": 2,
+   "nation": "jp"
+  },
+  {
+   "id": "j9",
+   "side": "axis",
+   "type": "infantry",
+   "x": 20,
+   "y": 2,
+   "nation": "jp"
+  },
+  {
+   "id": "j10",
+   "side": "axis",
+   "type": "infantry",
+   "x": 7,
+   "y": 3,
+   "nation": "jp"
+  },
+  {
+   "id": "j11",
+   "side": "axis",
+   "type": "artillery",
+   "x": 14,
+   "y": 0,
+   "nation": "jp"
+  },
+  {
+   "id": "j12",
+   "side": "axis",
+   "type": "artillery",
+   "x": 16,
+   "y": 0,
+   "nation": "jp"
+  },
+  {
+   "id": "j13",
+   "side": "axis",
+   "type": "armor",
+   "x": 18,
+   "y": 0,
+   "nation": "jp"
+  },
+  {
+   "id": "j14",
+   "side": "axis",
+   "type": "armor",
+   "x": 20,
+   "y": 0,
+   "nation": "jp"
+  },
+  {
+   "id": "m15",
+   "side": "allies",
+   "type": "infantry",
+   "x": 9,
+   "y": 5,
+   "nation": "us"
+  },
+  {
+   "id": "m16",
+   "side": "allies",
+   "type": "infantry",
+   "x": 15,
+   "y": 5,
+   "nation": "us"
+  },
+  {
+   "id": "m17",
+   "side": "allies",
+   "type": "infantry",
+   "x": 4,
+   "y": 6,
+   "nation": "us"
+  },
+  {
+   "id": "m18",
+   "side": "allies",
+   "type": "infantry",
+   "x": 18,
+   "y": 6,
+   "nation": "us"
+  },
+  {
+   "id": "m19",
+   "side": "allies",
+   "type": "infantry",
+   "x": 22,
+   "y": 6,
+   "nation": "us"
+  },
+  {
+   "id": "m20",
+   "side": "allies",
+   "type": "infantry",
+   "x": 10,
+   "y": 8,
+   "nation": "us"
+  },
+  {
+   "id": "m21",
+   "side": "allies",
+   "type": "infantry",
+   "x": 12,
+   "y": 8,
+   "nation": "us"
+  },
+  {
+   "id": "m22",
+   "side": "allies",
+   "type": "artillery",
+   "x": 7,
+   "y": 7,
+   "nation": "us"
+  },
+  {
+   "id": "m23",
+   "side": "allies",
+   "type": "artillery",
+   "x": 17,
+   "y": 7,
+   "nation": "us"
+  },
+  {
+   "id": "m24",
+   "side": "allies",
+   "type": "artillery",
+   "x": 21,
+   "y": 7,
+   "nation": "us"
+  }
+ ],
+ "rules": {
+  "gungHo": "allies",
+  "japanese": "axis",
+  "fordableRivers": true,
+  "exit": {
+   "side": "axis",
+   "hexes": [
+    [
+     8,
+     8
+    ],
+    [
+     10,
+     8
+    ],
+    [
+     12,
+     8
+    ],
+    [
+     14,
+     8
+    ],
+    [
+     16,
+     8
+    ],
+    [
+     18,
+     8
+    ],
+    [
+     20,
+     8
+    ],
+    [
+     22,
+     8
+    ],
+    [
+     24,
+     8
+    ]
+   ],
+   "medals": 1
+  }
+ },
+ "briefing": {
+  "axis": [
+   "Forces du général-major Sumiyoshi et du colonel Oka.",
+   "Vous prenez 6 cartes de Commandement. Vous jouez en premier.",
+   "Chaque unité qui quitte le plateau par le bord des Marines, entre les deux médailles (hexagones dorés de la rangée du bas), rapporte une médaille.",
+   "Yamato Damashi, Seishin Kyoiku et Banzaï ! s'appliquent à votre infanterie.",
+   "La rivière Matanikau est franchissable : on y entre, mais on s'y arrête."
+  ],
+  "allies": [
+   "1er Bataillon du 7e Marines (« Chesty » Puller).",
+   "Vous prenez 6 cartes de Commandement.",
+   "Gung-Ho ! : une carte Section active 1 unité de plus ; les cartes Tactiques « 4 unités » en activent 5.",
+   "Empêchez les Japonais de sortir par votre bord du plateau entre les deux médailles."
+  ]
+ },
+ "victory": "5 médailles. Chaque unité japonaise qui quitte le plateau par le bord des Marines, entre les deux médailles, rapporte une médaille aux Japonais.",
+ "note": "Jungle : arrêt obligatoire, combat seulement si l'on y entre depuis un hexagone adjacent, aucune protection, bloque la vue. Rivière franchissable (embouchure comprise, comme une rivière). Sortie : coûte 1 hexagone de déplacement (une unité qui arrive sur le bord avec du mouvement en réserve, ou qui y commence son déplacement, sort)."
+}

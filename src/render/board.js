@@ -1,0 +1,517 @@
+// Rendu du plateau : tuiles hexagonales, terrains, obstacles, surbrillances.
+// Les tuiles et obstacles utilisent les modèles .glb (assets/glb) ; à défaut, formes simples générées par le code.
+
+import * as THREE from 'three';
+import { allHexes, planePos, key } from '../engine/hex.js';
+import { getAsset } from './glb.js';
+import { animatedWater } from './water.js';
+
+export const hexWorld = (x, y) => {
+  const p = planePos(x, y);
+  return new THREE.Vector3(p.px, 0, p.py);
+};
+
+/** Hauteur du sol où se posent les unités. */
+export function groundY(terrain) {
+  return terrain === 'hill' ? 0.42 : 0;
+}
+
+const hash = (x, y) => (((x * 73856093) ^ (y * 19349663)) >>> 0) % 1000 / 1000;
+const rnd = (seed) => { let s = seed; return () => { s = (s * 16807) % 2147483647; return s / 2147483647; }; };
+
+const TOP = { plain: 0, forest: 0, jungle: 0, bocage: 0, hill: 0, village: 0, river: -0.1, frozenRiver: -0.1, pond: -0.1, sea: -0.18, beach: 0 };
+const COLORS = {
+  plain: '#8fb060', forest: '#5f8a45', jungle: '#3f6a2e', bocage: '#78a352', hill: '#9aa766', village: '#9fb26c',
+  river: '#3d7fbf', frozenRiver: '#c9dfea', pond: '#3d7fbf', sea: '#2a6fa8', beach: '#e3d29b',
+};
+// Plateau d'hiver (« board »: "hiver") : couleurs de remplacement par nom de matériau des modèles .glb
+const WINTER = {
+  GRASS: '#e9eef1', GRASS_DARK: '#d3dde3', HUMUS: '#c9d3d8', EARTH: '#c4cdd2', REED: '#d6dde1',
+  ROOF_GRASS: '#e4eaee', ROOF_RED: '#d9e0e4', ROOF_SLATE: '#cdd6dc', ROOF_B: '#dbe2e6',
+  LEAF_A: '#4f6b5c', LEAF_B: '#5f7c6c', LEAF_C: '#a9bdb3', SAND: '#e3e8ea', SAND_DARK: '#cfd6da',
+};
+// Plateau désert (« board »: "desert") : sable
+const DESERT = {
+  GRASS: '#e3c48c', GRASS_DARK: '#d2b076', HUMUS: '#c49e63', EARTH: '#b8915a', REED: '#c9ad78',
+  ROOF_GRASS: '#d8bd88', LEAF_C: '#b9a46c',
+};
+// Escarpement rocheux : colline rocailleuse
+const ROCKY = { GRASS: '#a8875a', GRASS_DARK: '#8f714a', HUMUS: '#7d6342', EARTH: '#6f5838', LEAF_A: '#6f5838', LEAF_B: '#7d6342', LEAF_C: '#8f714a' };
+// Jungle : forêt plus sombre et plus dense
+const JUNGLE = { GRASS: '#4d7a34', GRASS_DARK: '#3d6a2a', HUMUS: '#3a4f25', LEAF_A: '#1f5a22', LEAF_B: '#2f7a2a', LEAF_C: '#3f8f35' };
+// Rivière gelée : glace mate, sans animation
+const ICE = { WATER: '#cfe2ec', WATER_DEEP: '#b3cfdf', FOAM: '#f2f7fa', BANK: '#dfe6ea', REED: '#d6dde1', SEAWEED: '#c5d2d8' };
+
+const DIRS = [[2, 0, 0], [1, 1, 60], [-1, 1, 120], [-2, 0, 180], [-1, -1, 240], [1, -1, 300]]; // dx, dy (coordonnées doublées), angle monde (°)
+const WATERISH = new Set(['river', 'frozenRiver', 'pond', 'sea']);
+const rad = (d) => (d * Math.PI) / 180;
+
+export class BoardView {
+  constructor(game, quality = 'high') {
+    this.game = game;
+    this.quality = quality;
+    this.group = new THREE.Group();
+    this.tiles = new Map();          // clé → mesh de la tuile (cible des clics)
+    this.obstacleGroups = new Map(); // clé → groupe d'obstacles
+    this.obstacleSig = new Map();
+    this.highlightGroup = new THREE.Group();
+    this._mats = new Map();
+    this.foam = [];                  // écume animée
+    this.winter = ['hiver', 'winter'].includes(game.scenario?.board);
+    this.desert = game.scenario?.board === 'desert';
+    this.palette = this.winter ? WINTER : this.desert ? DESERT : null;
+    this._recolored = new Map();
+    this._build();
+    this.group.add(this.highlightGroup);
+  }
+
+  mat(color, opts = {}) {
+    const k = color + JSON.stringify(opts);
+    if (!this._mats.has(k)) {
+      const M = this.quality === 'high' ? THREE.MeshStandardMaterial : THREE.MeshLambertMaterial;
+      this._mats.set(k, new M({ color, flatShading: true, ...opts }));
+    }
+    return this._mats.get(k);
+  }
+
+  /** Détails ajoutés par le code : piste (route), croix de l'aérodrome, rochers de l'escarpement. */
+  _extras(g, cell, h) {
+    const t = cell.terrain;
+    const flat = (w, l, color, ang, off = 0, y = 0.012) => {
+      const m = new THREE.Mesh(new THREE.BoxGeometry(w, 0.02, l), this.mat(color));
+      m.rotation.y = -rad(ang) + Math.PI / 2;
+      m.position.set(Math.cos(rad(ang)) * off, y, Math.sin(rad(ang)) * off);
+      m.receiveShadow = true; m.raycast = () => {};
+      g.add(m);
+    };
+    if (t === 'rail' || t === 'railRoad') { // voie ferrée : ballast, traverses et deux rails
+      const angs = this._neighborAngles(h.x, h.y, (tt) => tt === 'rail' || tt === 'railRoad');
+      for (const a of angs.length ? angs : [90, 270]) {
+        flat(0.3, 0.9, '#8c8577', a, 0.43, 0.014);
+        for (let i = 0; i < 4; i++) flat(0.36, 0.06, '#5a4630', a, 0.12 + i * 0.22, 0.03);
+        for (const off of [-0.08, 0.08]) {
+          const r = new THREE.Mesh(new THREE.BoxGeometry(0.025, 0.03, 0.9), this.mat('#3a3a3a'));
+          r.rotation.y = -rad(a) + Math.PI / 2;
+          r.position.set(Math.cos(rad(a)) * 0.43 - Math.sin(rad(a)) * off, 0.045, Math.sin(rad(a)) * 0.43 + Math.cos(rad(a)) * off);
+          r.raycast = () => {}; g.add(r);
+        }
+      }
+    }
+    if (t === 'road' || t === 'railRoad') {
+      const col = this.winter ? '#b9c3c9' : this.desert ? '#a77f4c' : '#9b7d55';
+      const angs = this._neighborAngles(h.x, h.y, (tt) => tt === 'road' || tt === 'railRoad');
+      for (const a of angs.length ? angs : [0, 180]) flat(0.34, 0.9, col, a, 0.43);
+      const hub = new THREE.Mesh(new THREE.CylinderGeometry(0.19, 0.19, 0.02, 12), this.mat(col));
+      hub.position.y = 0.013; hub.raycast = () => {}; g.add(hub);
+    } else if (t === 'airfield') {
+      const col = this.desert ? '#b39c74' : '#8d8b82';
+      flat(0.36, 1.6, col, 30); flat(0.36, 1.6, col, 150);
+      for (const a of [30, 210]) flat(0.05, 0.2, '#f1ede1', a, 0.45, 0.024);
+    } else if (t === 'oasis') {
+      // mare et palmiers
+      const pool = new THREE.Mesh(new THREE.CylinderGeometry(0.34, 0.34, 0.03, 14), this.mat('#3d8fb5'));
+      pool.position.set(0.05, 0.012, 0.1); pool.raycast = () => {}; g.add(pool);
+      const r = rnd(3 + Math.floor(hash(h.x, h.y) * 1e6));
+      const n = this.quality === 'high' ? 5 : 3;
+      for (let i = 0; i < n; i++) {
+        const a = (i / n) * Math.PI * 2 + r(), d = 0.5 + r() * 0.15;
+        const trunk = new THREE.Mesh(new THREE.CylinderGeometry(0.03, 0.045, 0.6, 5), this.mat('#7a5a34'));
+        trunk.position.set(Math.cos(a) * d, 0.3, Math.sin(a) * d); trunk.rotation.z = (r() - 0.5) * 0.4;
+        const crown = new THREE.Mesh(new THREE.ConeGeometry(0.3, 0.16, 7), this.mat(i % 2 ? '#3f7d32' : '#4f9440'));
+        crown.position.set(Math.cos(a) * d, 0.62, Math.sin(a) * d);
+        for (const m of [trunk, crown]) { m.castShadow = this.quality === 'high'; m.raycast = () => {}; g.add(m); }
+      }
+    } else if (t === 'escarpment') {
+      const r = rnd(1 + Math.floor(hash(h.x, h.y) * 1e6));
+      for (let i = 0; i < (this.quality === 'high' ? 7 : 4); i++) {
+        const rock = new THREE.Mesh(new THREE.DodecahedronGeometry(0.16 + r() * 0.14, 0), this.mat(i % 2 ? '#6f5838' : '#8a6d45'));
+        const a = r() * Math.PI * 2, d = r() * 0.55;
+        rock.position.set(Math.cos(a) * d, 0.32 + r() * 0.15, Math.sin(a) * d);
+        rock.scale.y = 1.4 + r();
+        rock.castShadow = this.quality === 'high'; rock.raycast = () => {};
+        g.add(rock);
+      }
+    }
+  }
+
+  /** Copie d'un matériau .glb avec une autre couleur (une seule copie par nom de matériau). */
+  _recolor(m, name, color) {
+    const k = `${name}:${color}`;
+    if (!this._recolored.has(k)) {
+      const c = m.clone();
+      c.color?.set(color);
+      if (c.map) c.map = null;
+      c.needsUpdate = true;
+      this._recolored.set(k, c);
+    }
+    return this._recolored.get(k);
+  }
+
+  /** Angles (°) des voisins dont le terrain vérifie le test. */
+  _neighborAngles(x, y, test) {
+    return DIRS.filter(([dx, dy]) => test(this.game.board.get(key(x + dx, y + dy))?.terrain)).map((d) => d[2]);
+  }
+
+  /** Choisit le modèle .glb et la rotation (autour de y) d'une tuile ; null si indisponible. */
+  _tileAsset(cell, h) {
+    const q = this.quality;
+    const t = cell.terrain;
+    const has = (a, b) => a.includes(b);
+    const tile = (name, rotDeg = 0) => { const m = getAsset(name, q); return m ? { m, rot: rotDeg } : null; };
+    if (t === 'road' || t === 'airfield' || t === 'rail' || t === 'railRoad' || t === 'oasis') return tile(['tile_plain', 'tile_plain_1', 'tile_plain_2'][Math.floor(hash(h.x, h.y) * 3)]);
+    if (t === 'escarpment') return tile('tile_hill', Math.floor(hash(h.x, h.y) * 6) * 60);
+    if (t === 'plain') return tile(['tile_plain', 'tile_plain_1', 'tile_plain_2'][Math.floor(hash(h.x, h.y) * 3)]);
+    if (t === 'forest' || t === 'jungle') return tile('tile_forest', Math.floor(hash(h.x, h.y) * 6) * 60);
+    if (t === 'bocage') return tile('tile_bocage', Math.floor(hash(h.x, h.y) * 6) * 60);
+    if (t === 'village') return tile('tile_village', Math.floor(hash(h.x, h.y) * 6) * 60);
+    if (t === 'sea') {
+      // mer en contact avec la plage (au nord) : rivage droit, comme sur le plateau imprimé
+      const north = this._neighborAngles(h.x, h.y, (tt) => tt === 'beach').some((a) => a === 240 || a === 300);
+      if (north) return tile('tile_sea_shore');
+      return tile(hash(h.x, h.y) < 0.5 ? 'tile_sea' : 'tile_sea_b', Math.floor(hash(h.x, h.y) * 6) * 60);
+    }
+    if (t === 'pond') return tile('tile_pond');
+    if (t === 'hill') return tile('tile_hill', Math.floor(hash(h.x, h.y) * 6) * 60); // falaise = colline (seule la règle d'escalade diffère)
+    if (t === 'beach') return tile('tile_beach', Math.floor(hash(h.x, h.y) * 6) * 60);
+    if (t === 'river' || t === 'frozenRiver') {
+      const a = this._neighborAngles(h.x, h.y, (tt) => WATERISH.has(tt));
+      if (!a.length) return tile('tile_pond');
+      for (const v of a) if (has(a, (v + 180) % 360)) return tile('tile_river_straight', -v);
+      for (const v of a) if (has(a, (v + 120) % 360)) return tile('tile_river_curve', -v);
+      return tile('tile_river_end', -(a[0] - 180));
+    }
+    return null;
+  }
+
+  _build() {
+    const hexes = allHexes();
+    const maxPx = 24 * (Math.sqrt(3) / 2);
+    // plaque du plateau
+    const plate = new THREE.Mesh(new THREE.BoxGeometry(maxPx + 3.2, 0.3, 12 + 3.2), this.mat('#4a3f2c'));
+    plate.position.set(maxPx / 2, -0.42, 6);
+    plate.receiveShadow = true;
+    plate.raycast = () => {};
+    this.group.add(plate);
+    const table = new THREE.Mesh(new THREE.PlaneGeometry(120, 120), this.mat('#2f3b2a'));
+    table.rotation.x = -Math.PI / 2; table.position.set(maxPx / 2, -0.6, 6);
+    table.receiveShadow = true; table.raycast = () => {};
+    this.group.add(table);
+
+    const tileGeo = new THREE.CylinderGeometry(0.985, 0.985, 0.3, 6);
+    for (const h of hexes) {
+      const cell = this.game.cell(h.x, h.y);
+      const g = new THREE.Group();
+      const p = hexWorld(h.x, h.y);
+      g.position.copy(p);
+      g.userData.hex = { x: h.x, y: h.y };
+
+      const top = TOP[cell.terrain] ?? 0;
+      const glb = this._tileAsset(cell, h);
+      let tile;
+      if (glb) {
+        tile = glb.m;
+        tile.rotation.y = rad(glb.rot);
+        g.add(tile);
+      } else {
+        const base = new THREE.Color(COLORS[cell.terrain] ?? '#8fb060');
+        base.offsetHSL(0, 0, (hash(h.x, h.y) - 0.5) * 0.05);
+        tile = new THREE.Mesh(tileGeo, this.mat('#' + base.getHexString()));
+        tile.position.y = top - 0.15;
+        tile.receiveShadow = true;
+        g.add(tile);
+      }
+      // plateau d'hiver et glace : couleurs remplacées (matériaux partagés, un par nom)
+      const frozen = cell.terrain === 'frozenRiver';
+      const rocky = cell.terrain === 'escarpment';
+      const jungle = cell.terrain === 'jungle';
+      if (glb && (this.palette || frozen || rocky || jungle)) tile.traverse((o) => {
+        if (!o.isMesh) return;
+        const n = o.userData.matName;
+        // hiver : l'eau des villages (mares, puits) est gelée aussi
+        const c = (frozen && ICE[n]) || (rocky && ROCKY[n]) || (jungle && JUNGLE[n]) || this.palette?.[n] || (this.winter && !WATERISH.has(cell.terrain) && ICE[n]);
+        if (c) { o.material = this._recolor(o.material, n, c); o.userData.iced = !!ICE[n]; }
+      });
+      // eau animée (mer, rivière, étang)
+      if (glb && !frozen) tile.traverse((o) => {
+        if (!o.isMesh || o.userData.iced) return;
+        if (o.userData.matName === 'WATER' || o.userData.matName === 'WATER_DEEP') o.material = animatedWater(o.material, this.quality);
+        if (o.userData.matName === 'FOAM') { // écume : glisse et respire doucement (voir view._animate)
+          o.userData.base = o.position.clone();
+          o.userData.phase = hash(h.x, h.y) * 6.28 + this.foam.length * 0.7;
+          this.foam.push(o);
+        }
+      });
+      else if (WATERISH.has(cell.terrain) && !frozen) tile.material = animatedWater(tile.material, this.quality);
+      this.tiles.set(key(h.x, h.y), tile);
+      tile.userData.hex = { x: h.x, y: h.y };
+
+      if (!glb) this._decorate(g, cell, h);
+      this._extras(g, cell, h);
+      const og = new THREE.Group();
+      g.add(og);
+      this.obstacleGroups.set(key(h.x, h.y), og);
+      this.group.add(g);
+    }
+    this._sectionLines();
+    this.refreshObstacles();
+  }
+
+  _sectionLines() {
+    // pointillé rouge entre les sections (x = 7 et x = 17 en coordonnées doublées)
+    const mat = this.mat('#c0392b');
+    for (const x of [7, 17]) {
+      const px = x * (Math.sqrt(3) / 2);
+      for (let z = -0.9; z <= 12.9; z += 0.45) {
+        const m = new THREE.Mesh(new THREE.BoxGeometry(0.07, 0.03, 0.22), mat);
+        m.position.set(px, 0.02, z);
+        m.raycast = () => {};
+        this.group.add(m);
+      }
+    }
+  }
+
+  _decorate(g, cell, h) {
+    const t = cell.terrain;
+    const R = rnd(Math.floor(hash(h.x, h.y) * 99991) + 7);
+    const hi = this.quality === 'high';
+    const add = (mesh, x, y, z) => { mesh.position.set(x, y, z); mesh.castShadow = hi; mesh.receiveShadow = hi; g.add(mesh); return mesh; };
+
+    if (t === 'forest') {
+      const n = hi ? 6 : 3;
+      for (let i = 0; i < n; i++) {
+        const a = (i / n) * Math.PI * 2 + R();
+        const r = 0.15 + R() * 0.45;
+        const s = 0.8 + R() * 0.5;
+        const trunk = new THREE.Mesh(new THREE.CylinderGeometry(0.04, 0.05, 0.2, 5), this.mat('#6b4b2a'));
+        add(trunk, Math.cos(a) * r, 0.1, Math.sin(a) * r);
+        const crown = new THREE.Mesh(new THREE.ConeGeometry(0.24 * s, 0.7 * s, 6), this.mat(i % 2 ? '#2f6b3a' : '#3b7d3f'));
+        add(crown, Math.cos(a) * r, 0.2 + 0.33 * s, Math.sin(a) * r);
+      }
+    } else if (t === 'bocage') {
+      for (let k = 0; k < 6; k++) {
+        const a = (k * Math.PI) / 3;
+        const hedge = new THREE.Mesh(new THREE.BoxGeometry(0.62, 0.22, 0.14), this.mat('#3f6b32'));
+        add(hedge, Math.sin(a) * 0.74, 0.11, Math.cos(a) * 0.74);
+        hedge.rotation.y = a;
+      }
+      if (hi) for (let i = 0; i < 3; i++) {
+        const a = R() * 6.28, r = 0.2 + R() * 0.4;
+        add(new THREE.Mesh(new THREE.SphereGeometry(0.17, 6, 5), this.mat('#2f6b3a')), Math.cos(a) * r, 0.2, Math.sin(a) * r);
+      }
+    } else if (t === 'hill') {
+      const hill = new THREE.Mesh(new THREE.CylinderGeometry(0.62, 0.95, 0.42, 6), this.mat('#a9b070'));
+      add(hill, 0, 0.21, 0);
+      if (hi) for (let i = 0; i < 4; i++) {
+        const a = R() * 6.28, r = 0.15 + R() * 0.35;
+        add(new THREE.Mesh(new THREE.DodecahedronGeometry(0.07 + R() * 0.05), this.mat('#8d8d85')), Math.cos(a) * r, 0.45, Math.sin(a) * r);
+      }
+    } else if (t === 'village') {
+      const spots = [[-0.4, -0.25, 0.4], [0.3, -0.35, 0.35], [0.1, 0.35, 0.45], [-0.45, 0.3, 0.3]];
+      spots.slice(0, hi ? 4 : 3).forEach(([x, z, w], i) => {
+        const wall = new THREE.Mesh(new THREE.BoxGeometry(w, 0.3, w * 0.8), this.mat('#eadfc4'));
+        add(wall, x, 0.15, z);
+        const roof = new THREE.Mesh(new THREE.ConeGeometry(w * 0.78, 0.25, 4), this.mat(i % 2 ? '#b5523b' : '#a04632'));
+        roof.rotation.y = Math.PI / 4;
+        add(roof, x, 0.42, z);
+      });
+    } else if (t === 'river' || t === 'pond' || t === 'frozenRiver') {
+      const stripe = new THREE.Mesh(new THREE.CylinderGeometry(0.75, 0.75, 0.02, 6), this.mat('#5aa0d8', { transparent: true, opacity: 0.8 }));
+      add(stripe, 0, -0.08, 0);
+      stripe.castShadow = false;
+    } else if (t === 'sea') {
+      const foam = new THREE.Mesh(new THREE.CylinderGeometry(0.9, 0.9, 0.02, 6), this.mat('#4f97cf', { transparent: true, opacity: 0.7 }));
+      add(foam, 0, -0.17, 0);
+      foam.castShadow = false;
+    }
+  }
+
+  /** (Re)construit les obstacles de chaque hexagone si leur liste a changé. */
+  refreshObstacles() {
+    const hi = this.quality === 'high';
+    for (const [k, og] of this.obstacleGroups) {
+      const [x, y] = k.split(',').map(Number);
+      const cell = this.game.cell(x, y);
+      const mine = this.game.mines?.[k];
+      const sig = cell.obstacles.join('|') + (mine?.shown ? `#${mine.v}` : '');
+      if (this.obstacleSig.get(k) === sig) continue;
+      this.obstacleSig.set(k, sig);
+      while (og.children.length) og.remove(og.children[0]);
+      const top = TOP[cell.terrain] ?? 0;
+      const base = cell.terrain === 'hill' ? 0.42 : top;
+      const add = (mesh, px, py, pz) => { mesh.position.set(px, base + py, pz); mesh.castShadow = hi; og.add(mesh); return mesh; };
+      for (const o of cell.obstacles) {
+        const NAMES = { bunker: 'ob_bunker', casemate: 'ob_bunker', sandbags: 'ob_sandbags', seawall: 'ob_sandbags', barbed: 'ob_barbed', antitank: 'ob_hedgehog', bridge: 'ob_bridge' };
+        const asset = NAMES[o] ? getAsset(NAMES[o], this.quality) : null;
+        if (asset) {
+          asset.position.y = base;
+          if (o === 'bridge') asset.rotation.y = this.bridgeAngle(x, y);
+          if (this.palette) asset.traverse((m) => { const c = m.isMesh && this.palette[m.userData.matName]; if (c) m.material = this._recolor(m.material, m.userData.matName, c); });
+          if (o === 'casemate') { // casemate : béton camouflé (vert), pour la distinguer du bunker
+            asset.traverse((m) => { if (m.isMesh) m.material = this._recolor(m.material, `cas_${m.userData.matName}`, '#' + m.material.color.clone().lerp(new THREE.Color('#5f7040'), 0.5).getHexString()); });
+          }
+          og.add(asset);
+          continue;
+        }
+        if (o === 'bunker' || o === 'casemate') {
+          add(new THREE.Mesh(new THREE.BoxGeometry(0.95, 0.3, 0.62), this.mat('#8a8d86')), 0, 0.15, 0);
+          add(new THREE.Mesh(new THREE.BoxGeometry(0.6, 0.06, 0.04), this.mat('#1d1d1d')), 0, 0.2, 0.32);
+          add(new THREE.Mesh(new THREE.BoxGeometry(0.97, 0.05, 0.64), this.mat('#6f726c')), 0, 0.31, 0);
+        } else if (o === 'sandbags' || o === 'seawall') {
+          for (let i = 0; i < 7; i++) {
+            const a = -0.9 + i * 0.3;
+            const bag = new THREE.Mesh(new THREE.CylinderGeometry(0.075, 0.075, 0.26, 6), this.mat('#c9b27a'));
+            bag.rotation.z = Math.PI / 2;
+            bag.rotation.y = a * 0.6;
+            add(bag, Math.sin(a) * 0.72 * 0.9 + 0.0, 0.08 + (i % 2) * 0.1, -Math.cos(a) * 0.68 + 0.0);
+          }
+        } else if (o === 'barbed') {
+          for (let i = 0; i < 3; i++) {
+            const coil = new THREE.Mesh(new THREE.TorusGeometry(0.2, 0.04, 5, 12), this.mat('#1c1c1c'));
+            coil.rotation.y = Math.PI / 2; coil.rotation.z = i * 0.5;
+            add(coil, -0.4 + i * 0.4, 0.2, 0.15);
+          }
+        } else if (o === 'mines') {
+          // jeton de champ de mines : disque kaki à tête de mort ; rouge une fois révélé, avec autant de points que de dés
+          add(new THREE.Mesh(new THREE.CylinderGeometry(0.3, 0.3, 0.05, 16), this.mat(mine?.shown ? '#9c3b2e' : '#5d6b4f')), 0.3, 0.03, 0.3);
+          add(new THREE.Mesh(new THREE.SphereGeometry(0.08, 8, 6), this.mat('#e8e2cf')), 0.3, 0.09, 0.3);
+          if (mine?.shown) for (let i = 0; i < mine.v; i++) add(new THREE.Mesh(new THREE.CylinderGeometry(0.04, 0.04, 0.03, 8), this.mat('#f4e9c8')), 0.12 + i * 0.12, 0.07, 0.52);
+        } else if (o === 'antitank') {
+          for (let i = 0; i < 3; i++) {
+            const beam = new THREE.Mesh(new THREE.BoxGeometry(0.08, 0.08, 0.8), this.mat('#4a5a6a'));
+            beam.rotation.set(i * 1.05, i * 0.9, i * 0.6);
+            add(beam, 0, 0.28, 0);
+          }
+        } else if (o === 'bridge') {
+          // le pont franchit la rivière : son grand axe est perpendiculaire au cours d'eau
+          const rot = this.bridgeAngle(x, y);
+          const parts = [
+            [new THREE.BoxGeometry(1.0, 0.1, 1.9), '#8b6b3e', 0, 0.02],
+            [new THREE.BoxGeometry(0.06, 0.12, 1.9), '#5a4426', -0.5, 0.1],
+            [new THREE.BoxGeometry(0.06, 0.12, 1.9), '#5a4426', 0.5, 0.1],
+          ];
+          for (const [geo, col, px] of parts) {
+            const m = add(new THREE.Mesh(geo, this.mat(col)), 0, 0, 0);
+            m.position.set(Math.cos(rot) * px, base + (geo.parameters.height > 0.11 ? 0.1 : 0.02), -Math.sin(rot) * px);
+            m.rotation.y = rot;
+          }
+        }
+      }
+    }
+  }
+
+  /** Angle (autour de l'axe vertical) du pont de l'hexagone x,y : perpendiculaire à la rivière voisine. */
+  bridgeAngle(x, y) {
+    const offs = [[2, 0], [-2, 0], [1, 1], [-1, 1], [1, -1], [-1, -1]];
+    const river = offs.filter(([dx, dy]) => this.game.board.get(key(x + dx, y + dy))?.terrain === 'river');
+    if (!river.length) return 0;
+    const vec = ([dx, dy]) => [dx * Math.sqrt(3) / 2, dy * 1.5];
+    const [ax, az] = river.length >= 2
+      ? vec(river[0]).map((v, i) => v - vec(river[1])[i])
+      : vec(river[0]);
+    // perpendiculaire (cx, cz) ; une boîte dont le grand axe est z tournée de θ pointe vers (sin θ, cos θ)
+    return Math.atan2(-az, ax);
+  }
+
+  /**
+   * Objectifs à médaille : contour doré de l'hexagone (ou de chaque hexagone d'une zone) et médaille
+   * flottante aux couleurs du camp qui peut la gagner. Une médaille définitive déjà gagnée est posée au sol.
+   */
+  /** Hexagones de sortie (pions « Exit ») : liseré doré et flèche tournée vers le bord. */
+  _drawExits() {
+    const ex = this.game.scenario.rules?.exit;
+    if (!ex || this._exitsDrawn) return;
+    this._exitsDrawn = true;
+    const ring = new THREE.RingGeometry(0.8, 0.95, 6, 1, Math.PI / 2).rotateX(-Math.PI / 2);
+    const mat = new THREE.MeshBasicMaterial({ color: '#e0a526', transparent: true, opacity: 0.85, depthWrite: false, side: THREE.DoubleSide });
+    const arrow = new THREE.ConeGeometry(0.2, 0.42, 3).rotateX(Math.PI / 2);
+    for (const [x, y] of ex.hexes) {
+      const p = hexWorld(x, y);
+      const gy = groundY(this.game.cell(x, y).terrain) + 0.03;
+      const r = new THREE.Mesh(ring, mat); r.position.set(p.x, gy, p.z); r.raycast = () => {}; this.group.add(r);
+      const a = new THREE.Mesh(arrow, mat); // pointe vers le bord du plateau le plus proche (haut ou bas)
+      const out = y === 0 ? -1 : 1;
+      a.rotation.y = out < 0 ? Math.PI : 0;
+      a.position.set(p.x, gy + 0.02, p.z + out * 0.6); a.scale.y = 0.15; a.raycast = () => {}; this.group.add(a);
+    }
+  }
+
+  setObjectives(objectives) {
+    this._drawExits();
+    if (!this.objGroup) { this.objGroup = new THREE.Group(); this.group.add(this.objGroup); }
+    const sig = objectives.map((o) => `${o.id}:${o.claimed}`).join('|');
+    if (sig === this._objSig) return;
+    this._objSig = sig;
+    while (this.objGroup.children.length) this.objGroup.remove(this.objGroup.children[0]);
+    const SIDE = { allies: '#5b9a35', axis: '#6d84b0' };
+    this._objRing ??= new THREE.RingGeometry(0.83, 0.95, 6, 1, Math.PI / 2).rotateX(-Math.PI / 2);
+    this._objMat ??= new THREE.MeshBasicMaterial({ color: '#f2c94c', transparent: true, opacity: 0.9, depthWrite: false, side: THREE.DoubleSide });
+    for (const o of objectives) {
+      const hexes = o.hexes ?? [{ x: o.x, y: o.y }];
+      for (const h of hexes) {
+        const ring = new THREE.Mesh(this._objRing, this._objMat);
+        const p = hexWorld(h.x, h.y);
+        ring.position.set(p.x, groundY(this.game.cell(h.x, h.y).terrain) + 0.02, p.z);
+        ring.raycast = () => {};
+        this.objGroup.add(ring);
+      }
+      // une seule médaille par objectif : sur l'hexagone de la zone le plus proche de son centre
+      const cx = hexes.reduce((n, h) => n + h.x, 0) / hexes.length, cy = hexes.reduce((n, h) => n + h.y, 0) / hexes.length;
+      const h = [...hexes].sort((a, b) => Math.hypot(a.x - cx, (a.y - cy) * 1.7) - Math.hypot(b.x - cx, (b.y - cy) * 1.7))[0];
+      const medal = this._medal(SIDE[o.side] ?? '#c9a227');
+      const p = hexWorld(h.x, h.y);
+      const ground = groundY(this.game.cell(h.x, h.y).terrain);
+      const n = Math.max(1, o.medals ?? 1);
+      medal.scale.setScalar(1.5);
+      if (o.claimed) { // médaille définitive gagnée : posée à plat dans un coin de l'hexagone
+        medal.position.set(p.x + 0.55, ground + 0.03, p.z + 0.35);
+      } else {
+        medal.position.set(p.x, ground + 1.25, p.z);
+        medal.children[0].rotation.x = Math.PI / 2; // debout ; le groupe tourne lentement sur lui-même
+        medal.userData.spin = true;
+      }
+      this.objGroup.add(medal);
+      for (let k = 1; k < n; k++) { // objectif qui rapporte plusieurs médailles : médailles empilées
+        const extra = medal.clone(); extra.position.y += 0.34 * k; this.objGroup.add(extra);
+      }
+    }
+  }
+
+  _medal(color) {
+    const glb = getAsset('mk_medal', this.quality);
+    const g = new THREE.Group();
+    if (glb) {
+      this._medalMats ??= {};
+      glb.traverse((m) => {
+        if (!m.isMesh || m.userData.matName !== 'TEAM_MAIN') return;
+        m.material = (this._medalMats[color] ??= (() => { const c = m.material.clone(); c.color.set(color); return c; })());
+      });
+      g.add(glb);
+    } else {
+      g.add(new THREE.Mesh(new THREE.CylinderGeometry(0.2, 0.2, 0.05, 16), this.mat('#d4a62a')));
+      const star = new THREE.Mesh(new THREE.CylinderGeometry(0.12, 0.12, 0.06, 5), this.mat(color));
+      star.position.y = 0.01; g.add(star);
+    }
+    g.traverse((m) => { m.raycast = () => {}; });
+    return g;
+  }
+
+  /** Surbrillances : [{x, y, kind}] avec kind ∈ move | target | selected | retreat | ground | activated */
+  setHighlights(list) {
+    const colors = {
+      move: '#3aa0ff', target: '#ff4040', selected: '#ffd84a', retreat: '#ff9a2e', ground: '#4be37a', activated: '#ffffff',
+    };
+    while (this.highlightGroup.children.length) this.highlightGroup.remove(this.highlightGroup.children[0]);
+    this._hlGeo ??= new THREE.CylinderGeometry(0.92, 0.92, 0.03, 6);
+    this._hlMats ??= {};
+    for (const h of list) {
+      const m = (this._hlMats[h.kind] ??= new THREE.MeshBasicMaterial({
+        color: colors[h.kind], transparent: true, opacity: h.kind === 'activated' ? 0.28 : 0.5, depthWrite: false,
+      }));
+      const mesh = new THREE.Mesh(this._hlGeo, m);
+      const p = hexWorld(h.x, h.y);
+      mesh.position.set(p.x, groundY(this.game.cell(h.x, h.y).terrain) + 0.03, p.z);
+      mesh.raycast = () => {};
+      this.highlightGroup.add(mesh);
+    }
+  }
+}

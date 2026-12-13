@@ -1,0 +1,522 @@
+{
+ "id": "gare-de-saint-roche",
+ "name": "Gare de Saint-Roche — 20 mai 1940",
+ "source": "Mémoire 44 — Equipment Pack, scénario bonus 1 (« mm_equipement pack_bonus.pdf », p. 2). Carte relevée sur une grille. Légende : passage à niveau ×1, routes 8 virages + 1 fourche + 14 droites, voie ferrée 3 virages + 5 droites, villes ×4 (dont la gare), forêts ×12, haies ×5, médailles 1 alliée + 1 allemande (gare), sacs de sable ×8. Badges : mortier (Allemands), mitrailleuses ×2 et armes antichars ×2 (Britanniques).",
+ "sides": {
+  "allies": {
+   "name": "Britanniques",
+   "adj": "britannique"
+  },
+  "axis": {
+   "name": "Allemands",
+   "adj": "allemande"
+  }
+ },
+ "modules": {
+  "required": [],
+  "optional": []
+ },
+ "firstPlayer": "axis",
+ "medalsToWin": 5,
+ "handSize": {
+  "allies": 5,
+  "axis": 5
+ },
+ "homeEdge": {
+  "allies": "bottom",
+  "axis": "top"
+ },
+ "objectives": [
+  {
+   "id": "gare-allies",
+   "name": "Gare de Saint-Roche",
+   "side": "allies",
+   "x": 15,
+   "y": 7,
+   "medals": 1,
+   "permanent": false
+  },
+  {
+   "id": "gare-axis",
+   "name": "Gare de Saint-Roche",
+   "side": "axis",
+   "x": 15,
+   "y": 7,
+   "medals": 1,
+   "permanent": false
+  }
+ ],
+ "hexes": [
+  {
+   "x": 6,
+   "y": 0,
+   "terrain": "road"
+  },
+  {
+   "x": 10,
+   "y": 0,
+   "terrain": "forest"
+  },
+  {
+   "x": 14,
+   "y": 0,
+   "terrain": "forest"
+  },
+  {
+   "x": 16,
+   "y": 0,
+   "terrain": "rail"
+  },
+  {
+   "x": 22,
+   "y": 0,
+   "terrain": "road"
+  },
+  {
+   "x": 1,
+   "y": 1,
+   "terrain": "forest"
+  },
+  {
+   "x": 7,
+   "y": 1,
+   "terrain": "road"
+  },
+  {
+   "x": 17,
+   "y": 1,
+   "terrain": "rail"
+  },
+  {
+   "x": 23,
+   "y": 1,
+   "terrain": "road"
+  },
+  {
+   "x": 0,
+   "y": 2,
+   "terrain": "road"
+  },
+  {
+   "x": 2,
+   "y": 2,
+   "terrain": "road"
+  },
+  {
+   "x": 4,
+   "y": 2,
+   "terrain": "road"
+  },
+  {
+   "x": 8,
+   "y": 2,
+   "terrain": "road"
+  },
+  {
+   "x": 12,
+   "y": 2,
+   "terrain": "forest"
+  },
+  {
+   "x": 18,
+   "y": 2,
+   "terrain": "rail"
+  },
+  {
+   "x": 20,
+   "y": 2,
+   "terrain": "forest"
+  },
+  {
+   "x": 22,
+   "y": 2,
+   "terrain": "forest"
+  },
+  {
+   "x": 24,
+   "y": 2,
+   "terrain": "road"
+  },
+  {
+   "x": 1,
+   "y": 3,
+   "terrain": "forest",
+   "obstacles": [
+    "sandbags"
+   ]
+  },
+  {
+   "x": 3,
+   "y": 3,
+   "terrain": "forest",
+   "obstacles": [
+    "sandbags"
+   ]
+  },
+  {
+   "x": 5,
+   "y": 3,
+   "terrain": "road"
+  },
+  {
+   "x": 7,
+   "y": 3,
+   "terrain": "road"
+  },
+  {
+   "x": 9,
+   "y": 3,
+   "terrain": "village",
+   "obstacles": [
+    "sandbags"
+   ]
+  },
+  {
+   "x": 17,
+   "y": 3,
+   "terrain": "rail"
+  },
+  {
+   "x": 19,
+   "y": 3,
+   "terrain": "forest"
+  },
+  {
+   "x": 23,
+   "y": 3,
+   "terrain": "road"
+  },
+  {
+   "x": 10,
+   "y": 4,
+   "terrain": "road",
+   "obstacles": [
+    "sandbags"
+   ]
+  },
+  {
+   "x": 18,
+   "y": 4,
+   "terrain": "rail"
+  },
+  {
+   "x": 22,
+   "y": 4,
+   "terrain": "road"
+  },
+  {
+   "x": 24,
+   "y": 4,
+   "terrain": "village",
+   "obstacles": [
+    "sandbags"
+   ]
+  },
+  {
+   "x": 5,
+   "y": 5,
+   "terrain": "bocage"
+  },
+  {
+   "x": 11,
+   "y": 5,
+   "terrain": "road"
+  },
+  {
+   "x": 19,
+   "y": 5,
+   "terrain": "rail"
+  },
+  {
+   "x": 23,
+   "y": 5,
+   "terrain": "road"
+  },
+  {
+   "x": 0,
+   "y": 6,
+   "terrain": "forest"
+  },
+  {
+   "x": 2,
+   "y": 6,
+   "terrain": "forest"
+  },
+  {
+   "x": 6,
+   "y": 6,
+   "terrain": "bocage"
+  },
+  {
+   "x": 8,
+   "y": 6,
+   "terrain": "bocage"
+  },
+  {
+   "x": 12,
+   "y": 6,
+   "terrain": "road"
+  },
+  {
+   "x": 14,
+   "y": 6,
+   "terrain": "road"
+  },
+  {
+   "x": 16,
+   "y": 6,
+   "terrain": "road"
+  },
+  {
+   "x": 18,
+   "y": 6,
+   "terrain": "rail"
+  },
+  {
+   "x": 22,
+   "y": 6,
+   "terrain": "road"
+  },
+  {
+   "x": 3,
+   "y": 7,
+   "terrain": "forest"
+  },
+  {
+   "x": 9,
+   "y": 7,
+   "terrain": "bocage"
+  },
+  {
+   "x": 15,
+   "y": 7,
+   "terrain": "village",
+   "obstacles": [
+    "sandbags"
+   ]
+  },
+  {
+   "x": 17,
+   "y": 7,
+   "terrain": "railRoad"
+  },
+  {
+   "x": 19,
+   "y": 7,
+   "terrain": "village",
+   "obstacles": [
+    "sandbags"
+   ]
+  },
+  {
+   "x": 21,
+   "y": 7,
+   "terrain": "road",
+   "obstacles": [
+    "sandbags"
+   ]
+  },
+  {
+   "x": 10,
+   "y": 8,
+   "terrain": "bocage"
+  },
+  {
+   "x": 16,
+   "y": 8,
+   "terrain": "rail"
+  },
+  {
+   "x": 18,
+   "y": 8,
+   "terrain": "road"
+  },
+  {
+   "x": 20,
+   "y": 8,
+   "terrain": "road"
+  }
+ ],
+ "units": [
+  {
+   "id": "g1",
+   "side": "axis",
+   "type": "infantry",
+   "x": 6,
+   "y": 0,
+   "badge": "mortar"
+  },
+  {
+   "id": "g2",
+   "side": "axis",
+   "type": "infantry",
+   "x": 2,
+   "y": 0
+  },
+  {
+   "id": "g3",
+   "side": "axis",
+   "type": "infantry",
+   "x": 4,
+   "y": 0
+  },
+  {
+   "id": "g4",
+   "side": "axis",
+   "type": "infantry",
+   "x": 8,
+   "y": 0
+  },
+  {
+   "id": "g5",
+   "side": "axis",
+   "type": "infantry",
+   "x": 11,
+   "y": 1
+  },
+  {
+   "id": "g6",
+   "side": "axis",
+   "type": "infantry",
+   "x": 13,
+   "y": 1
+  },
+  {
+   "id": "g7",
+   "side": "axis",
+   "type": "infantry",
+   "x": 15,
+   "y": 1
+  },
+  {
+   "id": "g8",
+   "side": "axis",
+   "type": "artillery",
+   "x": 12,
+   "y": 0
+  },
+  {
+   "id": "g9",
+   "side": "axis",
+   "type": "armor",
+   "x": 20,
+   "y": 0
+  },
+  {
+   "id": "g10",
+   "side": "axis",
+   "type": "armor",
+   "x": 22,
+   "y": 0
+  },
+  {
+   "id": "g11",
+   "side": "axis",
+   "type": "armor",
+   "x": 24,
+   "y": 0
+  },
+  {
+   "id": "g12",
+   "side": "axis",
+   "type": "armor",
+   "x": 23,
+   "y": 1
+  },
+  {
+   "id": "b13",
+   "side": "allies",
+   "type": "infantry",
+   "x": 3,
+   "y": 3,
+   "badge": "mg",
+   "nation": "gb"
+  },
+  {
+   "id": "b14",
+   "side": "allies",
+   "type": "infantry",
+   "x": 9,
+   "y": 3,
+   "badge": "mg",
+   "nation": "gb"
+  },
+  {
+   "id": "b15",
+   "side": "allies",
+   "type": "infantry",
+   "x": 24,
+   "y": 4,
+   "badge": "at",
+   "nation": "gb"
+  },
+  {
+   "id": "b16",
+   "side": "allies",
+   "type": "infantry",
+   "x": 19,
+   "y": 7,
+   "badge": "at",
+   "nation": "gb"
+  },
+  {
+   "id": "b17",
+   "side": "allies",
+   "type": "infantry",
+   "x": 1,
+   "y": 3,
+   "nation": "gb"
+  },
+  {
+   "id": "b18",
+   "side": "allies",
+   "type": "infantry",
+   "x": 10,
+   "y": 4,
+   "nation": "gb"
+  },
+  {
+   "id": "b19",
+   "side": "allies",
+   "type": "infantry",
+   "x": 15,
+   "y": 7,
+   "nation": "gb"
+  },
+  {
+   "id": "b20",
+   "side": "allies",
+   "type": "infantry",
+   "x": 21,
+   "y": 7,
+   "nation": "gb"
+  }
+ ],
+ "rules": {
+  "blitz": true,
+  "bcf": "allies",
+  "airPowerDice": {
+   "axis": 2,
+   "allies": 1
+  }
+ },
+ "briefing": {
+  "axis": [
+   "Éléments de la 7e Panzerdivision.",
+   "Vous prenez 5 cartes de Commandement. Vous jouez en premier.",
+   "Règles de Blitz : vos blindés se déplacent de 3 hexagones et combattent ; une carte Reconnaissance peut être jouée en Attaque aérienne dans sa section (1 dé par hexagone).",
+   "Attaque aérienne : vous lancez 2 dés par hexagone visé.",
+   "Votre unité au mortier tire jusqu'à 3 hexagones sans ligne de mire et ignore le terrain, mais elle se déplace OU combat."
+  ],
+  "allies": [
+   "Arrière-garde britannique, quelques escouades avec fusils antichars et mitrailleuses.",
+   "Vous prenez 5 cartes de Commandement.",
+   "Règles de Blitz : vos blindés ne se déplaceraient que de 2 hexagones (vous n'en avez pas ici). Attaque aérienne : 1 dé par hexagone.",
+   "Flegme britannique : une de vos unités réduite à 1 figurine au corps à corps, sans reculer, riposte aussitôt avec 1 dé.",
+   "Mitrailleuses : portée 3, l'étoile touche l'infanterie, se déplacent OU combattent. Armes antichars : l'étoile touche les blindés.",
+   "Vous tenez la gare au départ : elle vous rapporte une médaille tant que vous l'occupez."
+  ]
+ },
+ "victory": "5 médailles. La gare de Saint-Roche rapporte une médaille-objectif temporaire à qui l'occupe (les Alliés commencent donc avec 1 médaille).",
+ "note": "Voie ferrée : les blindés et l'artillerie s'y arrêtent. Route : +1 hexagone si tout le déplacement se fait dessus. Pas de règles aériennes (cartes Sortie aérienne écartées). Une unité avec du matériel ne fait jamais de prise de terrain."
+}

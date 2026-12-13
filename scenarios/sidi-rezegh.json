@@ -1,0 +1,339 @@
+{
+ "id": "sidi-rezegh",
+ "name": "L'aérodrome de Sidi Rezegh — 22 novembre 1941",
+ "source": "Mémoire 44 — Théâtre méditerranéen, scénario 02 (p. 14-15). Carte relevée sur une grille. Légende : aérodrome ×1, route ×11 (4 virages + 7 droites, piste du Trigh Capuzzo), collines ×10, escarpements rocheux ×3 (1 bout + 2 milieux), village ×1 (Sidi Rezegh), médailles ×2 alliées + 1 allemande, sacs de sable ×1.",
+ "board": "desert",
+ "sides": {
+  "allies": {
+   "name": "Britanniques",
+   "adj": "britannique"
+  },
+  "axis": {
+   "name": "Allemands",
+   "adj": "allemande"
+  }
+ },
+ "modules": {
+  "required": [],
+  "optional": []
+ },
+ "firstPlayer": "allies",
+ "medalsToWin": 5,
+ "handSize": {
+  "allies": 4,
+  "axis": 5
+ },
+ "homeEdge": {
+  "allies": "bottom",
+  "axis": "top"
+ },
+ "objectives": [
+  {
+   "id": "aerodrome-allies",
+   "name": "Aérodrome",
+   "side": "allies",
+   "x": 13,
+   "y": 1,
+   "medals": 1,
+   "permanent": false
+  },
+  {
+   "id": "aerodrome-axis",
+   "name": "Aérodrome",
+   "side": "axis",
+   "x": 13,
+   "y": 1,
+   "medals": 1,
+   "permanent": false
+  },
+  {
+   "id": "sidi-rezegh",
+   "name": "Sidi Rezegh",
+   "side": "allies",
+   "x": 22,
+   "y": 0,
+   "medals": 1,
+   "permanent": false
+  }
+ ],
+ "hexes": [
+  {
+   "x": 22,
+   "y": 0,
+   "terrain": "village",
+   "obstacles": [
+    "sandbags"
+   ]
+  },
+  {
+   "x": 24,
+   "y": 0,
+   "terrain": "road"
+  },
+  {
+   "x": 7,
+   "y": 1,
+   "terrain": "hill"
+  },
+  {
+   "x": 13,
+   "y": 1,
+   "terrain": "airfield"
+  },
+  {
+   "x": 19,
+   "y": 1,
+   "terrain": "hill"
+  },
+  {
+   "x": 23,
+   "y": 1,
+   "terrain": "road"
+  },
+  {
+   "x": 18,
+   "y": 2,
+   "terrain": "hill"
+  },
+  {
+   "x": 22,
+   "y": 2,
+   "terrain": "road"
+  },
+  {
+   "x": 5,
+   "y": 3,
+   "terrain": "hill"
+  },
+  {
+   "x": 19,
+   "y": 3,
+   "terrain": "road"
+  },
+  {
+   "x": 21,
+   "y": 3,
+   "terrain": "road"
+  },
+  {
+   "x": 6,
+   "y": 4,
+   "terrain": "hill"
+  },
+  {
+   "x": 16,
+   "y": 4,
+   "terrain": "hill"
+  },
+  {
+   "x": 18,
+   "y": 4,
+   "terrain": "road"
+  },
+  {
+   "x": 22,
+   "y": 4,
+   "terrain": "escarpment"
+  },
+  {
+   "x": 15,
+   "y": 5,
+   "terrain": "hill"
+  },
+  {
+   "x": 17,
+   "y": 5,
+   "terrain": "road"
+  },
+  {
+   "x": 21,
+   "y": 5,
+   "terrain": "escarpment"
+  },
+  {
+   "x": 14,
+   "y": 6,
+   "terrain": "hill"
+  },
+  {
+   "x": 16,
+   "y": 6,
+   "terrain": "road"
+  },
+  {
+   "x": 20,
+   "y": 6,
+   "terrain": "escarpment"
+  },
+  {
+   "x": 9,
+   "y": 7,
+   "terrain": "hill"
+  },
+  {
+   "x": 13,
+   "y": 7,
+   "terrain": "road"
+  },
+  {
+   "x": 15,
+   "y": 7,
+   "terrain": "road"
+  },
+  {
+   "x": 8,
+   "y": 8,
+   "terrain": "hill"
+  },
+  {
+   "x": 12,
+   "y": 8,
+   "terrain": "road"
+  }
+ ],
+ "units": [
+  {
+   "id": "g1",
+   "side": "axis",
+   "type": "armor",
+   "x": 10,
+   "y": 2
+  },
+  {
+   "id": "g2",
+   "side": "axis",
+   "type": "armor",
+   "x": 12,
+   "y": 2
+  },
+  {
+   "id": "g3",
+   "side": "axis",
+   "type": "armor",
+   "x": 13,
+   "y": 3
+  },
+  {
+   "id": "g4",
+   "side": "axis",
+   "type": "armor",
+   "x": 15,
+   "y": 3
+  },
+  {
+   "id": "g5",
+   "side": "axis",
+   "type": "armor",
+   "x": 2,
+   "y": 4
+  },
+  {
+   "id": "g6",
+   "side": "axis",
+   "type": "armor",
+   "x": 4,
+   "y": 4
+  },
+  {
+   "id": "g7",
+   "side": "axis",
+   "type": "infantry",
+   "x": 13,
+   "y": 1
+  },
+  {
+   "id": "g8",
+   "side": "axis",
+   "type": "infantry",
+   "x": 22,
+   "y": 0
+  },
+  {
+   "id": "b9",
+   "side": "allies",
+   "type": "armor",
+   "x": 11,
+   "y": 7,
+   "nation": "gb"
+  },
+  {
+   "id": "b10",
+   "side": "allies",
+   "type": "armor",
+   "x": 13,
+   "y": 7,
+   "nation": "gb"
+  },
+  {
+   "id": "b11",
+   "side": "allies",
+   "type": "armor",
+   "x": 15,
+   "y": 7,
+   "nation": "gb"
+  },
+  {
+   "id": "b12",
+   "side": "allies",
+   "type": "armor",
+   "x": 10,
+   "y": 8,
+   "nation": "gb"
+  },
+  {
+   "id": "b13",
+   "side": "allies",
+   "type": "armor",
+   "x": 12,
+   "y": 8,
+   "nation": "gb"
+  },
+  {
+   "id": "b14",
+   "side": "allies",
+   "type": "armor",
+   "x": 16,
+   "y": 8,
+   "nation": "gb"
+  },
+  {
+   "id": "b15",
+   "side": "allies",
+   "type": "armor",
+   "x": 18,
+   "y": 8,
+   "nation": "gb"
+  },
+  {
+   "id": "b16",
+   "side": "allies",
+   "type": "armor",
+   "x": 20,
+   "y": 8,
+   "nation": "gb"
+  }
+ ],
+ "rules": {
+  "desert": true,
+  "bcf": "allies",
+  "armorMove": {
+   "allies": 2
+  }
+ },
+ "briefing": {
+  "allies": [
+   "7e Division blindée britannique (« Rats du Désert »).",
+   "Vous prenez 4 cartes de Commandement. Vous jouez en premier.",
+   "Vos blindés ne se déplacent que de 1 ou 2 hexagones (et combattent).",
+   "Flegme britannique : une de vos unités réduite à 1 figurine au corps à corps, sans reculer, riposte aussitôt avec 1 dé (pas contre une Embuscade).",
+   "L'aérodrome et Sidi Rezegh vous rapportent chacun une médaille tant que vous les occupez."
+  ],
+  "axis": [
+   "15e Panzerdivision du major Kummel.",
+   "Vous prenez 5 cartes de Commandement.",
+   "L'aérodrome vous rapporte une médaille tant que vous l'occupez (c'est le cas au début)."
+  ]
+ },
+ "victory": "5 médailles. L'aérodrome rapporte une médaille-objectif temporaire à qui l'occupe ; Sidi Rezegh, une médaille-objectif temporaire aux Alliés.",
+ "note": "Règles du désert nord-africain : après une prise de terrain, un blindé peut avancer d'un hexagone de plus puis combattre de nouveau. Route : +1 hexagone si tout le déplacement se fait dessus. Escarpements rocheux infranchissables, ils bloquent la ligne de mire."
+}

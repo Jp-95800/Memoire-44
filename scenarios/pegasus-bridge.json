@@ -1,0 +1,374 @@
+{
+ "id": "pegasus-bridge",
+ "name": "Pegasus Bridge — 6 juin 1944",
+ "source": "Mémoire 44, livret de scénarios de base, scénario 1 (p.19). Coordonnées doublées : x = 2*colonne + (rangée impaire ? 1 : 0), y = rangée (0 en haut côté Allemands).",
+ "board": "campagne",
+ "modules": {
+  "required": [],
+  "optional": []
+ },
+ "firstPlayer": "allies",
+ "medalsToWin": 4,
+ "handSize": {
+  "allies": 6,
+  "axis": 2
+ },
+ "drawPerTurn": {
+  "axis": [
+   2,
+   2
+  ]
+ },
+ "homeEdge": {
+  "allies": "bottom",
+  "axis": "top"
+ },
+ "objectives": [
+  {
+   "id": "pegasus",
+   "name": "Pegasus Bridge",
+   "side": "allies",
+   "x": 6,
+   "y": 2,
+   "medals": 1,
+   "permanent": false
+  },
+  {
+   "id": "orne",
+   "name": "Pont de l'Orne",
+   "side": "allies",
+   "x": 21,
+   "y": 5,
+   "medals": 1,
+   "permanent": false
+  }
+ ],
+ "hexes": [
+  {
+   "x": 8,
+   "y": 0,
+   "terrain": "river"
+  },
+  {
+   "x": 7,
+   "y": 1,
+   "terrain": "river"
+  },
+  {
+   "x": 6,
+   "y": 2,
+   "terrain": "river",
+   "obstacles": [
+    "bridge"
+   ]
+  },
+  {
+   "x": 5,
+   "y": 3,
+   "terrain": "river"
+  },
+  {
+   "x": 4,
+   "y": 4,
+   "terrain": "river"
+  },
+  {
+   "x": 3,
+   "y": 5,
+   "terrain": "river"
+  },
+  {
+   "x": 2,
+   "y": 6,
+   "terrain": "river"
+  },
+  {
+   "x": 1,
+   "y": 7,
+   "terrain": "river"
+  },
+  {
+   "x": 0,
+   "y": 8,
+   "terrain": "river"
+  },
+  {
+   "x": 24,
+   "y": 2,
+   "terrain": "river"
+  },
+  {
+   "x": 23,
+   "y": 3,
+   "terrain": "river"
+  },
+  {
+   "x": 22,
+   "y": 4,
+   "terrain": "river"
+  },
+  {
+   "x": 21,
+   "y": 5,
+   "terrain": "river",
+   "obstacles": [
+    "bridge"
+   ]
+  },
+  {
+   "x": 20,
+   "y": 6,
+   "terrain": "river"
+  },
+  {
+   "x": 19,
+   "y": 7,
+   "terrain": "river"
+  },
+  {
+   "x": 18,
+   "y": 8,
+   "terrain": "river"
+  },
+  {
+   "x": 11,
+   "y": 5,
+   "terrain": "pond"
+  },
+  {
+   "x": 13,
+   "y": 5,
+   "terrain": "pond"
+  },
+  {
+   "x": 10,
+   "y": 6,
+   "terrain": "pond"
+  },
+  {
+   "x": 12,
+   "y": 6,
+   "terrain": "pond"
+  },
+  {
+   "x": 0,
+   "y": 0,
+   "terrain": "village"
+  },
+  {
+   "x": 2,
+   "y": 0,
+   "terrain": "village"
+  },
+  {
+   "x": 4,
+   "y": 2,
+   "terrain": "village"
+  },
+  {
+   "x": 0,
+   "y": 4,
+   "terrain": "village"
+  },
+  {
+   "x": 10,
+   "y": 0,
+   "terrain": "forest"
+  },
+  {
+   "x": 12,
+   "y": 0,
+   "terrain": "forest"
+  },
+  {
+   "x": 11,
+   "y": 1,
+   "terrain": "forest"
+  },
+  {
+   "x": 10,
+   "y": 4,
+   "terrain": "forest"
+  },
+  {
+   "x": 19,
+   "y": 3,
+   "terrain": "forest"
+  },
+  {
+   "x": 21,
+   "y": 7,
+   "terrain": "forest"
+  },
+  {
+   "x": 22,
+   "y": 8,
+   "terrain": "forest"
+  },
+  {
+   "x": 17,
+   "y": 7,
+   "terrain": "forest"
+  },
+  {
+   "x": 16,
+   "y": 8,
+   "terrain": "forest"
+  },
+  {
+   "x": 10,
+   "y": 2,
+   "obstacles": [
+    "barbed"
+   ]
+  },
+  {
+   "x": 9,
+   "y": 3,
+   "obstacles": [
+    "barbed"
+   ]
+  },
+  {
+   "x": 6,
+   "y": 4,
+   "obstacles": [
+    "barbed"
+   ]
+  },
+  {
+   "x": 8,
+   "y": 4,
+   "obstacles": [
+    "barbed"
+   ]
+  },
+  {
+   "x": 7,
+   "y": 3,
+   "obstacles": [
+    "sandbags"
+   ]
+  }
+ ],
+ "units": [
+  {
+   "id": "a1",
+   "side": "allies",
+   "type": "infantry",
+   "x": 5,
+   "y": 5
+  },
+  {
+   "id": "a2",
+   "side": "allies",
+   "type": "infantry",
+   "x": 4,
+   "y": 6
+  },
+  {
+   "id": "a3",
+   "side": "allies",
+   "type": "infantry",
+   "x": 6,
+   "y": 6
+  },
+  {
+   "id": "a4",
+   "side": "allies",
+   "type": "infantry",
+   "x": 9,
+   "y": 7
+  },
+  {
+   "id": "a5",
+   "side": "allies",
+   "type": "infantry",
+   "x": 11,
+   "y": 7
+  },
+  {
+   "id": "a6",
+   "side": "allies",
+   "type": "infantry",
+   "x": 15,
+   "y": 7
+  },
+  {
+   "id": "a7",
+   "side": "allies",
+   "type": "infantry",
+   "x": 10,
+   "y": 8
+  },
+  {
+   "id": "a8",
+   "side": "allies",
+   "type": "infantry",
+   "x": 14,
+   "y": 8
+  },
+  {
+   "id": "a9",
+   "side": "allies",
+   "type": "infantry",
+   "x": 16,
+   "y": 8
+  },
+  {
+   "id": "x1",
+   "side": "axis",
+   "type": "infantry",
+   "x": 0,
+   "y": 0
+  },
+  {
+   "id": "x2",
+   "side": "axis",
+   "type": "infantry",
+   "x": 4,
+   "y": 2
+  },
+  {
+   "id": "x3",
+   "side": "axis",
+   "type": "infantry",
+   "x": 8,
+   "y": 2
+  },
+  {
+   "id": "x4",
+   "side": "axis",
+   "type": "infantry",
+   "x": 7,
+   "y": 3
+  },
+  {
+   "id": "x5",
+   "side": "axis",
+   "type": "infantry",
+   "x": 21,
+   "y": 1
+  },
+  {
+   "id": "x6",
+   "side": "axis",
+   "type": "infantry",
+   "x": 24,
+   "y": 6
+  }
+ ],
+ "briefing": {
+  "allies": [
+   "Commandant : major John Howard, 6e Division Aéroportée britannique.",
+   "Vous prenez 6 cartes de Commandement.",
+   "Vous jouez en premier."
+  ],
+  "axis": [
+   "Vous commencez avec 2 cartes de Commandement (les Allemands furent surpris).",
+   "Vous en tirez 2 après le premier tour et 2 de plus après le second : 4 cartes en main pour la suite."
+  ]
+ },
+ "victory": "4 médailles. Une unité alliée qui occupe un pont gagne une médaille tant qu'elle y reste : si elle le quitte ou est éliminée, la médaille est remise en jeu.",
+ "note": "Toutes les unités britanniques sont d'élite historiquement, mais jouées comme des unités régulières (règle du scénario)."
+}

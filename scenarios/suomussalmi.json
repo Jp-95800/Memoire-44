@@ -1,0 +1,536 @@
+{
+ "id": "suomussalmi",
+ "name": "Suomussalmi — 8-16 décembre 1939",
+ "source": "Mémoire 44 — Front de l'Est, scénario 38 (p. 8-9). Carte relevée sur une grille (image unique). Légende : rivière/lac gelé ×17 (7 courbes + 10 droites), forêts enneigées ×16, collines ×7, villages ×4 (2 + 2), bunker ×1, sacs de sable ×7. Les Finlandais jouent du côté « Axe » (haut du plateau), les Soviétiques du côté « Alliés » (bas).",
+ "board": "hiver",
+ "sides": {
+  "allies": {
+   "name": "Soviétiques",
+   "adj": "soviétique"
+  },
+  "axis": {
+   "name": "Finlandais",
+   "adj": "finlandaise"
+  }
+ },
+ "modules": {
+  "required": [],
+  "optional": []
+ },
+ "firstPlayer": "axis",
+ "medalsToWin": 6,
+ "handSize": {
+  "allies": 4,
+  "axis": 6
+ },
+ "homeEdge": {
+  "allies": "bottom",
+  "axis": "top"
+ },
+ "objectives": [],
+ "hexes": [
+  {
+   "x": 4,
+   "y": 0,
+   "terrain": "forest"
+  },
+  {
+   "x": 8,
+   "y": 0,
+   "terrain": "forest"
+  },
+  {
+   "x": 12,
+   "y": 0,
+   "terrain": "frozenRiver"
+  },
+  {
+   "x": 3,
+   "y": 1,
+   "terrain": "forest"
+  },
+  {
+   "x": 9,
+   "y": 1,
+   "terrain": "hill"
+  },
+  {
+   "x": 11,
+   "y": 1,
+   "terrain": "frozenRiver"
+  },
+  {
+   "x": 21,
+   "y": 1,
+   "terrain": "forest"
+  },
+  {
+   "x": 23,
+   "y": 1,
+   "terrain": "forest"
+  },
+  {
+   "x": 2,
+   "y": 2,
+   "terrain": "forest"
+  },
+  {
+   "x": 8,
+   "y": 2,
+   "terrain": "hill"
+  },
+  {
+   "x": 10,
+   "y": 2,
+   "terrain": "frozenRiver"
+  },
+  {
+   "x": 18,
+   "y": 2,
+   "terrain": "hill"
+  },
+  {
+   "x": 9,
+   "y": 3,
+   "terrain": "frozenRiver"
+  },
+  {
+   "x": 15,
+   "y": 3,
+   "terrain": "hill"
+  },
+  {
+   "x": 17,
+   "y": 3,
+   "terrain": "forest"
+  },
+  {
+   "x": 21,
+   "y": 3,
+   "terrain": "hill"
+  },
+  {
+   "x": 23,
+   "y": 3,
+   "terrain": "frozenRiver"
+  },
+  {
+   "x": 0,
+   "y": 4,
+   "terrain": "forest"
+  },
+  {
+   "x": 6,
+   "y": 4,
+   "obstacles": [
+    "bunker"
+   ]
+  },
+  {
+   "x": 8,
+   "y": 4,
+   "terrain": "frozenRiver"
+  },
+  {
+   "x": 10,
+   "y": 4,
+   "terrain": "village",
+   "obstacles": [
+    "sandbags"
+   ]
+  },
+  {
+   "x": 20,
+   "y": 4,
+   "terrain": "frozenRiver"
+  },
+  {
+   "x": 22,
+   "y": 4,
+   "terrain": "frozenRiver"
+  },
+  {
+   "x": 24,
+   "y": 4,
+   "terrain": "forest"
+  },
+  {
+   "x": 5,
+   "y": 5,
+   "terrain": "village",
+   "obstacles": [
+    "sandbags"
+   ]
+  },
+  {
+   "x": 7,
+   "y": 5,
+   "obstacles": [
+    "sandbags"
+   ]
+  },
+  {
+   "x": 11,
+   "y": 5,
+   "terrain": "village",
+   "obstacles": [
+    "sandbags"
+   ]
+  },
+  {
+   "x": 19,
+   "y": 5,
+   "obstacles": [
+    "sandbags"
+   ]
+  },
+  {
+   "x": 0,
+   "y": 6,
+   "terrain": "frozenRiver"
+  },
+  {
+   "x": 2,
+   "y": 6,
+   "terrain": "frozenRiver"
+  },
+  {
+   "x": 4,
+   "y": 6,
+   "terrain": "frozenRiver"
+  },
+  {
+   "x": 6,
+   "y": 6,
+   "terrain": "frozenRiver"
+  },
+  {
+   "x": 8,
+   "y": 6,
+   "terrain": "frozenRiver"
+  },
+  {
+   "x": 10,
+   "y": 6,
+   "terrain": "village",
+   "obstacles": [
+    "sandbags"
+   ]
+  },
+  {
+   "x": 14,
+   "y": 6,
+   "terrain": "forest"
+  },
+  {
+   "x": 18,
+   "y": 6,
+   "obstacles": [
+    "sandbags"
+   ]
+  },
+  {
+   "x": 3,
+   "y": 7,
+   "terrain": "forest"
+  },
+  {
+   "x": 5,
+   "y": 7,
+   "terrain": "forest"
+  },
+  {
+   "x": 7,
+   "y": 7,
+   "terrain": "forest"
+  },
+  {
+   "x": 9,
+   "y": 7,
+   "terrain": "frozenRiver"
+  },
+  {
+   "x": 13,
+   "y": 7,
+   "terrain": "hill"
+  },
+  {
+   "x": 15,
+   "y": 7,
+   "terrain": "forest"
+  },
+  {
+   "x": 17,
+   "y": 7,
+   "terrain": "frozenRiver"
+  },
+  {
+   "x": 6,
+   "y": 8,
+   "terrain": "forest"
+  },
+  {
+   "x": 8,
+   "y": 8,
+   "terrain": "forest"
+  },
+  {
+   "x": 10,
+   "y": 8,
+   "terrain": "frozenRiver"
+  },
+  {
+   "x": 16,
+   "y": 8,
+   "terrain": "frozenRiver"
+  },
+  {
+   "x": 18,
+   "y": 8,
+   "terrain": "hill"
+  }
+ ],
+ "units": [
+  {
+   "id": "f1",
+   "side": "axis",
+   "type": "infantry",
+   "x": 10,
+   "y": 0,
+   "nation": "fi",
+   "badge": "ski"
+  },
+  {
+   "id": "f2",
+   "side": "axis",
+   "type": "infantry",
+   "x": 1,
+   "y": 1,
+   "nation": "fi",
+   "badge": "ski"
+  },
+  {
+   "id": "f3",
+   "side": "axis",
+   "type": "infantry",
+   "x": 0,
+   "y": 2,
+   "nation": "fi",
+   "badge": "ski"
+  },
+  {
+   "id": "f4",
+   "side": "axis",
+   "type": "infantry",
+   "x": 0,
+   "y": 4,
+   "nation": "fi",
+   "badge": "ski"
+  },
+  {
+   "id": "f5",
+   "side": "axis",
+   "type": "infantry",
+   "x": 13,
+   "y": 1,
+   "nation": "fi",
+   "badge": "ski"
+  },
+  {
+   "id": "f6",
+   "side": "axis",
+   "type": "infantry",
+   "x": 17,
+   "y": 1,
+   "nation": "fi",
+   "badge": "ski"
+  },
+  {
+   "id": "f7",
+   "side": "axis",
+   "type": "infantry",
+   "x": 14,
+   "y": 8,
+   "nation": "fi",
+   "badge": "ski"
+  },
+  {
+   "id": "f8",
+   "side": "axis",
+   "type": "infantry",
+   "x": 18,
+   "y": 4,
+   "nation": "fi"
+  },
+  {
+   "id": "f9",
+   "side": "axis",
+   "type": "infantry",
+   "x": 19,
+   "y": 5,
+   "nation": "fi"
+  },
+  {
+   "id": "f10",
+   "side": "axis",
+   "type": "infantry",
+   "x": 18,
+   "y": 6,
+   "nation": "fi"
+  },
+  {
+   "id": "f11",
+   "side": "axis",
+   "type": "artillery",
+   "x": 22,
+   "y": 0,
+   "nation": "fi"
+  },
+  {
+   "id": "r12",
+   "side": "allies",
+   "type": "infantry",
+   "x": 7,
+   "y": 1,
+   "nation": "ru"
+  },
+  {
+   "id": "r13",
+   "side": "allies",
+   "type": "infantry",
+   "x": 6,
+   "y": 4,
+   "nation": "ru"
+  },
+  {
+   "id": "r14",
+   "side": "allies",
+   "type": "infantry",
+   "x": 5,
+   "y": 5,
+   "nation": "ru"
+  },
+  {
+   "id": "r15",
+   "side": "allies",
+   "type": "infantry",
+   "x": 9,
+   "y": 5,
+   "nation": "ru"
+  },
+  {
+   "id": "r16",
+   "side": "allies",
+   "type": "infantry",
+   "x": 10,
+   "y": 4,
+   "nation": "ru"
+  },
+  {
+   "id": "r17",
+   "side": "allies",
+   "type": "infantry",
+   "x": 11,
+   "y": 5,
+   "nation": "ru"
+  },
+  {
+   "id": "r18",
+   "side": "allies",
+   "type": "infantry",
+   "x": 10,
+   "y": 6,
+   "nation": "ru"
+  },
+  {
+   "id": "r19",
+   "side": "allies",
+   "type": "infantry",
+   "x": 23,
+   "y": 7,
+   "nation": "ru"
+  },
+  {
+   "id": "r20",
+   "side": "allies",
+   "type": "infantry",
+   "x": 20,
+   "y": 8,
+   "nation": "ru"
+  },
+  {
+   "id": "r21",
+   "side": "allies",
+   "type": "infantry",
+   "x": 22,
+   "y": 8,
+   "nation": "ru"
+  },
+  {
+   "id": "r22",
+   "side": "allies",
+   "type": "armor",
+   "x": 6,
+   "y": 2,
+   "nation": "ru"
+  },
+  {
+   "id": "r23",
+   "side": "allies",
+   "type": "armor",
+   "x": 24,
+   "y": 8,
+   "nation": "ru"
+  },
+  {
+   "id": "r24",
+   "side": "allies",
+   "type": "artillery",
+   "x": 7,
+   "y": 5,
+   "nation": "ru"
+  }
+ ],
+ "rules": {
+  "instantWin": {
+   "side": "axis",
+   "count": 3,
+   "hexes": [
+    [
+     10,
+     4
+    ],
+    [
+     5,
+     5
+    ],
+    [
+     11,
+     5
+    ],
+    [
+     10,
+     6
+    ]
+   ]
+  },
+  "airstrikeAsArtillery": true,
+  "commissar": "allies"
+ },
+ "briefing": {
+  "axis": [
+   "Colonel Siilasvuo : détruire les forces soviétiques autour des villages.",
+   "Vous prenez 6 cartes de Commandement. Vous jouez en premier.",
+   "Vos 7 unités à badge (lion finlandais) sont des troupes à skis : 3 figurines, déplacement jusqu'à 3 hexagones puis combat (3 dés au contact, 2 dés à 2 hexagones), combat même en entrant en forêt ou dans un village, retraite jusqu'à 3 hexagones par drapeau.",
+   "Victoire immédiate si vos unités occupent 3 des 4 hexagones de village (Suomussalmi et Hulkoniemi) à la fin de votre tour."
+  ],
+  "allies": [
+   "44e Division soviétique, retranchée dans Suomussalmi et Hulkoniemi.",
+   "Vous prenez 4 cartes de Commandement.",
+   "Commissaire politique : avant la bataille, vous placez une carte face cachée sous le jeton. À chaque tour, vous jouez cette carte préparée et vous la remplacez par une carte de votre main (seules Reconnaissance et Contre-attaque peuvent être jouées directement ; l'Embuscade reste en main).",
+   "Le bunker sert aux deux camps."
+  ]
+ },
+ "victory": "6 médailles. Victoire immédiate des Finlandais s'ils occupent 3 des 4 hexagones de village à la fin de leur tour.",
+ "note": "Règles spéciales : l'Attaque aérienne se joue comme un Tir d'artillerie ; les lacs gelés sont des rivières gelées (2 dés à l'entrée, une perte par étoile) ; bunker enneigé utilisable par les deux camps."
+}

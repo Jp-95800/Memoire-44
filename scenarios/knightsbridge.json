@@ -1,0 +1,237 @@
+{
+ "id": "knightsbridge",
+ "name": "[Bataille de Gazala] Knightsbridge — 12 juin 1942",
+ "source": "Mémoire 44 — Terrain Pack, scénario 34 (p. 16-17). Carte relevée sur une grille. Légende : collines du désert ×2 + ×1, oasis ×2, village nord-africain ×1, forêts ×3.",
+ "board": "desert",
+ "sides": {
+  "allies": {
+   "name": "Britanniques",
+   "adj": "britannique"
+  },
+  "axis": {
+   "name": "Allemands",
+   "adj": "allemande"
+  }
+ },
+ "modules": {
+  "required": [],
+  "optional": []
+ },
+ "firstPlayer": "axis",
+ "medalsToWin": 5,
+ "handSize": {
+  "allies": 4,
+  "axis": 6
+ },
+ "objectives": [],
+ "hexes": [
+  {
+   "x": 16,
+   "y": 0,
+   "terrain": "oasis"
+  },
+  {
+   "x": 13,
+   "y": 1,
+   "terrain": "hill"
+  },
+  {
+   "x": 0,
+   "y": 2,
+   "terrain": "forest"
+  },
+  {
+   "x": 14,
+   "y": 2,
+   "terrain": "hill"
+  },
+  {
+   "x": 1,
+   "y": 3,
+   "terrain": "forest"
+  },
+  {
+   "x": 13,
+   "y": 3,
+   "terrain": "hill"
+  },
+  {
+   "x": 2,
+   "y": 4,
+   "terrain": "forest"
+  },
+  {
+   "x": 10,
+   "y": 8,
+   "terrain": "oasis"
+  },
+  {
+   "x": 12,
+   "y": 8,
+   "terrain": "village"
+  }
+ ],
+ "units": [
+  {
+   "id": "g1",
+   "side": "axis",
+   "type": "armor",
+   "x": 4,
+   "y": 0,
+   "badge": "elite",
+   "figs": 4
+  },
+  {
+   "id": "g2",
+   "side": "axis",
+   "type": "armor",
+   "x": 20,
+   "y": 0,
+   "badge": "elite",
+   "figs": 4
+  },
+  {
+   "id": "g3",
+   "side": "axis",
+   "type": "armor",
+   "x": 3,
+   "y": 1
+  },
+  {
+   "id": "g4",
+   "side": "axis",
+   "type": "armor",
+   "x": 5,
+   "y": 1
+  },
+  {
+   "id": "g5",
+   "side": "axis",
+   "type": "armor",
+   "x": 19,
+   "y": 1
+  },
+  {
+   "id": "g6",
+   "side": "axis",
+   "type": "armor",
+   "x": 21,
+   "y": 1
+  },
+  {
+   "id": "g7",
+   "side": "axis",
+   "type": "artillery",
+   "x": 7,
+   "y": 1
+  },
+  {
+   "id": "g8",
+   "side": "axis",
+   "type": "artillery",
+   "x": 11,
+   "y": 1
+  },
+  {
+   "id": "g9",
+   "side": "axis",
+   "type": "artillery",
+   "x": 17,
+   "y": 1
+  },
+  {
+   "id": "b10",
+   "side": "allies",
+   "type": "armor",
+   "x": 1,
+   "y": 7,
+   "nation": "gb"
+  },
+  {
+   "id": "b11",
+   "side": "allies",
+   "type": "armor",
+   "x": 3,
+   "y": 7,
+   "nation": "gb"
+  },
+  {
+   "id": "b12",
+   "side": "allies",
+   "type": "armor",
+   "x": 2,
+   "y": 8,
+   "nation": "gb"
+  },
+  {
+   "id": "b13",
+   "side": "allies",
+   "type": "armor",
+   "x": 17,
+   "y": 7,
+   "nation": "gb"
+  },
+  {
+   "id": "b14",
+   "side": "allies",
+   "type": "armor",
+   "x": 19,
+   "y": 7,
+   "nation": "gb"
+  },
+  {
+   "id": "b15",
+   "side": "allies",
+   "type": "armor",
+   "x": 21,
+   "y": 7,
+   "nation": "gb"
+  },
+  {
+   "id": "b16",
+   "side": "allies",
+   "type": "armor",
+   "x": 23,
+   "y": 7,
+   "nation": "gb"
+  },
+  {
+   "id": "b17",
+   "side": "allies",
+   "type": "armor",
+   "x": 18,
+   "y": 8,
+   "nation": "gb"
+  },
+  {
+   "id": "b18",
+   "side": "allies",
+   "type": "artillery",
+   "x": 7,
+   "y": 7,
+   "nation": "gb"
+  }
+ ],
+ "rules": {
+  "desert": true,
+  "armorMove": {
+   "axis": 3,
+   "allies": 2
+  }
+ },
+ "briefing": {
+  "axis": [
+   "15e et 21e Panzer : Rommel contre-attaque.",
+   "Vous prenez 6 cartes de Commandement. Vous jouez en premier.",
+   "Vos deux unités de blindés d'élite (badge) ont 4 figurines.",
+   "Règles du désert : après une percée réussie, un blindé peut avancer d'un hexagone de plus et attaquer encore."
+  ],
+  "allies": [
+   "2e et 4e brigades blindées britanniques.",
+   "Vous prenez 4 cartes de Commandement.",
+   "Vos blindés se déplacent de 2 hexagones au plus et combattent."
+  ]
+ },
+ "victory": "5 médailles.",
+ "note": "Oasis (Terrain Pack p. 3) : arrêt obligatoire, combat permis en entrant, -1 dé pour l'infanterie et les blindés qui l'attaquent, ignore le premier drapeau, bloque la vue."
+}

@@ -1,0 +1,382 @@
+{
+ "id": "operation-cobra",
+ "name": "Opération Cobra — 25-26 juillet 1944",
+ "source": "Mémoire 44, livret de scénarios de base, scénario 8 (p.26). Coordonnées doublées. Légende : bocage ×12, villes ×5, forêts ×9, rivière ×5 + 1 courbe, médailles ×2 (Saint-Gilles, Marigny). Pont sur la rivière de Vire en (1,7) ; les 6 tuiles de rivière : (0,6),(1,7),(2,8) et (24,4),(23,5),(24,6).",
+ "board": "campagne",
+ "modules": {
+  "required": [],
+  "optional": []
+ },
+ "firstPlayer": "allies",
+ "medalsToWin": 5,
+ "handSize": {
+  "allies": 5,
+  "axis": 4
+ },
+ "homeEdge": {
+  "allies": "bottom",
+  "axis": "top"
+ },
+ "objectives": [
+  {
+   "id": "saint-gilles",
+   "name": "Saint-Gilles",
+   "side": "allies",
+   "x": 9,
+   "y": 1,
+   "medals": 1,
+   "permanent": false
+  },
+  {
+   "id": "marigny",
+   "name": "Marigny",
+   "side": "allies",
+   "x": 20,
+   "y": 0,
+   "medals": 1,
+   "permanent": false
+  }
+ ],
+ "hexes": [
+  {
+   "x": 16,
+   "y": 0,
+   "terrain": "forest"
+  },
+  {
+   "x": 20,
+   "y": 0,
+   "terrain": "village"
+  },
+  {
+   "x": 5,
+   "y": 1,
+   "terrain": "bocage"
+  },
+  {
+   "x": 9,
+   "y": 1,
+   "terrain": "village"
+  },
+  {
+   "x": 13,
+   "y": 1,
+   "terrain": "forest"
+  },
+  {
+   "x": 15,
+   "y": 1,
+   "terrain": "bocage"
+  },
+  {
+   "x": 2,
+   "y": 2,
+   "terrain": "forest"
+  },
+  {
+   "x": 18,
+   "y": 2,
+   "terrain": "village"
+  },
+  {
+   "x": 22,
+   "y": 2,
+   "terrain": "bocage"
+  },
+  {
+   "x": 7,
+   "y": 3,
+   "terrain": "bocage"
+  },
+  {
+   "x": 13,
+   "y": 3,
+   "terrain": "bocage"
+  },
+  {
+   "x": 17,
+   "y": 3,
+   "terrain": "bocage"
+  },
+  {
+   "x": 0,
+   "y": 4,
+   "terrain": "bocage"
+  },
+  {
+   "x": 2,
+   "y": 4,
+   "terrain": "village"
+  },
+  {
+   "x": 12,
+   "y": 4,
+   "terrain": "bocage"
+  },
+  {
+   "x": 20,
+   "y": 4,
+   "terrain": "bocage"
+  },
+  {
+   "x": 22,
+   "y": 4,
+   "terrain": "bocage"
+  },
+  {
+   "x": 24,
+   "y": 4,
+   "terrain": "river"
+  },
+  {
+   "x": 9,
+   "y": 5,
+   "terrain": "bocage"
+  },
+  {
+   "x": 23,
+   "y": 5,
+   "terrain": "river"
+  },
+  {
+   "x": 0,
+   "y": 6,
+   "terrain": "river"
+  },
+  {
+   "x": 6,
+   "y": 6,
+   "terrain": "forest"
+  },
+  {
+   "x": 8,
+   "y": 6,
+   "terrain": "forest"
+  },
+  {
+   "x": 16,
+   "y": 6,
+   "terrain": "bocage"
+  },
+  {
+   "x": 22,
+   "y": 6,
+   "terrain": "forest"
+  },
+  {
+   "x": 24,
+   "y": 6,
+   "terrain": "river"
+  },
+  {
+   "x": 1,
+   "y": 7,
+   "terrain": "river",
+   "obstacles": [
+    "bridge"
+   ]
+  },
+  {
+   "x": 7,
+   "y": 7,
+   "terrain": "forest"
+  },
+  {
+   "x": 9,
+   "y": 7,
+   "terrain": "forest"
+  },
+  {
+   "x": 0,
+   "y": 8,
+   "terrain": "village"
+  },
+  {
+   "x": 2,
+   "y": 8,
+   "terrain": "river"
+  },
+  {
+   "x": 6,
+   "y": 8,
+   "terrain": "forest"
+  }
+ ],
+ "units": [
+  {
+   "id": "g1",
+   "side": "axis",
+   "type": "infantry",
+   "x": 12,
+   "y": 0
+  },
+  {
+   "id": "g2",
+   "side": "axis",
+   "type": "infantry",
+   "x": 7,
+   "y": 3
+  },
+  {
+   "id": "g3",
+   "side": "axis",
+   "type": "infantry",
+   "x": 17,
+   "y": 3
+  },
+  {
+   "id": "g4",
+   "side": "axis",
+   "type": "infantry",
+   "x": 12,
+   "y": 4
+  },
+  {
+   "id": "g5",
+   "side": "axis",
+   "type": "infantry",
+   "x": 20,
+   "y": 4
+  },
+  {
+   "id": "g6",
+   "side": "axis",
+   "type": "infantry",
+   "x": 22,
+   "y": 4
+  },
+  {
+   "id": "g7",
+   "side": "axis",
+   "type": "infantry",
+   "x": 2,
+   "y": 4
+  },
+  {
+   "id": "gt1",
+   "side": "axis",
+   "type": "armor",
+   "x": 14,
+   "y": 0,
+   "badge": "elite",
+   "figs": 4
+  },
+  {
+   "id": "gt2",
+   "side": "axis",
+   "type": "armor",
+   "x": 0,
+   "y": 4
+  },
+  {
+   "id": "a1",
+   "side": "allies",
+   "type": "infantry",
+   "x": 3,
+   "y": 7
+  },
+  {
+   "id": "a2",
+   "side": "allies",
+   "type": "infantry",
+   "x": 5,
+   "y": 7
+  },
+  {
+   "id": "a3",
+   "side": "allies",
+   "type": "infantry",
+   "x": 11,
+   "y": 7
+  },
+  {
+   "id": "a4",
+   "side": "allies",
+   "type": "infantry",
+   "x": 13,
+   "y": 7
+  },
+  {
+   "id": "a5",
+   "side": "allies",
+   "type": "infantry",
+   "x": 15,
+   "y": 7
+  },
+  {
+   "id": "a6",
+   "side": "allies",
+   "type": "infantry",
+   "x": 19,
+   "y": 7
+  },
+  {
+   "id": "a7",
+   "side": "allies",
+   "type": "infantry",
+   "x": 21,
+   "y": 7
+  },
+  {
+   "id": "a8",
+   "side": "allies",
+   "type": "infantry",
+   "x": 23,
+   "y": 7
+  },
+  {
+   "id": "a9",
+   "side": "allies",
+   "type": "infantry",
+   "x": 4,
+   "y": 8
+  },
+  {
+   "id": "a10",
+   "side": "allies",
+   "type": "infantry",
+   "x": 12,
+   "y": 8
+  },
+  {
+   "id": "at1",
+   "side": "allies",
+   "type": "armor",
+   "x": 8,
+   "y": 8
+  },
+  {
+   "id": "at2",
+   "side": "allies",
+   "type": "armor",
+   "x": 10,
+   "y": 8
+  },
+  {
+   "id": "at3",
+   "side": "allies",
+   "type": "armor",
+   "x": 22,
+   "y": 8
+  },
+  {
+   "id": "at4",
+   "side": "allies",
+   "type": "armor",
+   "x": 24,
+   "y": 8
+  }
+ ],
+ "briefing": {
+  "allies": [
+   "Vous prenez 5 cartes de Commandement.",
+   "Vous jouez en premier."
+  ],
+  "axis": [
+   "Vous prenez 4 cartes de Commandement.",
+   "Votre unité de blindés d'élite (badge « Forces spéciales ») compte 4 figurines de tanks."
+  ]
+ },
+ "victory": "5 médailles. Une unité alliée qui occupe Saint-Gilles ou Marigny gagne une médaille de Victoire supplémentaire, tant qu'elle y reste : si elle part ou est éliminée, la médaille est remise en jeu.",
+ "note": "Le blindé allemand d'élite (4 figurines) porte le badge « Forces spéciales » ; ses éventuelles capacités de déplacement-combat ne sont pas précisées par le scénario (badge elite du moteur = déplacement 2 + tir)."
+}

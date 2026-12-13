@@ -1,0 +1,550 @@
+// Contrôleur d'interface : traduit les clics/toucher en actions du moteur,
+// affiche les consignes en français, le journal, les dés et l'écran de passage de relais.
+
+import { distance } from '../engine/hex.js';
+import { Ai } from '../ai/ai.js';
+
+const other = (s) => (s === 'allies' ? 'axis' : 'allies');
+const TYPE_FR = { infantry: 'Infanterie', armor: 'Blindés', artillery: 'Artillerie' };
+const BADGE_FR = {
+  elite: "d'élite", ranger: 'Rangers', para: 'parachutistes', commando: 'Commandos',
+  kommando: 'Kommandos', resistance: 'Résistance', ski: 'à skis',
+  mortar: 'avec mortier', mg: 'avec mitrailleuse', at1941: 'avec arme antichar', at: 'avec arme antichar',
+};
+const FACE = { infantry: '🪖', armor: '🛡️', grenade: '💣', flag: '🚩', star: '⭐' };
+const FACE_FR = { infantry: 'soldat', armor: 'char', grenade: 'grenade', flag: 'drapeau', star: 'étoile' };
+const SECTION_FR = { left: 'flanc gauche', center: 'centre', right: 'flanc droit', any: 'n\'importe où' };
+const TYPE_PLURAL = {
+  infantry: 'unités d\'infanterie', armor: 'unités de blindés', artillery: 'unités d\'artillerie',
+  contact: 'unités au contact de l\'ennemi (infanterie / blindés)', free: 'unités non adjacentes à l\'ennemi',
+};
+
+/** Vitesse de l'IA réglée dans les Paramètres : lente / normale / rapide (multiplie les pauses). */
+export function aiSpeedFactor() {
+  let v = 'normal';
+  try { v = localStorage.getItem('m44aispeed') ?? 'normal'; } catch { /* stockage indisponible */ }
+  return { slow: 1.7, normal: 1, fast: 0.45 }[v] ?? 1;
+}
+
+export class Controller {
+  constructor(game, view, ui, { hotseat = true, humanSide = null, aiSide = null, onChange = null } = {}) {
+    this.game = game; this.view = view; this.ui = ui;
+    this.hotseat = hotseat;
+    this.humanSide = humanSide;
+    this.aiSide = aiSide;          // camp joué par l'IA (null en mode 2 joueurs)
+    this.onChange = onChange;      // appelé après chaque action (sauvegarde automatique)
+    this.selected = null;          // unité sélectionnée (déplacement / combat)
+    this.chosen = new Set();       // unités choisies pour l'activation
+    this.targets = new Set();      // cibles choisies (Attaque aérienne, Tir de barrage)
+    this.recent = [];              // dernières lignes du journal (affichées pendant le jeu de l'IA)
+    this.focus = [];               // dernière action de l'IA à mettre en évidence
+    this.cardSel = null;           // carte touchée dans la main (en attente de confirmation)
+    this.moveUndo = [];            // états avant chaque déplacement du tour (annulation)
+    this._acting = game.turn;
+    // noms des camps (le scénario peut les changer : Finlandais, Soviétiques…)
+    const sn = game.scenario.sides ?? {};
+    this.camp = { allies: sn.allies?.name ?? 'Alliés', axis: sn.axis?.name ?? 'Allemands' };
+    this.adj = { allies: sn.allies?.adj ?? 'alliée', axis: sn.axis?.adj ?? 'allemande' };
+    this.labels = new Map();
+    for (const u of game.units) this.labels.set(u.id, this._makeLabel(u));
+    this.covered = hotseat && !aiSide; // écran de passage de relais affiché (2 joueurs seulement)
+    this.ai = aiSide ? new Ai(game, aiSide) : null;
+    view.controls.onTap = (x, y) => this.tap(view.pick(x, y));
+    view.controls.faceSide(this.cameraEdge(game.turn));
+    ui.bind(this);
+    this.render();
+    this.scheduleAi();
+  }
+
+  _makeLabel(u) {
+    const badge = u.badge ? ` ${BADGE_FR[u.badge]}` : '';
+    return `${TYPE_FR[u.type]}${badge} ${this.adj[u.side]}`;
+  }
+  label(id) { return this.labels.get(id) ?? id; }
+
+  // ------------------------------------------------------------------ entrées
+  tap(hit) {
+    if (!hit || this.covered || this.game.phase === 'over' || this.aiBusy()) return;
+    const g = this.game;
+    const unitAtHit = hit.unitId ? g.unit(hit.unitId) : g.unitAt(hit.x, hit.y);
+    try {
+      switch (g.phase) {
+        case 'activate': return this._tapActivate(unitAtHit);
+        case 'move': return this._tapMove(hit, unitAtHit);
+        case 'combat': return this._tapCombat(hit, unitAtHit);
+        case 'retreat': return this._tapRetreat(hit);
+        case 'reinforce':
+          if (g.reinforceHexes().some((h) => h.x === hit.x && h.y === hit.y)) { g.placeReinforcement(hit.x, hit.y); return this.after(); }
+          return undefined;
+        case 'takeGround':
+          if (unitAtHit && g.furiaTargets().includes(unitAtHit)) { g.furiaAttack(unitAtHit.id); return this.after(); }
+          return undefined;
+        case 'strike': return this._tapStrike(unitAtHit);
+        case 'medics': return this._tapMedics(unitAtHit);
+        default: return undefined;
+      }
+    } catch (err) {
+      this.ui.toast(err.message);
+      this.render();
+    }
+  }
+
+  _tapActivate(u) {
+    if (!u || u.side !== this.game.turn) return;
+    const next = new Set(this.chosen);
+    if (next.has(u.id)) next.delete(u.id);
+    else {
+      next.add(u.id);
+      if (!this.game.canActivate([...next])) { this.ui.toast('Plus d\'ordre disponible pour cette unité avec cette carte'); return; }
+    }
+    this.chosen = next;
+    this.render();
+  }
+
+  _tapMove(hit, u) {
+    const g = this.game;
+    if (this.selected) {
+      const dest = hit.unitId ? null : g.legalMoves(this.selected).find((m) => m.x === hit.x && m.y === hit.y);
+      if (dest) {
+        const snap = g.serialize(); // pour « Annuler le déplacement » (aucun dé n'est lancé pendant les déplacements)
+        g.move(this.selected, dest.x, dest.y);
+        this.moveUndo.push(snap);
+        this.selected = null;
+        return this.after();
+      }
+    }
+    if (u && u.side === g.turn && u.activated) this.selected = this.selected === u.id ? null : u.id;
+    else this.selected = null;
+    this.render();
+  }
+
+  _tapCombat(hit, u) {
+    const g = this.game;
+    const fighterId = this.selected ?? (g.pending?.type === 'breakthrough' ? g.pending.unitId : null);
+    if (!u && g.overrunMoves().some((h) => h.x === hit.x && h.y === hit.y)) { // désert : avance d'un hexagone de plus
+      g.overrunMove(hit.x, hit.y);
+      return this.after();
+    }
+    if (fighterId && u && u.side !== g.turn) {
+      const ok = g.legalTargets(fighterId).some((t) => t.targetId === u.id);
+      if (ok) {
+        const id = fighterId;
+        this.selected = null;
+        g.attack(id, u.id);
+        return this.after();
+      }
+    }
+    if (u && u.side === g.turn && u.activated) {
+      this.selected = this.selected === u.id ? null : u.id;
+    } else this.selected = null;
+    this.render();
+  }
+
+  _tapStrike(u) {
+    const g = this.game;
+    if (!u || u.side === g.turn) return;
+    const next = new Set(this.targets);
+    if (next.has(u.id)) next.delete(u.id);
+    else {
+      next.add(u.id);
+      if (!g.strikeValid([...next])) {
+        if (g.pending.max === 1) { this.targets = new Set([u.id]); this.render(); return; }
+        this.ui.toast('Les cibles doivent être adjacentes entre elles (4 unités au maximum)');
+        return;
+      }
+    }
+    this.targets = next;
+    this.render();
+  }
+
+  _tapMedics(u) {
+    if (!u || u.side !== this.game.turn) return;
+    this.game.chooseMedic(u.id);
+    this.after();
+  }
+
+  _tapRetreat(hit) {
+    const p = this.game.pending;
+    if (hit.unitId) return;
+    const dest = p.options.dests.find((d) => d.x === hit.x && d.y === hit.y);
+    if (!dest) { this.ui.toast('Choisissez un hexagone orange'); return; }
+    this.game.chooseRetreat(dest);
+    this.after();
+  }
+
+  // ------------------------------------------------------------------ actions des boutons
+  act(name) {
+    const g = this.game;
+    if (this.aiBusy() && name !== 'ready') return;
+    try {
+      switch (name) {
+        case 'playCard': break;
+        case 'validate': g.activate([...this.chosen]); this.chosen = new Set(); break;
+        case 'selectAll': this.chosen = new Set(g.autoActivation()); break;
+        case 'strikeGo': g.strike([...this.targets]); this.targets = new Set(); break;
+        case 'ambushYes': g.respondAmbush(true); break;
+        case 'ambushNo': g.respondAmbush(false); break;
+        case 'moveAgain': g.moveAgain(this.selected); this.selected = null; break;
+        case 'skipMedics': g.skipMedics(); break;
+        case 'playAir': { const id = this.cardSel; this.cardSel = null; g.playCard(g.turn, id, { asAirstrike: true }); this.chosen = new Set(); break; }
+        case 'playCommissar': { const id = this.cardSel; this.cardSel = null; g.playCard(g.turn, id, { commissar: true }); this.chosen = new Set(); break; }
+        case 'playCommissarOnly': this.cardSel = null; g.playCard(g.turn, null, { commissar: true }); this.chosen = new Set(); break;
+        case 'placeCommissar': { const id = this.cardSel; this.cardSel = null; g.placeCommissar(id); break; }
+        case 'playSelected': { const id = this.cardSel; this.cardSel = null; g.playCard(g.turn, id); this.chosen = new Set(); break; }
+        case 'keepSelected': { const id = this.cardSel; this.cardSel = null; g.chooseDraw(id); break; }
+        case 'passTurn': g.passTurn(); this.cardSel = null; break;
+        case 'secLeft': g.chooseSection('left'); break;
+        case 'secCenter': g.chooseSection('center'); break;
+        case 'secRight': g.chooseSection('right'); break;
+        case 'exitBoard': { const id = this.selected; this.selected = null; g.exitBoard(id); break; }
+        case 'undoMove': {
+          const snap = this.moveUndo.pop();
+          if (snap) { g.restore(snap); this.selected = null; this.view.sync({ instant: true }); this.ui.log('   Déplacement annulé'); }
+          break;
+        }
+        case 'endMove': g.endMovePhase(); this.selected = null; break;
+        case 'endTurn':
+          g.endTurn(); this.selected = null; this.cardSel = null;
+          break;
+        case 'takeYes': g.takeGround(true); break;
+        case 'takeNo': g.takeGround(false); break;
+        case 'noBreak': g.declineBreakthrough(); break;
+        case 'barbed': g.removeBarbed(this.selected); this.selected = null; break;
+        case 'ready': this.covered = false; break;
+        default: break;
+      }
+    } catch (err) { this.ui.toast(err.message); }
+    this.after();
+  }
+
+  /** Touche sur une carte de la main : 1er toucher = lire la carte, bouton « Jouer » pour la jouer. */
+  playCard(cardId) {
+    const g = this.game;
+    if (this.aiBusy()) return;
+    this.cardSel = this.cardSel === cardId ? null : cardId;
+    this.render();
+  }
+
+  // ------------------------------------------------------------------ IA
+  aiBusy() {
+    return !!this.ai && this.ai.isMyMove();
+  }
+
+  /** Fait jouer l'IA, une action à la fois, avec une courte pause pour que le joueur suive. */
+  scheduleAi() {
+    clearTimeout(this._aiTimer);
+    if (!this.ai || !this.ai.isMyMove()) { this.focus = []; return; }
+    const ph = this.game.phase;
+    // pauses de base (ms) : le temps de lire la carte jouée, de voir l'unité bouger, de lire les dés
+    const base = ph === 'combat' || ph === 'strike' ? 2200 : ph === 'move' ? 1500 : ph === 'play' ? 1800 : 1200;
+    this._aiTimer = setTimeout(() => {
+      try { this.ai.step(); } catch (err) { console.error(err); this.ui.toast(`Erreur de l'IA : ${err.message}`); return; }
+      this.after();
+    }, base * aiSpeedFactor());
+  }
+
+  /** Camp vu en bas de l'écran : en 2 joueurs, celui qui joue ; contre l'IA, toujours le joueur humain. */
+  /** Caméra placée du côté du bord de départ du camp (« axis » = bord du haut pour les contrôles). */
+  cameraEdge(acting) {
+    return this.game.homeEdge[this.cameraSide(acting)] === 'top' ? 'axis' : 'allies';
+  }
+
+  cameraSide(acting) {
+    return this.aiSide ? (this.humanSide ?? other(this.aiSide)) : acting;
+  }
+
+  /** Qui doit répondre maintenant ? (réactions : Contre-attaque, Embuscade) */
+  actingSide() {
+    const g = this.game;
+    return g.actor(); // réactions et retraite : c'est le défenseur qui décide
+  }
+
+  // ------------------------------------------------------------------ mise à jour
+  after() {
+    if (this.game.phase !== 'move' || this.game.winner) this.moveUndo = []; // plus d'annulation après la phase de déplacement
+    this.view.sync();
+    this._consumeEvents();
+    const acting = this.actingSide();
+    if (acting !== this._acting) { // la main passe à l'autre joueur : écran de relais, caméra de son côté
+      this._acting = acting;
+      this.covered = this.hotseat && !this.aiSide;
+      this.view.controls.faceSide(this.cameraEdge(acting));
+    }
+    this.render();
+    this.scheduleAi();
+    this.onChange?.(this.game);
+  }
+
+  _consumeEvents() {
+    for (const e of this.game.drainEvents()) {
+      const L = (t) => { this.ui.log(t); this.recent.push(t.trim()); if (this.recent.length > 3) this.recent.shift(); };
+      switch (e.type) {
+        case 'cardPlayed': L(`${this.camp[e.side]} jouent « ${e.card.name} »`); break;
+        case 'activated': L(`${e.unitIds.length} unité(s) activée(s)`); break;
+        case 'move': L(`${this.label(e.unitId)} se déplace`); this.focus = [{ id: e.unitId, kind: 'selected' }, { x: e.from.x, y: e.from.y, kind: 'activated' }]; break;
+        case 'attack': {
+          const faces = e.faces.map((f) => FACE[f]).join(' ') || '—';
+          const who = e.strike ? (e.strike === 'airstrike' ? 'Attaque aérienne' : 'Tir de barrage') : this.label(e.attackerId);
+          L(`${who} → ${this.label(e.targetId)} : ${faces}${e.ambush ? ' (embuscade)' : ''}${e.riposte ? ' (riposte : flegme britannique)' : ''}`);
+          this.ui.showDice(e.faces, e.hits, e.flags, FACE, FACE_FR, this.view.rollDice?.(e.faces));
+          this.focus = [...(e.attackerId ? [{ id: e.attackerId, kind: 'selected' }] : []), { id: e.targetId, kind: 'target' }]; // Attaque aérienne / barrage : pas d'attaquant
+          this.view.fire?.(e);
+          break;
+        }
+        case 'casualty': L(`   ${this.label(e.unitId)} : −${e.figs} figurine(s), il en reste ${e.remaining}`); break;
+        case 'unitExited': L(`⇲ ${this.label(e.unitId)} quitte le plateau${e.medal ? ` : médaille pour les ${this.camp[e.side]}` : ' (unité incomplète : pas de médaille)'}`); this.view.exited?.(e); break;
+        case 'unitDestroyed': L(`★ Unité éliminée : médaille pour les ${this.camp[e.medalFor]}`); this.view.destroyed?.(e); break;
+        case 'retreat': L(`${this.label(e.unitId)} bat en retraite`); break;
+        case 'takeGround': L(`${this.label(e.unitId)} prend le terrain`); break;
+        case 'paradrop': L(`Parachutage des ${this.camp[e.side]} : ${e.created} unité(s) posée(s), ${e.lost} figurine(s) perdue(s)`); break;
+        case 'heroicRoll': L(`Action héroïque : ${e.byType.infantry} infanterie, ${e.byType.armor} blindés, ${e.byType.artillery} artillerie, ${e.star} étoile(s)`); break;
+        case 'heal': L(`${this.label(e.unitId)} : +${e.gain} figurine(s) (${e.figs})`); this.ui.showDice(e.faces, e.gain, 0, FACE, FACE_FR, this.view.rollDice?.(e.faces)); break;
+        case 'ice': this.moveUndo = []; L(`Rivière gelée : ${this.label(e.unitId)} ${e.faces.map((f) => FACE[f]).join(' ')}${e.hits ? ` — la glace cède (−${e.hits})` : ''}`); this.ui.showDice(e.faces, e.hits, 0, FACE, FACE_FR, this.view.rollDice?.(e.faces)); break;
+        case 'commissar': L(e.initial ? `${this.camp[e.side]} : carte préparée sous le commissaire politique` : `${this.camp[e.side]} : nouvelle carte sous le commissaire politique`); break;
+        case 'ambush': L(`${this.camp[e.side]} jouent « Embuscade »`); break;
+        case 'obstacleAdded': L('Sacs de sable posés'); break;
+        case 'mine': this.moveUndo = []; if (!e.value) L(`Champ de mines : ${this.label(e.unitId)} découvre un leurre (jeton retiré)`);
+          else { L(`Champ de mines (${e.value} dé${e.value > 1 ? 's' : ''}) : ${this.label(e.unitId)} ${e.faces.map((f) => FACE[f]).join(' ')}${e.hits ? ` — explosion (−${e.hits})` : ''}`); this.ui.showDice(e.faces, e.hits, 0, FACE, FACE_FR, this.view.rollDice?.(e.faces)); }
+          break;
+        case 'furia': L(`Furia Francese ! ${this.label(e.unitId)} attaque ${this.label(e.targetId)} (1 dé, sans protection du terrain)`); break;
+        case 'reinforceRoll': L(`Renforts britanniques : dé ${FACE[e.face] ?? e.face} — ${e.unitType ? { infantry: 'une unité d\'infanterie', armor: 'une unité de blindés', artillery: 'une unité d\'artillerie' }[e.unitType] + ' arrive' : 'pas de renfort'}`); this.ui.showDice([e.face], 0, 0, FACE, FACE_FR, this.view.rollDice?.([e.face])); break;
+        case 'reinforcement': L(`Renfort placé en ${e.x},${e.y}`); break;
+        case 'obstacleRemoved': L(`Obstacle retiré (${e.obstacle})`); break;
+        case 'victory': L(`🏆 Victoire des ${this.camp[e.side]} !`); break;
+        default: break;
+      }
+    }
+  }
+
+  render() {
+    const g = this.game;
+    const hl = [];
+    const me = g.turn;
+
+    if (g.phase === 'activate') {
+      for (const id of this.chosen) { const u = g.unit(id); hl.push({ x: u.x, y: u.y, kind: 'selected' }); }
+    }
+    if (g.phase === 'move' || g.phase === 'combat') {
+      for (const u of g.units) if (u.side === me && u.activated) hl.push({ x: u.x, y: u.y, kind: 'activated' });
+    }
+    if (this.selected && !g.unit(this.selected)) this.selected = null;
+    if (this.selected) {
+      const u = g.unit(this.selected);
+      hl.push({ x: u.x, y: u.y, kind: 'selected' });
+      if (g.phase === 'move') for (const m of g.legalMoves(u.id)) hl.push({ x: m.x, y: m.y, kind: 'move' });
+      if (g.phase === 'combat') for (const t of g.legalTargets(u.id)) { const e = g.unit(t.targetId); hl.push({ x: e.x, y: e.y, kind: 'target' }); }
+    }
+    if (g.pending?.type === 'breakthrough') {
+      const u = g.unit(g.pending.unitId);
+      hl.push({ x: u.x, y: u.y, kind: 'selected' });
+      for (const t of g.legalTargets(u.id)) { const e = g.unit(t.targetId); hl.push({ x: e.x, y: e.y, kind: 'target' }); }
+      for (const h of g.overrunMoves()) hl.push({ x: h.x, y: h.y, kind: 'move' });
+    }
+    if (g.phase === 'strike') {
+      for (const e of g.strikeCandidates()) hl.push({ x: e.x, y: e.y, kind: this.targets.has(e.id) ? 'target' : 'activated' });
+    }
+    if (g.phase === 'medics') for (const u of g.woundedUnits()) hl.push({ x: u.x, y: u.y, kind: 'selected' });
+    if (g.pending?.type === 'retreat') for (const d of g.pending.options.dests) hl.push({ x: d.x, y: d.y, kind: 'retreat' });
+    if (g.pending?.type === 'takeGround') {
+      if (g.pending.ground !== false) hl.push({ x: g.pending.to.x, y: g.pending.to.y, kind: 'ground' });
+      for (const e of g.furiaTargets()) hl.push({ x: e.x, y: e.y, kind: 'target' });
+    }
+    if (g.phase === 'reinforce') for (const h of g.reinforceHexes()) hl.push({ x: h.x, y: h.y, kind: 'move' });
+    if (this.aiBusy()) { // montre où l'IA vient d'agir
+      for (const f of this.focus ?? []) {
+        const u = f.id ? g.unit(f.id) : f;
+        if (u && Number.isFinite(u.x) && Number.isFinite(u.y)) hl.push({ x: u.x, y: u.y, kind: f.kind });
+      }
+    }
+    this.view.setHighlights(hl);
+    this.ui.update(this.describe());
+  }
+
+  /** Texte des ordres de la carte jouée (phase d'activation). */
+  orderText() {
+    const g = this.game, o = g.orders, r = g.rule ?? {};
+    if (r.byType) {
+      const parts = [];
+      if (r.byType.infantry) parts.push(`${r.byType.infantry} infanterie`);
+      if (r.byType.armor) parts.push(`${r.byType.armor} blindés`);
+      if (r.byType.artillery) parts.push(`${r.byType.artillery} artillerie`);
+      if (r.star) parts.push(`${r.star} unité(s) au choix (étoiles)`);
+      return parts.length ? parts.join(' + ') : 'aucune unité (les dés ne donnent rien)';
+    }
+    const qty = (n) => (n >= 99 ? 'toutes les' : String(n));
+    const kind = r.filter ? TYPE_PLURAL[r.filter] : 'unités';
+    const parts = ['left', 'center', 'right', 'any'].filter((k) => o[k] > 0)
+      .map((k) => (k === 'any' ? `${qty(o[k])} ${kind}` : `${qty(o[k])} ${r.filter ? kind : 'unité(s)'} ${SECTION_FR[k] === 'centre' ? 'au centre' : `sur le ${SECTION_FR[k]}`}`));
+    let t = parts.join(' + ');
+    if (o.bonus > 0 && r.bonusSecs) t += ` + 1 unité de plus (Gung-Ho !) ${r.bonusSecs.length > 1 ? 'dans l\'une de ces sections' : 'dans cette section'}`;
+    if (r.chosenSection) t += ` — section : ${SECTION_FR[r.chosenSection]}`;
+    if (r.fellBack) t += ' (aucune unité de ce type : 1 autre unité)';
+    return t;
+  }
+
+  /** Décrit l'état pour l'interface : texte de consigne, boutons, main de cartes. */
+  describe() {
+    const g = this.game;
+    const acting = this.actingSide();
+    const d = {
+      aiThinking: false,
+      turnText: g.phase === 'commissar' ? `Avant la bataille — ${this.camp[acting]}` : `Tour ${g.turnCount} — ${this.camp[g.turn]}`, side: acting,
+      medals: { allies: g.medalCount('allies'), axis: g.medalCount('axis') }, medalsToWin: g.medalsToWin, camp: this.camp,
+      phase: g.phase, covered: this.covered, hand: [], buttons: [], message: '', winner: g.winner, selectedCard: null,
+    };
+    d.turnSide = g.turn;
+    if (this.covered && g.phase !== 'over') { d.message = ''; return d; }
+    // main consultable (bouton 🂠) quand on n'a pas de carte à choisir
+    d.peekHand = this.humanSide ? g.hands[this.humanSide] : this.covered ? [] : g.hands[acting] ?? [];
+    if (this.aiBusy()) {
+      d.message = `L'IA (${this.camp[this.aiSide]}) joue…` + (this.recent.length ? `\n${this.recent.slice(-2).join('\n')}` : '');
+      return d;
+    }
+
+    switch (g.phase) {
+      case 'commissar': {
+        d.hand = g.hands[g.pending.side];
+        const c = d.hand.find((x) => x.id === this.cardSel);
+        d.selectedCard = c?.id ?? null;
+        if (c) {
+          d.message = `« ${c.name} » — ${c.text}`;
+          d.buttons.push(c.reaction ? { id: 'none', label: 'L\'Embuscade reste dans votre main', disabled: true }
+            : { id: 'placeCommissar', label: 'Placer sous le commissaire', primary: true });
+        } else d.message = 'Commissaire politique : avant la bataille, choisissez la carte que vous jouerez à votre premier tour. Elle est posée face cachée sous le jeton.';
+        break;
+      }
+      case 'play': {
+        d.hand = g.hands[g.turn];
+        const c = d.hand.find((x) => x.id === this.cardSel);
+        d.selectedCard = c?.id ?? null;
+        const cc = g.canPlayCommissar() ? g.commissarCard() : null;
+        if (cc) { // règles de commandement russe
+          if (c) {
+            d.message = `« ${c.name} » — ${c.text}\nCommissaire politique : carte préparée « ${cc.name} ».`;
+            if (!c.reaction) d.buttons.push({ id: 'playCommissar', label: `Placer sous le commissaire et jouer « ${cc.name} »`, primary: true });
+            if (g.canPlayCard(c)) d.buttons.push({ id: 'playSelected', label: 'Jouer cette carte (la carte préparée reste)' });
+            if (c.reaction) d.buttons.push({ id: 'none', label: 'Se joue en réaction à l\'adversaire', disabled: true });
+          } else {
+            d.message = `Commissaire politique : vous devez jouer la carte préparée « ${cc.name} » — ${cc.text}\nTouchez la carte de votre main qui la remplace sous le jeton (vous la jouerez au prochain tour). Une Reconnaissance ou une Contre-attaque peut aussi être jouée directement.`;
+          }
+          if (!d.hand.some((x) => !x.reaction)) d.buttons.push({ id: 'playCommissarOnly', label: `Jouer « ${cc.name} »`, primary: true });
+          break;
+        }
+        if (c) {
+          d.message = `« ${c.name} » — ${c.text}`;
+          if (c.effect === 'counter') {
+            const src = g.lastPlayed[other(g.turn)];
+            d.message += src ? `\nOrdre copié : « ${src.card.name} ».` : '\nVotre adversaire n\'a encore donné aucun ordre à copier.';
+          }
+          d.buttons.push(c.reaction
+            ? { id: 'none', label: 'Se joue en réaction à l\'adversaire', disabled: true }
+            : g.canPlayCard(c) ? { id: 'playSelected', label: 'Jouer cette carte', primary: true }
+              : { id: 'none', label: 'Pas jouable maintenant', disabled: true });
+          if (g.canReconAirstrike(g.turn, c)) d.buttons.push({ id: 'playAir', label: g.scenario.rules?.blitz ? 'Jouer en Attaque aérienne (règles de Blitz : 1 dé par hexagone, dans cette section)' : 'Jouer en Attaque aérienne (colline tenue)' });
+        } else d.message = 'Touchez une carte de Commandement pour la lire, puis « Jouer cette carte ».';
+        if (!g.canPlayAny()) {
+          d.message = 'Aucune de vos cartes ne peut être jouée maintenant (Embuscade, ou Contre-attaque sans ordre à copier) : passez votre tour.';
+          d.buttons.push({ id: 'passTurn', label: 'Passer le tour', primary: true });
+        }
+        break;
+      }
+      case 'drawChoice':
+        d.hand = g.pending.cards;
+        { const c = d.hand.find((x) => x.id === this.cardSel);
+          d.selectedCard = c?.id ?? null;
+          if (c) {
+            d.message = `« ${c.name} » — ${c.text}`;
+            d.buttons.push({ id: 'keepSelected', label: 'Garder cette carte', primary: true });
+          } else d.message = 'Reconnaissance : touchez chaque carte pour la lire, puis « Garder cette carte » (l\'autre est défaussée).';
+        }
+        break;
+      case 'sectionChoice':
+        d.message = 'Assaut d\'infanterie : choisissez la section (vue depuis votre camp).';
+        d.buttons.push({ id: 'secLeft', label: 'Flanc gauche' }, { id: 'secCenter', label: 'Centre' }, { id: 'secRight', label: 'Flanc droit' });
+        break;
+      case 'ambushOffer': {
+        const p = g.pending;
+        d.message = `Embuscade possible : ${this.label(p.attackerId)} attaque ${this.label(p.targetId)} au corps à corps. Jouer votre carte Embuscade (vous lancez vos dés en premier) ?`;
+        d.buttons.push({ id: 'ambushYes', label: 'Jouer Embuscade', primary: true }, { id: 'ambushNo', label: 'Non' });
+        break;
+      }
+      case 'strike': {
+        const air = g.pending.kind === 'airstrike';
+        d.message = air
+          ? `Attaque aérienne : touchez 1 à 4 unités ennemies adjacentes entre elles (${this.targets.size} choisie(s)).`
+          : 'Tir de barrage : touchez 1 unité ennemie.';
+        d.buttons.push({ id: 'strikeGo', label: `Lancer les dés (${this.targets.size})`, primary: true, disabled: !g.strikeValid([...this.targets]) });
+        break;
+      }
+      case 'medics': {
+        const w = g.woundedUnits();
+        if (w.length) d.message = `Médecins & Mécaniciens : touchez une de vos unités qui a subi des pertes (cerclée) — ${g.pending.diceCount} dés.`;
+        else {
+          d.message = 'Aucune de vos unités n\'a subi de pertes : la carte n\'a pas d\'effet.';
+          d.buttons.push({ id: 'skipMedics', label: 'Continuer', primary: true });
+        }
+        break;
+      }
+      case 'activate': {
+        d.message = `« ${g.playedCard.name} » : ${this.orderText()}. Touchez les unités à activer (${this.chosen.size} choisie(s)).`;
+        d.buttons.push({ id: 'validate', label: `Valider l'activation (${this.chosen.size})`, primary: true });
+        d.buttons.push({ id: 'selectAll', label: 'Tout sélectionner' });
+        break;
+      }
+      case 'move':
+        d.message = this.selected
+          ? `${this.label(this.selected)} : touchez un hexagone bleu pour la déplacer.`
+          : 'Déplacement : touchez une unité activée (cerclée de blanc), puis sa destination.';
+        if (this.selected && g.canExit(g.unit(this.selected))) d.buttons.push({ id: 'exitBoard', label: 'Quitter le plateau par ce bord (médaille)', primary: true });
+        if (this.moveUndo.length) d.buttons.push({ id: 'undoMove', label: 'Annuler le dernier déplacement' });
+        d.buttons.push({ id: 'endMove', label: 'Fin des déplacements → Combat', primary: true });
+        break;
+      case 'combat': {
+        const pend = g.pending;
+        if (pend?.type === 'breakthrough') {
+          d.message = pend.extraMove
+            ? 'Percée de blindés (désert) : vous pouvez d\'abord avancer d\'un hexagone de plus (hexagone bleu), puis attaquer à nouveau (cible rouge) — ou renoncer.'
+            : 'Percée de blindés : attaquez à nouveau (cible rouge) ou renoncez.';
+          d.buttons.push({ id: 'noBreak', label: 'Renoncer à la percée' });
+        } else if (this.selected) {
+          const ts = g.legalTargets(this.selected);
+          const u = g.unit(this.selected);
+          d.message = ts.length
+            ? `${this.label(u.id)} : touchez une cible rouge — ${ts.map((t) => `${this.label(t.targetId)} (${t.dice} dé${t.dice > 1 ? 's' : ''})`).join(' ; ')}.`
+            : `${this.label(u.id)} ne peut pas combattre (aucune cible, ou déjà déplacée / bloquée).`;
+          if (u.inBarbed && !u.fought && !u.cannotFight) d.buttons.push({ id: 'barbed', label: 'Enlever les barbelés (au lieu de combattre)' });
+          if (g.canMoveAgain(u.id)) d.buttons.push({ id: 'moveAgain', label: 'Se déplacer de nouveau (jusqu\'à 3)', primary: true });
+        } else {
+          const anyActive = g.units.some((x) => x.side === g.turn && x.activated);
+          d.message = anyActive ? 'Combat : touchez une unité activée, puis sa cible.' : 'Rien d\'autre à faire : terminez le tour.';
+        }
+        d.buttons.push({ id: 'endTurn', label: 'Fin du tour', primary: !this.selected });
+        break;
+      }
+      case 'takeGround':
+        if (g.pending.furia) {
+          d.message = 'Furia Francese : prenez le terrain (vert) et cessez le combat, OU restez sur place et attaquez une autre unité au contact (cible rouge) avec 1 dé, sans protection du terrain.';
+          if (g.pending.ground !== false) d.buttons.push({ id: 'takeYes', label: 'Prendre le terrain', primary: true });
+          d.buttons.push({ id: 'takeNo', label: 'Rester sur place, sans attaquer' });
+        } else {
+          d.message = 'Prise de terrain possible : avancer sur l\'hexagone vacant (vert) ?';
+          d.buttons.push({ id: 'takeYes', label: 'Prendre le terrain', primary: true }, { id: 'takeNo', label: 'Rester sur place' });
+        }
+        break;
+      case 'reinforce':
+        d.message = `Renfort britannique (${{ infantry: 'infanterie', armor: 'blindés', artillery: 'artillerie' }[g.pending.unitType]}) : touchez un hexagone libre (bleu) de votre ligne de départ.`;
+        break;
+      case 'retreat': {
+        const p = g.pending;
+        d.message = `Retraite de ${this.label(p.targetId)} (${p.flags} drapeau${p.flags > 1 ? 'x' : ''}) : les ${this.camp[g.unit(p.targetId).side]} choisissent un hexagone orange.`
+          + (p.penalty ? ` Perte(s) supplémentaire(s) : ${p.penalty}.` : '');
+        break;
+      }
+      case 'over':
+        d.message = `Victoire des ${this.camp[g.winner]} !`;
+        break;
+      default: break;
+    }
+    return d;
+  }
+}

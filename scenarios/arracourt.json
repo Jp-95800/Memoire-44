@@ -1,0 +1,397 @@
+{
+ "id": "arracourt",
+ "name": "Arracourt — 19 septembre 1944",
+ "source": "Mémoire 44, livret de scénarios de base, scénario 14 (p.32). Coordonnées doublées. Légende : villages ×6, rivière droite ×3 + courbe ×1 (canal Marne-Rhin), forêts ×12, collines ×9, pont ×1 (sur la rivière en (20,0)), sacs de sable ×1 (devant le canon en (9,7)). Unités allemandes en bleu (haut), américaines en vert (bas).",
+ "board": "campagne",
+ "modules": {
+  "required": [],
+  "optional": []
+ },
+ "firstPlayer": "axis",
+ "medalsToWin": 6,
+ "handSize": {
+  "allies": 6,
+  "axis": 4
+ },
+ "homeEdge": {
+  "allies": "bottom",
+  "axis": "top"
+ },
+ "objectives": [],
+ "hexes": [
+  {
+   "x": 16,
+   "y": 0,
+   "terrain": "forest"
+  },
+  {
+   "x": 18,
+   "y": 0,
+   "terrain": "village"
+  },
+  {
+   "x": 20,
+   "y": 0,
+   "terrain": "river",
+   "obstacles": [
+    "bridge"
+   ]
+  },
+  {
+   "x": 22,
+   "y": 0,
+   "terrain": "forest"
+  },
+  {
+   "x": 17,
+   "y": 1,
+   "terrain": "forest"
+  },
+  {
+   "x": 19,
+   "y": 1,
+   "terrain": "forest"
+  },
+  {
+   "x": 21,
+   "y": 1,
+   "terrain": "river"
+  },
+  {
+   "x": 2,
+   "y": 2,
+   "terrain": "village"
+  },
+  {
+   "x": 12,
+   "y": 2,
+   "terrain": "village"
+  },
+  {
+   "x": 14,
+   "y": 2,
+   "terrain": "forest"
+  },
+  {
+   "x": 18,
+   "y": 2,
+   "terrain": "forest"
+  },
+  {
+   "x": 20,
+   "y": 2,
+   "terrain": "forest"
+  },
+  {
+   "x": 22,
+   "y": 2,
+   "terrain": "river"
+  },
+  {
+   "x": 24,
+   "y": 2,
+   "terrain": "river"
+  },
+  {
+   "x": 1,
+   "y": 3,
+   "terrain": "forest"
+  },
+  {
+   "x": 3,
+   "y": 3,
+   "terrain": "hill"
+  },
+  {
+   "x": 5,
+   "y": 3,
+   "terrain": "hill"
+  },
+  {
+   "x": 12,
+   "y": 4,
+   "terrain": "village"
+  },
+  {
+   "x": 16,
+   "y": 4,
+   "terrain": "hill"
+  },
+  {
+   "x": 18,
+   "y": 4,
+   "terrain": "hill"
+  },
+  {
+   "x": 1,
+   "y": 5,
+   "terrain": "hill"
+  },
+  {
+   "x": 3,
+   "y": 5,
+   "terrain": "hill"
+  },
+  {
+   "x": 5,
+   "y": 5,
+   "terrain": "hill"
+  },
+  {
+   "x": 7,
+   "y": 5,
+   "terrain": "hill"
+  },
+  {
+   "x": 9,
+   "y": 5,
+   "terrain": "hill"
+  },
+  {
+   "x": 13,
+   "y": 5,
+   "terrain": "forest"
+  },
+  {
+   "x": 21,
+   "y": 5,
+   "terrain": "village"
+  },
+  {
+   "x": 9,
+   "y": 7,
+   "obstacles": [
+    "sandbags"
+   ]
+  },
+  {
+   "x": 17,
+   "y": 7,
+   "terrain": "forest"
+  },
+  {
+   "x": 4,
+   "y": 8,
+   "terrain": "forest"
+  },
+  {
+   "x": 6,
+   "y": 8,
+   "terrain": "forest"
+  },
+  {
+   "x": 12,
+   "y": 8,
+   "terrain": "village"
+  }
+ ],
+ "units": [
+  {
+   "id": "g1",
+   "side": "axis",
+   "type": "armor",
+   "x": 0,
+   "y": 0
+  },
+  {
+   "id": "g2",
+   "side": "axis",
+   "type": "armor",
+   "x": 2,
+   "y": 0
+  },
+  {
+   "id": "g3",
+   "side": "axis",
+   "type": "armor",
+   "x": 4,
+   "y": 0
+  },
+  {
+   "id": "g4",
+   "side": "axis",
+   "type": "armor",
+   "x": 10,
+   "y": 0
+  },
+  {
+   "id": "g5",
+   "side": "axis",
+   "type": "armor",
+   "x": 12,
+   "y": 0
+  },
+  {
+   "id": "g6",
+   "side": "axis",
+   "type": "armor",
+   "x": 24,
+   "y": 0
+  },
+  {
+   "id": "g7",
+   "side": "axis",
+   "type": "armor",
+   "x": 1,
+   "y": 1
+  },
+  {
+   "id": "g8",
+   "side": "axis",
+   "type": "armor",
+   "x": 23,
+   "y": 1
+  },
+  {
+   "id": "g9",
+   "side": "axis",
+   "type": "infantry",
+   "x": 6,
+   "y": 0
+  },
+  {
+   "id": "g10",
+   "side": "axis",
+   "type": "infantry",
+   "x": 8,
+   "y": 0
+  },
+  {
+   "id": "g11",
+   "side": "axis",
+   "type": "infantry",
+   "x": 3,
+   "y": 1
+  },
+  {
+   "id": "g12",
+   "side": "axis",
+   "type": "infantry",
+   "x": 7,
+   "y": 1
+  },
+  {
+   "id": "g13",
+   "side": "axis",
+   "type": "infantry",
+   "x": 18,
+   "y": 0
+  },
+  {
+   "id": "g14",
+   "side": "axis",
+   "type": "infantry",
+   "x": 22,
+   "y": 0
+  },
+  {
+   "id": "a1",
+   "side": "allies",
+   "type": "infantry",
+   "x": 12,
+   "y": 2
+  },
+  {
+   "id": "a2",
+   "side": "allies",
+   "type": "infantry",
+   "x": 8,
+   "y": 6
+  },
+  {
+   "id": "a3",
+   "side": "allies",
+   "type": "infantry",
+   "x": 5,
+   "y": 7
+  },
+  {
+   "id": "a4",
+   "side": "allies",
+   "type": "infantry",
+   "x": 12,
+   "y": 8
+  },
+  {
+   "id": "a5",
+   "side": "allies",
+   "type": "infantry",
+   "x": 18,
+   "y": 6
+  },
+  {
+   "id": "a6",
+   "side": "allies",
+   "type": "armor",
+   "x": 3,
+   "y": 3
+  },
+  {
+   "id": "a7",
+   "side": "allies",
+   "type": "armor",
+   "x": 5,
+   "y": 3
+  },
+  {
+   "id": "a8",
+   "side": "allies",
+   "type": "armor",
+   "x": 4,
+   "y": 6
+  },
+  {
+   "id": "a9",
+   "side": "allies",
+   "type": "armor",
+   "x": 6,
+   "y": 6
+  },
+  {
+   "id": "a10",
+   "side": "allies",
+   "type": "armor",
+   "x": 16,
+   "y": 8
+  },
+  {
+   "id": "a11",
+   "side": "allies",
+   "type": "armor",
+   "x": 18,
+   "y": 8
+  },
+  {
+   "id": "a12",
+   "side": "allies",
+   "type": "artillery",
+   "x": 9,
+   "y": 7
+  },
+  {
+   "id": "a13",
+   "side": "allies",
+   "type": "artillery",
+   "x": 15,
+   "y": 7
+  },
+  {
+   "id": "a14",
+   "side": "allies",
+   "type": "artillery",
+   "x": 19,
+   "y": 7
+  }
+ ],
+ "briefing": {
+  "axis": [
+   "Vous prenez 4 cartes de Commandement.",
+   "Vous jouez en premier."
+  ],
+  "allies": [
+   "Vous prenez 6 cartes de Commandement."
+  ]
+ },
+ "victory": "6 médailles.",
+ "note": "Bataille de blindés en Lorraine : la 113e Panzerbrigade (Axe) attaque Lezey et la 4e division blindée américaine (Alliés) tient Bezange-la-Petite, Réchicourt et Arracourt. Aucune règle spéciale. L'unité américaine en (12,2) occupe Bezange-la-Petite, village situé au milieu des lignes."
+}

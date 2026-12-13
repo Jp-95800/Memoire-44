@@ -1,0 +1,243 @@
+// Vue 3D : renderer, lumières, caméra, synchronisation avec l'état du moteur, sélection par clic.
+
+import * as THREE from 'three';
+import { BoardView, hexWorld, groundY } from './board.js';
+import { makeUnitModel, setFigureCount } from './units.js';
+import { OrbitControls } from './controls.js';
+import { Fx } from './fx.js';
+import { Dice3D } from './dice.js';
+import { waterTime } from './water.js';
+
+export class View {
+  constructor(canvas, game, quality = 'high') {
+    this.canvas = canvas;
+    this.game = game;
+    this.quality = quality;
+    const hi = quality === 'high';
+
+    this.renderer = new THREE.WebGLRenderer({ canvas, antialias: hi, powerPreference: 'high-performance' });
+    this.renderer.setPixelRatio(Math.min(window.devicePixelRatio || 1, hi ? 2 : 1.25));
+    this.renderer.shadowMap.enabled = hi;
+    this.renderer.shadowMap.type = THREE.PCFSoftShadowMap;
+
+    this.scene = new THREE.Scene();
+    this.scene.background = new THREE.Color('#bcd3e8');
+    this.camera = new THREE.PerspectiveCamera(42, 1, 0.1, 200);
+
+    // légèrement décalé vers le camp du bas : la barre de cartes masque le bas de l'écran
+    const center = new THREE.Vector3(24 * (Math.sqrt(3) / 2) / 2, 0, 6.9);
+    this.controls = new OrbitControls(this.camera, canvas, center);
+
+    this.scene.add(new THREE.HemisphereLight('#ffffff', '#5b6b4a', hi ? 0.9 : 1.1));
+    const sun = new THREE.DirectionalLight('#fff4dd', hi ? 1.6 : 0.9);
+    sun.position.set(center.x + 9, 22, center.z + 12);
+    sun.target.position.copy(center);
+    if (hi) {
+      sun.castShadow = true;
+      sun.shadow.mapSize.set(2048, 2048);
+      const s = sun.shadow.camera;
+      s.left = -16; s.right = 16; s.top = 16; s.bottom = -16; s.near = 1; s.far = 70;
+      sun.shadow.bias = -0.0008;
+    }
+    this.scene.add(sun, sun.target);
+
+    this.board = new BoardView(game, quality);
+    this.scene.add(this.board.group);
+
+    this.unitGroups = new Map();
+    this.unitLayer = new THREE.Group();
+    this.scene.add(this.unitLayer);
+    this.fx = new Fx(this.scene, quality);
+    this.dice = new Dice3D(quality);
+    this._impactAt = 0;          // instant (horloge des effets) où le dernier coup arrive
+    this._dying = [];            // unités éliminées : restent visibles jusqu'à l'impact
+    this.raycaster = new THREE.Raycaster();
+    this.sync();
+
+    this._resize = () => this.resize();
+    window.addEventListener('resize', this._resize);
+    this.resize();
+    this._last = performance.now();
+    this._loop = this._loop.bind(this);
+    requestAnimationFrame(this._loop);
+  }
+
+  resize() {
+    const w = this.canvas.clientWidth || window.innerWidth;
+    const h = this.canvas.clientHeight || window.innerHeight;
+    this.renderer.setSize(w, h, false);
+    this._w = w; this._h = h;
+    this.camera.aspect = w / h;
+    this.camera.updateProjectionMatrix();
+    this.controls.fitAspect(w / h);
+  }
+
+  /** Aligne les modèles 3D sur l'état du moteur. */
+  sync({ instant = false } = {}) {
+    const alive = new Set();
+    for (const u of this.game.units) {
+      alive.add(u.id);
+      let g = this.unitGroups.get(u.id);
+      if (!g) {
+        g = makeUnitModel(u, this.quality);
+        g.userData.first = true;
+        this.unitGroups.set(u.id, g);
+        this.unitLayer.add(g);
+      }
+      const p = hexWorld(u.x, u.y);
+      const target = new THREE.Vector3(p.x, groundY(this.game.cell(u.x, u.y).terrain), p.z);
+      g.userData.target = target;
+      if (g.userData.first || instant) { g.position.copy(target); g.userData.first = false; }
+      setFigureCount(g, u.figs);
+    }
+    for (const [id, g] of this.unitGroups) {
+      if (alive.has(id)) continue;
+      this.unitGroups.delete(id);
+      if (instant) { this.unitLayer.remove(g); continue; }
+      g.userData.sink = 0; // disparaît après l'explosion (voir _animate)
+      this._dying.push(g);
+    }
+    this.board.refreshObstacles();
+    this.board.setObjectives(this.game.objectives);
+  }
+
+  setHighlights(list) { this.board.setHighlights(list); }
+
+  /** Position écran (pixels client) du centre d'un hexagone : utile pour les tests automatisés. */
+  screenPos(x, y) {
+    const p = hexWorld(x, y);
+    p.y = 0.3;
+    p.project(this.camera);
+    const r = this.canvas.getBoundingClientRect();
+    return { x: r.left + ((p.x + 1) / 2) * r.width, y: r.top + ((1 - p.y) / 2) * r.height };
+  }
+
+  /** Renvoie { unitId } ou { x, y } pour un point de l'écran (coordonnées client). */
+  pick(clientX, clientY) {
+    const r = this.canvas.getBoundingClientRect();
+    const ndc = new THREE.Vector2(((clientX - r.left) / r.width) * 2 - 1, -((clientY - r.top) / r.height) * 2 + 1);
+    this.raycaster.setFromCamera(ndc, this.camera);
+    const hits = this.raycaster.intersectObjects([this.unitLayer, this.board.group], true);
+    let hexHit = null;
+    for (const h of hits) {
+      let o = h.object;
+      while (o) {
+        if (o.userData?.unitId) return { unitId: o.userData.unitId };
+        if (!hexHit && o.userData?.hex) hexHit = o.userData.hex;
+        o = o.parent;
+      }
+    }
+    return hexHit ? { x: hexHit.x, y: hexHit.y } : null;
+  }
+
+  _world({ x, y }) {
+    const p = hexWorld(x, y);
+    p.y = groundY(this.game.cell(x, y)?.terrain);
+    return p;
+  }
+
+  /** Animation d'un tir (événement 'attack' du moteur) : départ, projectile, impact. */
+  fire(e) {
+    const tg = this.unitGroups.get(e.targetId);
+    const to = e.to ? this._world(e.to) : tg?.position.clone();
+    if (!to) return;
+    let travel;
+    if (e.strike) {
+      const side = this.game.turn;
+      const dir = (this.game.homeEdge?.[side] ?? (side === 'allies' ? 'bottom' : 'top')) === 'bottom' ? 1 : -1;
+      travel = this.fx.strike(to, e.strike, e.hits, dir);
+    } else {
+      const a = this.unitGroups.get(e.attackerId);
+      const from = e.from ? this._world(e.from) : a?.position.clone();
+      if (!from) return;
+      if (a) a.userData.figs.children.forEach((f) => f.traverse((o) => { if (o.name === 'Barrel' || o.name === 'Weapon') o.userData.recoil = 1; }));
+      travel = this.fx.shot(from, to, e.attackerType ?? 'infantry', e.hits);
+    }
+    this._impactAt = Math.max(this._impactAt, this.fx.time + travel);
+    if (tg && e.hits > 0) this.fx._later(travel, () => { tg.userData.shake = 0.4; });
+  }
+
+  /** Unité éliminée (événement 'unitDestroyed') : explosion et fumée quand le coup arrive. */
+  destroyed(e) {
+    this.fx.destroyed(this._world(e), e.unitType, Math.max(0, this._impactAt - this.fx.time) + 0.05);
+  }
+
+  /** Dés 3D : renvoie la durée du roulé (s), pour n'afficher le résultat écrit qu'à l'arrêt des dés. */
+  rollDice(faces) {
+    this.dice.roll(faces);
+    return this.dice.rollTime;
+  }
+
+  _animate(now, dt) {
+    const t = now / 1000;
+    waterTime.value = t;
+    for (const f of this.board.foam) {
+      const ph = f.userData.phase;
+      f.position.x = f.userData.base.x + Math.sin(t * 0.9 + ph) * 0.05;
+      f.position.z = f.userData.base.z + Math.cos(t * 0.7 + ph) * 0.03;
+      f.scale.setScalar(0.85 + 0.15 * Math.sin(t * 1.3 + ph));
+    }
+    this.dice.update(dt);
+    for (const g of this.unitGroups.values()) {
+      const moving = g.userData.target && g.position.distanceTo(g.userData.target) > 0.03;
+      const shake = g.userData.shake = Math.max(0, (g.userData.shake ?? 0) - dt);
+      g.userData.figs.children.forEach((f) => {
+        if (!f.userData.glb) return;
+        const ph = f.userData.phase;
+        const inf = f.userData.kind === 'infantry';
+        let y = 0, rz = 0;
+        if (moving) { y = inf ? Math.abs(Math.sin(t * 14 + ph)) * 0.07 : Math.sin(t * 22 + ph) * 0.006; rz = inf ? 0 : Math.sin(t * 9 + ph) * 0.02; }
+        else if (inf) { y = (Math.sin(t * 2 + ph) * 0.5 + 0.5) * 0.012; rz = Math.sin(t * 1.3 + ph) * 0.02; }
+        f.position.y = y;
+        f.rotation.z = rz;
+        f.position.x = f.userData.baseX ??= f.position.x;
+        if (shake > 0) f.position.x = f.userData.baseX + Math.sin(t * 60 + ph) * 0.03 * (shake / 0.4);
+        f.traverse((o) => {
+          if (o.userData.recoil > 0) {
+            o.userData.baseX ??= o.position.x;
+            o.userData.recoil = Math.max(0, o.userData.recoil - dt * 4);
+            o.position.x = o.userData.baseX - Math.sin(o.userData.recoil * Math.PI) * 0.05;
+          }
+        });
+      });
+    }
+    for (const m of this.board.objGroup?.children ?? []) {
+      if (m.userData.spin) { m.rotation.y = t * 0.8; m.children[0].position.y = Math.sin(t * 1.6) * 0.05; }
+    }
+    // véhicules en mouvement : poussière
+    for (const g of this.unitGroups.values()) {
+      const kind = g.userData.figs.children[0]?.userData.kind;
+      if (kind === 'infantry' || !g.userData.target || g.position.distanceTo(g.userData.target) < 0.08) continue;
+      g.userData.dustAcc = (g.userData.dustAcc ?? 0) + dt;
+      if (g.userData.dustAcc > (this.quality === 'high' ? 0.06 : 0.12)) { g.userData.dustAcc = 0; this.fx.dust(g.position); }
+    }
+    // unités éliminées : attendent l'impact, puis s'enfoncent dans le sol
+    this._dying = this._dying.filter((g) => {
+      if (this.fx.time < this._impactAt + 0.1) return true;
+      g.userData.sink += dt;
+      g.position.y -= dt * 0.6;
+      g.scale.setScalar(Math.max(0.01, 1 - g.userData.sink * 1.6));
+      if (g.userData.sink < 0.6) return true;
+      this.unitLayer.remove(g);
+      return false;
+    });
+    this.fx.update(dt);
+  }
+
+  _loop(now) {
+    const dt = Math.min(0.05, (now - this._last) / 1000);
+    this._last = now;
+    const k = 1 - Math.exp(-dt * 10);
+    for (const g of this.unitGroups.values()) if (g.userData.target) g.position.lerp(g.userData.target, k);
+    this._animate(now, dt);
+    this.controls.update(dt);
+    if (this.fx.shake > 0) { // secousse de caméra lors des grosses explosions
+      const s = this.fx.shake;
+      this.camera.position.x += (Math.random() - 0.5) * s;
+      this.camera.position.y += (Math.random() - 0.5) * s;
+    }
+    this.renderer.render(this.scene, this.camera);
+    this.dice.render(this.renderer, this._w, this._h);
+    requestAnimationFrame(this._loop);
+  }
+}

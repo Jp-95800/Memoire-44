@@ -1,0 +1,10 @@
+{
+  "name": "memoire44-3d",
+  "version": "0.1.0",
+  "private": true,
+  "type": "module",
+  "description": "Version numérique 3D de Mémoire 44 (usage personnel)",
+  "scripts": {
+    "test": "node --test test/engine.test.js test/cards.test.js test/rules-extra.test.js test/eastfront.test.js"
+  }
+}

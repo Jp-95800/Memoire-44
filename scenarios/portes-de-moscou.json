@@ -1,0 +1,526 @@
+{
+ "id": "portes-de-moscou",
+ "name": "[Typhon] Aux portes de Moscou — 18 octobre 1941",
+ "source": "Mémoire 44 — Front de l'Est, scénario 39 (p. 10-11). Carte relevée sur une grille. Légende : villages russes ×4, forêts enneigées ×15, forêts ×9, rivière 6 droites + 2 courbes, villages ×2, pont ×1 (un 2e pont est dessiné sur la carte en 9,7 sous la médaille : gardé), médailles ×2, sacs de sable ×5.",
+ "board": "hiver",
+ "sides": {
+  "allies": {
+   "name": "Soviétiques",
+   "adj": "soviétique"
+  },
+  "axis": {
+   "name": "Allemands",
+   "adj": "allemande"
+  }
+ },
+ "modules": {
+  "required": [],
+  "optional": []
+ },
+ "firstPlayer": "axis",
+ "medalsToWin": 7,
+ "handSize": {
+  "allies": 5,
+  "axis": 5
+ },
+ "objectives": [
+  {
+   "id": "pont-est",
+   "name": "Pont",
+   "side": "axis",
+   "x": 9,
+   "y": 7,
+   "medals": 1,
+   "permanent": false
+  },
+  {
+   "id": "mozhaisk",
+   "name": "Mozhaisk",
+   "side": "axis",
+   "x": 19,
+   "y": 7,
+   "medals": 1,
+   "permanent": false
+  }
+ ],
+ "hexes": [
+  {
+   "x": 16,
+   "y": 0,
+   "terrain": "river"
+  },
+  {
+   "x": 5,
+   "y": 1,
+   "terrain": "forest"
+  },
+  {
+   "x": 7,
+   "y": 1,
+   "terrain": "forest"
+  },
+  {
+   "x": 15,
+   "y": 1,
+   "terrain": "river",
+   "obstacles": [
+    "bridge"
+   ]
+  },
+  {
+   "x": 21,
+   "y": 1,
+   "terrain": "forest"
+  },
+  {
+   "x": 4,
+   "y": 2,
+   "terrain": "forest"
+  },
+  {
+   "x": 16,
+   "y": 2,
+   "terrain": "river"
+  },
+  {
+   "x": 24,
+   "y": 2,
+   "terrain": "forest"
+  },
+  {
+   "x": 3,
+   "y": 3,
+   "terrain": "forest"
+  },
+  {
+   "x": 15,
+   "y": 3,
+   "terrain": "forest"
+  },
+  {
+   "x": 17,
+   "y": 3,
+   "terrain": "river"
+  },
+  {
+   "x": 21,
+   "y": 3,
+   "terrain": "forest"
+  },
+  {
+   "x": 23,
+   "y": 3,
+   "terrain": "forest"
+  },
+  {
+   "x": 2,
+   "y": 4,
+   "terrain": "forest"
+  },
+  {
+   "x": 4,
+   "y": 4,
+   "terrain": "village"
+  },
+  {
+   "x": 10,
+   "y": 4,
+   "terrain": "forest",
+   "obstacles": [
+    "sandbags"
+   ]
+  },
+  {
+   "x": 12,
+   "y": 4,
+   "terrain": "forest",
+   "obstacles": [
+    "sandbags"
+   ]
+  },
+  {
+   "x": 14,
+   "y": 4,
+   "terrain": "forest",
+   "obstacles": [
+    "sandbags"
+   ]
+  },
+  {
+   "x": 16,
+   "y": 4,
+   "terrain": "forest"
+  },
+  {
+   "x": 18,
+   "y": 4,
+   "terrain": "forest",
+   "obstacles": [
+    "sandbags"
+   ]
+  },
+  {
+   "x": 20,
+   "y": 4,
+   "terrain": "forest",
+   "obstacles": [
+    "sandbags"
+   ]
+  },
+  {
+   "x": 22,
+   "y": 4,
+   "terrain": "forest"
+  },
+  {
+   "x": 1,
+   "y": 5,
+   "terrain": "forest"
+  },
+  {
+   "x": 7,
+   "y": 5,
+   "terrain": "forest"
+  },
+  {
+   "x": 11,
+   "y": 5,
+   "terrain": "river"
+  },
+  {
+   "x": 17,
+   "y": 5,
+   "terrain": "village"
+  },
+  {
+   "x": 23,
+   "y": 5,
+   "terrain": "village"
+  },
+  {
+   "x": 10,
+   "y": 6,
+   "terrain": "river"
+  },
+  {
+   "x": 14,
+   "y": 6,
+   "terrain": "forest"
+  },
+  {
+   "x": 20,
+   "y": 6,
+   "terrain": "forest"
+  },
+  {
+   "x": 3,
+   "y": 7,
+   "terrain": "village"
+  },
+  {
+   "x": 7,
+   "y": 7,
+   "terrain": "forest"
+  },
+  {
+   "x": 9,
+   "y": 7,
+   "terrain": "river",
+   "obstacles": [
+    "bridge"
+   ]
+  },
+  {
+   "x": 13,
+   "y": 7,
+   "terrain": "village"
+  },
+  {
+   "x": 19,
+   "y": 7,
+   "terrain": "village"
+  },
+  {
+   "x": 21,
+   "y": 7,
+   "terrain": "forest"
+  },
+  {
+   "x": 23,
+   "y": 7,
+   "terrain": "forest"
+  },
+  {
+   "x": 10,
+   "y": 8,
+   "terrain": "river"
+  }
+ ],
+ "units": [
+  {
+   "id": "g1",
+   "side": "axis",
+   "type": "infantry",
+   "x": 0,
+   "y": 0
+  },
+  {
+   "id": "g2",
+   "side": "axis",
+   "type": "infantry",
+   "x": 4,
+   "y": 0
+  },
+  {
+   "id": "g3",
+   "side": "axis",
+   "type": "infantry",
+   "x": 6,
+   "y": 0
+  },
+  {
+   "id": "g4",
+   "side": "axis",
+   "type": "infantry",
+   "x": 10,
+   "y": 0
+  },
+  {
+   "id": "g5",
+   "side": "axis",
+   "type": "infantry",
+   "x": 12,
+   "y": 0
+  },
+  {
+   "id": "g6",
+   "side": "axis",
+   "type": "infantry",
+   "x": 18,
+   "y": 0
+  },
+  {
+   "id": "g7",
+   "side": "axis",
+   "type": "infantry",
+   "x": 20,
+   "y": 0
+  },
+  {
+   "id": "g8",
+   "side": "axis",
+   "type": "infantry",
+   "x": 22,
+   "y": 0
+  },
+  {
+   "id": "g9",
+   "side": "axis",
+   "type": "infantry",
+   "x": 24,
+   "y": 0
+  },
+  {
+   "id": "g10",
+   "side": "axis",
+   "type": "infantry",
+   "x": 21,
+   "y": 1
+  },
+  {
+   "id": "g11",
+   "side": "axis",
+   "type": "armor",
+   "x": 2,
+   "y": 0
+  },
+  {
+   "id": "g12",
+   "side": "axis",
+   "type": "armor",
+   "x": 8,
+   "y": 0
+  },
+  {
+   "id": "g13",
+   "side": "axis",
+   "type": "armor",
+   "x": 1,
+   "y": 1
+  },
+  {
+   "id": "g14",
+   "side": "axis",
+   "type": "armor",
+   "x": 3,
+   "y": 1
+  },
+  {
+   "id": "g15",
+   "side": "axis",
+   "type": "armor",
+   "x": 11,
+   "y": 1
+  },
+  {
+   "id": "g16",
+   "side": "axis",
+   "type": "armor",
+   "x": 13,
+   "y": 1
+  },
+  {
+   "id": "g17",
+   "side": "axis",
+   "type": "armor",
+   "x": 17,
+   "y": 1
+  },
+  {
+   "id": "g18",
+   "side": "axis",
+   "type": "armor",
+   "x": 19,
+   "y": 1
+  },
+  {
+   "id": "g19",
+   "side": "axis",
+   "type": "artillery",
+   "x": 14,
+   "y": 0
+  },
+  {
+   "id": "s20",
+   "side": "allies",
+   "type": "infantry",
+   "x": 2,
+   "y": 4,
+   "nation": "ru"
+  },
+  {
+   "id": "s21",
+   "side": "allies",
+   "type": "infantry",
+   "x": 4,
+   "y": 4,
+   "nation": "ru"
+  },
+  {
+   "id": "s22",
+   "side": "allies",
+   "type": "infantry",
+   "x": 3,
+   "y": 7,
+   "nation": "ru"
+  },
+  {
+   "id": "s23",
+   "side": "allies",
+   "type": "infantry",
+   "x": 10,
+   "y": 4,
+   "nation": "ru"
+  },
+  {
+   "id": "s24",
+   "side": "allies",
+   "type": "infantry",
+   "x": 12,
+   "y": 4,
+   "nation": "ru"
+  },
+  {
+   "id": "s25",
+   "side": "allies",
+   "type": "infantry",
+   "x": 18,
+   "y": 4,
+   "nation": "ru"
+  },
+  {
+   "id": "s26",
+   "side": "allies",
+   "type": "infantry",
+   "x": 20,
+   "y": 4,
+   "nation": "ru"
+  },
+  {
+   "id": "s27",
+   "side": "allies",
+   "type": "infantry",
+   "x": 13,
+   "y": 7,
+   "nation": "ru"
+  },
+  {
+   "id": "s28",
+   "side": "allies",
+   "type": "infantry",
+   "x": 19,
+   "y": 7,
+   "nation": "ru"
+  },
+  {
+   "id": "s29",
+   "side": "allies",
+   "type": "infantry",
+   "x": 21,
+   "y": 7,
+   "nation": "ru"
+  },
+  {
+   "id": "s30",
+   "side": "allies",
+   "type": "artillery",
+   "x": 14,
+   "y": 4,
+   "nation": "ru"
+  },
+  {
+   "id": "s31",
+   "side": "allies",
+   "type": "artillery",
+   "x": 16,
+   "y": 8,
+   "nation": "ru"
+  },
+  {
+   "id": "s32",
+   "side": "allies",
+   "type": "armor",
+   "x": 14,
+   "y": 8,
+   "nation": "ru"
+  },
+  {
+   "id": "s33",
+   "side": "allies",
+   "type": "armor",
+   "x": 18,
+   "y": 8,
+   "nation": "ru"
+  }
+ ],
+ "rules": {
+  "blitz": true,
+  "commissar": "allies"
+ },
+ "briefing": {
+  "axis": [
+   "Opération Typhon : percez la dernière ligne soviétique devant Moscou.",
+   "Vous prenez 5 cartes de Commandement. Vous jouez en premier.",
+   "Blitz : vous pouvez jouer une carte Reconnaissance comme une Attaque aérienne dans sa section (1 dé par hexagone).",
+   "Une unité qui tient le pont (en bas à gauche) ou Mozhaisk rapporte une médaille tant qu'elle y reste."
+  ],
+  "allies": [
+   "Armée rouge : ligne de défense devant Moscou.",
+   "Vous prenez 5 cartes de Commandement.",
+   "Blitz : vos blindés ne se déplacent que de 2 hexagones.",
+   "Commissaire politique : la carte jouée est d'abord posée sous le commissaire et ne s'applique qu'au tour suivant."
+  ]
+ },
+ "victory": "7 médailles. Le pont et Mozhaisk rapportent chacun une médaille aux Allemands tant qu'une unité allemande les occupe.",
+ "note": "Villages russes (Bryansk, Orel, Vyazma, Rzhev) = villages ; forêts enneigées = forêts (Front de l'Est p. 2)."
+}

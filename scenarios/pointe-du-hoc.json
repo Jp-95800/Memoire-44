@@ -1,0 +1,603 @@
+{
+ "id": "pointe-du-hoc",
+ "name": "Pointe-du-Hoc — 6 juin 1944",
+ "source": "Mémoire 44, livret de scénarios de base, scénario 4 (p.22). Coordonnées doublées. Plateau « plage » : rangées 5 et 6 = sable, 7 et 8 = mer ; rangée 4 et trois hexagones en avancée = falaise (cliff:true). Pictogrammes : disques gris (bleus sur la carte) = barbelés ×7, mur bas = sacs de sable ×2.",
+ "board": "plage",
+ "modules": {
+  "required": [],
+  "optional": []
+ },
+ "firstPlayer": "allies",
+ "medalsToWin": 4,
+ "handSize": {
+  "allies": 6,
+  "axis": 4
+ },
+ "homeEdge": {
+  "allies": "bottom",
+  "axis": "top"
+ },
+ "rules": {
+  "bunkerSide": "axis"
+ },
+ "objectives": [
+  {
+   "id": "foret-1",
+   "name": "Forêt du plateau",
+   "side": "allies",
+   "x": 18,
+   "y": 0,
+   "medals": 1,
+   "permanent": true
+  },
+  {
+   "id": "foret-2",
+   "name": "Forêt du plateau",
+   "side": "allies",
+   "x": 20,
+   "y": 0,
+   "medals": 1,
+   "permanent": true
+  }
+ ],
+ "hexes": [
+  {
+   "x": 12,
+   "y": 0,
+   "obstacles": [
+    "barbed"
+   ]
+  },
+  {
+   "x": 18,
+   "y": 0,
+   "terrain": "forest"
+  },
+  {
+   "x": 20,
+   "y": 0,
+   "terrain": "forest"
+  },
+  {
+   "x": 3,
+   "y": 1,
+   "obstacles": [
+    "barbed"
+   ]
+  },
+  {
+   "x": 11,
+   "y": 1,
+   "obstacles": [
+    "barbed"
+   ]
+  },
+  {
+   "x": 13,
+   "y": 1,
+   "obstacles": [
+    "sandbags"
+   ]
+  },
+  {
+   "x": 2,
+   "y": 2,
+   "obstacles": [
+    "barbed"
+   ]
+  },
+  {
+   "x": 4,
+   "y": 2,
+   "obstacles": [
+    "bunker"
+   ]
+  },
+  {
+   "x": 14,
+   "y": 2,
+   "obstacles": [
+    "bunker"
+   ]
+  },
+  {
+   "x": 22,
+   "y": 2,
+   "obstacles": [
+    "barbed"
+   ]
+  },
+  {
+   "x": 3,
+   "y": 3,
+   "obstacles": [
+    "barbed"
+   ]
+  },
+  {
+   "x": 7,
+   "y": 3,
+   "obstacles": [
+    "sandbags"
+   ]
+  },
+  {
+   "x": 21,
+   "y": 3,
+   "obstacles": [
+    "barbed"
+   ]
+  },
+  {
+   "x": 23,
+   "y": 3,
+   "obstacles": [
+    "bunker"
+   ]
+  },
+  {
+   "x": 0,
+   "y": 4,
+   "terrain": "hill",
+   "cliff": true
+  },
+  {
+   "x": 2,
+   "y": 4,
+   "terrain": "hill",
+   "cliff": true
+  },
+  {
+   "x": 4,
+   "y": 4,
+   "terrain": "hill",
+   "cliff": true
+  },
+  {
+   "x": 6,
+   "y": 4,
+   "terrain": "hill",
+   "cliff": true
+  },
+  {
+   "x": 8,
+   "y": 4,
+   "terrain": "hill",
+   "cliff": true
+  },
+  {
+   "x": 10,
+   "y": 4,
+   "terrain": "hill",
+   "cliff": true
+  },
+  {
+   "x": 12,
+   "y": 4,
+   "terrain": "hill",
+   "cliff": true
+  },
+  {
+   "x": 14,
+   "y": 4,
+   "terrain": "hill",
+   "cliff": true
+  },
+  {
+   "x": 16,
+   "y": 4,
+   "terrain": "hill",
+   "cliff": true
+  },
+  {
+   "x": 18,
+   "y": 4,
+   "terrain": "hill",
+   "cliff": true
+  },
+  {
+   "x": 20,
+   "y": 4,
+   "terrain": "hill",
+   "cliff": true
+  },
+  {
+   "x": 22,
+   "y": 4,
+   "terrain": "hill",
+   "cliff": true
+  },
+  {
+   "x": 24,
+   "y": 4,
+   "terrain": "hill",
+   "cliff": true
+  },
+  {
+   "x": 1,
+   "y": 5,
+   "terrain": "beach"
+  },
+  {
+   "x": 3,
+   "y": 5,
+   "terrain": "beach"
+  },
+  {
+   "x": 5,
+   "y": 5,
+   "terrain": "beach"
+  },
+  {
+   "x": 7,
+   "y": 5,
+   "terrain": "beach"
+  },
+  {
+   "x": 9,
+   "y": 5,
+   "terrain": "beach"
+  },
+  {
+   "x": 11,
+   "y": 5,
+   "terrain": "beach"
+  },
+  {
+   "x": 13,
+   "y": 5,
+   "terrain": "beach"
+  },
+  {
+   "x": 15,
+   "y": 5,
+   "terrain": "beach"
+  },
+  {
+   "x": 17,
+   "y": 5,
+   "terrain": "beach"
+  },
+  {
+   "x": 19,
+   "y": 5,
+   "terrain": "hill",
+   "cliff": true
+  },
+  {
+   "x": 21,
+   "y": 5,
+   "terrain": "hill",
+   "cliff": true
+  },
+  {
+   "x": 23,
+   "y": 5,
+   "terrain": "beach"
+  },
+  {
+   "x": 0,
+   "y": 6,
+   "terrain": "beach"
+  },
+  {
+   "x": 2,
+   "y": 6,
+   "terrain": "beach"
+  },
+  {
+   "x": 4,
+   "y": 6,
+   "terrain": "beach"
+  },
+  {
+   "x": 6,
+   "y": 6,
+   "terrain": "beach"
+  },
+  {
+   "x": 8,
+   "y": 6,
+   "terrain": "beach"
+  },
+  {
+   "x": 10,
+   "y": 6,
+   "terrain": "beach"
+  },
+  {
+   "x": 12,
+   "y": 6,
+   "terrain": "beach"
+  },
+  {
+   "x": 14,
+   "y": 6,
+   "terrain": "beach"
+  },
+  {
+   "x": 16,
+   "y": 6,
+   "terrain": "beach"
+  },
+  {
+   "x": 18,
+   "y": 6,
+   "terrain": "beach"
+  },
+  {
+   "x": 20,
+   "y": 6,
+   "terrain": "hill",
+   "cliff": true,
+   "obstacles": [
+    "bunker"
+   ]
+  },
+  {
+   "x": 22,
+   "y": 6,
+   "terrain": "beach"
+  },
+  {
+   "x": 24,
+   "y": 6,
+   "terrain": "beach"
+  },
+  {
+   "x": 1,
+   "y": 7,
+   "terrain": "sea"
+  },
+  {
+   "x": 3,
+   "y": 7,
+   "terrain": "sea"
+  },
+  {
+   "x": 5,
+   "y": 7,
+   "terrain": "sea"
+  },
+  {
+   "x": 7,
+   "y": 7,
+   "terrain": "sea"
+  },
+  {
+   "x": 9,
+   "y": 7,
+   "terrain": "sea"
+  },
+  {
+   "x": 11,
+   "y": 7,
+   "terrain": "sea"
+  },
+  {
+   "x": 13,
+   "y": 7,
+   "terrain": "sea"
+  },
+  {
+   "x": 15,
+   "y": 7,
+   "terrain": "sea"
+  },
+  {
+   "x": 17,
+   "y": 7,
+   "terrain": "sea"
+  },
+  {
+   "x": 19,
+   "y": 7,
+   "terrain": "sea"
+  },
+  {
+   "x": 21,
+   "y": 7,
+   "terrain": "sea"
+  },
+  {
+   "x": 23,
+   "y": 7,
+   "terrain": "sea"
+  },
+  {
+   "x": 0,
+   "y": 8,
+   "terrain": "sea"
+  },
+  {
+   "x": 2,
+   "y": 8,
+   "terrain": "sea"
+  },
+  {
+   "x": 4,
+   "y": 8,
+   "terrain": "sea"
+  },
+  {
+   "x": 6,
+   "y": 8,
+   "terrain": "sea"
+  },
+  {
+   "x": 8,
+   "y": 8,
+   "terrain": "sea"
+  },
+  {
+   "x": 10,
+   "y": 8,
+   "terrain": "sea"
+  },
+  {
+   "x": 12,
+   "y": 8,
+   "terrain": "sea"
+  },
+  {
+   "x": 14,
+   "y": 8,
+   "terrain": "sea"
+  },
+  {
+   "x": 16,
+   "y": 8,
+   "terrain": "sea"
+  },
+  {
+   "x": 18,
+   "y": 8,
+   "terrain": "sea"
+  },
+  {
+   "x": 20,
+   "y": 8,
+   "terrain": "sea"
+  },
+  {
+   "x": 22,
+   "y": 8,
+   "terrain": "sea"
+  },
+  {
+   "x": 24,
+   "y": 8,
+   "terrain": "sea"
+  }
+ ],
+ "units": [
+  {
+   "id": "g1",
+   "side": "axis",
+   "type": "infantry",
+   "x": 13,
+   "y": 1
+  },
+  {
+   "id": "g2",
+   "side": "axis",
+   "type": "infantry",
+   "x": 4,
+   "y": 2
+  },
+  {
+   "id": "g3",
+   "side": "axis",
+   "type": "infantry",
+   "x": 14,
+   "y": 2
+  },
+  {
+   "id": "g4",
+   "side": "axis",
+   "type": "infantry",
+   "x": 7,
+   "y": 3
+  },
+  {
+   "id": "g5",
+   "side": "axis",
+   "type": "artillery",
+   "x": 23,
+   "y": 3
+  },
+  {
+   "id": "g6",
+   "side": "axis",
+   "type": "infantry",
+   "x": 20,
+   "y": 6
+  },
+  {
+   "id": "a7",
+   "side": "allies",
+   "type": "infantry",
+   "x": 0,
+   "y": 6,
+   "badge": "ranger"
+  },
+  {
+   "id": "a8",
+   "side": "allies",
+   "type": "infantry",
+   "x": 1,
+   "y": 7,
+   "badge": "ranger"
+  },
+  {
+   "id": "a9",
+   "side": "allies",
+   "type": "infantry",
+   "x": 3,
+   "y": 7,
+   "badge": "ranger"
+  },
+  {
+   "id": "a10",
+   "side": "allies",
+   "type": "infantry",
+   "x": 7,
+   "y": 7,
+   "badge": "ranger"
+  },
+  {
+   "id": "a11",
+   "side": "allies",
+   "type": "infantry",
+   "x": 9,
+   "y": 7,
+   "badge": "ranger"
+  },
+  {
+   "id": "a12",
+   "side": "allies",
+   "type": "infantry",
+   "x": 11,
+   "y": 7,
+   "badge": "ranger"
+  },
+  {
+   "id": "a13",
+   "side": "allies",
+   "type": "infantry",
+   "x": 13,
+   "y": 7,
+   "badge": "ranger"
+  },
+  {
+   "id": "a14",
+   "side": "allies",
+   "type": "infantry",
+   "x": 14,
+   "y": 8,
+   "badge": "ranger"
+  },
+  {
+   "id": "a15",
+   "side": "allies",
+   "type": "infantry",
+   "x": 16,
+   "y": 8,
+   "badge": "ranger"
+  }
+ ],
+ "briefing": {
+  "allies": [
+   "Vous prenez 6 cartes de Commandement.",
+   "Vous jouez en premier.",
+   "Toutes vos unités sont des Rangers : elles se déplacent de 2 hexagones et tirent dans le même tour.",
+   "Escalader une falaise depuis la plage coûte 2 points de déplacement ; depuis l'intérieur des terres, elle agit comme une colline normale."
+  ],
+  "axis": [
+   "Vous prenez 4 cartes de Commandement.",
+   "Seuls les Allemands peuvent occuper les bunkers."
+  ]
+ },
+ "victory": "4 médailles. Une unité alliée qui capture une forêt sur le bord allemand du plateau gagne une médaille de Victoire, conservée définitivement même si l'unité repart ou est éliminée.",
+ "note": "Les falaises (hexagones « collines » le long de la plage) se franchissent en 2 points de déplacement depuis la plage. Seul le joueur allemand peut occuper les bunkers."
+}

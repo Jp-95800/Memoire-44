@@ -1,0 +1,497 @@
+{
+ "id": "montelimar",
+ "name": "Montélimar — Campagne de Provence, 25 août 1944",
+ "source": "Mémoire 44, livret de scénarios de base, scénario 12 (p.30). Coordonnées doublées. Légende : 5 villes, 3 rivières droites + 2 courbes (rangée du haut, hexagones x=12..20 y=0, orientation non représentée), 16 collines, 9 forêts, 1 médaille alliée (Rhône), 2 médailles allemandes (Bonlieu, Grane). Collines de la rangée de droite = « infranchissables » (champ impassable:true, voir note).",
+ "board": "campagne",
+ "modules": {
+  "required": [],
+  "optional": []
+ },
+ "firstPlayer": "axis",
+ "medalsToWin": 6,
+ "handSize": {
+  "allies": 5,
+  "axis": 5
+ },
+ "homeEdge": {
+  "allies": "bottom",
+  "axis": "top"
+ },
+ "objectives": [
+  {
+   "id": "bonlieu",
+   "name": "Bonlieu",
+   "side": "axis",
+   "x": 3,
+   "y": 7,
+   "medals": 1,
+   "permanent": false
+  },
+  {
+   "id": "grane",
+   "name": "Grane",
+   "side": "axis",
+   "x": 23,
+   "y": 7,
+   "medals": 1,
+   "permanent": false
+  }
+ ],
+ "zoneObjectives": [
+  {
+   "id": "rhone",
+   "name": "Le long du Rhône",
+   "side": "allies",
+   "hexes": [
+    {
+     "x": 11,
+     "y": 1
+    },
+    {
+     "x": 13,
+     "y": 1
+    },
+    {
+     "x": 15,
+     "y": 1
+    },
+    {
+     "x": 17,
+     "y": 1
+    },
+    {
+     "x": 19,
+     "y": 1
+    },
+    {
+     "x": 21,
+     "y": 1
+    },
+    {
+     "x": 10,
+     "y": 0
+    },
+    {
+     "x": 22,
+     "y": 0
+    }
+   ],
+   "medals": 1,
+   "permanent": false,
+   "maxMedals": 1,
+   "note": "Médaille posée sur le Rhône (16,0) ; une seule médaille, conservée tant qu'une unité alliée occupe un hexagone en bordure du Rhône. Liste d'hexagones = voisins des hexagones de rivière (interprétation)."
+  }
+ ],
+ "hexes": [
+  {
+   "x": 0,
+   "y": 0,
+   "terrain": "village"
+  },
+  {
+   "x": 2,
+   "y": 0,
+   "terrain": "village"
+  },
+  {
+   "x": 12,
+   "y": 0,
+   "terrain": "river"
+  },
+  {
+   "x": 14,
+   "y": 0,
+   "terrain": "river"
+  },
+  {
+   "x": 16,
+   "y": 0,
+   "terrain": "river"
+  },
+  {
+   "x": 18,
+   "y": 0,
+   "terrain": "river"
+  },
+  {
+   "x": 20,
+   "y": 0,
+   "terrain": "river"
+  },
+  {
+   "x": 1,
+   "y": 1,
+   "terrain": "village"
+  },
+  {
+   "x": 23,
+   "y": 1,
+   "terrain": "forest"
+  },
+  {
+   "x": 8,
+   "y": 2,
+   "terrain": "forest"
+  },
+  {
+   "x": 20,
+   "y": 2,
+   "terrain": "hill",
+   "impassable": true
+  },
+  {
+   "x": 22,
+   "y": 2,
+   "terrain": "forest"
+  },
+  {
+   "x": 7,
+   "y": 3,
+   "terrain": "hill"
+  },
+  {
+   "x": 15,
+   "y": 3,
+   "terrain": "hill"
+  },
+  {
+   "x": 19,
+   "y": 3,
+   "terrain": "hill",
+   "impassable": true
+  },
+  {
+   "x": 21,
+   "y": 3,
+   "terrain": "forest"
+  },
+  {
+   "x": 2,
+   "y": 4,
+   "terrain": "forest"
+  },
+  {
+   "x": 6,
+   "y": 4,
+   "terrain": "hill"
+  },
+  {
+   "x": 10,
+   "y": 4,
+   "terrain": "hill"
+  },
+  {
+   "x": 12,
+   "y": 4,
+   "terrain": "hill"
+  },
+  {
+   "x": 14,
+   "y": 4,
+   "terrain": "hill"
+  },
+  {
+   "x": 18,
+   "y": 4,
+   "terrain": "hill",
+   "impassable": true
+  },
+  {
+   "x": 20,
+   "y": 4,
+   "terrain": "hill",
+   "impassable": true
+  },
+  {
+   "x": 13,
+   "y": 5,
+   "terrain": "hill"
+  },
+  {
+   "x": 19,
+   "y": 5,
+   "terrain": "hill",
+   "impassable": true
+  },
+  {
+   "x": 21,
+   "y": 5,
+   "terrain": "forest"
+  },
+  {
+   "x": 6,
+   "y": 6,
+   "terrain": "forest"
+  },
+  {
+   "x": 8,
+   "y": 6,
+   "terrain": "hill"
+  },
+  {
+   "x": 10,
+   "y": 6,
+   "terrain": "hill"
+  },
+  {
+   "x": 20,
+   "y": 6,
+   "terrain": "hill",
+   "impassable": true
+  },
+  {
+   "x": 3,
+   "y": 7,
+   "terrain": "village"
+  },
+  {
+   "x": 9,
+   "y": 7,
+   "terrain": "hill"
+  },
+  {
+   "x": 13,
+   "y": 7,
+   "terrain": "forest"
+  },
+  {
+   "x": 17,
+   "y": 7,
+   "terrain": "forest"
+  },
+  {
+   "x": 23,
+   "y": 7,
+   "terrain": "village"
+  }
+ ],
+ "units": [
+  {
+   "id": "g1",
+   "side": "axis",
+   "type": "armor",
+   "x": 0,
+   "y": 0
+  },
+  {
+   "id": "g2",
+   "side": "axis",
+   "type": "armor",
+   "x": 8,
+   "y": 0
+  },
+  {
+   "id": "g3",
+   "side": "axis",
+   "type": "artillery",
+   "x": 10,
+   "y": 0
+  },
+  {
+   "id": "g4",
+   "side": "axis",
+   "type": "armor",
+   "x": 3,
+   "y": 1
+  },
+  {
+   "id": "g5",
+   "side": "axis",
+   "type": "armor",
+   "x": 24,
+   "y": 2
+  },
+  {
+   "id": "g6",
+   "side": "axis",
+   "type": "infantry",
+   "x": 7,
+   "y": 1,
+   "figs": 3
+  },
+  {
+   "id": "g7",
+   "side": "axis",
+   "type": "infantry",
+   "x": 9,
+   "y": 1,
+   "figs": 3
+  },
+  {
+   "id": "g8",
+   "side": "axis",
+   "type": "infantry",
+   "x": 11,
+   "y": 1,
+   "figs": 3
+  },
+  {
+   "id": "g9",
+   "side": "axis",
+   "type": "infantry",
+   "x": 0,
+   "y": 2,
+   "figs": 3
+  },
+  {
+   "id": "g10",
+   "side": "axis",
+   "type": "infantry",
+   "x": 3,
+   "y": 3,
+   "figs": 3
+  },
+  {
+   "id": "g11",
+   "side": "axis",
+   "type": "infantry",
+   "x": 21,
+   "y": 3,
+   "figs": 3
+  },
+  {
+   "id": "g12",
+   "side": "axis",
+   "type": "infantry",
+   "x": 13,
+   "y": 1,
+   "badge": "elite"
+  },
+  {
+   "id": "g13",
+   "side": "axis",
+   "type": "infantry",
+   "x": 4,
+   "y": 2,
+   "badge": "elite"
+  },
+  {
+   "id": "g14",
+   "side": "axis",
+   "type": "infantry",
+   "x": 23,
+   "y": 3,
+   "badge": "elite"
+  },
+  {
+   "id": "a15",
+   "side": "allies",
+   "type": "infantry",
+   "x": 10,
+   "y": 4,
+   "nation": "us"
+  },
+  {
+   "id": "a16",
+   "side": "allies",
+   "type": "infantry",
+   "x": 8,
+   "y": 6,
+   "nation": "us"
+  },
+  {
+   "id": "a17",
+   "side": "allies",
+   "type": "infantry",
+   "x": 3,
+   "y": 7,
+   "nation": "us"
+  },
+  {
+   "id": "a18",
+   "side": "allies",
+   "type": "infantry",
+   "x": 6,
+   "y": 8,
+   "nation": "us"
+  },
+  {
+   "id": "a19",
+   "side": "allies",
+   "type": "infantry",
+   "x": 14,
+   "y": 4,
+   "nation": "us"
+  },
+  {
+   "id": "a20",
+   "side": "allies",
+   "type": "infantry",
+   "x": 14,
+   "y": 6,
+   "nation": "us"
+  },
+  {
+   "id": "a21",
+   "side": "allies",
+   "type": "infantry",
+   "x": 16,
+   "y": 6,
+   "nation": "us"
+  },
+  {
+   "id": "a22",
+   "side": "allies",
+   "type": "infantry",
+   "x": 18,
+   "y": 8,
+   "nation": "us"
+  },
+  {
+   "id": "a23",
+   "side": "allies",
+   "type": "infantry",
+   "x": 20,
+   "y": 8,
+   "nation": "us"
+  },
+  {
+   "id": "a24",
+   "side": "allies",
+   "type": "infantry",
+   "x": 23,
+   "y": 7,
+   "nation": "us"
+  },
+  {
+   "id": "a25",
+   "side": "allies",
+   "type": "artillery",
+   "x": 7,
+   "y": 7,
+   "nation": "us"
+  },
+  {
+   "id": "a26",
+   "side": "allies",
+   "type": "armor",
+   "x": 14,
+   "y": 8,
+   "nation": "us"
+  },
+  {
+   "id": "a27",
+   "side": "allies",
+   "type": "armor",
+   "x": 16,
+   "y": 8,
+   "nation": "us"
+  }
+ ],
+ "briefing": {
+  "allies": [
+   "Vous prenez 5 cartes de Commandement.",
+   "Toutes les collines au nord du col de Condillac (flanc droit allié) sont infranchissables.",
+   "Une unité alliée qui occupe un hexagone le long du Rhône gagne 1 médaille supplémentaire (une seule au total), conservée tant qu'elle y reste."
+  ],
+  "axis": [
+   "Vous prenez 5 cartes de Commandement.",
+   "Vous jouez en premier.",
+   "Vos forces spéciales « Panzergrenadier » (badge violet, 3 unités) se déplacent de 2 hexagones et combattent dans le même tour.",
+   "Vos unités d'infanterie régulières n'ont que 3 figurines au lieu de 4.",
+   "Une unité allemande qui occupe Bonlieu ou Grane gagne 1 médaille supplémentaire, tant qu'elle y reste."
+  ]
+ },
+ "victory": "6 médailles. Bonlieu et Grane valent une médaille supplémentaire pour l'Allemand qui les occupe ; le Rhône une médaille pour l'Allié qui occupe un hexagone en bordure.",
+ "note": "Badge « Panzergrenadier » rendu par 'elite' (mêmes règles : déplacement 2 + combat). Hexagones à champ impassable:true : à interdire au moteur."
+}

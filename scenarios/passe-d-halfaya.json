@@ -1,0 +1,603 @@
+{
+ "id": "passe-d-halfaya",
+ "name": "[Opération Battleaxe] Passe d'Halfaya — 15-17 juin 1941",
+ "source": "Mémoire 44 — Théâtre méditerranéen, scénario 01 / 4245 (p. 12-13). Carte relevée sur une grille. Légende : collines ×15, routes 1+12+2, pions Exit ×2 (8,0 et 16,0), champs de mines ×7, sacs de sable ×10, barbelés ×11.",
+ "board": "desert",
+ "sides": {
+  "allies": {
+   "name": "Britanniques",
+   "adj": "britannique"
+  },
+  "axis": {
+   "name": "Allemands et Italiens",
+   "adj": "de l'Axe"
+  }
+ },
+ "modules": {
+  "required": [],
+  "optional": []
+ },
+ "firstPlayer": "allies",
+ "medalsToWin": 6,
+ "handSize": {
+  "allies": 4,
+  "axis": 6
+ },
+ "objectives": [],
+ "hexes": [
+  {
+   "x": 12,
+   "y": 0,
+   "terrain": "road"
+  },
+  {
+   "x": 7,
+   "y": 1,
+   "obstacles": [
+    "sandbags"
+   ]
+  },
+  {
+   "x": 11,
+   "y": 1,
+   "terrain": "road"
+  },
+  {
+   "x": 17,
+   "y": 1,
+   "terrain": "hill"
+  },
+  {
+   "x": 2,
+   "y": 2,
+   "terrain": "hill"
+  },
+  {
+   "x": 6,
+   "y": 2,
+   "terrain": "hill"
+  },
+  {
+   "x": 8,
+   "y": 2,
+   "obstacles": [
+    "sandbags"
+   ]
+  },
+  {
+   "x": 10,
+   "y": 2,
+   "terrain": "road"
+  },
+  {
+   "x": 12,
+   "y": 2,
+   "obstacles": [
+    "sandbags"
+   ]
+  },
+  {
+   "x": 14,
+   "y": 2,
+   "terrain": "hill",
+   "obstacles": [
+    "sandbags"
+   ]
+  },
+  {
+   "x": 22,
+   "y": 2,
+   "terrain": "hill"
+  },
+  {
+   "x": 5,
+   "y": 3,
+   "terrain": "hill",
+   "obstacles": [
+    "sandbags"
+   ]
+  },
+  {
+   "x": 7,
+   "y": 3,
+   "obstacles": [
+    "barbed"
+   ]
+  },
+  {
+   "x": 9,
+   "y": 3,
+   "terrain": "road"
+  },
+  {
+   "x": 11,
+   "y": 3,
+   "obstacles": [
+    "barbed"
+   ]
+  },
+  {
+   "x": 13,
+   "y": 3,
+   "obstacles": [
+    "barbed"
+   ]
+  },
+  {
+   "x": 15,
+   "y": 3,
+   "terrain": "hill",
+   "obstacles": [
+    "sandbags"
+   ]
+  },
+  {
+   "x": 19,
+   "y": 3,
+   "terrain": "hill"
+  },
+  {
+   "x": 2,
+   "y": 4,
+   "terrain": "hill",
+   "obstacles": [
+    "sandbags"
+   ]
+  },
+  {
+   "x": 4,
+   "y": 4,
+   "terrain": "hill",
+   "obstacles": [
+    "sandbags"
+   ]
+  },
+  {
+   "x": 6,
+   "y": 4,
+   "obstacles": [
+    "barbed"
+   ]
+  },
+  {
+   "x": 10,
+   "y": 4,
+   "terrain": "road"
+  },
+  {
+   "x": 14,
+   "y": 4,
+   "obstacles": [
+    "barbed"
+   ]
+  },
+  {
+   "x": 16,
+   "y": 4,
+   "obstacles": [
+    "barbed"
+   ]
+  },
+  {
+   "x": 18,
+   "y": 4,
+   "terrain": "hill",
+   "obstacles": [
+    "sandbags"
+   ]
+  },
+  {
+   "x": 20,
+   "y": 4,
+   "terrain": "hill"
+  },
+  {
+   "x": 22,
+   "y": 4,
+   "terrain": "hill",
+   "obstacles": [
+    "sandbags"
+   ]
+  },
+  {
+   "x": 1,
+   "y": 5,
+   "obstacles": [
+    "barbed"
+   ]
+  },
+  {
+   "x": 3,
+   "y": 5,
+   "obstacles": [
+    "barbed"
+   ]
+  },
+  {
+   "x": 5,
+   "y": 5,
+   "obstacles": [
+    "mines"
+   ]
+  },
+  {
+   "x": 7,
+   "y": 5,
+   "obstacles": [
+    "mines"
+   ]
+  },
+  {
+   "x": 9,
+   "y": 5,
+   "obstacles": [
+    "mines"
+   ]
+  },
+  {
+   "x": 11,
+   "y": 5,
+   "terrain": "road",
+   "obstacles": [
+    "mines"
+   ]
+  },
+  {
+   "x": 13,
+   "y": 5,
+   "obstacles": [
+    "mines"
+   ]
+  },
+  {
+   "x": 15,
+   "y": 5,
+   "obstacles": [
+    "mines"
+   ]
+  },
+  {
+   "x": 17,
+   "y": 5,
+   "obstacles": [
+    "mines"
+   ]
+  },
+  {
+   "x": 19,
+   "y": 5,
+   "obstacles": [
+    "barbed"
+   ]
+  },
+  {
+   "x": 21,
+   "y": 5,
+   "obstacles": [
+    "barbed"
+   ]
+  },
+  {
+   "x": 23,
+   "y": 5,
+   "terrain": "hill"
+  },
+  {
+   "x": 12,
+   "y": 6,
+   "terrain": "road"
+  },
+  {
+   "x": 22,
+   "y": 6,
+   "obstacles": [
+    "barbed"
+   ]
+  },
+  {
+   "x": 1,
+   "y": 7,
+   "terrain": "road"
+  },
+  {
+   "x": 3,
+   "y": 7,
+   "terrain": "road"
+  },
+  {
+   "x": 5,
+   "y": 7,
+   "terrain": "road"
+  },
+  {
+   "x": 7,
+   "y": 7,
+   "terrain": "road"
+  },
+  {
+   "x": 9,
+   "y": 7,
+   "terrain": "road"
+  },
+  {
+   "x": 11,
+   "y": 7,
+   "terrain": "road"
+  },
+  {
+   "x": 13,
+   "y": 7,
+   "terrain": "road"
+  },
+  {
+   "x": 23,
+   "y": 7,
+   "terrain": "hill"
+  },
+  {
+   "x": 14,
+   "y": 8,
+   "terrain": "road"
+  }
+ ],
+ "units": [
+  {
+   "id": "a1",
+   "side": "axis",
+   "type": "artillery",
+   "x": 7,
+   "y": 1
+  },
+  {
+   "id": "a2",
+   "side": "axis",
+   "type": "artillery",
+   "x": 12,
+   "y": 2
+  },
+  {
+   "id": "a3",
+   "side": "axis",
+   "type": "infantry",
+   "x": 8,
+   "y": 2,
+   "nation": "it"
+  },
+  {
+   "id": "a4",
+   "side": "axis",
+   "type": "infantry",
+   "x": 2,
+   "y": 4,
+   "nation": "it"
+  },
+  {
+   "id": "a5",
+   "side": "axis",
+   "type": "infantry",
+   "x": 4,
+   "y": 4,
+   "nation": "it"
+  },
+  {
+   "id": "a6",
+   "side": "axis",
+   "type": "infantry",
+   "x": 5,
+   "y": 3,
+   "badge": "at1941"
+  },
+  {
+   "id": "a7",
+   "side": "axis",
+   "type": "infantry",
+   "x": 18,
+   "y": 4,
+   "badge": "at1941"
+  },
+  {
+   "id": "a8",
+   "side": "axis",
+   "type": "infantry",
+   "x": 14,
+   "y": 2
+  },
+  {
+   "id": "a9",
+   "side": "axis",
+   "type": "infantry",
+   "x": 15,
+   "y": 3
+  },
+  {
+   "id": "a10",
+   "side": "axis",
+   "type": "infantry",
+   "x": 22,
+   "y": 4
+  },
+  {
+   "id": "a11",
+   "side": "axis",
+   "type": "armor",
+   "x": 14,
+   "y": 0
+  },
+  {
+   "id": "a12",
+   "side": "axis",
+   "type": "armor",
+   "x": 18,
+   "y": 0
+  },
+  {
+   "id": "b13",
+   "side": "allies",
+   "type": "armor",
+   "x": 13,
+   "y": 7,
+   "nation": "gb",
+   "figs": 4
+  },
+  {
+   "id": "b14",
+   "side": "allies",
+   "type": "armor",
+   "x": 8,
+   "y": 8,
+   "nation": "gb",
+   "figs": 4
+  },
+  {
+   "id": "b15",
+   "side": "allies",
+   "type": "armor",
+   "x": 10,
+   "y": 8,
+   "nation": "gb",
+   "figs": 4
+  },
+  {
+   "id": "b16",
+   "side": "allies",
+   "type": "armor",
+   "x": 14,
+   "y": 8,
+   "nation": "gb",
+   "figs": 4
+  },
+  {
+   "id": "b17",
+   "side": "allies",
+   "type": "armor",
+   "x": 16,
+   "y": 8,
+   "nation": "gb",
+   "figs": 4
+  },
+  {
+   "id": "b18",
+   "side": "allies",
+   "type": "infantry",
+   "x": 1,
+   "y": 7,
+   "nation": "gb"
+  },
+  {
+   "id": "b19",
+   "side": "allies",
+   "type": "infantry",
+   "x": 3,
+   "y": 7,
+   "nation": "gb"
+  },
+  {
+   "id": "b20",
+   "side": "allies",
+   "type": "infantry",
+   "x": 5,
+   "y": 7,
+   "nation": "gb"
+  },
+  {
+   "id": "b21",
+   "side": "allies",
+   "type": "infantry",
+   "x": 7,
+   "y": 7,
+   "nation": "gb"
+  },
+  {
+   "id": "b22",
+   "side": "allies",
+   "type": "infantry",
+   "x": 9,
+   "y": 7,
+   "nation": "gb"
+  },
+  {
+   "id": "b23",
+   "side": "allies",
+   "type": "infantry",
+   "x": 15,
+   "y": 7,
+   "nation": "gb"
+  },
+  {
+   "id": "b24",
+   "side": "allies",
+   "type": "infantry",
+   "x": 19,
+   "y": 7,
+   "nation": "gb"
+  },
+  {
+   "id": "b25",
+   "side": "allies",
+   "type": "infantry",
+   "x": 18,
+   "y": 8,
+   "nation": "gb"
+  },
+  {
+   "id": "b26",
+   "side": "allies",
+   "type": "infantry",
+   "x": 20,
+   "y": 8,
+   "nation": "gb"
+  }
+ ],
+ "rules": {
+  "desert": true,
+  "bcf": "allies",
+  "armorMove": {
+   "allies": 2
+  },
+  "italianArmy": "axis",
+  "mines": "axis",
+  "exit": {
+   "side": "allies",
+   "hexes": [
+    [
+     8,
+     0
+    ],
+    [
+     10,
+     0
+    ],
+    [
+     12,
+     0
+    ],
+    [
+     14,
+     0
+    ],
+    [
+     16,
+     0
+    ]
+   ],
+   "medals": 1
+  }
+ },
+ "briefing": {
+  "allies": [
+   "11e brigade indienne et Matildas du 4th Royal Tank Regiment.",
+   "Vous prenez 4 cartes de Commandement. Vous jouez en premier.",
+   "Chaque unité qui quitte le plateau par le bord de l'Axe entre les deux pions « Exit » (hexagones dorés en haut) rapporte une médaille.",
+   "Règles du désert (percée : un hexagone de plus). Vos blindés (Matildas d'élite, 4 figurines) se déplacent de 1-2 hexagones et combattent.",
+   "Flegme britannique : une unité réduite à une figurine riposte."
+  ],
+  "axis": [
+   "Afrika Korps et Armée royale italienne.",
+   "Vous prenez 6 cartes de Commandement.",
+   "Vos champs de mines vous arrêtent sans exploser ; ils piègent les Britanniques.",
+   "Italiens : retraite de 1, 2 ou 3 hexagones par drapeau. Deux unités portent une arme antichar (portée 3, une étoile touche les blindés ; se déplacer OU combattre)."
+  ]
+ },
+ "victory": "6 médailles. Chaque unité britannique qui quitte le plateau par le bord de l'Axe entre les deux pions Exit rapporte une médaille.",
+ "note": "Le livret français dit « Pour le joueur de l'Axe … côté Alliés » ; les pions Exit sont sur le bord de l'Axe : on suit la logique de la carte (sortie britannique). Répartition des jetons de mines supposée (voir questions). Italiens = pions à drapeau italien (8,2) (2,4) (4,4)."
+}

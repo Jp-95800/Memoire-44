@@ -1,0 +1,263 @@
+<!doctype html>
+<html lang="fr">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover, user-scalable=no">
+  <meta name="theme-color" content="#1d2a1c">
+  <meta name="mobile-web-app-capable" content="yes">
+  <meta name="apple-mobile-web-app-capable" content="yes">
+  <meta name="apple-mobile-web-app-title" content="Mémoire 44">
+  <link rel="manifest" href="./manifest.webmanifest">
+  <link rel="icon" type="image/png" href="./icons/icon-192.png">
+  <link rel="apple-touch-icon" href="./icons/icon-192.png">
+  <title>Mémoire 44 — version 3D</title>
+  <script type="importmap">{ "imports": { "three": "./vendor/three.module.min.js" } }</script>
+  <style>
+    :root { --bg: #1d2a1c; --panel: rgba(20, 28, 20, .86); --txt: #f2f0e4; --accent: #e6b94a; --allies: #6fae45; --axis: #8da0bd; }
+    * { box-sizing: border-box; }
+    html, body { margin: 0; height: 100%; overflow: hidden; background: var(--bg); color: var(--txt);
+      font-family: system-ui, -apple-system, "Segoe UI", Roboto, sans-serif; -webkit-tap-highlight-color: transparent; }
+    #c { position: fixed; inset: 0; width: 100%; height: 100%; display: block; }
+    .panel { background: var(--panel); border: 1px solid rgba(255,255,255,.12); border-radius: 10px; backdrop-filter: blur(4px); }
+    #top { position: fixed; top: max(8px, env(safe-area-inset-top)); left: 8px; right: 8px; display: flex; gap: 8px; align-items: center; pointer-events: none; }
+    #top > * { pointer-events: auto; }
+    #turn { padding: 8px 12px; font-weight: 700; border-left: 6px solid var(--allies); }
+    #turn[data-side="axis"] { border-left-color: var(--axis); }
+    #top { align-items: flex-start; }
+    #medals { padding: 6px 12px; font-size: 12.5px; line-height: 1.25; flex: 1; min-width: 0; min-height: 44px; display: flex; align-items: center; gap: 12px; }
+    #score { flex: 0 0 auto; }
+    .iconbtn { width: 44px; height: 44px; font-size: 20px; padding: 0; }
+    .dot { display: inline-block; width: 11px; height: 11px; border-radius: 50%; margin: 0 5px; vertical-align: -1px; }
+    .dot.a { background: var(--allies); } .dot.x { background: var(--axis); }
+    #medals span { white-space: nowrap; }
+    #medals small { opacity: .75; font-size: 11px; }
+    @media (max-width: 520px) { #turn { padding: 8px 10px; font-size: 14px; white-space: nowrap; } #side-buttons { gap: 6px; } #top { gap: 6px; }
+      #medals { padding: 6px 8px; } #medals small { display: none; } .iconbtn { width: 40px; } .tn { display: none; } }
+    [hidden] { display: none !important; }
+    button { font: inherit; color: var(--txt); background: #34452f; border: 1px solid rgba(255,255,255,.2); border-radius: 10px;
+      padding: 12px 16px; min-height: 44px; cursor: pointer; }
+    button.primary { background: var(--accent); color: #231c07; font-weight: 700; border-color: transparent; }
+    button:active { filter: brightness(1.2); }
+    /* consigne de l'action en cours : dans la barre du haut, à côté des médailles */
+    #message { white-space: pre-line; flex: 1; min-width: 0; padding-left: 12px; border-left: 1px solid rgba(255,255,255,.18); font-size: 13.5px; line-height: 1.3; max-height: 4.1em; overflow-y: auto; }
+    @media (max-width: 700px) { /* écran étroit : le cadre score + consigne passe sur une 2e ligne, toute la largeur */
+      #top { flex-wrap: wrap; row-gap: 6px; } #turn { flex: 1; min-width: 0; overflow: hidden; text-overflow: ellipsis; }
+      #medals { order: 3; flex-basis: 100%; } #message { font-size: 13px; } }
+    body.nohand #actions { bottom: calc(max(8px, env(safe-area-inset-bottom)) + 64px); }
+    #hand.peek .card { opacity: .92; cursor: default; }
+    #hand-toggle.on { background: var(--accent); color: #231c07; }
+    #actions { position: fixed; right: 8px; bottom: calc(max(8px, env(safe-area-inset-bottom)) + 104px); display: flex; flex-direction: column; align-items: flex-end; gap: 6px; pointer-events: none; }
+    #actions button { pointer-events: auto; box-shadow: 0 2px 8px rgba(0,0,0,.4); font-size: 13px; padding: 6px 10px; min-height: 36px; }
+    #hand { position: fixed; left: 0; right: 0; bottom: max(8px, env(safe-area-inset-bottom)); display: flex; gap: 8px; padding: 6px 8px; overflow-x: auto; }
+    .card { flex: 0 0 auto; width: 132px; min-height: 84px; background: #e9e0c4; color: #2b2410; text-align: left; display: flex; flex-direction: column; gap: 6px; border: 2px solid #7b6a34; }
+    .card.sel { outline: 3px solid var(--accent); transform: translateY(-6px); }
+    button:disabled { opacity: .5; }
+    .card b { font-size: 11px; text-transform: uppercase; letter-spacing: .05em; color: #6c5a22; }
+    .card span { font-size: 13px; line-height: 1.25; }
+    #log { position: fixed; right: 8px; top: calc(max(8px, env(safe-area-inset-top)) + 58px); width: min(340px, 86vw); display: none; z-index: 5; }
+    #log.open { display: block; }
+    #log-body { max-height: 32vh; overflow-y: auto; padding: 8px 10px; font-size: 12.5px; line-height: 1.4; }
+    #dice { position: fixed; left: 50%; top: 42%; transform: translate(-50%, -50%) scale(.9); padding: 12px 16px; text-align: center; opacity: 0; pointer-events: none; transition: .2s; }
+    #dice.show { opacity: 1; transform: translate(-50%, -50%) scale(1); }
+    #dice.r3d { top: 47%; padding: 8px 16px; }
+    .die { display: inline-block; font-size: 34px; margin: 0 4px; }
+    .dice-result { margin-top: 4px; font-weight: 700; }
+    #toast { position: fixed; left: 50%; bottom: 190px; transform: translateX(-50%); background: #7d2a22; padding: 9px 14px; border-radius: 10px; opacity: 0; transition: .2s; pointer-events: none; font-size: 14px; max-width: 90vw; }
+    #toast.show { opacity: 1; }
+    #cover, #win { position: fixed; inset: 0; background: rgba(12, 18, 12, .96); display: none; flex-direction: column; align-items: center; justify-content: center; gap: 18px; text-align: center; padding: 24px; }
+    #cover.show, #win.show { display: flex; }
+    #cover-text, #win-text { font-size: 28px; font-weight: 800; }
+    #cover p { margin: 0; opacity: .8; max-width: 420px; }
+    #ready, #win button { font-size: 20px; padding: 16px 28px; }
+    #side-buttons { display: flex; gap: 8px; }
+    #settings { position: fixed; inset: 0; background: rgba(8, 12, 8, .7); display: none; align-items: center; justify-content: center; padding: 16px; z-index: 20; }
+    #settings.show { display: flex; }
+    #settings .sheet { width: min(420px, 100%); max-height: 100%; overflow-y: auto; padding: 18px; display: flex; flex-direction: column; gap: 14px; background: rgba(24, 33, 24, .97); }
+    #settings h2 { margin: 0; font-size: 20px; }
+    #settings h3 { margin: 0 0 8px; font-size: 14px; text-transform: uppercase; letter-spacing: .05em; opacity: .8; }
+    #settings section { display: flex; flex-direction: column; gap: 8px; }
+    #settings .seg { display: flex; gap: 8px; }
+    #settings .seg button { flex: 1; }
+    #settings .seg button.on { background: var(--accent); color: #231c07; font-weight: 700; border-color: transparent; }
+    #settings .hint { margin: 0; font-size: 13px; opacity: .8; line-height: 1.35; }
+    #update:disabled { opacity: .6; }
+    #brief { position: fixed; inset: 0; background: rgba(8, 12, 8, .7); display: none; align-items: center; justify-content: center; padding: 16px; z-index: 20; }
+    #brief.show { display: flex; }
+    #brief .sheet { width: min(480px, 100%); max-height: 100%; overflow-y: auto; padding: 18px; display: flex; flex-direction: column; gap: 12px; background: rgba(24, 33, 24, .97); }
+    #brief h2 { margin: 0; font-size: 20px; }
+    #brief h3 { margin: 6px 0 4px; font-size: 13px; text-transform: uppercase; letter-spacing: .05em; opacity: .8; }
+    #brief p, #brief li { font-size: 14px; line-height: 1.4; margin: 0; }
+    #brief ul { margin: 0; padding-left: 20px; display: flex; flex-direction: column; gap: 4px; }
+    #brief .held { color: var(--accent); font-weight: 700; }
+    #menu { position: fixed; inset: 0; z-index: 10; background: var(--bg); display: flex; flex-direction: column; align-items: center;
+      padding: max(16px, env(safe-area-inset-top)) 16px max(12px, env(safe-area-inset-bottom)); overflow-y: auto; }
+    #menu .wrap { width: min(480px, 100%); display: flex; flex-direction: column; gap: 16px; margin: auto 0; }
+    #menu h1 { margin: 0; font-size: 30px; text-align: center; }
+    #menu h2 { margin: 0 0 8px; font-size: 14px; text-transform: uppercase; letter-spacing: .05em; opacity: .8; }
+    #menu-steps { display: flex; gap: 6px; list-style: none; margin: 0; padding: 0; counter-reset: st; }
+    #menu-steps li { flex: 1; text-align: center; font-size: 12.5px; padding: 6px 4px; border-radius: 8px; background: rgba(255,255,255,.06); opacity: .6; counter-increment: st; }
+    #menu-steps li::before { content: counter(st) ". "; }
+    #menu-steps li.on { background: var(--accent); color: #231c07; opacity: 1; font-weight: 700; }
+    #menu-steps li.done { opacity: .9; }
+    #menu .step { display: flex; flex-direction: column; gap: 16px; }
+    #menu .step[hidden] { display: none; }
+    .stephead { display: flex; align-items: center; gap: 10px; }
+    .stephead b { font-size: 17px; }
+    .stephead .back { padding: 8px 12px; font-size: 14px; }
+    .colls { display: grid; grid-template-columns: 1fr 1fr; gap: 8px; }
+    .coll { display: flex; flex-direction: column; align-items: flex-start; gap: 4px; text-align: left; padding: 12px; min-height: 84px; }
+    .coll b { font-size: 15px; }
+    .coll small { font-size: 12px; opacity: .75; line-height: 1.3; }
+    .coll .count { font-size: 12px; font-weight: 700; color: var(--accent); }
+    .coll.off { opacity: .45; }
+    .coll.off .count { color: inherit; font-weight: 400; }
+    .last { text-align: left; font-size: 14px; border-color: var(--accent); }
+    #menu-scenarios { display: flex; flex-direction: column; gap: 8px; }
+    .scn { display: flex; justify-content: space-between; align-items: center; gap: 8px; text-align: left; }
+    .scn small { opacity: .75; }
+    .scn.on { background: var(--accent); color: #231c07; border-color: transparent; }
+    .scn-detail { background: rgba(255,255,255,.06); border-radius: 10px; padding: 10px 12px; font-size: 13.5px; line-height: 1.45; margin-top: -4px; }
+    .scn-detail p { margin: 0 0 8px; }
+    .scn-detail .facts { display: flex; flex-wrap: wrap; gap: 6px; margin-bottom: 8px; }
+    .scn-detail .facts span { background: rgba(0,0,0,.25); border-radius: 6px; padding: 3px 8px; font-size: 12.5px; }
+    .scn-detail h3 { font-size: 13px; margin: 8px 0 2px; text-transform: uppercase; letter-spacing: .04em; opacity: .8; }
+    .scn-detail ul { margin: 2px 0 8px; padding-left: 18px; }
+    .scn-detail .go { width: 100%; margin-top: 4px; }
+    #menu-desc { margin: 8px 0 0; font-size: 13.5px; line-height: 1.4; opacity: .85; min-height: 3em; }
+    #menu label { display: flex; gap: 10px; align-items: center; font-size: 14px; padding: 6px 0; }
+    #menu label.off { opacity: .5; }
+    #menu #menu-play { font-size: 20px; padding: 16px; }
+    #menu-version { text-align: center; font-size: 12px; opacity: .6; padding-top: 8px; }
+    #menu-play:disabled { opacity: .5; }
+    #menu .seg { display: flex; gap: 8px; }
+    #menu .seg button { flex: 1; }
+    #menu .seg button.on { background: var(--accent); color: #231c07; font-weight: 700; border-color: transparent; }
+    #menu-brief { font-size: 13px; line-height: 1.4; opacity: .9; }
+    #menu-brief p { margin: 8px 0 0; } #menu-brief ul { margin: 4px 0 0; padding-left: 20px; }
+    #menu .brief-title { font-weight: 700; }
+    #menu .hint { margin: 0; font-size: 13px; opacity: .7; }
+  </style>
+</head>
+<body>
+  <canvas id="c"></canvas>
+
+  <div id="top">
+    <div id="turn" class="panel">Chargement…</div>
+    <div id="medals" class="panel"><span id="score"></span><div id="message"></div></div>
+    <div id="side-buttons">
+      <button id="install" class="iconbtn panel" title="Installer l'application" hidden>⬇</button>
+      <button id="hand-toggle" class="iconbtn panel" title="Voir mes cartes" hidden>🂠</button>
+      <button id="brief-toggle" class="iconbtn panel" title="Briefing et objectifs">📜</button>
+      <button id="log-toggle" class="iconbtn panel" title="Journal de la partie">☰</button>
+      <button id="reset-cam" class="iconbtn panel" title="Recentrer la caméra">⌖</button>
+      <button id="quality" class="iconbtn panel" title="Paramètres">⚙</button>
+    </div>
+  </div>
+  <div id="actions"></div>
+  <div id="log" class="panel"><div id="log-body"></div></div>
+  <div id="hand"></div>
+  <div id="dice" class="panel"></div>
+  <div id="toast"></div>
+
+  <div id="menu">
+    <div class="wrap">
+      <h1>Mémoire 44</h1>
+      <ol id="menu-steps"><li data-step="1">Collection</li><li data-step="2">Scénario</li><li data-step="3">Partie</li></ol>
+
+      <!-- Étape 1 : collection (jeu de base, extensions…) -->
+      <div id="step1" class="step">
+        <section id="menu-resume" hidden>
+          <h2>Partie en cours</h2>
+          <p id="menu-resume-text" class="hint"></p>
+          <div class="seg"><button id="menu-resume-go" class="primary">Reprendre</button><button id="menu-resume-del">Supprimer</button></div>
+        </section>
+        <button id="menu-last" class="last" hidden></button>
+        <section>
+          <h2>Choisissez une collection</h2>
+          <div id="menu-collections" class="colls"></div>
+        </section>
+        <button id="menu-settings">⚙ Réglages</button>
+      </div>
+
+      <!-- Étape 2 : scénario et ses conditions -->
+      <div id="step2" class="step" hidden>
+        <div class="stephead"><button class="back" data-go="1">‹ Collections</button><b id="menu-coll-name"></b></div>
+        <div id="menu-scenarios" role="radiogroup"></div>
+      </div>
+
+      <!-- Étape 3 : camp, mode, lancement -->
+      <div id="step3" class="step" hidden>
+        <div class="stephead"><button class="back" data-go="2">‹ Scénarios</button><b id="menu-scn-name"></b></div>
+        <section>
+          <h2>Mode de jeu</h2>
+          <div class="seg"><button id="menu-mode-ai">Solo contre l'IA</button><button id="menu-mode-hot">2 joueurs, même appareil</button></div>
+          <label id="menu-relay-label"><input type="checkbox" id="menu-relay" checked> Écran de passage de relais entre les tours</label>
+        </section>
+        <section id="menu-side-section">
+          <h2>Votre camp</h2>
+          <div id="menu-sides" class="seg"></div>
+        </section>
+        <div id="menu-brief"></div>
+        <section id="menu-modules-section">
+          <h2>Extensions optionnelles</h2>
+          <div id="menu-modules"></div>
+        </section>
+        <button id="menu-play" class="primary">▶ Lancer la partie</button>
+      </div>
+      <div id="menu-version"></div>
+    </div>
+  </div>
+
+  <div id="settings">
+    <div class="sheet panel">
+      <h2>Paramètres</h2>
+      <section>
+        <h3>Qualité graphique</h3>
+        <div class="seg">
+          <button id="q-high">Élevée (PC)</button>
+          <button id="q-low">Économe (Android)</button>
+        </div>
+        <p class="hint">Le changement redémarre le jeu.</p>
+      </section>
+      <section>
+        <h3>Vitesse de l'IA</h3>
+        <div class="seg">
+          <button id="ai-slow">Lente</button>
+          <button id="ai-normal">Normale</button>
+          <button id="ai-fast">Rapide</button>
+        </div>
+        <p class="hint">Pause entre les actions de l'adversaire contrôlé par l'IA.</p>
+      </section>
+      <section>
+        <h3>Application</h3>
+        <p id="app-version" class="hint">Version : …</p>
+        <button id="update" class="primary">Mettre à jour l'application</button>
+        <p id="update-status" class="hint" role="status"></p>
+      </section>
+      <button id="to-menu" hidden>Retour au menu principal</button>
+      <button id="settings-close">Fermer</button>
+    </div>
+  </div>
+
+  <div id="brief">
+    <div class="sheet panel">
+      <h2 id="brief-title">Briefing</h2>
+      <div id="brief-body"></div>
+      <button id="brief-close">Fermer</button>
+    </div>
+  </div>
+
+  <div id="cover">
+    <div id="cover-text"></div>
+    <p>Passez l'appareil à ce joueur. Les cartes de Commandement restent cachées jusqu'à l'appui sur le bouton.</p>
+    <button id="ready" class="primary">Je suis prêt</button>
+  </div>
+  <div id="win">
+    <div id="win-text"></div>
+    <button class="primary" onclick="location.href=location.pathname">Retour au menu</button>
+  </div>
+
+  <script src="./version.js"></script>
+  <script type="module" src="./src/main.js"></script>
+</body>
+</html>

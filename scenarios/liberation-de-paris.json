@@ -1,0 +1,403 @@
+{
+ "id": "liberation-de-paris",
+ "name": "Libération de Paris — 24 août 1944",
+ "source": "Mémoire 44, livret de scénarios de base, scénario 11 (p.29). Coordonnées doublées. Légende : 6 villes, 15 forêts, 5 barbelés (rouleaux bleus), 6 sacs de sable (murets en V), 3 médailles de Victoire (sur les 3 « Faubourgs de Paris » de la rangée du haut ; les 3 villes occupées par les canons/infanterie allemands n'en portent pas). Les 3 sections (lignes pointillées) ne servent qu'aux cartes de section.",
+ "board": "campagne",
+ "modules": {
+  "required": [],
+  "optional": []
+ },
+ "firstPlayer": "allies",
+ "medalsToWin": 5,
+ "handSize": {
+  "allies": 6,
+  "axis": 4
+ },
+ "homeEdge": {
+  "allies": "bottom",
+  "axis": "top"
+ },
+ "objectives": [
+  {
+   "id": "faubourg-gauche",
+   "name": "Faubourgs de Paris (gauche)",
+   "side": "allies",
+   "x": 4,
+   "y": 0,
+   "medals": 1,
+   "permanent": true
+  },
+  {
+   "id": "faubourg-centre",
+   "name": "Faubourgs de Paris (centre)",
+   "side": "allies",
+   "x": 10,
+   "y": 0,
+   "medals": 1,
+   "permanent": true
+  },
+  {
+   "id": "faubourg-droite",
+   "name": "Faubourgs de Paris (droite)",
+   "side": "allies",
+   "x": 18,
+   "y": 0,
+   "medals": 1,
+   "permanent": true
+  }
+ ],
+ "hexes": [
+  {
+   "x": 4,
+   "y": 0,
+   "terrain": "village"
+  },
+  {
+   "x": 10,
+   "y": 0,
+   "terrain": "village"
+  },
+  {
+   "x": 18,
+   "y": 0,
+   "terrain": "village"
+  },
+  {
+   "x": 7,
+   "y": 1,
+   "terrain": "forest"
+  },
+  {
+   "x": 15,
+   "y": 1,
+   "terrain": "village",
+   "obstacles": [
+    "sandbags"
+   ]
+  },
+  {
+   "x": 8,
+   "y": 2,
+   "terrain": "forest"
+  },
+  {
+   "x": 20,
+   "y": 2,
+   "obstacles": [
+    "sandbags"
+   ]
+  },
+  {
+   "x": 24,
+   "y": 2,
+   "terrain": "village",
+   "obstacles": [
+    "sandbags"
+   ]
+  },
+  {
+   "x": 11,
+   "y": 3,
+   "terrain": "forest"
+  },
+  {
+   "x": 15,
+   "y": 3,
+   "terrain": "village",
+   "obstacles": [
+    "sandbags"
+   ]
+  },
+  {
+   "x": 21,
+   "y": 3,
+   "obstacles": [
+    "barbed"
+   ]
+  },
+  {
+   "x": 23,
+   "y": 3,
+   "obstacles": [
+    "barbed"
+   ]
+  },
+  {
+   "x": 2,
+   "y": 4,
+   "obstacles": [
+    "sandbags"
+   ]
+  },
+  {
+   "x": 6,
+   "y": 4,
+   "obstacles": [
+    "sandbags"
+   ]
+  },
+  {
+   "x": 8,
+   "y": 4,
+   "terrain": "forest"
+  },
+  {
+   "x": 14,
+   "y": 4,
+   "terrain": "forest"
+  },
+  {
+   "x": 16,
+   "y": 4,
+   "obstacles": [
+    "barbed"
+   ]
+  },
+  {
+   "x": 1,
+   "y": 5,
+   "terrain": "forest"
+  },
+  {
+   "x": 3,
+   "y": 5,
+   "obstacles": [
+    "barbed"
+   ]
+  },
+  {
+   "x": 5,
+   "y": 5,
+   "obstacles": [
+    "barbed"
+   ]
+  },
+  {
+   "x": 7,
+   "y": 5,
+   "terrain": "forest"
+  },
+  {
+   "x": 9,
+   "y": 5,
+   "terrain": "forest"
+  },
+  {
+   "x": 11,
+   "y": 5,
+   "terrain": "forest"
+  },
+  {
+   "x": 19,
+   "y": 5,
+   "terrain": "forest"
+  },
+  {
+   "x": 21,
+   "y": 5,
+   "terrain": "forest"
+  },
+  {
+   "x": 10,
+   "y": 6,
+   "terrain": "forest"
+  },
+  {
+   "x": 22,
+   "y": 6,
+   "terrain": "forest"
+  },
+  {
+   "x": 13,
+   "y": 7,
+   "terrain": "forest"
+  },
+  {
+   "x": 10,
+   "y": 8,
+   "terrain": "forest"
+  }
+ ],
+ "units": [
+  {
+   "id": "g1",
+   "side": "axis",
+   "type": "armor",
+   "x": 2,
+   "y": 0
+  },
+  {
+   "id": "g2",
+   "side": "axis",
+   "type": "armor",
+   "x": 3,
+   "y": 3
+  },
+  {
+   "id": "g3",
+   "side": "axis",
+   "type": "infantry",
+   "x": 2,
+   "y": 4
+  },
+  {
+   "id": "g4",
+   "side": "axis",
+   "type": "infantry",
+   "x": 6,
+   "y": 4
+  },
+  {
+   "id": "g5",
+   "side": "axis",
+   "type": "infantry",
+   "x": 20,
+   "y": 2
+  },
+  {
+   "id": "g6",
+   "side": "axis",
+   "type": "infantry",
+   "x": 15,
+   "y": 3
+  },
+  {
+   "id": "g7",
+   "side": "axis",
+   "type": "artillery",
+   "x": 15,
+   "y": 1
+  },
+  {
+   "id": "g8",
+   "side": "axis",
+   "type": "artillery",
+   "x": 24,
+   "y": 2
+  },
+  {
+   "id": "a9",
+   "side": "allies",
+   "type": "infantry",
+   "x": 3,
+   "y": 7,
+   "nation": "fr"
+  },
+  {
+   "id": "a10",
+   "side": "allies",
+   "type": "infantry",
+   "x": 7,
+   "y": 7,
+   "nation": "fr"
+  },
+  {
+   "id": "a11",
+   "side": "allies",
+   "type": "infantry",
+   "x": 17,
+   "y": 7,
+   "nation": "fr"
+  },
+  {
+   "id": "a12",
+   "side": "allies",
+   "type": "infantry",
+   "x": 21,
+   "y": 7,
+   "nation": "fr"
+  },
+  {
+   "id": "a13",
+   "side": "allies",
+   "type": "infantry",
+   "x": 8,
+   "y": 8,
+   "nation": "fr"
+  },
+  {
+   "id": "a14",
+   "side": "allies",
+   "type": "infantry",
+   "x": 16,
+   "y": 8,
+   "nation": "fr"
+  },
+  {
+   "id": "a15",
+   "side": "allies",
+   "type": "armor",
+   "x": 0,
+   "y": 8,
+   "nation": "fr"
+  },
+  {
+   "id": "a16",
+   "side": "allies",
+   "type": "armor",
+   "x": 2,
+   "y": 8,
+   "nation": "fr"
+  },
+  {
+   "id": "a17",
+   "side": "allies",
+   "type": "armor",
+   "x": 4,
+   "y": 8,
+   "nation": "fr"
+  },
+  {
+   "id": "a18",
+   "side": "allies",
+   "type": "armor",
+   "x": 6,
+   "y": 8,
+   "nation": "fr"
+  },
+  {
+   "id": "a19",
+   "side": "allies",
+   "type": "armor",
+   "x": 18,
+   "y": 8,
+   "nation": "fr"
+  },
+  {
+   "id": "a20",
+   "side": "allies",
+   "type": "armor",
+   "x": 20,
+   "y": 8,
+   "nation": "fr"
+  },
+  {
+   "id": "a21",
+   "side": "allies",
+   "type": "armor",
+   "x": 22,
+   "y": 8,
+   "nation": "fr"
+  },
+  {
+   "id": "a22",
+   "side": "allies",
+   "type": "armor",
+   "x": 24,
+   "y": 8,
+   "nation": "fr"
+  }
+ ],
+ "briefing": {
+  "allies": [
+   "Vous prenez 6 cartes de Commandement.",
+   "Vous jouez en premier.",
+   "Vos unités sont françaises (2e DB du général Leclerc) : 8 blindés et 6 d'infanterie, sans règle particulière."
+  ],
+  "axis": [
+   "Vous prenez 4 cartes de Commandement."
+  ]
+ },
+ "victory": "5 médailles. Une unité alliée qui atteint l'une des villes de la banlieue de Paris (les 3 « Faubourgs de Paris » du bord allemand) remporte une médaille de Victoire, conservée même si l'unité quitte la ville ou est détruite.",
+ "note": "Les 3 villes tenues par les Allemands (canons et infanterie, sur sacs de sable) ne portent pas de médaille."
+}

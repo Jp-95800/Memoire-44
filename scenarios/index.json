@@ -1,0 +1,460 @@
+{
+ "scenarios": [
+  {
+   "id": "pegasus-bridge",
+   "name": "Pegasus Bridge",
+   "tag": "6 juin 1944",
+   "playableSides": [
+    "allies",
+    "axis"
+   ],
+   "optionalModules": [],
+   "description": "Les planeurs de la 6e Division aéroportée britannique atterrissent près des ponts du canal de Caen et de l'Orne. Les Alliés doivent s'en emparer ; les Allemands, surpris, n'ont d'abord que 2 cartes. Victoire à 4 médailles (les ponts comptent tant qu'ils sont tenus).",
+   "collection": "base"
+  },
+  {
+   "id": "sainte-mere-eglise",
+   "name": "Sainte Mère-Église",
+   "tag": "6 juin 1944",
+   "playableSides": [
+    "allies",
+    "axis"
+   ],
+   "optionalModules": [],
+   "description": "La 505e d'infanterie parachutiste américaine tient la ville face aux Allemands qui tentent de l'encercler. Parachutage supplémentaire au hasard pour les Alliés, un char allemand. Victoire à 4 médailles.",
+   "collection": "base"
+  },
+  {
+   "id": "sword-beach",
+   "name": "Sword Beach",
+   "tag": "6 juin 1944",
+   "playableSides": [
+    "allies",
+    "axis"
+   ],
+   "optionalModules": [],
+   "description": "Débarquement britannique sur la plage de Sword : chars amphibies et commandos contre les bunkers et les barbelés. Il faut s'emparer des 3 villes côtières. Victoire à 5 médailles.",
+   "collection": "base"
+  },
+  {
+   "id": "pointe-du-hoc",
+   "name": "Pointe-du-Hoc",
+   "tag": "6 juin 1944",
+   "playableSides": [
+    "allies",
+    "axis"
+   ],
+   "optionalModules": [],
+   "description": "Les Rangers escaladent les falaises sous le feu allemand pour atteindre le plateau. Chaque forêt prise au bord allemand donne une médaille définitive. Victoire à 4 médailles.",
+   "collection": "base"
+  },
+  {
+   "id": "essai-01",
+   "name": "Scénario d'essai",
+   "tag": "Essai",
+   "playableSides": [
+    "allies",
+    "axis"
+   ],
+   "optionalModules": [],
+   "description": "Petit scénario inventé pour tester les règles de base : rivière et pont, forêts, village, colline, bunker, sacs de sable, barbelés. Victoire à 4 médailles.",
+   "collection": "essai"
+  },
+  {
+   "id": "omaha-beach",
+   "name": "Omaha Beach",
+   "tag": "6 juin 1944",
+   "playableSides": [
+    "allies",
+    "axis"
+   ],
+   "optionalModules": [],
+   "description": "Première vague d'assaut américaine sur la plage : chars amphibies et infanterie face aux bunkers, barbelés et obstacles antichars. Les Allemands jouent en premier ; chaque ville tenue vaut une médaille supplémentaire aux Alliés. Victoire à 6 médailles.",
+   "collection": "base"
+  },
+  {
+   "id": "mont-mouchet",
+   "name": "Mont Mouchet",
+   "tag": "10 juin 1944",
+   "playableSides": [
+    "allies",
+    "axis"
+   ],
+   "optionalModules": [],
+   "description": "Les Résistants français, à 3 figurines, défendent un terrain boisé et vallonné contre les Allemands et leurs deux chars d'élite. Victoire à 4 médailles.",
+   "collection": "base"
+  },
+  {
+   "id": "vassieux-vercors",
+   "name": "Vassieux, Vercors",
+   "tag": "24 juillet 1944",
+   "playableSides": [
+    "allies",
+    "axis"
+   ],
+   "optionalModules": [],
+   "description": "Les Résistants du Vercors tentent de reprendre Vassieux aux Allemands tombés par planeurs. Victoire à 4 médailles.",
+   "collection": "base"
+  },
+  {
+   "id": "operation-cobra",
+   "name": "Opération Cobra",
+   "tag": "25-26 juillet 1944",
+   "playableSides": [
+    "allies",
+    "axis"
+   ],
+   "optionalModules": [],
+   "description": "Après le bombardement, les Américains attaquent à travers le bocage normand vers Saint-Gilles et Marigny. Une unité alliée tenant l'une de ces villes gagne une médaille supplémentaire. Victoire à 5 médailles.",
+   "collection": "base"
+  },
+  {
+   "id": "operation-luttich",
+   "name": "Opération Lüttich",
+   "tag": "7 août 1944",
+   "playableSides": [
+    "allies",
+    "axis"
+   ],
+   "optionalModules": [],
+   "description": "Contre-attaque allemande sur Mortain, avec des Panzergrenadiers et des blindés d'élite. Les Alliés tiennent la colline 317 et un pont. Victoire à 4 médailles.",
+   "collection": "base"
+  },
+  {
+   "id": "toulon",
+   "name": "Toulon",
+   "tag": "20-26 août 1944",
+   "playableSides": [
+    "allies",
+    "axis"
+   ],
+   "optionalModules": [],
+   "description": "Les Français débarqués attaquent sur deux axes, avec commando et Rangers, vers Hyères et Toulon. Victoire à 6 médailles.",
+   "collection": "base"
+  },
+  {
+   "id": "liberation-de-paris",
+   "name": "Libération de Paris",
+   "tag": "24 août 1944",
+   "playableSides": [
+    "allies",
+    "axis"
+   ],
+   "optionalModules": [],
+   "description": "Les blindés de la 2e DB attaquent les faubourgs de Paris tenus par les Allemands retranchés. Chaque faubourg atteint vaut une médaille conservée. Victoire à 5 médailles.",
+   "collection": "base"
+  },
+  {
+   "id": "montelimar",
+   "name": "Montélimar",
+   "tag": "25 août 1944",
+   "playableSides": [
+    "allies",
+    "axis"
+   ],
+   "optionalModules": [],
+   "description": "Les Allemands tentent d'isoler les Américains sur les collines le long de la Nationale 7. Victoire à 6 médailles.",
+   "collection": "base"
+  },
+  {
+   "id": "arnhem-bridge",
+   "name": "Arnhem Bridge",
+   "tag": "17-19 septembre 1944",
+   "playableSides": [
+    "allies",
+    "axis"
+   ],
+   "optionalModules": [],
+   "description": "Les parachutistes britanniques tiennent les maisons d'Arnhem près du pont du Rhin face aux blindés d'élite allemands. Victoire à 5 médailles.",
+   "collection": "base"
+  },
+  {
+   "id": "arracourt",
+   "name": "Arracourt",
+   "tag": "19 septembre 1944",
+   "playableSides": [
+    "allies",
+    "axis"
+   ],
+   "optionalModules": [],
+   "description": "Bataille de blindés en Lorraine : la 113e Panzerbrigade contre la 4e division blindée américaine. Victoire à 6 médailles.",
+   "collection": "base"
+  },
+  {
+   "id": "st-vith",
+   "name": "St-Vith",
+   "tag": "20-22 décembre 1944",
+   "playableSides": [
+    "allies",
+    "axis"
+   ],
+   "optionalModules": [],
+   "description": "Offensive des Ardennes : Volksgrenadiers et 4 Tigres d'élite attaquent la crête du Prumeberg devant St Vith. Victoire à 6 médailles.",
+   "collection": "base"
+  },
+  {
+   "id": "saverne",
+   "name": "Saverne",
+   "tag": "19-21 septembre 1944",
+   "playableSides": [
+    "allies",
+    "axis"
+   ],
+   "optionalModules": [],
+   "description": "La 2e DB et le XVe Corps prennent le col de Saverne en tenaille. Victoire à 5 médailles.",
+   "collection": "base"
+  },
+  {
+   "id": "mignano-monte-lungo",
+   "name": "Mignano Monte Lungo",
+   "tag": "5-13 novembre 1943",
+   "playableSides": [
+    "allies",
+    "axis"
+   ],
+   "optionalModules": [],
+   "description": "Italie : la 3e DI US attaque les Panzergrenadiers retranchés sur le Monte Lungo et le Monte Rotondo. Victoire à 6 médailles.",
+   "collection": "audie-murphy"
+  },
+  {
+   "id": "suomussalmi",
+   "name": "Suomussalmi",
+   "tag": "8-16 décembre 1939",
+   "playableSides": [
+    "axis",
+    "allies"
+   ],
+   "optionalModules": [],
+   "sides": {
+    "allies": "Soviétiques",
+    "axis": "Finlandais"
+   },
+   "description": "Guerre d'Hiver : les troupes à skis finlandaises encerclent la 44e Division soviétique dans deux villages, au milieu des lacs gelés. Victoire à 6 médailles ou 3 villages sur 4.",
+   "collection": "front-est"
+  },
+  {
+   "id": "sidi-rezegh",
+   "name": "L'aérodrome de Sidi Rezegh",
+   "tag": "22 novembre 1941",
+   "playableSides": [
+    "allies",
+    "axis"
+   ],
+   "optionalModules": [],
+   "sides": {
+    "allies": "Britanniques",
+    "axis": "Allemands"
+   },
+   "description": "Opération Crusader : les chars britanniques contre-attaquent pour reprendre l'aérodrome tenu par la 15e Panzer. Combat de blindés dans le désert, victoire à 5 médailles.",
+   "collection": "mediterranee"
+  },
+  {
+   "id": "ile-de-wake",
+   "name": "Île de Wake",
+   "tag": "23 décembre 1941",
+   "playableSides": [
+    "allies",
+    "axis"
+   ],
+   "optionalModules": [],
+   "sides": {
+    "allies": "US Marines",
+    "axis": "Japonais"
+   },
+   "description": "Les Japonais débarquent sur l'atoll défendu par une poignée de Marines retranchés dans leurs casemates. Victoire à 6 médailles.",
+   "collection": "pacifique"
+  },
+  {
+   "id": "gare-de-saint-roche",
+   "name": "Gare de Saint-Roche",
+   "tag": "20 mai 1940",
+   "playableSides": [
+    "allies",
+    "axis"
+   ],
+   "optionalModules": [],
+   "sides": {
+    "allies": "Britanniques",
+    "axis": "Allemands"
+   },
+   "description": "Mai 1940 : une poignée de Britanniques armés de mitrailleuses et de fusils antichars retarde la 7e Panzerdivision autour de la gare. Victoire à 5 médailles.",
+   "collection": "equipement"
+  },
+  {
+   "id": "riviere-matanikau",
+   "name": "Rivière Matanikau (Guadalcanal)",
+   "tag": "23 octobre 1942",
+   "playableSides": [
+    "allies",
+    "axis"
+   ],
+   "optionalModules": [],
+   "sides": {
+    "allies": "US Marines",
+    "axis": "Japonais"
+   },
+   "description": "Les Japonais franchissent la Matanikau et tentent de percer la ligne des Marines dans la jungle. Chaque unité qui sort par le bord américain rapporte une médaille. Victoire à 5.",
+   "collection": "pacifique"
+  },
+  {
+   "id": "passe-d-halfaya",
+   "name": "Passe d'Halfaya (Opération Battleaxe)",
+   "tag": "15-17 juin 1941",
+   "playableSides": [
+    "allies",
+    "axis"
+   ],
+   "optionalModules": [],
+   "sides": {
+    "allies": "Britanniques",
+    "axis": "Allemands et Italiens"
+   },
+   "description": "Les Matildas britanniques attaquent la passe tenue par l'Afrika Korps et les Italiens, derrière mines et barbelés. Chaque unité qui sort par le bord de l'Axe rapporte une médaille. Victoire à 6.",
+   "collection": "mediterranee"
+  },
+  {
+   "id": "portes-de-moscou",
+   "name": "Aux portes de Moscou (Opération Typhon)",
+   "tag": "18 octobre 1941",
+   "playableSides": [
+    "allies",
+    "axis"
+   ],
+   "optionalModules": [],
+   "sides": {
+    "allies": "Soviétiques",
+    "axis": "Allemands"
+   },
+   "description": "Octobre 1941 : les Panzers attaquent la dernière ligne de défense soviétique devant Moscou. Blitz et commissaire politique. Le pont et Mozhaisk valent une médaille. Victoire à 7.",
+   "collection": "front-est"
+  },
+  {
+   "id": "knightsbridge",
+   "name": "Knightsbridge (bataille de Gazala)",
+   "tag": "12 juin 1942",
+   "playableSides": [
+    "allies",
+    "axis"
+   ],
+   "optionalModules": [],
+   "sides": {
+    "allies": "Britanniques",
+    "axis": "Allemands"
+   },
+   "description": "Grande bataille de chars dans le désert libyen : les Panzers de Rommel face aux brigades blindées britanniques. Victoire à 5.",
+   "collection": "terrain-pack"
+  },
+  {
+   "id": "defense-d-arras",
+   "name": "Défense d'Arras",
+   "tag": "20 mai 1940",
+   "playableSides": [
+    "allies",
+    "axis"
+   ],
+   "optionalModules": [],
+   "sides": {
+    "allies": "Français",
+    "axis": "Allemands"
+   },
+   "description": "Mai 1940 : la 3e DLM tient près d'Arras face aux Panzers de Rommel en attendant des renforts britanniques tirés aux dés. Furia Francese, Blitz, sortie allemande par le bord allié. Victoire à 6.",
+   "collection": "equipement"
+  }
+ ],
+ "collections": [
+  {
+   "id": "base",
+   "name": "Jeu de base",
+   "note": "Les 16 scénarios du livret de la boîte de base (Normandie, Provence, Ardennes…)."
+  },
+  {
+   "id": "pacifique",
+   "name": "Guerre du Pacifique",
+   "note": "Japonais, Marines, jungle et cavernes.",
+   "planned": 8
+  },
+  {
+   "id": "mediterranee",
+   "name": "Théâtre méditerranéen",
+   "note": "Afrique du Nord : Britanniques, Italiens, désert.",
+   "planned": 8
+  },
+  {
+   "id": "terrain-pack",
+   "name": "Terrain Pack",
+   "note": "Nouveaux terrains et bâtiments : Gazala, Nimègue, barrages, la Roer.",
+   "planned": 4
+  },
+  {
+   "id": "front-est",
+   "name": "Front de l'Est",
+   "note": "Armée rouge, commissaire politique, Blitz, hiver (scénarios 38 à 45).",
+   "planned": 8
+  },
+  {
+   "id": "jour-j",
+   "name": "Jour J (D-Day Landings)",
+   "note": "Les plages du Débarquement sur plusieurs plateaux assemblés.",
+   "planned": 6
+  },
+  {
+   "id": "vercors",
+   "name": "Carnet de campagne : Vercors",
+   "note": "Campagne de la Résistance dans le Vercors.",
+   "planned": 5
+  },
+  {
+   "id": "crete",
+   "name": "Crète 1941",
+   "note": "Parachutistes allemands contre Britanniques et Grecs.",
+   "planned": 6
+  },
+  {
+   "id": "audie-murphy",
+   "name": "Audie Murphy",
+   "note": "Le parcours du soldat américain le plus décoré.",
+   "planned": 8
+  },
+  {
+   "id": "flight-plan",
+   "name": "New Flight Plan (bonus)",
+   "note": "Scénarios avec avions.",
+   "planned": 10
+  },
+  {
+   "id": "equipement",
+   "name": "Equipment Pack (bonus)",
+   "note": "Matériel, artillerie lourde, nations « mineures » : 1940 à 1944.",
+   "planned": 8
+  },
+  {
+   "id": "anniversaire",
+   "name": "80e anniversaire (2024)",
+   "note": "Scénarios de l'anniversaire du Débarquement.",
+   "planned": 8
+  },
+  {
+   "id": "remembrance",
+   "name": "Remembrance",
+   "note": "Scénarios commémoratifs publiés de 2020 à 2022.",
+   "planned": 20
+  },
+  {
+   "id": "ve-day",
+   "name": "VE-Day",
+   "note": "Fin de la guerre en Europe.",
+   "planned": 4
+  },
+  {
+   "id": "campaign-book",
+   "name": "Campaign Book vol. 1",
+   "note": "Normandie, Fall Gelb, Barbarossa.",
+   "planned": 51
+  },
+  {
+   "id": "essai",
+   "name": "Essais",
+   "note": "Scénarios inventés pour tester le jeu."
+  }
+ ]
+}

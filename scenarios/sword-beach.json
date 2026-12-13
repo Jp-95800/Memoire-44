@@ -1,0 +1,651 @@
+{
+ "id": "sword-beach",
+ "name": "Sword Beach — 6 juin 1944",
+ "source": "Mémoire 44, livret de scénarios de base, scénario 3 (p.21). Coordonnées doublées : x = 2*colonne + (rangée impaire ? 1 : 0), y = rangée (0 en haut côté Allemands). Plateau « plage » : rangées 4 à 6 = sable, 7 et 8 = mer. Pictogrammes : disques gris (bleus sur la carte) = barbelés ×10, poutres croisées = obstacles antichars ×7.",
+ "board": "plage",
+ "modules": {
+  "required": [],
+  "optional": []
+ },
+ "firstPlayer": "allies",
+ "medalsToWin": 5,
+ "handSize": {
+  "allies": 5,
+  "axis": 4
+ },
+ "homeEdge": {
+  "allies": "bottom",
+  "axis": "top"
+ },
+ "rules": {
+  "bunkerSide": "axis"
+ },
+ "objectives": [
+  {
+   "id": "riva-bella",
+   "name": "Riva Bella",
+   "side": "allies",
+   "x": 2,
+   "y": 0,
+   "medals": 1,
+   "permanent": false
+  },
+  {
+   "id": "ville-centrale",
+   "name": "Ville du centre",
+   "side": "allies",
+   "x": 10,
+   "y": 0,
+   "medals": 1,
+   "permanent": false
+  },
+  {
+   "id": "lion-sur-mer",
+   "name": "Lion-sur-Mer",
+   "side": "allies",
+   "x": 24,
+   "y": 0,
+   "medals": 1,
+   "permanent": false
+  }
+ ],
+ "hexes": [
+  {
+   "x": 2,
+   "y": 0,
+   "terrain": "village"
+  },
+  {
+   "x": 10,
+   "y": 0,
+   "terrain": "village"
+  },
+  {
+   "x": 20,
+   "y": 0,
+   "terrain": "forest"
+  },
+  {
+   "x": 24,
+   "y": 0,
+   "terrain": "village"
+  },
+  {
+   "x": 1,
+   "y": 1,
+   "terrain": "forest"
+  },
+  {
+   "x": 3,
+   "y": 1,
+   "terrain": "forest"
+  },
+  {
+   "x": 19,
+   "y": 1,
+   "terrain": "forest"
+  },
+  {
+   "x": 12,
+   "y": 2,
+   "obstacles": [
+    "bunker"
+   ]
+  },
+  {
+   "x": 1,
+   "y": 3,
+   "obstacles": [
+    "barbed"
+   ]
+  },
+  {
+   "x": 5,
+   "y": 3,
+   "obstacles": [
+    "bunker"
+   ]
+  },
+  {
+   "x": 13,
+   "y": 3,
+   "obstacles": [
+    "barbed"
+   ]
+  },
+  {
+   "x": 17,
+   "y": 3,
+   "obstacles": [
+    "bunker"
+   ]
+  },
+  {
+   "x": 21,
+   "y": 3,
+   "obstacles": [
+    "barbed"
+   ]
+  },
+  {
+   "x": 23,
+   "y": 3,
+   "obstacles": [
+    "barbed"
+   ]
+  },
+  {
+   "x": 0,
+   "y": 4,
+   "terrain": "beach"
+  },
+  {
+   "x": 2,
+   "y": 4,
+   "terrain": "beach",
+   "obstacles": [
+    "barbed"
+   ]
+  },
+  {
+   "x": 4,
+   "y": 4,
+   "terrain": "beach",
+   "obstacles": [
+    "barbed"
+   ]
+  },
+  {
+   "x": 6,
+   "y": 4,
+   "terrain": "beach"
+  },
+  {
+   "x": 8,
+   "y": 4,
+   "terrain": "beach",
+   "obstacles": [
+    "barbed"
+   ]
+  },
+  {
+   "x": 10,
+   "y": 4,
+   "terrain": "beach",
+   "obstacles": [
+    "barbed"
+   ]
+  },
+  {
+   "x": 12,
+   "y": 4,
+   "terrain": "beach"
+  },
+  {
+   "x": 14,
+   "y": 4,
+   "terrain": "beach"
+  },
+  {
+   "x": 16,
+   "y": 4,
+   "terrain": "beach",
+   "obstacles": [
+    "barbed"
+   ]
+  },
+  {
+   "x": 18,
+   "y": 4,
+   "terrain": "beach",
+   "obstacles": [
+    "barbed"
+   ]
+  },
+  {
+   "x": 20,
+   "y": 4,
+   "terrain": "beach"
+  },
+  {
+   "x": 22,
+   "y": 4,
+   "terrain": "beach"
+  },
+  {
+   "x": 24,
+   "y": 4,
+   "terrain": "beach"
+  },
+  {
+   "x": 1,
+   "y": 5,
+   "terrain": "beach"
+  },
+  {
+   "x": 3,
+   "y": 5,
+   "terrain": "beach"
+  },
+  {
+   "x": 5,
+   "y": 5,
+   "terrain": "beach",
+   "obstacles": [
+    "antitank"
+   ]
+  },
+  {
+   "x": 7,
+   "y": 5,
+   "terrain": "beach",
+   "obstacles": [
+    "antitank"
+   ]
+  },
+  {
+   "x": 9,
+   "y": 5,
+   "terrain": "beach"
+  },
+  {
+   "x": 11,
+   "y": 5,
+   "terrain": "beach"
+  },
+  {
+   "x": 13,
+   "y": 5,
+   "terrain": "beach"
+  },
+  {
+   "x": 15,
+   "y": 5,
+   "terrain": "beach",
+   "obstacles": [
+    "antitank"
+   ]
+  },
+  {
+   "x": 17,
+   "y": 5,
+   "terrain": "beach",
+   "obstacles": [
+    "antitank"
+   ]
+  },
+  {
+   "x": 19,
+   "y": 5,
+   "terrain": "beach"
+  },
+  {
+   "x": 21,
+   "y": 5,
+   "terrain": "beach"
+  },
+  {
+   "x": 23,
+   "y": 5,
+   "terrain": "beach"
+  },
+  {
+   "x": 0,
+   "y": 6,
+   "terrain": "beach"
+  },
+  {
+   "x": 2,
+   "y": 6,
+   "terrain": "beach",
+   "obstacles": [
+    "antitank"
+   ]
+  },
+  {
+   "x": 4,
+   "y": 6,
+   "terrain": "beach"
+  },
+  {
+   "x": 6,
+   "y": 6,
+   "terrain": "beach"
+  },
+  {
+   "x": 8,
+   "y": 6,
+   "terrain": "beach"
+  },
+  {
+   "x": 10,
+   "y": 6,
+   "terrain": "beach",
+   "obstacles": [
+    "antitank"
+   ]
+  },
+  {
+   "x": 12,
+   "y": 6,
+   "terrain": "beach"
+  },
+  {
+   "x": 14,
+   "y": 6,
+   "terrain": "beach"
+  },
+  {
+   "x": 16,
+   "y": 6,
+   "terrain": "beach"
+  },
+  {
+   "x": 18,
+   "y": 6,
+   "terrain": "beach"
+  },
+  {
+   "x": 20,
+   "y": 6,
+   "terrain": "beach",
+   "obstacles": [
+    "antitank"
+   ]
+  },
+  {
+   "x": 22,
+   "y": 6,
+   "terrain": "beach"
+  },
+  {
+   "x": 24,
+   "y": 6,
+   "terrain": "beach"
+  },
+  {
+   "x": 1,
+   "y": 7,
+   "terrain": "sea"
+  },
+  {
+   "x": 3,
+   "y": 7,
+   "terrain": "sea"
+  },
+  {
+   "x": 5,
+   "y": 7,
+   "terrain": "sea"
+  },
+  {
+   "x": 7,
+   "y": 7,
+   "terrain": "sea"
+  },
+  {
+   "x": 9,
+   "y": 7,
+   "terrain": "sea"
+  },
+  {
+   "x": 11,
+   "y": 7,
+   "terrain": "sea"
+  },
+  {
+   "x": 13,
+   "y": 7,
+   "terrain": "sea"
+  },
+  {
+   "x": 15,
+   "y": 7,
+   "terrain": "sea"
+  },
+  {
+   "x": 17,
+   "y": 7,
+   "terrain": "sea"
+  },
+  {
+   "x": 19,
+   "y": 7,
+   "terrain": "sea"
+  },
+  {
+   "x": 21,
+   "y": 7,
+   "terrain": "sea"
+  },
+  {
+   "x": 23,
+   "y": 7,
+   "terrain": "sea"
+  },
+  {
+   "x": 0,
+   "y": 8,
+   "terrain": "sea"
+  },
+  {
+   "x": 2,
+   "y": 8,
+   "terrain": "sea"
+  },
+  {
+   "x": 4,
+   "y": 8,
+   "terrain": "sea"
+  },
+  {
+   "x": 6,
+   "y": 8,
+   "terrain": "sea"
+  },
+  {
+   "x": 8,
+   "y": 8,
+   "terrain": "sea"
+  },
+  {
+   "x": 10,
+   "y": 8,
+   "terrain": "sea"
+  },
+  {
+   "x": 12,
+   "y": 8,
+   "terrain": "sea"
+  },
+  {
+   "x": 14,
+   "y": 8,
+   "terrain": "sea"
+  },
+  {
+   "x": 16,
+   "y": 8,
+   "terrain": "sea"
+  },
+  {
+   "x": 18,
+   "y": 8,
+   "terrain": "sea"
+  },
+  {
+   "x": 20,
+   "y": 8,
+   "terrain": "sea"
+  },
+  {
+   "x": 22,
+   "y": 8,
+   "terrain": "sea"
+  },
+  {
+   "x": 24,
+   "y": 8,
+   "terrain": "sea"
+  }
+ ],
+ "units": [
+  {
+   "id": "g1",
+   "side": "axis",
+   "type": "armor",
+   "x": 0,
+   "y": 0
+  },
+  {
+   "id": "g2",
+   "side": "axis",
+   "type": "infantry",
+   "x": 10,
+   "y": 0
+  },
+  {
+   "id": "g3",
+   "side": "axis",
+   "type": "infantry",
+   "x": 24,
+   "y": 0
+  },
+  {
+   "id": "g4",
+   "side": "axis",
+   "type": "infantry",
+   "x": 17,
+   "y": 1
+  },
+  {
+   "id": "g5",
+   "side": "axis",
+   "type": "infantry",
+   "x": 2,
+   "y": 2
+  },
+  {
+   "id": "g6",
+   "side": "axis",
+   "type": "artillery",
+   "x": 12,
+   "y": 2
+  },
+  {
+   "id": "g7",
+   "side": "axis",
+   "type": "infantry",
+   "x": 5,
+   "y": 3
+  },
+  {
+   "id": "g8",
+   "side": "axis",
+   "type": "infantry",
+   "x": 17,
+   "y": 3
+  },
+  {
+   "id": "a9",
+   "side": "allies",
+   "type": "armor",
+   "x": 3,
+   "y": 7
+  },
+  {
+   "id": "a10",
+   "side": "allies",
+   "type": "infantry",
+   "x": 5,
+   "y": 7
+  },
+  {
+   "id": "a11",
+   "side": "allies",
+   "type": "armor",
+   "x": 9,
+   "y": 7
+  },
+  {
+   "id": "a12",
+   "side": "allies",
+   "type": "infantry",
+   "x": 11,
+   "y": 7
+  },
+  {
+   "id": "a13",
+   "side": "allies",
+   "type": "infantry",
+   "x": 17,
+   "y": 7
+  },
+  {
+   "id": "a14",
+   "side": "allies",
+   "type": "armor",
+   "x": 19,
+   "y": 7
+  },
+  {
+   "id": "a15",
+   "side": "allies",
+   "type": "infantry",
+   "x": 21,
+   "y": 7
+  },
+  {
+   "id": "a16",
+   "side": "allies",
+   "type": "infantry",
+   "x": 0,
+   "y": 8,
+   "badge": "commando"
+  },
+  {
+   "id": "a17",
+   "side": "allies",
+   "type": "infantry",
+   "x": 8,
+   "y": 8,
+   "badge": "commando"
+  },
+  {
+   "id": "a18",
+   "side": "allies",
+   "type": "infantry",
+   "x": 10,
+   "y": 8
+  },
+  {
+   "id": "a19",
+   "side": "allies",
+   "type": "infantry",
+   "x": 12,
+   "y": 8
+  },
+  {
+   "id": "a20",
+   "side": "allies",
+   "type": "infantry",
+   "x": 24,
+   "y": 8,
+   "badge": "commando"
+  }
+ ],
+ "briefing": {
+  "allies": [
+   "Vous prenez 5 cartes de Commandement.",
+   "Vous jouez en premier.",
+   "Les 3 commandos (badge) se déplacent de 2 hexagones et combattent dans le même tour.",
+   "En mer, une unité avance d'1 hexagone par tour et ne peut pas combattre ; sur le sable, 2 hexagones maximum."
+  ],
+  "axis": [
+   "Vous prenez 4 cartes de Commandement.",
+   "Seuls les Allemands peuvent occuper les bunkers."
+  ]
+ },
+ "victory": "5 médailles. Une unité alliée qui capture une ville gagne une médaille supplémentaire tant qu'elle l'occupe : si elle part ou est éliminée, la médaille est remise en jeu.",
+ "note": "Seul le joueur allemand peut occuper les bunkers (règle du scénario)."
+}

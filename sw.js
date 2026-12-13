@@ -1,0 +1,129 @@
+// Service worker : permet d'installer le jeu comme une application et de jouer hors ligne.
+// Stratégie : les fichiers du jeu sont mis en cache à l'installation ; ensuite on répond depuis le
+// cache et on rafraîchit en arrière-plan (la nouvelle version apparaît au lancement suivant).
+// Le nom du cache vient de version.js : changer le numéro de version à chaque déploiement.
+// Les scénarios sont découverts via scenarios/index.json : ajouter un scénario ne demande
+// aucune modification de ce fichier.
+
+importScripts('./version.js');
+const VERSION = 'm44-' + self.APP_VERSION;
+
+const CORE = [
+  './',
+  './index.html',
+  './version.js',
+  './manifest.webmanifest',
+  './icons/icon-192.png',
+  './icons/icon-512.png',
+  './icons/icon-maskable-512.png',
+  './vendor/three.module.min.js',
+  './src/main.js',
+  './src/engine/game.js',
+  './src/engine/hex.js',
+  './src/engine/los.js',
+  './src/engine/rng.js',
+  './src/engine/cards.js',
+  './src/engine/data/terrains.js',
+  './src/engine/data/badges.js',
+  './src/render/view.js',
+  './src/render/fx.js',
+  './src/render/dice.js',
+  './src/render/water.js',
+  './src/render/board.js',
+  './src/render/units.js',
+  './src/render/glb.js',
+  './assets/manifest.json',
+  './src/render/controls.js',
+  './src/ui/controller.js',
+  './src/ui/hud.js',
+  './src/ui/menu.js',
+  './src/save.js',
+  './src/ai/ai.js',
+  './scenarios/index.json',
+];
+
+/** Modèles 3D listés dans assets/manifest.json (les deux niveaux de détail). */
+async function assetFiles(fetchOpts) {
+  try {
+    const res = await fetch('./assets/manifest.json', fetchOpts);
+    if (!res.ok) throw new Error(String(res.status));
+    return (await res.json()).flatMap((n) => [`./assets/glb/${n}_hi.glb`, `./assets/glb/${n}_lo.glb`]);
+  } catch { return []; }
+}
+
+/** Fichiers de scénarios listés dans scenarios/index.json (réseau d'abord, sinon cache). */
+async function scenarioFiles(fetchOpts) {
+  const toList = (idx) => idx.scenarios.map((s) => `./scenarios/${s.id}.json`);
+  try {
+    const res = await fetch('./scenarios/index.json', fetchOpts);
+    if (!res.ok) throw new Error(String(res.status));
+    return toList(await res.json());
+  } catch {
+    const cached = await caches.match('./scenarios/index.json');
+    return cached ? toList(await cached.json()) : [];
+  }
+}
+
+self.addEventListener('install', (event) => {
+  event.waitUntil((async () => {
+    const cache = await caches.open(VERSION);
+    await cache.addAll(CORE); // indispensable
+    // scénarios et modèles 3D : au mieux (un fichier manquant ou un réseau lent ne doit pas bloquer la mise à jour)
+    const extra = [...(await scenarioFiles({ cache: 'reload' })), ...(await assetFiles({ cache: 'reload' }))];
+    await Promise.allSettled(extra.map((u) => cache.add(u)));
+    await self.skipWaiting();
+  })());
+});
+
+self.addEventListener('activate', (event) => {
+  event.waitUntil(
+    caches.keys()
+      .then((keys) => Promise.all(keys.filter((k) => k !== VERSION).map((k) => caches.delete(k))))
+      .then(() => self.clients.claim()),
+  );
+});
+
+// Messages de la page (bouton « Mettre à jour l'application » des Paramètres)
+//   'version' → { version }
+//   'refresh' → recharge tous les fichiers depuis le serveur (en ignorant le cache du navigateur),
+//               ne remplace le cache que pour les fichiers reçus avec succès, et indique combien ont changé.
+self.addEventListener('message', (event) => {
+  const reply = (data) => event.ports[0]?.postMessage(data);
+  if (event.data === 'version') { reply({ version: VERSION }); return; }
+  if (event.data !== 'refresh') return;
+  event.waitUntil((async () => {
+    const cache = await caches.open(VERSION);
+    const files = [...CORE, ...(await scenarioFiles({ cache: 'reload' })), ...(await assetFiles({ cache: 'reload' }))];
+    let changed = 0, failed = 0;
+    await Promise.all(files.map(async (url) => {
+      try {
+        const res = await fetch(url, { cache: 'reload' });
+        if (!res.ok) throw new Error(String(res.status));
+        const [oldRes, neu] = [await cache.match(url), await res.clone().arrayBuffer()];
+        const old = oldRes ? await oldRes.arrayBuffer() : null;
+        let same = old && old.byteLength === neu.byteLength;
+        if (same) {
+          const a = new Uint8Array(old), b = new Uint8Array(neu);
+          for (let i = 0; i < a.length; i++) if (a[i] !== b[i]) { same = false; break; }
+        }
+        if (!same) changed++;
+        await cache.put(url, res);
+      } catch { failed++; }
+    }));
+    reply({ version: VERSION, changed, failed, total: files.length });
+  })());
+});
+
+self.addEventListener('fetch', (event) => {
+  const req = event.request;
+  if (req.method !== 'GET' || new URL(req.url).origin !== self.location.origin) return;
+  event.respondWith((async () => {
+    const cache = await caches.open(VERSION);
+    const hit = await cache.match(req, { ignoreSearch: true });
+    const refresh = fetch(req).then((res) => {
+      if (res.ok) cache.put(req, res.clone());
+      return res;
+    }).catch(() => hit);
+    return hit ?? refresh;
+  })());
+});

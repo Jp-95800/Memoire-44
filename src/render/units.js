@@ -1,0 +1,173 @@
+// Modèles 3D des unités : formes simples stylisées, un modèle par type.
+// Les spécialités sont distinguées par un blason posé sur le socle (élément séparé).
+
+import * as THREE from 'three';
+import { getAsset } from './glb.js';
+
+const SIDE_COLORS = {
+  allies: { main: '#5b8a3a', dark: '#3d5f27' },
+  axis: { main: '#7a8aa3', dark: '#505e74' },
+};
+const BADGE_COLORS = {
+  elite: ['#6b2d8c'], ranger: ['#e0902a'], para: ['#c0392b'], commando: ['#c0392b'],
+  kommando: ['#6b2d8c'], resistance: ['#2a5db0', '#f4f4f4', '#c0392b'],
+  ski: ['#c8102e', '#f2c230'], // blason finlandais : lion d'or sur fond rouge
+  mortar: ['#f2c230', '#2b2b2b'], mg: ['#f2c230', '#2b2b2b'], at: ['#f2c230', '#2b2b2b'], at1941: ['#f2c230', '#2b2b2b'], // matériel : blason jaune
+};
+
+// Positions des figurines dans l'hexagone (x, z), selon l'effectif maximal
+const SLOTS = {
+  infantry: [[-0.33, -0.28], [0.33, -0.28], [-0.33, 0.3], [0.33, 0.3]],
+  armor: [[0, -0.42], [-0.42, 0.28], [0.42, 0.28]],
+  artillery: [[-0.32, 0.0], [0.32, 0.0]],
+};
+
+// Emplacements pour les modèles .glb (taille réelle des figurines, sans échelle supplémentaire)
+const SLOTS_GLB = {
+  infantry: [[-0.48, -0.41], [0.48, -0.41], [-0.48, 0.435], [0.48, 0.435]],
+  armor: [[0, -0.61], [-0.61, 0.41], [0.61, 0.41]],
+  artillery: [[-0.46, 0.0], [0.46, 0.0]],
+};
+const NATION = { allies: 'us', axis: 'de' };
+const KIND = { infantry: 'infantry', armor: 'tank', artillery: 'gun' };
+
+const cache = {};
+const mat = (color, hi) => {
+  const k = color + hi;
+  return (cache[k] ??= new (hi ? THREE.MeshStandardMaterial : THREE.MeshLambertMaterial)({ color, flatShading: true }));
+};
+
+function soldier(side, hi) {
+  const c = SIDE_COLORS[side];
+  const g = new THREE.Group();
+  const body = new THREE.Mesh(new THREE.CylinderGeometry(0.075, 0.09, 0.26, 6), mat(c.main, hi));
+  body.position.y = 0.18;
+  const head = new THREE.Mesh(new THREE.SphereGeometry(0.065, 6, 5), mat('#e0b48c', hi));
+  head.position.y = 0.37;
+  const helmet = new THREE.Mesh(new THREE.SphereGeometry(0.075, 6, 4, 0, Math.PI * 2, 0, Math.PI / 2), mat(c.dark, hi));
+  helmet.position.y = 0.38;
+  const rifle = new THREE.Mesh(new THREE.BoxGeometry(0.34, 0.03, 0.03), mat('#3a2e22', hi));
+  rifle.position.set(0.12, 0.22, 0.09);
+  g.add(body, head, helmet, rifle);
+  g.traverse((m) => { m.castShadow = hi; });
+  return g;
+}
+
+function tank(side, hi) {
+  const c = SIDE_COLORS[side];
+  const g = new THREE.Group();
+  const hull = new THREE.Mesh(new THREE.BoxGeometry(0.5, 0.14, 0.34), mat(c.main, hi));
+  hull.position.y = 0.14;
+  const trackL = new THREE.Mesh(new THREE.BoxGeometry(0.54, 0.12, 0.08), mat('#2b2b2b', hi));
+  trackL.position.set(0, 0.1, 0.2);
+  const trackR = trackL.clone(); trackR.position.z = -0.2;
+  const turret = new THREE.Mesh(new THREE.CylinderGeometry(0.11, 0.13, 0.1, 6), mat(c.dark, hi));
+  turret.position.set(-0.03, 0.26, 0);
+  const barrel = new THREE.Mesh(new THREE.CylinderGeometry(0.02, 0.02, 0.38, 5), mat('#2b2b2b', hi));
+  barrel.rotation.z = Math.PI / 2; barrel.position.set(0.22, 0.27, 0);
+  g.add(hull, trackL, trackR, turret, barrel);
+  g.traverse((m) => { m.castShadow = hi; });
+  return g;
+}
+
+function gun(side, hi) {
+  const c = SIDE_COLORS[side];
+  const g = new THREE.Group();
+  const barrel = new THREE.Mesh(new THREE.CylinderGeometry(0.025, 0.035, 0.5, 6), mat('#3a3a3a', hi));
+  barrel.rotation.z = Math.PI / 2; barrel.position.set(0.18, 0.22, 0);
+  const shield = new THREE.Mesh(new THREE.BoxGeometry(0.04, 0.2, 0.28), mat(c.main, hi));
+  shield.position.set(0.0, 0.2, 0);
+  const wheelGeo = new THREE.CylinderGeometry(0.1, 0.1, 0.04, 8);
+  const w1 = new THREE.Mesh(wheelGeo, mat('#2b2b2b', hi)); w1.rotation.x = Math.PI / 2; w1.position.set(-0.02, 0.1, 0.17);
+  const w2 = w1.clone(); w2.position.z = -0.17;
+  const trail = new THREE.Mesh(new THREE.BoxGeometry(0.34, 0.03, 0.05), mat(c.dark, hi));
+  trail.position.set(-0.2, 0.06, 0);
+  g.add(barrel, shield, w1, w2, trail);
+  g.traverse((m) => { m.castShadow = hi; });
+  return g;
+}
+
+// Couleurs d'uniforme par nation (le modèle de base allié est américain, vert).
+const NATION_TINT = {
+  fr: { TEAM_MAIN: '#5b7fb5', TEAM_DARK: '#3d5a88' },   // bleu horizon
+  gb: { TEAM_MAIN: '#a08a5a', TEAM_DARK: '#6f5f3c' },   // kaki britannique
+  ru: { TEAM_MAIN: '#7d7a4a', TEAM_DARK: '#55522f' },   // kaki soviétique
+  fi: { TEAM_MAIN: '#7f8f9c', TEAM_DARK: '#55636e' },   // gris finlandais
+  jp: { TEAM_MAIN: '#9a8a4c', TEAM_DARK: '#675b31' },   // kaki moutarde japonais
+  it: { TEAM_MAIN: '#b5a273', TEAM_DARK: '#857451' },   // kaki saharien italien
+};
+function tint(model, nation) {
+  const t = NATION_TINT[nation];
+  if (!t) return;
+  const cache = {};
+  model.traverse((o) => {
+    if (!o.isMesh || !t[o.userData.matName]) return;
+    const k = o.userData.matName;
+    cache[k] ??= (() => { const m = o.material.clone(); m.color.set(t[k]); return m; })();
+    o.material = cache[k];
+  });
+}
+
+const MAKERS = { infantry: soldier, armor: tank, artillery: gun };
+
+/** Crée le groupe 3D d'une unité (figurines + blason). */
+export function makeUnitModel(unit, quality) {
+  const hi = quality === 'high';
+  const root = new THREE.Group();
+  root.userData.unitId = unit.id;
+  const figs = new THREE.Group();
+  const glbName = `${NATION[unit.side] ?? 'us'}_${KIND[unit.type]}`;
+  const useGlb = !!getAsset(glbName, quality);
+  figs.scale.setScalar(useGlb ? 1.0 : 1.45); // les figurines doivent rester lisibles depuis la caméra
+  root.add(figs);
+  const slots = useGlb ? SLOTS_GLB[unit.type] : SLOTS[unit.type];
+  const total = unit.maxFigs;
+  // les unités à effectif réduit (Résistance : 3 figurines) utilisent les premiers emplacements
+  for (let i = 0; i < Math.min(total, slots.length); i++) {
+    const m = useGlb ? getAsset(glbName, quality) : MAKERS[unit.type](unit.side, hi);
+    if (useGlb && unit.nation && (unit.side === 'allies' || unit.nation === 'it' || unit.nation === 'jp')) tint(m, unit.nation);
+    m.userData.glb = useGlb; m.userData.kind = unit.type; m.userData.phase = i * 1.7 + (unit.id.length * 0.9);
+    m.position.set(slots[i][0], 0, slots[i][1]);
+    // les Alliés regardent vers le haut de l'écran (vers l'Axe), l'Axe vers le bas
+    // (les modèles regardent vers +x : une rotation de +90° autour de y les tourne vers -z)
+    m.rotation.y = unit.side === 'allies' ? Math.PI / 2 : -Math.PI / 2;
+    m.userData.slot = i;
+    figs.add(m);
+  }
+  root.userData.figs = figs;
+
+  // blason posé sur le socle
+  const badgeGlb = unit.badge ? getAsset('badge_' + unit.badge, quality) : null;
+  if (badgeGlb) {
+    badgeGlb.scale.setScalar(1.6);
+    badgeGlb.position.set(0, 0.17, 0.7);
+    badgeGlb.rotation.x = -0.35;
+    badgeGlb.userData.isBadge = true;
+    root.add(badgeGlb);
+  } else if (unit.badge && BADGE_COLORS[unit.badge]) {
+    const badge = new THREE.Group();
+    BADGE_COLORS[unit.badge].forEach((col, i, arr) => {
+      const r = 0.2 - i * (0.14 / arr.length);
+      const disc = new THREE.Mesh(new THREE.CylinderGeometry(r, r, 0.03 + i * 0.012, 8), mat(col, hi));
+      disc.position.y = 0.015 + i * 0.006;
+      badge.add(disc);
+    });
+    badge.scale.setScalar(1.3);
+    badge.position.set(0, 0.02, 0.66);
+    badge.userData.isBadge = true;
+    root.add(badge);
+  }
+  // socle discret pour lire l'appartenance même de loin
+  const baseColor = unit.side === 'allies' ? '#4f8f2f' : '#6a7fa6';
+  const base = new THREE.Mesh(new THREE.CylinderGeometry(0.86, 0.86, 0.04, 6), new THREE.MeshBasicMaterial({ color: baseColor, transparent: true, opacity: 0.45 }));
+  base.position.y = 0.012;
+  base.raycast = () => {};
+  root.add(base);
+  return root;
+}
+
+/** Affiche autant de figurines que l'unité en compte encore. */
+export function setFigureCount(root, count) {
+  const figs = root.userData.figs;
+  figs.children.forEach((m, i) => { m.visible = i < count; });
+}
