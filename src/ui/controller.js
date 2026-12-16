@@ -27,7 +27,7 @@ export function aiSpeedFactor() {
 }
 
 export class Controller {
-  constructor(game, view, ui, { hotseat = true, humanSide = null, aiSide = null, onChange = null } = {}) {
+  constructor(game, view, ui, { hotseat = true, humanSide = null, aiSide = null, onChange = null, remote = null, onSend = null, log = null } = {}) {
     this.game = game; this.view = view; this.ui = ui;
     this.hotseat = hotseat;
     this.humanSide = humanSide;
@@ -48,7 +48,11 @@ export class Controller {
     this.labels = new Map();
     for (const u of game.units) this.labels.set(u.id, this._makeLabel(u));
     this.covered = hotseat && !aiSide; // écran de passage de relais affiché (2 joueurs seulement)
-    this.ai = aiSide ? new Ai(game, aiSide) : null;
+    // partie à distance : l'adversaire est « joué » par les actions reçues dans son lien
+    this.remote = remote;          // RemotePlayer (ou null)
+    this.onSend = onSend;          // envoi du lien à l'adversaire (WhatsApp)
+    this.log = log;                // journal des actions (pour annuler un déplacement)
+    this.ai = remote ?? (aiSide ? new Ai(game, aiSide) : null);
     view.controls.onTap = (x, y) => this.tap(view.pick(x, y));
     view.controls.faceSide(this.cameraEdge(game.turn));
     ui.bind(this);
@@ -108,7 +112,7 @@ export class Controller {
       if (dest) {
         const snap = g.serialize(); // pour « Annuler le déplacement » (aucun dé n'est lancé pendant les déplacements)
         g.move(this.selected, dest.x, dest.y);
-        this.moveUndo.push(snap);
+        this.moveUndo.push({ snap, mark: this.log?.length });
         this.selected = null;
         return this.after();
       }
@@ -175,6 +179,7 @@ export class Controller {
   // ------------------------------------------------------------------ actions des boutons
   act(name) {
     const g = this.game;
+    if (name === 'sendRemote') { this.onSend?.(); return; }
     if (this.aiBusy() && name !== 'ready') return;
     try {
       switch (name) {
@@ -198,8 +203,8 @@ export class Controller {
         case 'secRight': g.chooseSection('right'); break;
         case 'exitBoard': { const id = this.selected; this.selected = null; g.exitBoard(id); break; }
         case 'undoMove': {
-          const snap = this.moveUndo.pop();
-          if (snap) { g.restore(snap); this.selected = null; this.view.sync({ instant: true }); this.ui.log('   Déplacement annulé'); }
+          const u = this.moveUndo.pop();
+          if (u) { g.restore(u.snap); if (this.log && u.mark != null) this.log.length = u.mark; this.selected = null; this.view.sync({ instant: true }); this.ui.log('   Déplacement annulé'); }
           break;
         }
         case 'endMove': g.endMovePhase(); this.selected = null; break;
@@ -233,7 +238,7 @@ export class Controller {
   /** Fait jouer l'IA, une action à la fois, avec une courte pause pour que le joueur suive. */
   scheduleAi() {
     clearTimeout(this._aiTimer);
-    if (!this.ai || !this.ai.isMyMove()) { this.focus = []; return; }
+    if (!this.ai || !this.ai.isMyMove() || this.ai.idle?.()) { this.focus = []; return; }
     const ph = this.game.phase;
     // pauses de base (ms) : le temps de lire la carte jouée, de voir l'unité bouger, de lire les dés
     const base = ph === 'combat' || ph === 'strike' ? 2200 : ph === 'move' ? 1500 : ph === 'play' ? 1800 : 1200;
@@ -396,6 +401,17 @@ export class Controller {
     if (this.covered && g.phase !== 'over') { d.message = ''; return d; }
     // main consultable (bouton 🂠) quand on n'a pas de carte à choisir
     d.peekHand = this.humanSide ? g.hands[this.humanSide] : this.covered ? [] : g.hands[acting] ?? [];
+    if (this.remote && g.phase !== 'over' && this.aiBusy()) {
+      if (!this.remote.idle()) {
+        d.message = `Les ${this.camp[this.aiSide]} ont joué : leurs actions se rejouent…` + (this.recent.length ? `\n${this.recent.slice(-2).join('\n')}` : '');
+        return d;
+      }
+      d.message = `À votre adversaire (${this.camp[this.aiSide]}) de jouer`
+        + (g.actor() !== g.turn ? ` : il doit décider ${g.phase === 'retreat' ? 'de la retraite' : g.phase === 'ambushOffer' ? "s'il joue son Embuscade" : 'de sa réponse'}` : '')
+        + '. Envoyez-lui le lien, puis attendez le sien.';
+      d.buttons.push({ id: 'sendRemote', label: '📨 Envoyer à mon adversaire (WhatsApp)', primary: true });
+      return d;
+    }
     if (this.aiBusy()) {
       d.message = `L'IA (${this.camp[this.aiSide]}) joue…` + (this.recent.length ? `\n${this.recent.slice(-2).join('\n')}` : '');
       return d;
@@ -542,6 +558,10 @@ export class Controller {
       }
       case 'over':
         d.message = `Victoire des ${this.camp[g.winner]} !`;
+        if (this.remote && this.log && this.log.length > (this.sentLen?.() ?? 0)) {
+          d.message += ' Envoyez le lien à votre adversaire pour qu\'il voie la fin de la partie.';
+          d.buttons.push({ id: 'sendRemote', label: '📨 Envoyer à mon adversaire (WhatsApp)', primary: true });
+        }
         break;
       default: break;
     }

@@ -38,6 +38,7 @@ const CORE = [
   './src/ui/hud.js',
   './src/ui/menu.js',
   './src/save.js',
+  './src/remote.js',
   './src/ai/ai.js',
   './scenarios/index.json',
 ];

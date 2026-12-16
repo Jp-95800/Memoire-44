@@ -5,6 +5,7 @@
 // Aucune partie ne démarre tant que le joueur n'a pas appuyé sur « Lancer la partie ».
 
 import { loadSave, clearSave } from '../save.js';
+import { loadRemotes, deleteRemote } from '../remote.js';
 
 const $ = (id) => document.getElementById(id);
 const el = (tag, cls, text) => { const e = document.createElement(tag); if (cls) e.className = cls; if (text != null) e.textContent = text; return e; };
@@ -35,11 +36,32 @@ const plural = (n, w) => `${n} ${w}${n > 1 ? 's' : ''}`;
  * Affiche le menu.
  * @param {{onPlay: Function, onResume: Function, onSettings: Function}} h
  */
-export async function showMenu({ onPlay, onResume, onSettings }) {
+export async function showMenu({ onPlay, onResume, onSettings, onRemote }) {
   const menu = $('menu');
   menu.hidden = false;
   $('menu-version').textContent = `Version ${self.APP_VERSION ?? '?'}`;
   $('menu-settings').onclick = onSettings;
+
+  // --- parties à distance en cours (une ligne par partie) ---
+  function renderRemotes() {
+    const list = Object.values(loadRemotes()).sort((a, b) => (b.updatedAt ?? 0) - (a.updatedAt ?? 0));
+    $('menu-remotes').hidden = !list.length;
+    const box = $('menu-remotes-list');
+    box.textContent = '';
+    for (const r of list) {
+      const row = el('div', 'remote-item');
+      const when = r.updatedAt ? new Date(r.updatedAt).toLocaleString('fr-FR', { dateStyle: 'short', timeStyle: 'short' }) : '';
+      const go = el('button', 'go', r.scenarioName ?? r.scenarioId);
+      go.append(el('small', null, `vous : ${SIDE_FR[r.mySide]} — ${r.log?.length ?? 0} actions — ${when}`));
+      go.onclick = () => { menu.hidden = true; onRemote?.(r); };
+      const del = el('button', null, '🗑');
+      del.title = 'Supprimer cette partie de ce téléphone';
+      del.onclick = () => { if (confirm('Supprimer cette partie à distance de ce téléphone ?')) { deleteRemote(r.id); renderRemotes(); } };
+      row.append(go, del);
+      box.append(row);
+    }
+  }
+  renderRemotes();
 
   // --- partie enregistrée : reprise ou suppression ---
   const save = loadSave();
@@ -71,7 +93,8 @@ export async function showMenu({ onPlay, onResume, onSettings }) {
 
   let coll = null, selected = null;
   let side = store.get(K.side) === 'axis' ? 'axis' : 'allies';
-  let ai = store.get(K.mode) !== 'hot';
+  let mode = ['ai', 'hot', 'remote'].includes(store.get(K.mode)) ? store.get(K.mode) : 'ai';
+  const sideChoice = () => mode !== 'hot'; // contre l'IA ou à distance : on choisit son camp
 
   // --- navigation entre les étapes ---
   const go = (n) => {
@@ -184,13 +207,13 @@ export async function showMenu({ onPlay, onResume, onSettings }) {
     go(3);
   }
   function renderMode() {
-    $('menu-mode-ai').classList.toggle('on', ai);
-    $('menu-mode-hot').classList.toggle('on', !ai);
-    $('menu-side-section').hidden = !ai;
-    $('menu-relay-label').hidden = ai;
+    for (const k of ['ai', 'hot', 'remote']) $(`menu-mode-${k}`).classList.toggle('on', mode === k);
+    $('menu-side-section').hidden = !sideChoice();
+    $('menu-relay-label').hidden = mode !== 'hot';
+    $('menu-remote-box').hidden = mode !== 'remote';
+    $('menu-play').textContent = mode === 'remote' ? '▶ Créer la partie à distance' : '▶ Lancer la partie';
   }
-  $('menu-mode-ai').onclick = () => { ai = true; store.set(K.mode, 'ai'); renderMode(); renderBrief(); };
-  $('menu-mode-hot').onclick = () => { ai = false; store.set(K.mode, 'hot'); renderMode(); renderBrief(); };
+  for (const k of ['ai', 'hot', 'remote']) $(`menu-mode-${k}`).onclick = () => { mode = k; store.set(K.mode, k); renderMode(); renderBrief(); };
 
   function renderSides() {
     const sides = selected.playableSides ?? ['allies', 'axis'];
@@ -206,7 +229,7 @@ export async function showMenu({ onPlay, onResume, onSettings }) {
     const sc = await loadScenario(selected.id);
     briefBox.textContent = '';
     if (sc?.victory) briefBox.append(el('p', null, `Victoire : ${sc.victory}`));
-    const shown = ai ? [side] : [];
+    const shown = sideChoice() ? [side] : [];
     for (const k of shown) {
       const lines = sc?.briefing?.[k] ?? [];
       if (!lines.length) continue;
@@ -232,6 +255,8 @@ export async function showMenu({ onPlay, onResume, onSettings }) {
   $('menu-play').onclick = () => {
     menu.hidden = true;
     const modules = [...modBox.querySelectorAll('input:checked')].map((i) => i.value);
+    if (mode === 'remote') { onPlay({ scenarioId: selected.id, remote: { side, phone: $('menu-remote-phone').value } }); return; }
+    const ai = mode === 'ai';
     onPlay({
       scenarioId: selected.id, hotseat: !ai && $('menu-relay').checked,
       humanSide: ai ? side : null, aiSide: ai ? other(side) : null, modules,

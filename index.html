@@ -127,6 +127,15 @@
     #menu label { display: flex; gap: 10px; align-items: center; font-size: 14px; padding: 6px 0; }
     #menu label.off { opacity: .5; }
     #menu #menu-play { font-size: 20px; padding: 16px; }
+    #menu .seg { flex-wrap: wrap; }
+    #menu-remote-box .hint { font-size: 13px; line-height: 1.4; opacity: .85; margin: 6px 0; }
+    #menu-remote-box label { flex-direction: column; align-items: stretch; gap: 4px; }
+    #menu-remote-phone { font-size: 16px; padding: 8px; border-radius: 8px; border: 1px solid rgba(255,255,255,.3); background: rgba(0,0,0,.25); color: inherit; }
+    .remotes { display: flex; flex-direction: column; gap: 8px; }
+    .remote-item { display: flex; gap: 8px; align-items: center; }
+    .remote-item .go { flex: 1; text-align: left; font-size: 14px; }
+    .remote-item .go small { display: block; opacity: .75; font-size: 12px; }
+    .remote-item .go.mine { border-color: var(--accent); }
     #menu-version { text-align: center; font-size: 12px; opacity: .6; padding-top: 8px; }
     #menu-play:disabled { opacity: .5; }
     #menu .seg { display: flex; gap: 8px; }
@@ -171,6 +180,10 @@
           <p id="menu-resume-text" class="hint"></p>
           <div class="seg"><button id="menu-resume-go" class="primary">Reprendre</button><button id="menu-resume-del">Supprimer</button></div>
         </section>
+        <section id="menu-remotes" hidden>
+          <h2>Parties à distance</h2>
+          <div id="menu-remotes-list" class="remotes"></div>
+        </section>
         <button id="menu-last" class="last" hidden></button>
         <section>
           <h2>Choisissez une collection</h2>
@@ -190,8 +203,12 @@
         <div class="stephead"><button class="back" data-go="2">‹ Scénarios</button><b id="menu-scn-name"></b></div>
         <section>
           <h2>Mode de jeu</h2>
-          <div class="seg"><button id="menu-mode-ai">Solo contre l'IA</button><button id="menu-mode-hot">2 joueurs, même appareil</button></div>
+          <div class="seg"><button id="menu-mode-ai">Solo contre l'IA</button><button id="menu-mode-hot">2 joueurs, même appareil</button><button id="menu-mode-remote">À distance (WhatsApp)</button></div>
           <label id="menu-relay-label"><input type="checkbox" id="menu-relay" checked> Écran de passage de relais entre les tours</label>
+          <div id="menu-remote-box" hidden>
+            <p class="hint">Chacun joue sur son téléphone, à son rythme. Quand c'est à l'adversaire de jouer, le jeu prépare un lien à lui envoyer par WhatsApp ; il le touche, joue, et vous renvoie un lien.</p>
+            <label>Numéro WhatsApp de l'adversaire (facultatif) <input id="menu-remote-phone" type="tel" placeholder="06 12 34 56 78" autocomplete="off"></label>
+          </div>
         </section>
         <section id="menu-side-section">
           <h2>Votre camp</h2>
