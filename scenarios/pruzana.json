@@ -1,0 +1,385 @@
+{
+ "id": "pruzana",
+ "name": "[Barbarossa] Pruzana — 30 juin 1941",
+ "source": "Memoir '44 — Campaign Book vol. 1 (anglais), scénario 36 / 4155, campagne « Barbarossa Center » (« memoir-44-campaign-book-vol-1-pdf-free.pdf », p. 88 du livret = page 89 du PDF). Carte relevée sur une grille. Légende : forêts ×23, villes ×2, sacs de sable ×8. Étoile + chiffre 4 = char T-34 d'élite à 4 figurines.",
+ "board": "campagne",
+ "sides": {
+  "allies": {
+   "name": "Soviétiques",
+   "adj": "soviétique"
+  },
+  "axis": {
+   "name": "Allemands",
+   "adj": "allemande"
+  }
+ },
+ "modules": {
+  "required": [],
+  "optional": []
+ },
+ "firstPlayer": "axis",
+ "medalsToWin": 5,
+ "handSize": {
+  "allies": 4,
+  "axis": 6
+ },
+ "homeEdge": {
+  "allies": "bottom",
+  "axis": "top"
+ },
+ "objectives": [],
+ "rules": {
+  "blitz": true,
+  "commissar": "allies"
+ },
+ "briefing": {
+  "axis": [
+   "La 3e Panzerdivision attaque la ligne soviétique retranchée devant Pruzana.",
+   "Vous prenez 6 cartes de Commandement. Vous jouez en premier.",
+   "Blitz : vous pouvez jouer une carte Reconnaissance comme une Attaque aérienne dans sa section (1 dé par hexagone)."
+  ],
+  "allies": [
+   "Un détachement du XIVe corps mécanisé du général Oborine, retranché devant le village.",
+   "Vous prenez 4 cartes de Commandement.",
+   "Blitz : vos blindés ne se déplacent que de 2 hexagones.",
+   "Commissaire politique : la carte jouée est d'abord posée sous le commissaire et ne s'applique qu'au tour suivant.",
+   "Votre T-34 (étoile) est un char d'élite à 4 figurines."
+  ]
+ },
+ "victory": "5 médailles.",
+ "note": "Règles aériennes facultatives non appliquées (pas d'avions). Le scénario se joue seul, hors campagne.",
+ "hexes": [
+  {
+   "x": 18,
+   "y": 0,
+   "terrain": "forest"
+  },
+  {
+   "x": 17,
+   "y": 1,
+   "terrain": "forest"
+  },
+  {
+   "x": 19,
+   "y": 1,
+   "terrain": "forest"
+  },
+  {
+   "x": 16,
+   "y": 2,
+   "terrain": "forest"
+  },
+  {
+   "x": 15,
+   "y": 3,
+   "terrain": "forest"
+  },
+  {
+   "x": 6,
+   "y": 4,
+   "terrain": "forest",
+   "obstacles": [
+    "sandbags"
+   ]
+  },
+  {
+   "x": 8,
+   "y": 4,
+   "terrain": "forest",
+   "obstacles": [
+    "sandbags"
+   ]
+  },
+  {
+   "x": 10,
+   "y": 4,
+   "terrain": "forest",
+   "obstacles": [
+    "sandbags"
+   ]
+  },
+  {
+   "x": 12,
+   "y": 4,
+   "terrain": "forest"
+  },
+  {
+   "x": 1,
+   "y": 5,
+   "terrain": "forest",
+   "obstacles": [
+    "sandbags"
+   ]
+  },
+  {
+   "x": 17,
+   "y": 5,
+   "terrain": "forest",
+   "obstacles": [
+    "sandbags"
+   ]
+  },
+  {
+   "x": 19,
+   "y": 5,
+   "terrain": "forest",
+   "obstacles": [
+    "sandbags"
+   ]
+  },
+  {
+   "x": 21,
+   "y": 5,
+   "terrain": "forest",
+   "obstacles": [
+    "sandbags"
+   ]
+  },
+  {
+   "x": 0,
+   "y": 6,
+   "terrain": "forest"
+  },
+  {
+   "x": 2,
+   "y": 6,
+   "terrain": "forest"
+  },
+  {
+   "x": 8,
+   "y": 6,
+   "terrain": "forest"
+  },
+  {
+   "x": 10,
+   "y": 6,
+   "terrain": "forest"
+  },
+  {
+   "x": 12,
+   "y": 6,
+   "terrain": "village",
+   "obstacles": [
+    "sandbags"
+   ]
+  },
+  {
+   "x": 7,
+   "y": 7,
+   "terrain": "forest"
+  },
+  {
+   "x": 9,
+   "y": 7,
+   "terrain": "forest"
+  },
+  {
+   "x": 13,
+   "y": 7,
+   "terrain": "village"
+  },
+  {
+   "x": 2,
+   "y": 8,
+   "terrain": "forest"
+  },
+  {
+   "x": 8,
+   "y": 8,
+   "terrain": "forest"
+  },
+  {
+   "x": 18,
+   "y": 8,
+   "terrain": "forest"
+  },
+  {
+   "x": 20,
+   "y": 8,
+   "terrain": "forest"
+  }
+ ],
+ "units": [
+  {
+   "id": "g1",
+   "side": "axis",
+   "type": "infantry",
+   "x": 2,
+   "y": 0
+  },
+  {
+   "id": "g2",
+   "side": "axis",
+   "type": "infantry",
+   "x": 6,
+   "y": 0
+  },
+  {
+   "id": "g3",
+   "side": "axis",
+   "type": "infantry",
+   "x": 20,
+   "y": 0
+  },
+  {
+   "id": "g4",
+   "side": "axis",
+   "type": "infantry",
+   "x": 22,
+   "y": 0
+  },
+  {
+   "id": "g5",
+   "side": "axis",
+   "type": "infantry",
+   "x": 24,
+   "y": 0
+  },
+  {
+   "id": "g6",
+   "side": "axis",
+   "type": "infantry",
+   "x": 19,
+   "y": 1
+  },
+  {
+   "id": "g7",
+   "side": "axis",
+   "type": "artillery",
+   "x": 4,
+   "y": 0
+  },
+  {
+   "id": "g8",
+   "side": "axis",
+   "type": "armor",
+   "x": 8,
+   "y": 0
+  },
+  {
+   "id": "g9",
+   "side": "axis",
+   "type": "armor",
+   "x": 10,
+   "y": 0
+  },
+  {
+   "id": "g10",
+   "side": "axis",
+   "type": "armor",
+   "x": 12,
+   "y": 0
+  },
+  {
+   "id": "g11",
+   "side": "axis",
+   "type": "armor",
+   "x": 14,
+   "y": 0
+  },
+  {
+   "id": "g12",
+   "side": "axis",
+   "type": "armor",
+   "x": 17,
+   "y": 1
+  },
+  {
+   "id": "g13",
+   "side": "axis",
+   "type": "armor",
+   "x": 16,
+   "y": 2
+  },
+  {
+   "id": "a1",
+   "side": "allies",
+   "type": "infantry",
+   "x": 6,
+   "y": 4,
+   "nation": "ru"
+  },
+  {
+   "id": "a2",
+   "side": "allies",
+   "type": "infantry",
+   "x": 8,
+   "y": 4,
+   "nation": "ru"
+  },
+  {
+   "id": "a3",
+   "side": "allies",
+   "type": "infantry",
+   "x": 10,
+   "y": 4,
+   "nation": "ru"
+  },
+  {
+   "id": "a4",
+   "side": "allies",
+   "type": "infantry",
+   "x": 1,
+   "y": 5,
+   "nation": "ru"
+  },
+  {
+   "id": "a5",
+   "side": "allies",
+   "type": "infantry",
+   "x": 17,
+   "y": 5,
+   "nation": "ru"
+  },
+  {
+   "id": "a6",
+   "side": "allies",
+   "type": "infantry",
+   "x": 19,
+   "y": 5,
+   "nation": "ru"
+  },
+  {
+   "id": "a7",
+   "side": "allies",
+   "type": "infantry",
+   "x": 21,
+   "y": 5,
+   "nation": "ru"
+  },
+  {
+   "id": "a8",
+   "side": "allies",
+   "type": "artillery",
+   "x": 12,
+   "y": 6,
+   "nation": "ru"
+  },
+  {
+   "id": "a9",
+   "side": "allies",
+   "type": "armor",
+   "x": 7,
+   "y": 7,
+   "nation": "ru"
+  },
+  {
+   "id": "a10",
+   "side": "allies",
+   "type": "armor",
+   "x": 17,
+   "y": 7,
+   "nation": "ru"
+  },
+  {
+   "id": "a11",
+   "side": "allies",
+   "type": "armor",
+   "x": 16,
+   "y": 8,
+   "nation": "ru",
+   "badge": "elite",
+   "figs": 4
+  }
+ ]
+}

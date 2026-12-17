@@ -1,0 +1,412 @@
+{
+ "id": "defense-de-spycker",
+ "name": "La défense de Spycker — 30 mai - 2 juin 1940",
+ "source": "Mémoire 44 — livret bonus New Flight Plan, scénario 1 / 20628 (« mm_new flight plan_bonus_fr.pdf », p. 2). Carte relevée sur une grille. Légende : église ×1 (Spycker), routes 16 droites + 1 fourche + 1 virage, villes ×7 (dont le château d'Afgand et la ferme Lelieur), canal 4 droits + 1 courbe, forêts ×4, sacs de sable ×8, médaille allemande ×1.",
+ "board": "campagne",
+ "sides": {
+  "allies": {
+   "name": "Français",
+   "adj": "française"
+  },
+  "axis": {
+   "name": "Allemands",
+   "adj": "allemande"
+  }
+ },
+ "modules": {
+  "required": [],
+  "optional": []
+ },
+ "firstPlayer": "axis",
+ "medalsToWin": 6,
+ "handSize": {
+  "allies": 5,
+  "axis": 6
+ },
+ "homeEdge": {
+  "allies": "bottom",
+  "axis": "top"
+ },
+ "objectives": [
+  {
+   "id": "eglise-spycker",
+   "name": "Église de Spycker",
+   "side": "axis",
+   "x": 12,
+   "y": 8,
+   "medals": 1,
+   "permanent": false
+  }
+ ],
+ "rules": {
+  "frenchArmy": "allies"
+ },
+ "briefing": {
+  "axis": [
+   "Les Allemands attaquent le couloir de Spycker, entre deux canaux, vers Dunkerque.",
+   "Vous prenez 6 cartes de Commandement. Vous jouez en premier.",
+   "L'église de Spycker vous rapporte une médaille tant que vous l'occupez."
+  ],
+  "allies": [
+   "1er bataillon du 225e RI, retranché dans le village et la ferme Lelieur.",
+   "Vous prenez 5 cartes de Commandement.",
+   "Furia Francese : une infanterie française (sans badge) qui élimine ou fait reculer une unité au contact peut, au lieu de prendre le terrain, attaquer une autre unité au contact avec 1 dé (sans protection du terrain).",
+   "Arme antichar (ferme Lelieur) : l'étoile touche les blindés. Mortier : tire jusqu'à 3 hexagones sans ligne de mire, mais se déplace OU combat."
+  ]
+ },
+ "victory": "6 médailles. L'église de Spycker rapporte une médaille-objectif temporaire au joueur de l'Axe.",
+ "note": "Règle New Flight Plan (cartes Combat aérien : 3 pour l'Axe, 1 pour les Alliés) non appliquée : pas d'avions dans le jeu pour l'instant. Église = ville. Canal = rivière (infranchissable sans pont).",
+ "hexes": [
+  {
+   "x": 0,
+   "y": 0,
+   "terrain": "river"
+  },
+  {
+   "x": 10,
+   "y": 0,
+   "terrain": "road"
+  },
+  {
+   "x": 1,
+   "y": 1,
+   "terrain": "river"
+  },
+  {
+   "x": 3,
+   "y": 1,
+   "terrain": "forest"
+  },
+  {
+   "x": 5,
+   "y": 1,
+   "terrain": "village"
+  },
+  {
+   "x": 11,
+   "y": 1,
+   "terrain": "road"
+  },
+  {
+   "x": 2,
+   "y": 2,
+   "terrain": "river"
+  },
+  {
+   "x": 12,
+   "y": 2,
+   "terrain": "road"
+  },
+  {
+   "x": 1,
+   "y": 3,
+   "terrain": "river"
+  },
+  {
+   "x": 13,
+   "y": 3,
+   "terrain": "road"
+  },
+  {
+   "x": 0,
+   "y": 4,
+   "terrain": "river"
+  },
+  {
+   "x": 6,
+   "y": 4,
+   "terrain": "forest",
+   "obstacles": [
+    "sandbags"
+   ]
+  },
+  {
+   "x": 8,
+   "y": 4,
+   "terrain": "forest"
+  },
+  {
+   "x": 14,
+   "y": 4,
+   "terrain": "road"
+  },
+  {
+   "x": 16,
+   "y": 4,
+   "terrain": "village",
+   "obstacles": [
+    "sandbags"
+   ]
+  },
+  {
+   "x": 18,
+   "y": 4,
+   "terrain": "forest",
+   "obstacles": [
+    "sandbags"
+   ]
+  },
+  {
+   "x": 1,
+   "y": 5,
+   "terrain": "road"
+  },
+  {
+   "x": 3,
+   "y": 5,
+   "terrain": "road"
+  },
+  {
+   "x": 5,
+   "y": 5,
+   "terrain": "road"
+  },
+  {
+   "x": 7,
+   "y": 5,
+   "terrain": "road"
+  },
+  {
+   "x": 9,
+   "y": 5,
+   "terrain": "road"
+  },
+  {
+   "x": 11,
+   "y": 5,
+   "terrain": "road"
+  },
+  {
+   "x": 13,
+   "y": 5,
+   "terrain": "road"
+  },
+  {
+   "x": 15,
+   "y": 5,
+   "terrain": "road"
+  },
+  {
+   "x": 17,
+   "y": 5,
+   "terrain": "road"
+  },
+  {
+   "x": 19,
+   "y": 5,
+   "terrain": "road"
+  },
+  {
+   "x": 21,
+   "y": 5,
+   "terrain": "road"
+  },
+  {
+   "x": 23,
+   "y": 5,
+   "terrain": "road"
+  },
+  {
+   "x": 0,
+   "y": 6,
+   "terrain": "road"
+  },
+  {
+   "x": 10,
+   "y": 6,
+   "terrain": "village",
+   "obstacles": [
+    "sandbags"
+   ]
+  },
+  {
+   "x": 14,
+   "y": 6,
+   "terrain": "village",
+   "obstacles": [
+    "sandbags"
+   ]
+  },
+  {
+   "x": 7,
+   "y": 7,
+   "terrain": "village",
+   "obstacles": [
+    "sandbags"
+   ]
+  },
+  {
+   "x": 4,
+   "y": 8,
+   "terrain": "village",
+   "obstacles": [
+    "sandbags"
+   ]
+  },
+  {
+   "x": 12,
+   "y": 8,
+   "terrain": "village"
+  },
+  {
+   "x": 18,
+   "y": 8,
+   "terrain": "village",
+   "obstacles": [
+    "sandbags"
+   ]
+  }
+ ],
+ "units": [
+  {
+   "id": "g1",
+   "side": "axis",
+   "type": "infantry",
+   "x": 2,
+   "y": 0
+  },
+  {
+   "id": "g2",
+   "side": "axis",
+   "type": "armor",
+   "x": 4,
+   "y": 0
+  },
+  {
+   "id": "g3",
+   "side": "axis",
+   "type": "infantry",
+   "x": 6,
+   "y": 0
+  },
+  {
+   "id": "g4",
+   "side": "axis",
+   "type": "infantry",
+   "x": 8,
+   "y": 0
+  },
+  {
+   "id": "g5",
+   "side": "axis",
+   "type": "armor",
+   "x": 10,
+   "y": 0
+  },
+  {
+   "id": "g6",
+   "side": "axis",
+   "type": "infantry",
+   "x": 12,
+   "y": 0
+  },
+  {
+   "id": "g7",
+   "side": "axis",
+   "type": "infantry",
+   "x": 14,
+   "y": 0
+  },
+  {
+   "id": "g8",
+   "side": "axis",
+   "type": "infantry",
+   "x": 16,
+   "y": 0
+  },
+  {
+   "id": "g9",
+   "side": "axis",
+   "type": "armor",
+   "x": 18,
+   "y": 0
+  },
+  {
+   "id": "g10",
+   "side": "axis",
+   "type": "infantry",
+   "x": 20,
+   "y": 0
+  },
+  {
+   "id": "g11",
+   "side": "axis",
+   "type": "infantry",
+   "x": 22,
+   "y": 0
+  },
+  {
+   "id": "g12",
+   "side": "axis",
+   "type": "artillery",
+   "x": 24,
+   "y": 0
+  },
+  {
+   "id": "a1",
+   "side": "allies",
+   "type": "infantry",
+   "x": 6,
+   "y": 4,
+   "nation": "fr"
+  },
+  {
+   "id": "a2",
+   "side": "allies",
+   "type": "infantry",
+   "x": 16,
+   "y": 4,
+   "nation": "fr",
+   "badge": "at1941"
+  },
+  {
+   "id": "a3",
+   "side": "allies",
+   "type": "infantry",
+   "x": 18,
+   "y": 4,
+   "nation": "fr"
+  },
+  {
+   "id": "a4",
+   "side": "allies",
+   "type": "infantry",
+   "x": 10,
+   "y": 6,
+   "nation": "fr"
+  },
+  {
+   "id": "a5",
+   "side": "allies",
+   "type": "infantry",
+   "x": 14,
+   "y": 6,
+   "nation": "fr"
+  },
+  {
+   "id": "a6",
+   "side": "allies",
+   "type": "infantry",
+   "x": 7,
+   "y": 7,
+   "nation": "fr",
+   "badge": "mortar"
+  },
+  {
+   "id": "a7",
+   "side": "allies",
+   "type": "infantry",
+   "x": 4,
+   "y": 8,
+   "nation": "fr"
+  },
+  {
+   "id": "a8",
+   "side": "allies",
+   "type": "artillery",
+   "x": 18,
+   "y": 8,
+   "nation": "fr"
+  }
+ ]
+}

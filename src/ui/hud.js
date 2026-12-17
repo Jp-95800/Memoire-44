@@ -1,5 +1,7 @@
 // Interface (DOM) : barre d'état, consigne, boutons, main de cartes, journal, dés, relais.
 
+import { WEATHER_CHOICES, weatherPref } from '../render/weather.js';
+
 const $ = (id) => document.getElementById(id);
 
 export class Hud {
@@ -14,6 +16,7 @@ export class Hud {
     $('q-high').onclick = () => this.setQuality('high');
     $('q-low').onclick = () => this.setQuality('low');
     for (const k of ['slow', 'normal', 'fast']) $('ai-' + k).onclick = () => this.setAiSpeed(k);
+    for (const k of WEATHER_CHOICES) { const b = $('w-' + k); if (b) b.onclick = () => this.setWeather(k); }
     $('update').onclick = () => this.updateApp();
     $('to-menu').onclick = () => { if (this.confirmLoss()) location.href = location.pathname; };
     $('brief-toggle').onclick = () => this.openBrief();
@@ -42,7 +45,9 @@ export class Hud {
         const held = g.objectivesHeld(o.side).includes(o);
         const li = document.createElement('li');
         const n = o.medals > 1 ? `${o.medals} médailles` : '1 médaille';
-        const kind = o.permanent ? 'définitive' : 'tant que l\'hexagone est tenu';
+        const nh = o.hexes?.length ?? 1;
+        const cond = o.majority ? `la majorité des ${nh} hexagones` : (o.count > 1 ? `${o.count} des ${nh} hexagones` : (nh > 1 ? 'un des hexagones' : 'l\'hexagone'));
+        const kind = (o.permanent ? 'définitive' : `tant que ${cond} ${o.majority || o.count > 1 ? 'sont tenus' : 'est tenu'}`) + (o.turnStart ? ', gagnée au début de votre tour' : '');
         li.textContent = `${o.name} : ${n} pour les ${CAMP[o.side]} (${kind})`;
         if (held) { const s = document.createElement('span'); s.className = 'held'; s.textContent = ' — tenu'; li.append(s); }
         ul.append(li);
@@ -65,6 +70,7 @@ export class Hud {
     $('q-high').classList.toggle('on', q === 'high');
     $('q-low').classList.toggle('on', q === 'low');
     this.setAiSpeed(this.currentAiSpeed(), false);
+    this.setWeather(weatherPref(), false);
     $('update-status').textContent = '';
     $('settings').classList.add('show');
     const v = await this.swRequest('version');
@@ -84,6 +90,13 @@ export class Hud {
   setAiSpeed(k, save = true) {
     if (save) { try { localStorage.setItem('m44aispeed', k); } catch { /* stockage indisponible */ } }
     for (const x of ['slow', 'normal', 'fast']) $('ai-' + x).classList.toggle('on', x === k);
+  }
+
+  /** Météo visuelle (décor seulement) : appliquée tout de suite à la partie en cours. */
+  setWeather(k, save = true) {
+    if (save) { try { localStorage.setItem('m44weather', k); } catch { /* stockage indisponible */ } }
+    for (const x of WEATHER_CHOICES) $('w-' + x)?.classList.toggle('on', x === k);
+    if (save) this.view?.setWeather(k);
   }
 
   closeSettings() { $('settings').classList.remove('show'); }

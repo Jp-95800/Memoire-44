@@ -1,0 +1,447 @@
+{
+ "id": "maquis-de-malleval",
+ "name": "[Campagne du Vercors] Maquis de Malleval — 29 janvier 1944",
+ "source": "Mémoire 44 — Carnet de campagne n° 1 : le Vercors, scénario 1 / 5683 (« mm_cb1_vercors_fr.pdf », p. 6). Carte relevée sur une grille. Légende : église ×1, collines ×19, forêts ×15, montagnes ×14, villes ×5. Chiffre 3 = Résistants à 3 figurines ; badge mortier sur une infanterie allemande.",
+ "board": "campagne",
+ "sides": {
+  "allies": {
+   "name": "Résistance française",
+   "adj": "résistante"
+  },
+  "axis": {
+   "name": "Allemands",
+   "adj": "allemande"
+  }
+ },
+ "modules": {
+  "required": [],
+  "optional": []
+ },
+ "firstPlayer": "axis",
+ "medalsToWin": 5,
+ "handSize": {
+  "allies": 5,
+  "axis": 5
+ },
+ "homeEdge": {
+  "allies": "bottom",
+  "axis": "top"
+ },
+ "objectives": [],
+ "rules": {
+  "removeCards": [
+   "airstrike",
+   "barrage"
+  ]
+ },
+ "briefing": {
+  "axis": [
+   "Un bataillon allemand venu de Grenoble encercle le village de Malleval.",
+   "Vous prenez 5 cartes de Commandement. Vous jouez en premier.",
+   "Votre unité au mortier tire jusqu'à 3 hexagones sans ligne de mire et ignore le terrain, mais elle se déplace OU combat.",
+   "Les cartes Attaque aérienne et Tir de barrage sont retirées du paquet."
+  ],
+  "allies": [
+   "Le maquis du lieutenant Eysseric, surpris dans le village.",
+   "Vous prenez 5 cartes de Commandement.",
+   "Toutes vos unités sont des Résistants (3 figurines) : elles peuvent pénétrer sur un terrain et combattre dans le même tour, et reculer de 1, 2 ou 3 hexagones par drapeau.",
+   "Montagnes (bord du bas) : seule l'infanterie y monte ou en descend, en passant par une colline voisine ; -2 dés pour qui attaque d'en bas."
+  ]
+ },
+ "victory": "5 médailles.",
+ "note": "Montagnes : règle du Terrain Pack (p. 5). Église = ville. Pas de règles aériennes : cartes Attaque aérienne et Tir de barrage retirées du paquet (règle removeCards). Le scénario se joue seul, hors campagne (le compteur de points de la campagne n'est pas géré).",
+ "hexes": [
+  {
+   "x": 6,
+   "y": 0,
+   "terrain": "forest"
+  },
+  {
+   "x": 12,
+   "y": 0,
+   "terrain": "hill"
+  },
+  {
+   "x": 16,
+   "y": 0,
+   "terrain": "hill"
+  },
+  {
+   "x": 22,
+   "y": 0,
+   "terrain": "forest"
+  },
+  {
+   "x": 1,
+   "y": 1,
+   "terrain": "village"
+  },
+  {
+   "x": 7,
+   "y": 1,
+   "terrain": "forest"
+  },
+  {
+   "x": 13,
+   "y": 1,
+   "terrain": "hill"
+  },
+  {
+   "x": 17,
+   "y": 1,
+   "terrain": "hill"
+  },
+  {
+   "x": 23,
+   "y": 1,
+   "terrain": "forest"
+  },
+  {
+   "x": 4,
+   "y": 2,
+   "terrain": "hill"
+  },
+  {
+   "x": 6,
+   "y": 2,
+   "terrain": "hill"
+  },
+  {
+   "x": 8,
+   "y": 2,
+   "terrain": "hill"
+  },
+  {
+   "x": 12,
+   "y": 2,
+   "terrain": "forest"
+  },
+  {
+   "x": 16,
+   "y": 2,
+   "terrain": "village"
+  },
+  {
+   "x": 1,
+   "y": 3,
+   "terrain": "forest"
+  },
+  {
+   "x": 7,
+   "y": 3,
+   "terrain": "forest"
+  },
+  {
+   "x": 19,
+   "y": 3,
+   "terrain": "hill"
+  },
+  {
+   "x": 21,
+   "y": 3,
+   "terrain": "hill"
+  },
+  {
+   "x": 23,
+   "y": 3,
+   "terrain": "forest"
+  },
+  {
+   "x": 10,
+   "y": 4,
+   "terrain": "village"
+  },
+  {
+   "x": 12,
+   "y": 4,
+   "terrain": "village"
+  },
+  {
+   "x": 16,
+   "y": 4,
+   "terrain": "forest"
+  },
+  {
+   "x": 22,
+   "y": 4,
+   "terrain": "hill"
+  },
+  {
+   "x": 1,
+   "y": 5,
+   "terrain": "forest"
+  },
+  {
+   "x": 3,
+   "y": 5,
+   "terrain": "forest"
+  },
+  {
+   "x": 7,
+   "y": 5,
+   "terrain": "forest"
+  },
+  {
+   "x": 11,
+   "y": 5,
+   "terrain": "hill"
+  },
+  {
+   "x": 13,
+   "y": 5,
+   "terrain": "hill"
+  },
+  {
+   "x": 19,
+   "y": 5,
+   "terrain": "forest"
+  },
+  {
+   "x": 2,
+   "y": 6,
+   "terrain": "hill"
+  },
+  {
+   "x": 6,
+   "y": 6,
+   "terrain": "village"
+  },
+  {
+   "x": 10,
+   "y": 6,
+   "terrain": "forest"
+  },
+  {
+   "x": 14,
+   "y": 6,
+   "terrain": "hill"
+  },
+  {
+   "x": 16,
+   "y": 6,
+   "terrain": "hill"
+  },
+  {
+   "x": 18,
+   "y": 6,
+   "terrain": "hill"
+  },
+  {
+   "x": 20,
+   "y": 6,
+   "terrain": "forest"
+  },
+  {
+   "x": 22,
+   "y": 6,
+   "terrain": "village"
+  },
+  {
+   "x": 1,
+   "y": 7,
+   "terrain": "mountain"
+  },
+  {
+   "x": 3,
+   "y": 7,
+   "terrain": "hill"
+  },
+  {
+   "x": 5,
+   "y": 7,
+   "terrain": "hill"
+  },
+  {
+   "x": 11,
+   "y": 7,
+   "terrain": "mountain"
+  },
+  {
+   "x": 13,
+   "y": 7,
+   "terrain": "mountain"
+  },
+  {
+   "x": 15,
+   "y": 7,
+   "terrain": "mountain"
+  },
+  {
+   "x": 17,
+   "y": 7,
+   "terrain": "mountain"
+  },
+  {
+   "x": 19,
+   "y": 7,
+   "terrain": "hill"
+  },
+  {
+   "x": 2,
+   "y": 8,
+   "terrain": "mountain"
+  },
+  {
+   "x": 4,
+   "y": 8,
+   "terrain": "mountain"
+  },
+  {
+   "x": 6,
+   "y": 8,
+   "terrain": "mountain"
+  },
+  {
+   "x": 8,
+   "y": 8,
+   "terrain": "mountain"
+  },
+  {
+   "x": 10,
+   "y": 8,
+   "terrain": "mountain"
+  },
+  {
+   "x": 18,
+   "y": 8,
+   "terrain": "mountain"
+  },
+  {
+   "x": 20,
+   "y": 8,
+   "terrain": "mountain"
+  },
+  {
+   "x": 22,
+   "y": 8,
+   "terrain": "mountain"
+  },
+  {
+   "x": 24,
+   "y": 8,
+   "terrain": "mountain"
+  }
+ ],
+ "units": [
+  {
+   "id": "g1",
+   "side": "axis",
+   "type": "infantry",
+   "x": 0,
+   "y": 0
+  },
+  {
+   "id": "g2",
+   "side": "axis",
+   "type": "infantry",
+   "x": 4,
+   "y": 0
+  },
+  {
+   "id": "g3",
+   "side": "axis",
+   "type": "infantry",
+   "x": 10,
+   "y": 0
+  },
+  {
+   "id": "g4",
+   "side": "axis",
+   "type": "infantry",
+   "x": 12,
+   "y": 0
+  },
+  {
+   "id": "g5",
+   "side": "axis",
+   "type": "infantry",
+   "x": 14,
+   "y": 0
+  },
+  {
+   "id": "g6",
+   "side": "axis",
+   "type": "infantry",
+   "x": 20,
+   "y": 0
+  },
+  {
+   "id": "g7",
+   "side": "axis",
+   "type": "infantry",
+   "x": 22,
+   "y": 0
+  },
+  {
+   "id": "g8",
+   "side": "axis",
+   "type": "infantry",
+   "x": 24,
+   "y": 0
+  },
+  {
+   "id": "g9",
+   "side": "axis",
+   "type": "infantry",
+   "x": 6,
+   "y": 0,
+   "badge": "mortar"
+  },
+  {
+   "id": "a1",
+   "side": "allies",
+   "type": "infantry",
+   "x": 1,
+   "y": 3,
+   "badge": "resistance"
+  },
+  {
+   "id": "a2",
+   "side": "allies",
+   "type": "infantry",
+   "x": 7,
+   "y": 3,
+   "badge": "resistance"
+  },
+  {
+   "id": "a3",
+   "side": "allies",
+   "type": "infantry",
+   "x": 10,
+   "y": 4,
+   "badge": "resistance"
+  },
+  {
+   "id": "a4",
+   "side": "allies",
+   "type": "infantry",
+   "x": 12,
+   "y": 4,
+   "badge": "resistance"
+  },
+  {
+   "id": "a5",
+   "side": "allies",
+   "type": "infantry",
+   "x": 16,
+   "y": 4,
+   "badge": "resistance"
+  },
+  {
+   "id": "a6",
+   "side": "allies",
+   "type": "infantry",
+   "x": 23,
+   "y": 3,
+   "badge": "resistance"
+  },
+  {
+   "id": "a7",
+   "side": "allies",
+   "type": "infantry",
+   "x": 22,
+   "y": 6,
+   "badge": "resistance"
+  }
+ ]
+}

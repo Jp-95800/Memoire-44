@@ -1,0 +1,462 @@
+{
+ "id": "securing-the-flank",
+ "name": "[Epsom] Securing the Flank — 25 juin 1944",
+ "source": "Memoir '44 — Campaign Book vol. 1 (anglais), scénario 1 / 4187, campagne « Flanking Caen » (« memoir-44-campaign-book-vol-1-pdf-free.pdf », p. 20 du livret = page 21 du PDF). Carte relevée sur une grille. Légende : collines ×18, vergers ×2, villes ×6, forêts ×10, médailles ×2, sacs de sable ×2 (3 dessinés sur la carte : les 3 sont posés). Vergers joués comme des forêts (choix de l'utilisateur, 17/12/2026).",
+ "board": "campagne",
+ "sides": {
+  "allies": {
+   "name": "Britanniques",
+   "adj": "britannique"
+  },
+  "axis": {
+   "name": "Allemands",
+   "adj": "allemande"
+  }
+ },
+ "modules": {
+  "required": [],
+  "optional": []
+ },
+ "firstPlayer": "allies",
+ "medalsToWin": 5,
+ "handSize": {
+  "allies": 4,
+  "axis": 5
+ },
+ "homeEdge": {
+  "allies": "bottom",
+  "axis": "top"
+ },
+ "objectives": [
+  {
+   "id": "raury",
+   "name": "Raury",
+   "side": "allies",
+   "x": 6,
+   "y": 0,
+   "medals": 1,
+   "permanent": false
+  }
+ ],
+ "zoneObjectives": [
+  {
+   "id": "fontenay",
+   "name": "Fontenay-le-Pesnel (majorité)",
+   "side": "allies",
+   "hexes": [
+    {
+     "x": 12,
+     "y": 2
+    },
+    {
+     "x": 11,
+     "y": 3
+    },
+    {
+     "x": 13,
+     "y": 3
+    }
+   ],
+   "majority": true,
+   "medals": 1
+  }
+ ],
+ "rules": {},
+ "briefing": {
+  "axis": [
+   "La 12e SS Panzer (Hitlerjugend) et la Panzer Lehr tiennent Fontenay-le-Pesnel et les hauteurs de Raury.",
+   "Vous prenez 5 cartes de Commandement.",
+   "Votre char et votre infanterie des collines entre Raury et Fontenay sont des unités d'élite."
+  ],
+  "allies": [
+   "Opération Epsom : la 49e division d'infanterie (les « ours polaires ») doit couvrir le flanc de la 15e division.",
+   "Vous prenez 4 cartes de Commandement. Vous jouez en premier.",
+   "Fontenay-le-Pesnel (3 hexagones) : une médaille tant que vous en tenez la majorité.",
+   "Raury : une médaille tant qu'une de vos unités l'occupe.",
+   "Les vergers se jouent comme des forêts."
+  ]
+ },
+ "victory": "5 médailles.",
+ "note": "Règles aériennes facultatives non appliquées. Joué seul, hors campagne. Vergers = forêts (règle absente des PDF fournis).",
+ "hexes": [
+  {
+   "x": 2,
+   "y": 0,
+   "terrain": "hill"
+  },
+  {
+   "x": 6,
+   "y": 0,
+   "terrain": "village"
+  },
+  {
+   "x": 10,
+   "y": 0,
+   "terrain": "hill"
+  },
+  {
+   "x": 14,
+   "y": 0,
+   "terrain": "village"
+  },
+  {
+   "x": 18,
+   "y": 0,
+   "terrain": "hill"
+  },
+  {
+   "x": 22,
+   "y": 0,
+   "terrain": "village"
+  },
+  {
+   "x": 3,
+   "y": 1,
+   "terrain": "hill"
+  },
+  {
+   "x": 9,
+   "y": 1,
+   "terrain": "hill"
+  },
+  {
+   "x": 17,
+   "y": 1,
+   "terrain": "hill"
+  },
+  {
+   "x": 19,
+   "y": 1,
+   "terrain": "hill"
+  },
+  {
+   "x": 21,
+   "y": 1,
+   "terrain": "orchard"
+  },
+  {
+   "x": 4,
+   "y": 2,
+   "terrain": "hill",
+   "obstacles": [
+    "sandbags"
+   ]
+  },
+  {
+   "x": 6,
+   "y": 2,
+   "terrain": "hill",
+   "obstacles": [
+    "sandbags"
+   ]
+  },
+  {
+   "x": 12,
+   "y": 2,
+   "terrain": "village"
+  },
+  {
+   "x": 16,
+   "y": 2,
+   "terrain": "hill"
+  },
+  {
+   "x": 20,
+   "y": 2,
+   "obstacles": [
+    "sandbags"
+   ]
+  },
+  {
+   "x": 22,
+   "y": 2,
+   "terrain": "orchard"
+  },
+  {
+   "x": 11,
+   "y": 3,
+   "terrain": "village"
+  },
+  {
+   "x": 13,
+   "y": 3,
+   "terrain": "village"
+  },
+  {
+   "x": 17,
+   "y": 3,
+   "terrain": "hill"
+  },
+  {
+   "x": 23,
+   "y": 3,
+   "terrain": "forest"
+  },
+  {
+   "x": 0,
+   "y": 4,
+   "terrain": "forest"
+  },
+  {
+   "x": 22,
+   "y": 4,
+   "terrain": "forest"
+  },
+  {
+   "x": 7,
+   "y": 5,
+   "terrain": "hill"
+  },
+  {
+   "x": 9,
+   "y": 5,
+   "terrain": "hill"
+  },
+  {
+   "x": 11,
+   "y": 5,
+   "terrain": "forest"
+  },
+  {
+   "x": 19,
+   "y": 5,
+   "terrain": "forest"
+  },
+  {
+   "x": 23,
+   "y": 5,
+   "terrain": "forest"
+  },
+  {
+   "x": 2,
+   "y": 6,
+   "terrain": "forest"
+  },
+  {
+   "x": 4,
+   "y": 6,
+   "terrain": "forest"
+  },
+  {
+   "x": 10,
+   "y": 6,
+   "terrain": "hill"
+  },
+  {
+   "x": 12,
+   "y": 6,
+   "terrain": "hill"
+  },
+  {
+   "x": 14,
+   "y": 6,
+   "terrain": "hill"
+  },
+  {
+   "x": 5,
+   "y": 7,
+   "terrain": "forest"
+  },
+  {
+   "x": 15,
+   "y": 7,
+   "terrain": "hill"
+  },
+  {
+   "x": 17,
+   "y": 7,
+   "terrain": "hill"
+  },
+  {
+   "x": 21,
+   "y": 7,
+   "terrain": "forest"
+  }
+ ],
+ "units": [
+  {
+   "id": "g1",
+   "side": "axis",
+   "type": "artillery",
+   "x": 4,
+   "y": 0
+  },
+  {
+   "id": "g2",
+   "side": "axis",
+   "type": "armor",
+   "x": 10,
+   "y": 0,
+   "badge": "elite",
+   "figs": 4
+  },
+  {
+   "id": "g3",
+   "side": "axis",
+   "type": "infantry",
+   "x": 9,
+   "y": 1,
+   "badge": "elite"
+  },
+  {
+   "id": "g4",
+   "side": "axis",
+   "type": "infantry",
+   "x": 4,
+   "y": 2
+  },
+  {
+   "id": "g5",
+   "side": "axis",
+   "type": "infantry",
+   "x": 6,
+   "y": 2
+  },
+  {
+   "id": "g6",
+   "side": "axis",
+   "type": "infantry",
+   "x": 11,
+   "y": 3
+  },
+  {
+   "id": "g7",
+   "side": "axis",
+   "type": "infantry",
+   "x": 13,
+   "y": 3
+  },
+  {
+   "id": "g8",
+   "side": "axis",
+   "type": "infantry",
+   "x": 20,
+   "y": 2
+  },
+  {
+   "id": "g9",
+   "side": "axis",
+   "type": "infantry",
+   "x": 23,
+   "y": 3
+  },
+  {
+   "id": "g10",
+   "side": "axis",
+   "type": "armor",
+   "x": 24,
+   "y": 0
+  },
+  {
+   "id": "g11",
+   "side": "axis",
+   "type": "armor",
+   "x": 23,
+   "y": 1
+  },
+  {
+   "id": "a1",
+   "side": "allies",
+   "type": "infantry",
+   "x": 2,
+   "y": 6,
+   "nation": "gb"
+  },
+  {
+   "id": "a2",
+   "side": "allies",
+   "type": "infantry",
+   "x": 4,
+   "y": 6,
+   "nation": "gb"
+  },
+  {
+   "id": "a3",
+   "side": "allies",
+   "type": "infantry",
+   "x": 3,
+   "y": 7,
+   "nation": "gb"
+  },
+  {
+   "id": "a4",
+   "side": "allies",
+   "type": "infantry",
+   "x": 9,
+   "y": 7,
+   "nation": "gb"
+  },
+  {
+   "id": "a5",
+   "side": "allies",
+   "type": "infantry",
+   "x": 11,
+   "y": 7,
+   "nation": "gb"
+  },
+  {
+   "id": "a6",
+   "side": "allies",
+   "type": "infantry",
+   "x": 13,
+   "y": 7,
+   "nation": "gb"
+  },
+  {
+   "id": "a7",
+   "side": "allies",
+   "type": "infantry",
+   "x": 20,
+   "y": 6,
+   "nation": "gb"
+  },
+  {
+   "id": "a8",
+   "side": "allies",
+   "type": "infantry",
+   "x": 22,
+   "y": 6,
+   "nation": "gb"
+  },
+  {
+   "id": "a9",
+   "side": "allies",
+   "type": "infantry",
+   "x": 21,
+   "y": 7,
+   "nation": "gb"
+  },
+  {
+   "id": "a10",
+   "side": "allies",
+   "type": "armor",
+   "x": 4,
+   "y": 8,
+   "nation": "gb"
+  },
+  {
+   "id": "a11",
+   "side": "allies",
+   "type": "armor",
+   "x": 10,
+   "y": 8,
+   "nation": "gb"
+  },
+  {
+   "id": "a12",
+   "side": "allies",
+   "type": "armor",
+   "x": 12,
+   "y": 8,
+   "nation": "gb"
+  },
+  {
+   "id": "a13",
+   "side": "allies",
+   "type": "armor",
+   "x": 18,
+   "y": 8,
+   "nation": "gb"
+  }
+ ]
+}

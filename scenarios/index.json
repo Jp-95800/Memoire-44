@@ -359,6 +359,118 @@
    },
    "description": "Mai 1940 : la 3e DLM tient près d'Arras face aux Panzers de Rommel en attendant des renforts britanniques tirés aux dés. Furia Francese, Blitz, sortie allemande par le bord allié. Victoire à 6.",
    "collection": "equipement"
+  },
+  {
+   "id": "defense-de-spycker",
+   "name": "La défense de Spycker",
+   "tag": "30 mai - 2 juin 1940",
+   "playableSides": [
+    "allies",
+    "axis"
+   ],
+   "optionalModules": [],
+   "sides": {
+    "allies": "Français",
+    "axis": "Allemands"
+   },
+   "description": "Dunkerque, fin mai 1940 : un bataillon français retranché dans Spycker et la ferme Lelieur retient les Allemands, avec une arme antichar et un mortier. Victoire à 6 médailles.",
+   "collection": "flight-plan"
+  },
+  {
+   "id": "maquis-de-malleval",
+   "name": "Maquis de Malleval",
+   "tag": "29 janvier 1944",
+   "playableSides": [
+    "allies",
+    "axis"
+   ],
+   "optionalModules": [],
+   "sides": {
+    "allies": "Résistance",
+    "axis": "Allemands"
+   },
+   "description": "Prélude à la bataille du Vercors : un bataillon allemand encercle le maquis de Malleval, adossé aux montagnes. Victoire à 5 médailles.",
+   "collection": "vercors"
+  },
+  {
+   "id": "airdrop-heraklion",
+   "name": "Parachutage sur Héraklion",
+   "tag": "20 mai 1941",
+   "playableSides": [
+    "allies",
+    "axis"
+   ],
+   "optionalModules": [],
+   "sides": {
+    "allies": "Britanniques et Grecs",
+    "axis": "Allemands"
+   },
+   "description": "Invasion de la Crète : les parachutistes allemands visent l'aérodrome et les faubourgs d'Héraklion, les Britanniques contre-attaquent avec l'aide des partisans crétois. Victoire à 6 médailles.",
+   "collection": "crete"
+  },
+  {
+   "id": "juno-beach",
+   "name": "Juno Beach",
+   "tag": "6 juin 1944",
+   "playableSides": [
+    "allies",
+    "axis"
+   ],
+   "optionalModules": [],
+   "sides": {
+    "allies": "Canadiens",
+    "axis": "Allemands"
+   },
+   "description": "Les Canadiens débarquent de part et d'autre de la Seulles et doivent prendre Courseulles, Graye, Vaux et les deux ponts. Victoire à 6 médailles.",
+   "collection": "anniversaire"
+  },
+  {
+   "id": "contre-attaque-karatin",
+   "name": "Contre-attaque à Karatin",
+   "tag": "15 juillet 1941",
+   "playableSides": [
+    "allies",
+    "axis"
+   ],
+   "optionalModules": [],
+   "sides": {
+    "allies": "Soviétiques",
+    "axis": "Allemands"
+   },
+   "description": "Barbarossa : un groupe mobile soviétique contre-attaque la 9e Panzerdivision retranchée dans Karatin. Les Allemands peuvent aussi percer par le bord soviétique. Victoire à 6 médailles.",
+   "collection": "remembrance"
+  },
+  {
+   "id": "pruzana",
+   "name": "Pruzana",
+   "tag": "30 juin 1941",
+   "playableSides": [
+    "allies",
+    "axis"
+   ],
+   "optionalModules": [],
+   "sides": {
+    "allies": "Soviétiques",
+    "axis": "Allemands"
+   },
+   "description": "Barbarossa : la 3e Panzerdivision se heurte à une ligne soviétique retranchée dans les bois devant Pruzana, appuyée par quelques chars dont un T-34. Victoire à 5 médailles.",
+   "collection": "campaign-book"
+  },
+  {
+   "id": "securing-the-flank",
+   "name": "Securing the Flank",
+   "tag": "25 juin 1944",
+   "playableSides": [
+    "allies",
+    "axis"
+   ],
+   "optionalModules": [],
+   "sides": {
+    "allies": "Britanniques",
+    "axis": "Allemands"
+   },
+   "description": "Opération Epsom : la 49e division britannique attaque Fontenay-le-Pesnel et Raury, tenus par des SS et la Panzer Lehr. Premiers vergers du jeu (joués comme des forêts). Victoire à 5 médailles.",
+   "collection": "campaign-book"
   }
  ],
  "collections": [

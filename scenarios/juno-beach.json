@@ -1,0 +1,736 @@
+{
+ "id": "juno-beach",
+ "name": "[Opération Neptune] Juno Beach — 6 juin 1944",
+ "source": "Mémoire 44 — scénarios du 80e anniversaire (2024), scénario 2, de Richard Borg (« 73-M44_Anniversary_Senario_20240603-1_compressed.pdf », p. 2 ; publié à l'origine dans l'Air Pack). Carte relevée sur une grille. Légende : rivière 7 courbes + 6 droites + 1 fourche, villes ×6, colline ×1, bunkers ×2, ponts ×2, péniches ×4, hérissons ×9, barbelés ×8, sacs de sable ×2, médailles alliées ×5.",
+ "board": "plage",
+ "sides": {
+  "allies": {
+   "name": "Canadiens",
+   "adj": "canadienne"
+  },
+  "axis": {
+   "name": "Allemands",
+   "adj": "allemande"
+  }
+ },
+ "modules": {
+  "required": [],
+  "optional": []
+ },
+ "firstPlayer": "allies",
+ "medalsToWin": 6,
+ "handSize": {
+  "allies": 6,
+  "axis": 4
+ },
+ "homeEdge": {
+  "allies": "bottom",
+  "axis": "top"
+ },
+ "objectives": [
+  {
+   "id": "courseulles",
+   "name": "Courseulles-sur-Mer",
+   "side": "allies",
+   "x": 7,
+   "y": 1,
+   "medals": 1,
+   "permanent": false
+  },
+  {
+   "id": "graye",
+   "name": "Graye-sur-Mer",
+   "side": "allies",
+   "x": 20,
+   "y": 0,
+   "medals": 1,
+   "permanent": false
+  },
+  {
+   "id": "vaux",
+   "name": "Vaux",
+   "side": "allies",
+   "x": 23,
+   "y": 3,
+   "medals": 1,
+   "permanent": false
+  },
+  {
+   "id": "pont-ouest",
+   "name": "Pont sur la Seulles (ouest)",
+   "side": "allies",
+   "x": 12,
+   "y": 2,
+   "medals": 1,
+   "permanent": false
+  },
+  {
+   "id": "pont-est",
+   "name": "Pont sur la Seulles (est)",
+   "side": "allies",
+   "x": 18,
+   "y": 2,
+   "medals": 1,
+   "permanent": false
+  }
+ ],
+ "rules": {
+  "bunkerSide": "axis"
+ },
+ "briefing": {
+  "axis": [
+   "Défenses côtières de part et d'autre de la Seulles.",
+   "Vous prenez 4 cartes de Commandement.",
+   "Seul votre camp peut utiliser les bunkers comme positions défensives."
+  ],
+  "allies": [
+   "7e et 8e brigades canadiennes, chars Sherman DD en soutien, sur Mike Red et Nan Green.",
+   "Vous prenez 6 cartes de Commandement. Vous jouez en premier.",
+   "Courseulles-sur-Mer, Graye-sur-Mer, Vaux et les deux ponts vous rapportent chacun une médaille tant que vous les occupez."
+  ]
+ },
+ "victory": "6 médailles. Courseulles-sur-Mer, Graye-sur-Mer, Vaux et les deux ponts rapportent chacun une médaille-objectif temporaire au joueur des Alliés.",
+ "note": "Les 4 péniches (rangée du bas) sont un simple décor : aucune règle particulière dans le scénario, les unités y sont en mer. Le symbole « AIR » (Air Pack) ne s'applique pas sans avions.",
+ "hexes": [
+  {
+   "x": 14,
+   "y": 0,
+   "obstacles": [
+    "sandbags"
+   ]
+  },
+  {
+   "x": 16,
+   "y": 0,
+   "terrain": "river"
+  },
+  {
+   "x": 18,
+   "y": 0,
+   "terrain": "river"
+  },
+  {
+   "x": 20,
+   "y": 0,
+   "terrain": "village"
+  },
+  {
+   "x": 7,
+   "y": 1,
+   "terrain": "village"
+  },
+  {
+   "x": 11,
+   "y": 1,
+   "terrain": "hill",
+   "obstacles": [
+    "sandbags"
+   ]
+  },
+  {
+   "x": 13,
+   "y": 1,
+   "terrain": "river"
+  },
+  {
+   "x": 15,
+   "y": 1,
+   "terrain": "river"
+  },
+  {
+   "x": 19,
+   "y": 1,
+   "terrain": "river"
+  },
+  {
+   "x": 4,
+   "y": 2,
+   "terrain": "village"
+  },
+  {
+   "x": 12,
+   "y": 2,
+   "terrain": "river",
+   "obstacles": [
+    "bridge"
+   ]
+  },
+  {
+   "x": 18,
+   "y": 2,
+   "terrain": "river",
+   "obstacles": [
+    "bridge"
+   ]
+  },
+  {
+   "x": 1,
+   "y": 3,
+   "obstacles": [
+    "barbed"
+   ]
+  },
+  {
+   "x": 3,
+   "y": 3,
+   "terrain": "village"
+  },
+  {
+   "x": 7,
+   "y": 3,
+   "terrain": "village"
+  },
+  {
+   "x": 9,
+   "y": 3,
+   "obstacles": [
+    "bunker"
+   ]
+  },
+  {
+   "x": 11,
+   "y": 3,
+   "terrain": "river"
+  },
+  {
+   "x": 13,
+   "y": 3,
+   "terrain": "river"
+  },
+  {
+   "x": 15,
+   "y": 3,
+   "terrain": "river"
+  },
+  {
+   "x": 17,
+   "y": 3,
+   "terrain": "river"
+  },
+  {
+   "x": 23,
+   "y": 3,
+   "terrain": "village"
+  },
+  {
+   "x": 0,
+   "y": 4,
+   "terrain": "beach"
+  },
+  {
+   "x": 2,
+   "y": 4,
+   "terrain": "beach",
+   "obstacles": [
+    "barbed"
+   ]
+  },
+  {
+   "x": 4,
+   "y": 4,
+   "terrain": "beach"
+  },
+  {
+   "x": 6,
+   "y": 4,
+   "terrain": "beach"
+  },
+  {
+   "x": 8,
+   "y": 4,
+   "terrain": "beach",
+   "obstacles": [
+    "barbed"
+   ]
+  },
+  {
+   "x": 10,
+   "y": 4,
+   "terrain": "beach",
+   "obstacles": [
+    "barbed"
+   ]
+  },
+  {
+   "x": 12,
+   "y": 4,
+   "terrain": "river"
+  },
+  {
+   "x": 14,
+   "y": 4,
+   "terrain": "beach"
+  },
+  {
+   "x": 16,
+   "y": 4,
+   "terrain": "beach",
+   "obstacles": [
+    "bunker"
+   ]
+  },
+  {
+   "x": 18,
+   "y": 4,
+   "terrain": "beach"
+  },
+  {
+   "x": 20,
+   "y": 4,
+   "terrain": "beach",
+   "obstacles": [
+    "barbed"
+   ]
+  },
+  {
+   "x": 22,
+   "y": 4,
+   "terrain": "beach",
+   "obstacles": [
+    "barbed"
+   ]
+  },
+  {
+   "x": 24,
+   "y": 4,
+   "terrain": "beach"
+  },
+  {
+   "x": 1,
+   "y": 5,
+   "terrain": "beach"
+  },
+  {
+   "x": 3,
+   "y": 5,
+   "terrain": "beach",
+   "obstacles": [
+    "antitank"
+   ]
+  },
+  {
+   "x": 5,
+   "y": 5,
+   "terrain": "beach",
+   "obstacles": [
+    "barbed"
+   ]
+  },
+  {
+   "x": 7,
+   "y": 5,
+   "terrain": "beach",
+   "obstacles": [
+    "antitank"
+   ]
+  },
+  {
+   "x": 9,
+   "y": 5,
+   "terrain": "beach"
+  },
+  {
+   "x": 11,
+   "y": 5,
+   "terrain": "beach",
+   "obstacles": [
+    "antitank"
+   ]
+  },
+  {
+   "x": 13,
+   "y": 5,
+   "terrain": "river"
+  },
+  {
+   "x": 15,
+   "y": 5,
+   "terrain": "beach",
+   "obstacles": [
+    "antitank"
+   ]
+  },
+  {
+   "x": 17,
+   "y": 5,
+   "terrain": "beach",
+   "obstacles": [
+    "barbed"
+   ]
+  },
+  {
+   "x": 19,
+   "y": 5,
+   "terrain": "beach",
+   "obstacles": [
+    "antitank"
+   ]
+  },
+  {
+   "x": 21,
+   "y": 5,
+   "terrain": "beach"
+  },
+  {
+   "x": 23,
+   "y": 5,
+   "terrain": "beach"
+  },
+  {
+   "x": 0,
+   "y": 6,
+   "terrain": "beach"
+  },
+  {
+   "x": 2,
+   "y": 6,
+   "terrain": "beach"
+  },
+  {
+   "x": 4,
+   "y": 6,
+   "terrain": "beach"
+  },
+  {
+   "x": 6,
+   "y": 6,
+   "terrain": "beach",
+   "obstacles": [
+    "antitank"
+   ]
+  },
+  {
+   "x": 8,
+   "y": 6,
+   "terrain": "beach",
+   "obstacles": [
+    "antitank"
+   ]
+  },
+  {
+   "x": 10,
+   "y": 6,
+   "terrain": "beach"
+  },
+  {
+   "x": 12,
+   "y": 6,
+   "terrain": "river"
+  },
+  {
+   "x": 14,
+   "y": 6,
+   "terrain": "beach"
+  },
+  {
+   "x": 16,
+   "y": 6,
+   "terrain": "beach"
+  },
+  {
+   "x": 18,
+   "y": 6,
+   "terrain": "beach",
+   "obstacles": [
+    "antitank"
+   ]
+  },
+  {
+   "x": 20,
+   "y": 6,
+   "terrain": "beach"
+  },
+  {
+   "x": 22,
+   "y": 6,
+   "terrain": "beach",
+   "obstacles": [
+    "antitank"
+   ]
+  },
+  {
+   "x": 24,
+   "y": 6,
+   "terrain": "beach"
+  },
+  {
+   "x": 1,
+   "y": 7,
+   "terrain": "sea"
+  },
+  {
+   "x": 3,
+   "y": 7,
+   "terrain": "sea"
+  },
+  {
+   "x": 5,
+   "y": 7,
+   "terrain": "sea"
+  },
+  {
+   "x": 7,
+   "y": 7,
+   "terrain": "sea"
+  },
+  {
+   "x": 9,
+   "y": 7,
+   "terrain": "sea"
+  },
+  {
+   "x": 11,
+   "y": 7,
+   "terrain": "sea"
+  },
+  {
+   "x": 13,
+   "y": 7,
+   "terrain": "sea"
+  },
+  {
+   "x": 15,
+   "y": 7,
+   "terrain": "sea"
+  },
+  {
+   "x": 17,
+   "y": 7,
+   "terrain": "sea"
+  },
+  {
+   "x": 19,
+   "y": 7,
+   "terrain": "sea"
+  },
+  {
+   "x": 21,
+   "y": 7,
+   "terrain": "sea"
+  },
+  {
+   "x": 23,
+   "y": 7,
+   "terrain": "sea"
+  },
+  {
+   "x": 0,
+   "y": 8,
+   "terrain": "sea"
+  },
+  {
+   "x": 2,
+   "y": 8,
+   "terrain": "sea"
+  },
+  {
+   "x": 4,
+   "y": 8,
+   "terrain": "sea"
+  },
+  {
+   "x": 6,
+   "y": 8,
+   "terrain": "sea"
+  },
+  {
+   "x": 8,
+   "y": 8,
+   "terrain": "sea"
+  },
+  {
+   "x": 10,
+   "y": 8,
+   "terrain": "sea"
+  },
+  {
+   "x": 12,
+   "y": 8,
+   "terrain": "sea"
+  },
+  {
+   "x": 14,
+   "y": 8,
+   "terrain": "sea"
+  },
+  {
+   "x": 16,
+   "y": 8,
+   "terrain": "sea"
+  },
+  {
+   "x": 18,
+   "y": 8,
+   "terrain": "sea"
+  },
+  {
+   "x": 20,
+   "y": 8,
+   "terrain": "sea"
+  },
+  {
+   "x": 22,
+   "y": 8,
+   "terrain": "sea"
+  },
+  {
+   "x": 24,
+   "y": 8,
+   "terrain": "sea"
+  }
+ ],
+ "units": [
+  {
+   "id": "g1",
+   "side": "axis",
+   "type": "artillery",
+   "x": 14,
+   "y": 0
+  },
+  {
+   "id": "g2",
+   "side": "axis",
+   "type": "infantry",
+   "x": 20,
+   "y": 0
+  },
+  {
+   "id": "g3",
+   "side": "axis",
+   "type": "infantry",
+   "x": 11,
+   "y": 1
+  },
+  {
+   "id": "g4",
+   "side": "axis",
+   "type": "infantry",
+   "x": 3,
+   "y": 3
+  },
+  {
+   "id": "g5",
+   "side": "axis",
+   "type": "infantry",
+   "x": 7,
+   "y": 3
+  },
+  {
+   "id": "g6",
+   "side": "axis",
+   "type": "infantry",
+   "x": 9,
+   "y": 3
+  },
+  {
+   "id": "g7",
+   "side": "axis",
+   "type": "infantry",
+   "x": 23,
+   "y": 3
+  },
+  {
+   "id": "g8",
+   "side": "axis",
+   "type": "infantry",
+   "x": 16,
+   "y": 4
+  },
+  {
+   "id": "a1",
+   "side": "allies",
+   "type": "infantry",
+   "x": 1,
+   "y": 7,
+   "nation": "gb"
+  },
+  {
+   "id": "a2",
+   "side": "allies",
+   "type": "infantry",
+   "x": 5,
+   "y": 7,
+   "nation": "gb"
+  },
+  {
+   "id": "a3",
+   "side": "allies",
+   "type": "infantry",
+   "x": 9,
+   "y": 7,
+   "nation": "gb"
+  },
+  {
+   "id": "a4",
+   "side": "allies",
+   "type": "infantry",
+   "x": 11,
+   "y": 7,
+   "nation": "gb"
+  },
+  {
+   "id": "a5",
+   "side": "allies",
+   "type": "infantry",
+   "x": 15,
+   "y": 7,
+   "nation": "gb"
+  },
+  {
+   "id": "a6",
+   "side": "allies",
+   "type": "infantry",
+   "x": 19,
+   "y": 7,
+   "nation": "gb"
+  },
+  {
+   "id": "a7",
+   "side": "allies",
+   "type": "infantry",
+   "x": 21,
+   "y": 7,
+   "nation": "gb"
+  },
+  {
+   "id": "a8",
+   "side": "allies",
+   "type": "armor",
+   "x": 7,
+   "y": 7,
+   "nation": "gb"
+  },
+  {
+   "id": "a9",
+   "side": "allies",
+   "type": "infantry",
+   "x": 2,
+   "y": 8,
+   "nation": "gb"
+  },
+  {
+   "id": "a10",
+   "side": "allies",
+   "type": "armor",
+   "x": 12,
+   "y": 8,
+   "nation": "gb"
+  },
+  {
+   "id": "a11",
+   "side": "allies",
+   "type": "infantry",
+   "x": 16,
+   "y": 8,
+   "nation": "gb"
+  },
+  {
+   "id": "a12",
+   "side": "allies",
+   "type": "armor",
+   "x": 18,
+   "y": 8,
+   "nation": "gb"
+  }
+ ]
+}

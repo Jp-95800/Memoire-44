@@ -89,6 +89,8 @@ export class Game {
     // --- cartes ---
     this.deck = opts.deck ? this.rng.shuffle(opts.deck) : [];
     // Règle de scénario (Front de l'Est) : l'Attaque aérienne se joue comme un Tir d'artillerie
+    // Règle de scénario : cartes retirées du paquet (Vercors : Attaque aérienne et Tir de barrage)
+    if (scenario.rules?.removeCards) this.deck = this.deck.filter((c) => !scenario.rules.removeCards.includes(c.effect));
     if (scenario.rules?.airstrikeAsArtillery) this.deck = this.deck.map((c) => (c.effect === 'airstrike' ? { ...c, ...AIRSTRIKE_AS_ARTILLERY } : c));
     this.discard = [];
     this.hands = { allies: [], axis: [] };
@@ -106,8 +108,12 @@ export class Game {
       return { id: o.id ?? `o${i + 1}`, name: o.name ?? 'Objectif', side: o.side, x, y, medals: o.medals ?? 1, permanent: !!o.permanent, claimed: false };
     });
 
-    for (const z of scenario.zoneObjectives ?? []) { // médaille « zone » : n'importe quel hexagone de la liste
-      this.objectives.push({ id: z.id, name: z.name ?? 'Zone', side: z.side, x: z.hexes[0].x, y: z.hexes[0].y, hexes: z.hexes, medals: z.medals ?? 1, permanent: !!z.permanent, claimed: false });
+    // médaille « zone » : par défaut, n'importe quel hexagone de la liste ;
+    // count = nombre d'hexagones à tenir (Héraklion : 3 villes), majority = majorité absolue des hexagones (Crète),
+    // turnStart = médaille gagnée seulement si la condition est remplie au début du tour du camp, perdue dès qu'elle ne l'est plus
+    for (const z of scenario.zoneObjectives ?? []) {
+      this.objectives.push({ id: z.id, name: z.name ?? 'Zone', side: z.side, x: z.hexes[0].x, y: z.hexes[0].y, hexes: z.hexes, medals: z.medals ?? 1,
+        permanent: !!z.permanent, claimed: false, count: z.count ?? null, majority: !!z.majority, turnStart: !!z.turnStart, armed: false });
     }
 
     this.turn = scenario.firstPlayer ?? 'allies';
@@ -206,7 +212,7 @@ export class Game {
   // ---------------------------------------------------------------- médailles
   /** Objectifs actuellement valides pour un camp. */
   objectivesHeld(side) {
-    return this.objectives.filter((o) => o.side === side && (o.claimed || this._objOccupied(o, side)));
+    return this.objectives.filter((o) => o.side === side && (o.claimed || ((!o.turnStart || o.armed) && this._objOccupied(o, side))));
   }
   /** Total de médailles d'un camp : éliminations + objectifs tenus. */
   medalCount(side) {
@@ -214,11 +220,13 @@ export class Game {
   }
   _objOccupied(o, side) {
     const hexes = o.hexes ?? [o];
-    return hexes.some((h) => this.unitAt(h.x, h.y)?.side === side);
+    const need = o.majority ? Math.floor(hexes.length / 2) + 1 : (o.count ?? 1);
+    return hexes.filter((h) => this.unitAt(h.x, h.y)?.side === side).length >= need;
   }
   _updateObjectives() {
     for (const o of this.objectives) {
-      if (o.permanent && !o.claimed && this._objOccupied(o, o.side)) o.claimed = true;
+      if (o.turnStart && !this._objOccupied(o, o.side)) o.armed = false; // condition perdue : la médaille l'est aussi
+      if (o.permanent && !o.claimed && (!o.turnStart || o.armed) && this._objOccupied(o, o.side)) o.claimed = true;
     }
     this._checkVictory();
   }
@@ -623,6 +631,7 @@ export class Game {
     for (const o of cell.obstacles) if (OBSTACLES[o].infantryOnly && u.type !== 'infantry') return false;
     if (this._bunkerForbidden(cell, u)) return false;
     if (!this._bridgeStepOk(path.length ? path[path.length - 1] : { x: u.x, y: u.y }, to)) return false;
+    if (!this._mountainStepOk(path.length ? path[path.length - 1] : { x: u.x, y: u.y }, to, u.type)) return false;
     if (u.infiltrator) return true; // Infiltration : aucune restriction de mouvement due au terrain
     if (T.enterOnlyFromStart && idx !== 0) return false;
     if (idx > 0 && startT.leaveStops) return false;
@@ -656,6 +665,37 @@ export class Game {
     if (isB(from) === isB(to)) return true;
     const outside = isB(from) ? to : from;
     return entries.some((e) => e[0] === outside.x && e[1] === outside.y);
+  }
+
+  /**
+   * Montagnes (Terrain Pack p. 5) : seule l'infanterie y monte ou en descend, et seulement depuis / vers une colline
+   * adjacente ; elle peut aussi passer d'une montagne à une montagne voisine. Infranchissables pour blindés et artillerie.
+   */
+  _mountainStepOk(from, to, type) {
+    const fm = !!TERRAINS[this.cell(from.x, from.y)?.terrain]?.mountain;
+    const tm = !!TERRAINS[this.cell(to.x, to.y)?.terrain]?.mountain;
+    if (!fm && !tm) return true;
+    if (type !== 'infantry') return false;
+    const other = TERRAINS[this.cell(fm ? to.x : from.x, fm ? to.y : from.y).terrain];
+    return !!(other.mountain || other.hillAdvantage);
+  }
+
+  /** Deux hexagones de montagne reliés par des montagnes adjacentes (même chaîne montagneuse). */
+  _sameMassif(a, b) {
+    const isM = (h) => !!TERRAINS[this.cell(h.x, h.y)?.terrain]?.mountain;
+    if (!isM(a) || !isM(b)) return false;
+    const seen = new Set([key(a.x, a.y)]);
+    const todo = [a];
+    while (todo.length) {
+      const h = todo.pop();
+      if (h.x === b.x && h.y === b.y) return true;
+      for (const n of neighbors(h.x, h.y)) {
+        const k = key(n.x, n.y);
+        if (seen.has(k) || !isValid(n.x, n.y) || !isM(n)) continue;
+        seen.add(k); todo.push(n);
+      }
+    }
+    return false;
   }
 
   /** Hexagone infranchissable (rivière sans pont ni gué, colline marquée infranchissable…). */
@@ -762,6 +802,7 @@ export class Game {
   canExit(u) {
     if (!u || this.phase !== 'move' || u.side !== this.turn || !u.activated || u.noMove) return false;
     if (!this.isExitHex(u.x, u.y, u.side)) return false;
+    if (this.scenario.rules.exit.startOnly) return u.moved === 0; // Remembrance (Karatin) : il faut commencer son tour sur l'hexagone de sortie
     return u.moved === 0 || (u.moved < this.movementAllowance(u) && !this._stopsHere(this.cell(u.x, u.y), u));
   }
   exitBoard(unitId) {
@@ -857,6 +898,7 @@ export class Game {
       const T = TERRAINS[cell.terrain];
       if (T.blocksLOS === true) return true;
       if (T.blocksLOS === 'unlessViewerOnHill' && !viewerOnHill) return true;
+      if (T.blocksLOS === 'unlessSameMassif' && !(this._sameMassif(from, { x, y }) && this._sameMassif(from, to))) return true;
       return cell.obstacles.some((o) => OBSTACLES[o].blocksLOS);
     };
     return hasLineOfSight(from, to, isBlocker, allHexes());
@@ -867,6 +909,7 @@ export class Game {
   range(u) {
     const B = BADGES[u.badge];
     if (B?.range) return B.range;
+    if (this._mountainArtillery(u)) return 7;
     return B?.dice ? B.dice.length - 1 : RANGE[u.type];
   }
   baseDice(type, dist, badge = null) {
@@ -876,12 +919,14 @@ export class Game {
     if (type === 'armor') return ARMOR_DICE[dist] ?? 0;
     return ARTILLERY_DICE[dist] ?? 0;
   }
+  /** Artillerie en montagne (Terrain Pack p. 5) : portée augmentée d'un hexagone, 3-3-2-2-1-1-1. */
+  _mountainArtillery(u) { return u.type === 'artillery' && !u.badge && !!TERRAINS[this.cell(u.x, u.y)?.terrain]?.mountain; }
 
   /** Dés réellement lancés par `attacker` contre `target` (terrains et obstacles inclus). */
   diceCount(attacker, target) {
     const dist = distance(attacker, target);
     const bonus = (attacker.bonusDice ?? 0) + (dist === 1 ? (attacker.bonusClose ?? 0) : 0);
-    let dice = this.baseDice(attacker.type, dist, attacker.badge);
+    let dice = this._mountainArtillery(attacker) ? ([0, 3, 3, 2, 2, 1, 1, 1][dist] ?? 0) : this.baseDice(attacker.type, dist, attacker.badge);
     if (dist === 1 && this._isJapInf(attacker) && attacker.figs >= attacker.maxFigs) dice += 1; // Seishin Kyoiku
     if (attacker.type === 'artillery' || BADGES[attacker.badge]?.ignoreTerrain) { // l'artillerie (et le mortier) ignore les protections du terrain
       if (attacker.inBarbed) dice -= OBSTACLES.barbed.infantryAttackPenalty; // FAQ : −1 dé dans les barbelés
@@ -891,6 +936,7 @@ export class Game {
     const a = this.cell(attacker.x, attacker.y);
     const T = TERRAINS[t.terrain];
     let terrainDef = T.defense?.[attacker.type] ?? 0;
+    if (T.mountain && this._sameMassif(a, t)) terrainDef = 0; // attaquant sur la même chaîne de montagnes : pas de malus
     if (T.hillAdvantage && !TERRAINS[a.terrain].hillAdvantage) terrainDef = Math.max(terrainDef, 1);
     let obstacleDef = 0;
     for (const o of t.obstacles) obstacleDef = Math.max(obstacleDef, OBSTACLES[o].defense?.[attacker.type] ?? 0);
@@ -1082,13 +1128,14 @@ export class Game {
     const perFlag = italian ? 3 : (BADGES[t.badge]?.retreatPerFlag ?? 1);
     const maxSteps = flags * perFlag;
     const edge = this.homeEdge[t.side];
-    const canEnter = (x, y) => {
+    const canEnter = (x, y, from) => {
       if (!isValid(x, y) || this.unitAt(x, y)) return false;
       const cell = this.cell(x, y);
       const T = TERRAINS[cell.terrain];
       if (T.isSea) return false;
       if (this._blocked(cell)) return false;
       if (this._bunkerForbidden(cell, t)) return false;
+      if (!this._mountainStepOk(from ?? t, { x, y }, t.type)) return false;
       return !cell.obstacles.some((o) => OBSTACLES[o].infantryOnly && t.type !== 'infantry');
     };
     const blockedInPlace = t.type === 'artillery' && this._inBunker(t);
@@ -1096,7 +1143,7 @@ export class Game {
     const dfs = (pos, path) => {
       if (path.length >= maxSteps) return;
       for (const nb of retreatNeighbors(pos.x, pos.y, edge)) {
-        if (!canEnter(nb.x, nb.y)) continue;
+        if (!canEnter(nb.x, nb.y, pos)) continue;
         const np = [...path, nb];
         const k = key(nb.x, nb.y);
         const prev = found.get(k);
@@ -1438,6 +1485,8 @@ export class Game {
     this.turnCount++;
     this.phase = 'play';
     this._emit({ type: 'turnEnd', next: this.turn });
+    // médailles « en début de tour » : gagnées si la condition est remplie au début du tour du camp
+    for (const o of this.objectives) if (o.turnStart && o.side === this.turn && this._objOccupied(o, o.side)) o.armed = true;
     this._updateObjectives();
     this._reinforceRoll();
   }
@@ -1476,6 +1525,7 @@ export class Game {
   }
 
   _checkVictory() {
+    for (const o of this.objectives) if (o.turnStart && o.armed && !this._objOccupied(o, o.side)) o.armed = false;
     for (const side of ['allies', 'axis']) {
       if (this.medalCount(side) >= this.medalsToWin && !this.winner) {
         this.winner = side;

@@ -117,3 +117,63 @@ test('Lüttich : Reconnaissance jouée en Attaque aérienne si la colline est te
   g.playCard('allies', 'r', { asAirstrike: true });
   assert.equal(g.phase, 'strike');
 });
+
+test('montagnes (Terrain Pack p. 5) : infanterie seulement, par une colline adjacente', () => {
+  // (4,0) colline, (6,0) et (8,0) montagnes ; (2,0) plaine
+  const hexes = [{ x: 4, y: 0, terrain: 'hill' }, { x: 6, y: 0, terrain: 'mountain' }, { x: 8, y: 0, terrain: 'mountain' }, { x: 7, y: 1, terrain: 'mountain' }];
+  const g = mk({ hexes, units: [inf('a', 'allies', 4, 0), inf('p', 'allies', 5, 1), arm('t', 'allies', 3, 1), inf('e', 'axis', 20, 8)] });
+  const ra = reach(g, 'a');
+  assert.ok(ra.has('6,0'), 'depuis la colline, l\'infanterie monte sur la montagne');
+  const rp = reach(g, 'p');
+  assert.ok(!rp.has('6,0') && !rp.has('7,1'), 'depuis la plaine, pas d\'accès direct à la montagne');
+  const rt = reach(g, 't');
+  assert.ok(!rt.has('6,0'), 'blindés : montagne infranchissable');
+});
+
+test('montagnes : -2 dés depuis le bas, aucun malus sur la même chaîne, ligne de mire, artillerie à 7', () => {
+  const hexes = [{ x: 6, y: 0, terrain: 'mountain' }, { x: 8, y: 0, terrain: 'mountain' }, { x: 10, y: 0, terrain: 'mountain' }, { x: 2, y: 2, terrain: 'mountain' }];
+  const g = mk({ hexes, units: [inf('a', 'allies', 6, 0), inf('b', 'allies', 5, 1), art('c', 'allies', 2, 2), inf('e', 'axis', 10, 0)] });
+  g.endMovePhase();
+  const t = (id) => g.legalTargets(id).find((x) => x.targetId === 'e');
+  assert.equal(t('a').dice, 2, 'même chaîne : 2 dés à distance 2, sans malus, et la montagne (8,0) ne bloque pas la vue');
+  const e = g.unit('e');
+  assert.equal(g.diceCount(g.unit('b'), e), 0, 'depuis la plaine : 1 dé (distance 3) - 2');
+  assert.equal(g.range(g.unit('c')), 7, 'artillerie en montagne : portée 7');
+  assert.equal(g.diceCount(g.unit('c'), e), 1, 'artillerie en montagne à 5 hexagones : 3-3-2-2-1 → 1 dé');
+});
+
+test('removeCards : cartes retirées du paquet', () => {
+  const g = new Game({ handSize: { allies: 0, axis: 0 }, medalsToWin: 6, firstPlayer: 'allies', rules: { removeCards: ['airstrike', 'barrage'] }, units: [inf('a', 'allies', 2, 0), inf('e', 'axis', 20, 8)] },
+    { rng: makeRng(1), deck: makeTestDeck() });
+  assert.ok(!g.deck.some((c) => c.effect === 'airstrike' || c.effect === 'barrage'));
+});
+
+test('zone en début de tour : 2 villes sur 3 tenues au début du tour, perdue dès qu\'une est quittée', () => {
+  const g = mk({
+    zoneObjectives: [{ id: 'z', side: 'allies', hexes: [{ x: 2, y: 0 }, { x: 4, y: 0 }, { x: 6, y: 0 }], count: 2, turnStart: true }],
+    units: [inf('a', 'allies', 2, 0), inf('b', 'allies', 4, 0), inf('e', 'axis', 20, 8)],
+  });
+  assert.equal(g.medalCount('allies'), 0, 'pas encore le début d\'un tour allié');
+  g.endMovePhase(); g.endTurn(); // tour de l'Axe
+  assert.equal(g.medalCount('allies'), 0);
+  g.hands.axis.push({ id: 'k', orders: { any: 1 } }); g.playCard('axis', 'k'); g.activate([]); g.endMovePhase(); g.endTurn();
+  assert.equal(g.medalCount('allies'), 1, 'condition remplie au début du tour allié');
+  g._lose(g.unit('b'), 4, 'axis');
+  assert.equal(g.medals.axis, 1);
+  assert.equal(g.medalCount('allies'), 0, 'une ville quittée : médaille perdue');
+});
+
+test('zone à la majorité absolue', () => {
+  const hexes = [{ x: 2, y: 0 }, { x: 4, y: 0 }, { x: 6, y: 0 }, { x: 8, y: 0 }, { x: 10, y: 0 }];
+  const g = mk({ zoneObjectives: [{ id: 'z', side: 'allies', hexes, majority: true }], units: [inf('a', 'allies', 2, 0), inf('b', 'allies', 4, 0), inf('e', 'axis', 20, 8)] });
+  assert.equal(g.medalCount('allies'), 0, '2 sur 5 : pas la majorité');
+  g.move('b', 6, 0); // reste 2 hexagones
+  g.units.push({ ...g.unit('a'), id: 'c', x: 8, y: 0 });
+  assert.equal(g.medalCount('allies'), 1, '3 sur 5');
+});
+
+test('verger : mêmes règles que la forêt', async () => {
+  const { TERRAINS } = await import('../src/engine/data/terrains.js');
+  const { name: _a, ...o } = TERRAINS.orchard, { name: _b, ...f } = TERRAINS.forest;
+  assert.deepEqual(o, f);
+});

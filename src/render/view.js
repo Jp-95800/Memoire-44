@@ -7,6 +7,7 @@ import { OrbitControls } from './controls.js';
 import { Fx } from './fx.js';
 import { Dice3D } from './dice.js';
 import { waterTime } from './water.js';
+import { Weather, weatherPref, resolveWeather } from './weather.js';
 
 export class View {
   constructor(canvas, game, quality = 'high') {
@@ -43,6 +44,8 @@ export class View {
 
     this.board = new BoardView(game, quality);
     this.scene.add(this.board.group);
+    this.weather = new Weather(this.scene, quality, this.renderer.getPixelRatio());
+    this.setWeather(weatherPref());
 
     this.unitGroups = new Map();
     this.unitLayer = new THREE.Group();
@@ -79,7 +82,7 @@ export class View {
       alive.add(u.id);
       let g = this.unitGroups.get(u.id);
       if (!g) {
-        g = makeUnitModel(u, this.quality);
+        g = makeUnitModel(u, this.quality, this.game.homeEdge);
         g.userData.first = true;
         this.unitGroups.set(u.id, g);
         this.unitLayer.add(g);
@@ -168,9 +171,15 @@ export class View {
     return this.dice.rollTime;
   }
 
+  /** Météo visuelle : 'auto' (celle du scénario), 'none', 'snow', 'blizzard', 'fog'. */
+  setWeather(pref) {
+    this.weather.set(resolveWeather(pref, this.game.scenario));
+  }
+
   _animate(now, dt) {
     const t = now / 1000;
     waterTime.value = t;
+    this.weather.update(t, this.controls.distance * (this.controls._aspectBoost ?? 1));
     for (const f of this.board.foam) {
       const ph = f.userData.phase;
       f.position.x = f.userData.base.x + Math.sin(t * 0.9 + ph) * 0.05;

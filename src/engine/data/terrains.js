@@ -20,6 +20,13 @@ export const TERRAINS = {
     defense: { infantry: 1, armor: 2 },
     blocksLOS: true,
   },
+  orchard: { // Verger (Campaign Book) : règle absente des PDF ; l'utilisateur a choisi les règles de la forêt (17/12/2026)
+    name: 'Verger',
+    stopOnEnter: true,
+    noCombatOnEnter: true,
+    defense: { infantry: 1, armor: 2 },
+    blocksLOS: true,
+  },
   oasis: { // Terrain Pack p. 3 : arrêt, combat permis en entrant, -1 dé (infanterie, blindés), ignore le 1er drapeau, bloque la vue
     name: 'Oasis',
     stopOnEnter: true,
@@ -57,6 +64,14 @@ export const TERRAINS = {
     stopOnEnter: true,
     jungle: true,
     blocksLOS: true,
+  },
+  mountain: { // Terrain Pack p. 5 : infanterie seulement, entrée/sortie par une colline adjacente (ou de montagne à montagne),
+    // artillerie en montagne : portée 3-3-2-2-1-1-1, -2 dés à l'infanterie et aux blindés venus d'en bas,
+    // bloque la ligne de mire sauf entre montagnes d'une même chaîne (voir game.js : _mountainStepOk, _sameMassif)
+    name: 'Montagne',
+    mountain: true,
+    defense: { infantry: 2, armor: 2 },
+    blocksLOS: 'unlessSameMassif',
   },
   river: {
     name: 'Rivière',

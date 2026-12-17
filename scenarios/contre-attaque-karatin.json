@@ -1,0 +1,551 @@
+{
+ "id": "contre-attaque-karatin",
+ "name": "[Barbarossa] Contre-attaque à Karatin — 15 juillet 1941",
+ "source": "Mémoire 44 — série Remembrance, scénario 9 / 20533, de Richard Borg (« 73-M44-RemembranceScenarios-13072021-9.pdf »). Carte relevée sur une grille. Légende : routes 1 fourche + 1 embranchement + 6 virages + 15 droites, villes ×7, forêts ×12, collines ×7, médailles alliées ×2 (Karatin), pions Exit ×2 (toute la ligne de base alliée). Badges violets = infanterie d'élite allemande ×3.",
+ "board": "campagne",
+ "sides": {
+  "allies": {
+   "name": "Soviétiques",
+   "adj": "soviétique"
+  },
+  "axis": {
+   "name": "Allemands",
+   "adj": "allemande"
+  }
+ },
+ "modules": {
+  "required": [],
+  "optional": []
+ },
+ "firstPlayer": "allies",
+ "medalsToWin": 6,
+ "handSize": {
+  "allies": 4,
+  "axis": 6
+ },
+ "homeEdge": {
+  "allies": "bottom",
+  "axis": "top"
+ },
+ "objectives": [
+  {
+   "id": "karatin-ouest",
+   "name": "Karatin (ouest)",
+   "side": "allies",
+   "x": 11,
+   "y": 1,
+   "medals": 1,
+   "permanent": false
+  },
+  {
+   "id": "karatin-est",
+   "name": "Karatin (est)",
+   "side": "allies",
+   "x": 13,
+   "y": 1,
+   "medals": 1,
+   "permanent": false
+  }
+ ],
+ "rules": {
+  "exit": {
+   "side": "axis",
+   "hexes": [
+    [
+     0,
+     8
+    ],
+    [
+     2,
+     8
+    ],
+    [
+     4,
+     8
+    ],
+    [
+     6,
+     8
+    ],
+    [
+     8,
+     8
+    ],
+    [
+     10,
+     8
+    ],
+    [
+     12,
+     8
+    ],
+    [
+     14,
+     8
+    ],
+    [
+     16,
+     8
+    ],
+    [
+     18,
+     8
+    ],
+    [
+     20,
+     8
+    ],
+    [
+     22,
+     8
+    ],
+    [
+     24,
+     8
+    ]
+   ],
+   "medals": 1,
+   "startOnly": true
+  }
+ },
+ "briefing": {
+  "axis": [
+   "La 9e Panzerdivision tient Karatin face à la contre-attaque soviétique.",
+   "Vous prenez 6 cartes de Commandement.",
+   "Vos 3 unités à badge violet sont de l'infanterie d'élite (forces spéciales : 2 hexagones et combat).",
+   "Une unité qui commence son tour sur la ligne de base soviétique (rangée du bas) peut quitter le plateau : elle rapporte une médaille."
+  ],
+  "allies": [
+   "Un groupe mobile soviétique doit ralentir l'avance allemande.",
+   "Vous prenez 4 cartes de Commandement. Vous jouez en premier.",
+   "Les 2 hexagones de ville de Karatin vous rapportent chacun une médaille tant que vous les occupez."
+  ]
+ },
+ "victory": "6 médailles. Les 2 villes de Karatin rapportent chacune une médaille-objectif temporaire aux Alliés. Une unité de l'Axe qui commence son tour sur la ligne de base alliée peut sortir du plateau et rapporte une médaille.",
+ "note": "Sortie : tous les hexagones de la ligne de base alliée, l'unité doit y commencer son tour (règle exit.startOnly). Pas de règles de l'Armée rouge (non demandées par le scénario).",
+ "hexes": [
+  {
+   "x": 4,
+   "y": 0,
+   "terrain": "forest"
+  },
+  {
+   "x": 8,
+   "y": 0,
+   "terrain": "road"
+  },
+  {
+   "x": 3,
+   "y": 1,
+   "terrain": "forest"
+  },
+  {
+   "x": 7,
+   "y": 1,
+   "terrain": "village"
+  },
+  {
+   "x": 9,
+   "y": 1,
+   "terrain": "road"
+  },
+  {
+   "x": 11,
+   "y": 1,
+   "terrain": "village"
+  },
+  {
+   "x": 13,
+   "y": 1,
+   "terrain": "village"
+  },
+  {
+   "x": 17,
+   "y": 1,
+   "terrain": "road"
+  },
+  {
+   "x": 19,
+   "y": 1,
+   "terrain": "road"
+  },
+  {
+   "x": 21,
+   "y": 1,
+   "terrain": "road"
+  },
+  {
+   "x": 23,
+   "y": 1,
+   "terrain": "road"
+  },
+  {
+   "x": 8,
+   "y": 2,
+   "terrain": "road"
+  },
+  {
+   "x": 10,
+   "y": 2,
+   "terrain": "road"
+  },
+  {
+   "x": 12,
+   "y": 2,
+   "terrain": "road"
+  },
+  {
+   "x": 14,
+   "y": 2,
+   "terrain": "road"
+  },
+  {
+   "x": 16,
+   "y": 2,
+   "terrain": "road"
+  },
+  {
+   "x": 18,
+   "y": 2,
+   "terrain": "forest"
+  },
+  {
+   "x": 22,
+   "y": 2,
+   "terrain": "village"
+  },
+  {
+   "x": 7,
+   "y": 3,
+   "terrain": "road"
+  },
+  {
+   "x": 9,
+   "y": 3,
+   "terrain": "hill"
+  },
+  {
+   "x": 11,
+   "y": 3,
+   "terrain": "road"
+  },
+  {
+   "x": 15,
+   "y": 3,
+   "terrain": "hill"
+  },
+  {
+   "x": 17,
+   "y": 3,
+   "terrain": "hill"
+  },
+  {
+   "x": 0,
+   "y": 4,
+   "terrain": "village"
+  },
+  {
+   "x": 4,
+   "y": 4,
+   "terrain": "road"
+  },
+  {
+   "x": 6,
+   "y": 4,
+   "terrain": "road"
+  },
+  {
+   "x": 8,
+   "y": 4,
+   "terrain": "hill"
+  },
+  {
+   "x": 10,
+   "y": 4,
+   "terrain": "hill"
+  },
+  {
+   "x": 12,
+   "y": 4,
+   "terrain": "road"
+  },
+  {
+   "x": 14,
+   "y": 4,
+   "terrain": "hill"
+  },
+  {
+   "x": 16,
+   "y": 4,
+   "terrain": "forest"
+  },
+  {
+   "x": 22,
+   "y": 4,
+   "terrain": "forest"
+  },
+  {
+   "x": 3,
+   "y": 5,
+   "terrain": "road"
+  },
+  {
+   "x": 5,
+   "y": 5,
+   "terrain": "village"
+  },
+  {
+   "x": 9,
+   "y": 5,
+   "terrain": "hill"
+  },
+  {
+   "x": 11,
+   "y": 5,
+   "terrain": "forest"
+  },
+  {
+   "x": 13,
+   "y": 5,
+   "terrain": "road"
+  },
+  {
+   "x": 17,
+   "y": 5,
+   "terrain": "forest"
+  },
+  {
+   "x": 21,
+   "y": 5,
+   "terrain": "forest"
+  },
+  {
+   "x": 2,
+   "y": 6,
+   "terrain": "road"
+  },
+  {
+   "x": 10,
+   "y": 6,
+   "terrain": "forest"
+  },
+  {
+   "x": 14,
+   "y": 6,
+   "terrain": "road"
+  },
+  {
+   "x": 1,
+   "y": 7,
+   "terrain": "road"
+  },
+  {
+   "x": 13,
+   "y": 7,
+   "terrain": "road"
+  },
+  {
+   "x": 15,
+   "y": 7,
+   "terrain": "forest"
+  },
+  {
+   "x": 21,
+   "y": 7,
+   "terrain": "forest"
+  },
+  {
+   "x": 2,
+   "y": 8,
+   "terrain": "village"
+  },
+  {
+   "x": 12,
+   "y": 8,
+   "terrain": "road"
+  },
+  {
+   "x": 14,
+   "y": 8,
+   "terrain": "forest"
+  }
+ ],
+ "units": [
+  {
+   "id": "g1",
+   "side": "axis",
+   "type": "armor",
+   "x": 6,
+   "y": 0
+  },
+  {
+   "id": "g2",
+   "side": "axis",
+   "type": "armor",
+   "x": 10,
+   "y": 0
+  },
+  {
+   "id": "g3",
+   "side": "axis",
+   "type": "armor",
+   "x": 18,
+   "y": 0
+  },
+  {
+   "id": "g4",
+   "side": "axis",
+   "type": "armor",
+   "x": 17,
+   "y": 1
+  },
+  {
+   "id": "g5",
+   "side": "axis",
+   "type": "artillery",
+   "x": 8,
+   "y": 0
+  },
+  {
+   "id": "g6",
+   "side": "axis",
+   "type": "artillery",
+   "x": 14,
+   "y": 0
+  },
+  {
+   "id": "g7",
+   "side": "axis",
+   "type": "infantry",
+   "x": 7,
+   "y": 1,
+   "badge": "elite"
+  },
+  {
+   "id": "g8",
+   "side": "axis",
+   "type": "infantry",
+   "x": 9,
+   "y": 1,
+   "badge": "elite"
+  },
+  {
+   "id": "g9",
+   "side": "axis",
+   "type": "infantry",
+   "x": 13,
+   "y": 1,
+   "badge": "elite"
+  },
+  {
+   "id": "g10",
+   "side": "axis",
+   "type": "infantry",
+   "x": 19,
+   "y": 1
+  },
+  {
+   "id": "g11",
+   "side": "axis",
+   "type": "infantry",
+   "x": 21,
+   "y": 1
+  },
+  {
+   "id": "a1",
+   "side": "allies",
+   "type": "infantry",
+   "x": 22,
+   "y": 4,
+   "nation": "ru"
+  },
+  {
+   "id": "a2",
+   "side": "allies",
+   "type": "infantry",
+   "x": 24,
+   "y": 4,
+   "nation": "ru"
+  },
+  {
+   "id": "a3",
+   "side": "allies",
+   "type": "infantry",
+   "x": 11,
+   "y": 5,
+   "nation": "ru"
+  },
+  {
+   "id": "a4",
+   "side": "allies",
+   "type": "infantry",
+   "x": 15,
+   "y": 5,
+   "nation": "ru"
+  },
+  {
+   "id": "a5",
+   "side": "allies",
+   "type": "infantry",
+   "x": 21,
+   "y": 5,
+   "nation": "ru"
+  },
+  {
+   "id": "a6",
+   "side": "allies",
+   "type": "infantry",
+   "x": 4,
+   "y": 6,
+   "nation": "ru"
+  },
+  {
+   "id": "a7",
+   "side": "allies",
+   "type": "infantry",
+   "x": 2,
+   "y": 8,
+   "nation": "ru"
+  },
+  {
+   "id": "a8",
+   "side": "allies",
+   "type": "armor",
+   "x": 3,
+   "y": 5,
+   "nation": "ru"
+  },
+  {
+   "id": "a9",
+   "side": "allies",
+   "type": "armor",
+   "x": 13,
+   "y": 5,
+   "nation": "ru"
+  },
+  {
+   "id": "a10",
+   "side": "allies",
+   "type": "armor",
+   "x": 2,
+   "y": 6,
+   "nation": "ru"
+  },
+  {
+   "id": "a11",
+   "side": "allies",
+   "type": "armor",
+   "x": 14,
+   "y": 6,
+   "nation": "ru"
+  },
+  {
+   "id": "a12",
+   "side": "allies",
+   "type": "artillery",
+   "x": 13,
+   "y": 7,
+   "nation": "ru"
+  }
+ ]
+}

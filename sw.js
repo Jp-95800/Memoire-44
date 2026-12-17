@@ -29,6 +29,7 @@ const CORE = [
   './src/render/fx.js',
   './src/render/dice.js',
   './src/render/water.js',
+  './src/render/weather.js',
   './src/render/board.js',
   './src/render/units.js',
   './src/render/glb.js',

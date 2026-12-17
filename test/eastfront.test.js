@@ -271,6 +271,12 @@ test('sortie par le bord : médaille en arrivant avec du mouvement en réserve, 
   assert.equal(h.unit('a'), undefined);
   h.move('c', 6, 0);
   assert.equal(h.medalCount('allies'), 1); // l'unité incomplète sort sans médaille
+  // startOnly (Remembrance, Karatin) : il faut commencer son tour sur l'hexagone de sortie
+  const k = mk({ rules: { exit: { ...ex, startOnly: true } }, units: [inf('a', 'allies', 5, 1), inf('b', 'allies', 6, 0), inf('e', 'axis', 20, 8)] });
+  k.move('a', 4, 0);
+  assert.ok(k.unit('a'), 'arrivée sur la sortie : l\'unité reste sur le plateau');
+  assert.equal(k.canExit(k.unit('a')), false);
+  assert.ok(k.canExit(k.unit('b')));
 });
 
 // ---------------------------------------------------------------- Halfaya : champs de mines, armée italienne

@@ -21,7 +21,7 @@ const rnd = (seed) => { let s = seed; return () => { s = (s * 16807) % 214748364
 
 const TOP = { plain: 0, forest: 0, jungle: 0, bocage: 0, hill: 0, village: 0, river: -0.1, frozenRiver: -0.1, pond: -0.1, sea: -0.18, beach: 0 };
 const COLORS = {
-  plain: '#8fb060', forest: '#5f8a45', jungle: '#3f6a2e', bocage: '#78a352', hill: '#9aa766', village: '#9fb26c',
+  plain: '#8fb060', forest: '#5f8a45', orchard: '#86a94f', jungle: '#3f6a2e', bocage: '#78a352', hill: '#9aa766', village: '#9fb26c',
   river: '#3d7fbf', frozenRiver: '#c9dfea', pond: '#3d7fbf', sea: '#2a6fa8', beach: '#e3d29b',
 };
 // Plateau d'hiver (« board »: "hiver") : couleurs de remplacement par nom de matériau des modèles .glb
@@ -37,7 +37,11 @@ const DESERT = {
 };
 // Escarpement rocheux : colline rocailleuse
 const ROCKY = { GRASS: '#a8875a', GRASS_DARK: '#8f714a', HUMUS: '#7d6342', EARTH: '#6f5838', LEAF_A: '#6f5838', LEAF_B: '#7d6342', LEAF_C: '#8f714a' };
+// Montagne : colline grise et rocheuse (sommets ajoutés dans _extras)
+const MOUNTAIN = { GRASS: '#8d8f86', GRASS_DARK: '#77796f', HUMUS: '#6a6a60', EARTH: '#5f5d55', LEAF_A: '#5f6b52', LEAF_B: '#6d785d', LEAF_C: '#80866f' };
 // Jungle : forêt plus sombre et plus dense
+// Verger : feuillage clair et jaune-vert (pommiers), herbe claire
+const ORCHARD = { GRASS: '#9dbb5c', GRASS_DARK: '#8aa94e', LEAF_A: '#7fa83a', LEAF_B: '#9cc24a', LEAF_C: '#c2d66a' };
 const JUNGLE = { GRASS: '#4d7a34', GRASS_DARK: '#3d6a2a', HUMUS: '#3a4f25', LEAF_A: '#1f5a22', LEAF_B: '#2f7a2a', LEAF_C: '#3f8f35' };
 // Rivière gelée : glace mate, sans animation
 const ICE = { WATER: '#cfe2ec', WATER_DEEP: '#b3cfdf', FOAM: '#f2f7fa', BANK: '#dfe6ea', REED: '#d6dde1', SEAWEED: '#c5d2d8' };
@@ -121,6 +125,19 @@ export class BoardView {
         crown.position.set(Math.cos(a) * d, 0.62, Math.sin(a) * d);
         for (const m of [trunk, crown]) { m.castShadow = this.quality === 'high'; m.raycast = () => {}; g.add(m); }
       }
+    } else if (t === 'mountain') {
+      // sommets rocheux aux cimes enneigées, sur le pourtour (le centre reste libre pour les figurines)
+      const r = rnd(5 + Math.floor(hash(h.x, h.y) * 1e6));
+      const peaks = this.quality === 'high' ? 4 : 3;
+      for (let i = 0; i < peaks; i++) {
+        const a = (i / peaks) * Math.PI * 2 + r() * 0.6, d = 0.6;
+        const hgt = 0.6 + r() * 0.3, rad0 = 0.28 + r() * 0.06;
+        const rock = new THREE.Mesh(new THREE.ConeGeometry(rad0, hgt, 6), this.mat(i % 2 ? '#6e6c64' : '#7d7b72'));
+        rock.position.set(Math.cos(a) * d, 0.2 + hgt / 2, Math.sin(a) * d); rock.rotation.y = r() * 3;
+        const cap = new THREE.Mesh(new THREE.ConeGeometry(rad0 * 0.38, hgt * 0.38, 6), this.mat('#eef2f4'));
+        cap.position.set(rock.position.x, 0.2 + hgt - hgt * 0.19 + 0.01, rock.position.z); cap.rotation.y = rock.rotation.y;
+        for (const m of [rock, cap]) { m.castShadow = this.quality === 'high'; m.raycast = () => {}; g.add(m); }
+      }
     } else if (t === 'escarpment') {
       const r = rnd(1 + Math.floor(hash(h.x, h.y) * 1e6));
       for (let i = 0; i < (this.quality === 'high' ? 7 : 4); i++) {
@@ -159,9 +176,9 @@ export class BoardView {
     const has = (a, b) => a.includes(b);
     const tile = (name, rotDeg = 0) => { const m = getAsset(name, q); return m ? { m, rot: rotDeg } : null; };
     if (t === 'road' || t === 'airfield' || t === 'rail' || t === 'railRoad' || t === 'oasis') return tile(['tile_plain', 'tile_plain_1', 'tile_plain_2'][Math.floor(hash(h.x, h.y) * 3)]);
-    if (t === 'escarpment') return tile('tile_hill', Math.floor(hash(h.x, h.y) * 6) * 60);
+    if (t === 'escarpment' || t === 'mountain') return tile('tile_hill', Math.floor(hash(h.x, h.y) * 6) * 60);
     if (t === 'plain') return tile(['tile_plain', 'tile_plain_1', 'tile_plain_2'][Math.floor(hash(h.x, h.y) * 3)]);
-    if (t === 'forest' || t === 'jungle') return tile('tile_forest', Math.floor(hash(h.x, h.y) * 6) * 60);
+    if (t === 'forest' || t === 'jungle' || t === 'orchard') return tile('tile_forest', Math.floor(hash(h.x, h.y) * 6) * 60);
     if (t === 'bocage') return tile('tile_bocage', Math.floor(hash(h.x, h.y) * 6) * 60);
     if (t === 'village') return tile('tile_village', Math.floor(hash(h.x, h.y) * 6) * 60);
     if (t === 'sea') {
@@ -224,11 +241,13 @@ export class BoardView {
       const frozen = cell.terrain === 'frozenRiver';
       const rocky = cell.terrain === 'escarpment';
       const jungle = cell.terrain === 'jungle';
-      if (glb && (this.palette || frozen || rocky || jungle)) tile.traverse((o) => {
+      const mount = cell.terrain === 'mountain';
+      const orchard = cell.terrain === 'orchard';
+      if (glb && (this.palette || frozen || rocky || jungle || mount || orchard)) tile.traverse((o) => {
         if (!o.isMesh) return;
         const n = o.userData.matName;
         // hiver : l'eau des villages (mares, puits) est gelée aussi
-        const c = (frozen && ICE[n]) || (rocky && ROCKY[n]) || (jungle && JUNGLE[n]) || this.palette?.[n] || (this.winter && !WATERISH.has(cell.terrain) && ICE[n]);
+        const c = (frozen && ICE[n]) || (rocky && ROCKY[n]) || (mount && MOUNTAIN[n]) || (jungle && JUNGLE[n]) || (orchard && ORCHARD[n]) || this.palette?.[n] || (this.winter && !WATERISH.has(cell.terrain) && ICE[n]);
         if (c) { o.material = this._recolor(o.material, n, c); o.userData.iced = !!ICE[n]; }
       });
       // eau animée (mer, rivière, étang)
@@ -276,7 +295,8 @@ export class BoardView {
     const hi = this.quality === 'high';
     const add = (mesh, x, y, z) => { mesh.position.set(x, y, z); mesh.castShadow = hi; mesh.receiveShadow = hi; g.add(mesh); return mesh; };
 
-    if (t === 'forest') {
+    if (t === 'forest' || t === 'orchard') {
+      const orch = t === 'orchard';
       const n = hi ? 6 : 3;
       for (let i = 0; i < n; i++) {
         const a = (i / n) * Math.PI * 2 + R();
@@ -284,8 +304,10 @@ export class BoardView {
         const s = 0.8 + R() * 0.5;
         const trunk = new THREE.Mesh(new THREE.CylinderGeometry(0.04, 0.05, 0.2, 5), this.mat('#6b4b2a'));
         add(trunk, Math.cos(a) * r, 0.1, Math.sin(a) * r);
-        const crown = new THREE.Mesh(new THREE.ConeGeometry(0.24 * s, 0.7 * s, 6), this.mat(i % 2 ? '#2f6b3a' : '#3b7d3f'));
-        add(crown, Math.cos(a) * r, 0.2 + 0.33 * s, Math.sin(a) * r);
+        const crown = orch
+          ? new THREE.Mesh(new THREE.SphereGeometry(0.2 * s, 7, 5), this.mat(i % 2 ? '#7fa83a' : '#9cc24a'))
+          : new THREE.Mesh(new THREE.ConeGeometry(0.24 * s, 0.7 * s, 6), this.mat(i % 2 ? '#2f6b3a' : '#3b7d3f'));
+        add(crown, Math.cos(a) * r, orch ? 0.2 + 0.18 * s : 0.2 + 0.33 * s, Math.sin(a) * r);
       }
     } else if (t === 'bocage') {
       for (let k = 0; k < 6; k++) {

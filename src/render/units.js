@@ -111,7 +111,7 @@ function tint(model, nation) {
 const MAKERS = { infantry: soldier, armor: tank, artillery: gun };
 
 /** Crée le groupe 3D d'une unité (figurines + blason). */
-export function makeUnitModel(unit, quality) {
+export function makeUnitModel(unit, quality, homeEdge) {
   const hi = quality === 'high';
   const root = new THREE.Group();
   root.userData.unitId = unit.id;
@@ -128,9 +128,11 @@ export function makeUnitModel(unit, quality) {
     if (useGlb && unit.nation && (unit.side === 'allies' || unit.nation === 'it' || unit.nation === 'jp')) tint(m, unit.nation);
     m.userData.glb = useGlb; m.userData.kind = unit.type; m.userData.phase = i * 1.7 + (unit.id.length * 0.9);
     m.position.set(slots[i][0], 0, slots[i][1]);
-    // les Alliés regardent vers le haut de l'écran (vers l'Axe), l'Axe vers le bas
-    // (les modèles regardent vers +x : une rotation de +90° autour de y les tourne vers -z)
-    m.rotation.y = unit.side === 'allies' ? Math.PI / 2 : -Math.PI / 2;
+    // chaque camp regarde vers le bord adverse : le camp parti du bas regarde vers le haut (-z), l'autre vers le bas
+    // (les modèles regardent vers +x : une rotation de +90° autour de y les tourne vers -z).
+    // Le bord de départ vient du scénario (homeEdge ; à Wake, les Alliés partent du haut).
+    const edge = homeEdge?.[unit.side] ?? (unit.side === 'allies' ? 'bottom' : 'top');
+    m.rotation.y = edge === 'bottom' ? Math.PI / 2 : -Math.PI / 2;
     m.userData.slot = i;
     figs.add(m);
   }

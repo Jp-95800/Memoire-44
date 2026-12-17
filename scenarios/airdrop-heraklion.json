@@ -1,0 +1,419 @@
+{
+ "id": "airdrop-heraklion",
+ "name": "[Unternehmen Merkur] Parachutage sur Héraklion — 20 mai 1941",
+ "source": "Mémoire 44 — Invasion of Crete (livret anglais « mm_crete.pdf »), scénario 2 / 7616 (p. 3). Carte relevée sur une grille. Légende : aérodrome ×1, villes ×7, côte (rivière) 2 courbes + 6 droites, collines ×7, forêts ×3, sacs de sable ×1, médaille allemande ×1. Partisans crétois = 3 figurines, joués comme la Résistance française ; blindé britannique à 2 figurines.",
+ "board": "campagne",
+ "sides": {
+  "allies": {
+   "name": "Britanniques et Grecs",
+   "adj": "alliée"
+  },
+  "axis": {
+   "name": "Allemands",
+   "adj": "allemande"
+  }
+ },
+ "modules": {
+  "required": [],
+  "optional": []
+ },
+ "firstPlayer": "allies",
+ "medalsToWin": 6,
+ "handSize": {
+  "allies": 5,
+  "axis": 5
+ },
+ "homeEdge": {
+  "allies": "bottom",
+  "axis": "top"
+ },
+ "objectives": [
+  {
+   "id": "aerodrome",
+   "name": "Aérodrome d'Héraklion",
+   "side": "axis",
+   "x": 8,
+   "y": 6,
+   "medals": 1,
+   "permanent": false
+  }
+ ],
+ "zoneObjectives": [
+  {
+   "id": "villes",
+   "name": "Villes d'Héraklion (3 sur 7)",
+   "side": "axis",
+   "hexes": [
+    {
+     "x": 4,
+     "y": 6
+    },
+    {
+     "x": 10,
+     "y": 6
+    },
+    {
+     "x": 16,
+     "y": 6
+    },
+    {
+     "x": 20,
+     "y": 6
+    },
+    {
+     "x": 13,
+     "y": 7
+    },
+    {
+     "x": 10,
+     "y": 8
+    },
+    {
+     "x": 14,
+     "y": 8
+    }
+   ],
+   "count": 3,
+   "turnStart": true,
+   "medals": 1
+  }
+ ],
+ "rules": {
+  "bcf": "allies",
+  "bcfNation": "gb",
+  "airPowerDice": {
+   "axis": 2,
+   "allies": 1
+  },
+  "armorMove": {
+   "allies": 2
+  }
+ },
+ "briefing": {
+  "axis": [
+   "Les Fallschirmjäger du 1er régiment ont sauté près d'Ames Ridge et sur la côte.",
+   "Vous prenez 5 cartes de Commandement.",
+   "Toute votre infanterie est parachutiste (forces spéciales) : elle se déplace de 2 hexagones et combat.",
+   "L'aérodrome vous rapporte une médaille tant que vous l'occupez.",
+   "Si au début de votre tour vous occupez 3 villes (n'importe lesquelles), vous gagnez une médaille, perdue dès que l'une de ces villes est quittée.",
+   "Supériorité aérienne : Attaque aérienne = 2 dés par hexagone pour vous."
+  ],
+  "allies": [
+   "Le 2e Leicester sort de la ville pour contre-attaquer dans Buttercup Field.",
+   "Vous prenez 5 cartes de Commandement. Vous jouez en premier.",
+   "Flegme britannique : une unité britannique réduite à 1 figurine au corps à corps, sans reculer, riposte aussitôt avec 1 dé.",
+   "Votre char n'a que 2 figurines et ne se déplace que de 2 hexagones.",
+   "Les partisans crétois (3 figurines) se battent comme la Résistance : ils entrent sur un terrain et combattent dans le même tour, et reculent de 1 à 3 hexagones.",
+   "Attaque aérienne : 1 dé par hexagone pour vous."
+  ]
+ },
+ "victory": "6 médailles. L'aérodrome est une médaille-objectif temporaire pour l'Axe. Une médaille de plus pour l'Axe s'il occupe 3 villes au début de son tour (perdue dès qu'il en quitte une).",
+ "note": "Côte méditerranéenne = rivière infranchissable. Fallschirmjäger rendus par le badge « élite » (forces spéciales, comme les Panzergrenadier d'Arnhem).",
+ "hexes": [
+  {
+   "x": 3,
+   "y": 1,
+   "terrain": "hill"
+  },
+  {
+   "x": 7,
+   "y": 1,
+   "terrain": "forest"
+  },
+  {
+   "x": 4,
+   "y": 2,
+   "terrain": "hill"
+  },
+  {
+   "x": 6,
+   "y": 2,
+   "terrain": "forest"
+  },
+  {
+   "x": 12,
+   "y": 2,
+   "terrain": "forest"
+  },
+  {
+   "x": 3,
+   "y": 3,
+   "terrain": "hill"
+  },
+  {
+   "x": 2,
+   "y": 4,
+   "terrain": "hill"
+  },
+  {
+   "x": 8,
+   "y": 4,
+   "terrain": "hill"
+  },
+  {
+   "x": 10,
+   "y": 4,
+   "terrain": "hill"
+  },
+  {
+   "x": 1,
+   "y": 5,
+   "terrain": "hill"
+  },
+  {
+   "x": 4,
+   "y": 6,
+   "terrain": "village"
+  },
+  {
+   "x": 8,
+   "y": 6,
+   "terrain": "airfield"
+  },
+  {
+   "x": 10,
+   "y": 6,
+   "terrain": "village"
+  },
+  {
+   "x": 16,
+   "y": 6,
+   "terrain": "village"
+  },
+  {
+   "x": 20,
+   "y": 6,
+   "terrain": "village"
+  },
+  {
+   "x": 1,
+   "y": 7,
+   "terrain": "river"
+  },
+  {
+   "x": 3,
+   "y": 7,
+   "terrain": "river"
+  },
+  {
+   "x": 5,
+   "y": 7,
+   "terrain": "river"
+  },
+  {
+   "x": 7,
+   "y": 7,
+   "terrain": "river"
+  },
+  {
+   "x": 13,
+   "y": 7,
+   "terrain": "village"
+  },
+  {
+   "x": 21,
+   "y": 7,
+   "terrain": "river"
+  },
+  {
+   "x": 23,
+   "y": 7,
+   "terrain": "river"
+  },
+  {
+   "x": 8,
+   "y": 8,
+   "terrain": "river"
+  },
+  {
+   "x": 10,
+   "y": 8,
+   "terrain": "village",
+   "obstacles": [
+    "sandbags"
+   ]
+  },
+  {
+   "x": 14,
+   "y": 8,
+   "terrain": "village"
+  },
+  {
+   "x": 20,
+   "y": 8,
+   "terrain": "river"
+  }
+ ],
+ "units": [
+  {
+   "id": "g1",
+   "side": "axis",
+   "type": "infantry",
+   "x": 17,
+   "y": 1,
+   "badge": "elite"
+  },
+  {
+   "id": "g2",
+   "side": "axis",
+   "type": "infantry",
+   "x": 14,
+   "y": 2,
+   "badge": "elite"
+  },
+  {
+   "id": "g3",
+   "side": "axis",
+   "type": "infantry",
+   "x": 16,
+   "y": 2,
+   "badge": "elite"
+  },
+  {
+   "id": "g4",
+   "side": "axis",
+   "type": "infantry",
+   "x": 20,
+   "y": 2,
+   "badge": "elite"
+  },
+  {
+   "id": "g5",
+   "side": "axis",
+   "type": "infantry",
+   "x": 22,
+   "y": 2,
+   "badge": "elite"
+  },
+  {
+   "id": "g6",
+   "side": "axis",
+   "type": "infantry",
+   "x": 3,
+   "y": 3,
+   "badge": "elite"
+  },
+  {
+   "id": "g7",
+   "side": "axis",
+   "type": "infantry",
+   "x": 2,
+   "y": 4,
+   "badge": "elite"
+  },
+  {
+   "id": "g8",
+   "side": "axis",
+   "type": "infantry",
+   "x": 24,
+   "y": 4,
+   "badge": "elite"
+  },
+  {
+   "id": "g9",
+   "side": "axis",
+   "type": "infantry",
+   "x": 0,
+   "y": 6,
+   "badge": "elite"
+  },
+  {
+   "id": "g10",
+   "side": "axis",
+   "type": "infantry",
+   "x": 10,
+   "y": 8,
+   "badge": "elite"
+  },
+  {
+   "id": "a1",
+   "side": "allies",
+   "type": "infantry",
+   "x": 8,
+   "y": 4,
+   "nation": "gb"
+  },
+  {
+   "id": "a2",
+   "side": "allies",
+   "type": "infantry",
+   "x": 10,
+   "y": 4,
+   "nation": "gb"
+  },
+  {
+   "id": "a3",
+   "side": "allies",
+   "type": "infantry",
+   "x": 7,
+   "y": 5,
+   "nation": "gb"
+  },
+  {
+   "id": "a4",
+   "side": "allies",
+   "type": "infantry",
+   "x": 13,
+   "y": 5,
+   "nation": "gb"
+  },
+  {
+   "id": "a5",
+   "side": "allies",
+   "type": "infantry",
+   "x": 15,
+   "y": 5,
+   "nation": "gb"
+  },
+  {
+   "id": "a6",
+   "side": "allies",
+   "type": "infantry",
+   "x": 17,
+   "y": 5,
+   "nation": "gb"
+  },
+  {
+   "id": "a7",
+   "side": "allies",
+   "type": "infantry",
+   "x": 6,
+   "y": 6,
+   "nation": "gb"
+  },
+  {
+   "id": "a8",
+   "side": "allies",
+   "type": "infantry",
+   "x": 18,
+   "y": 6,
+   "nation": "gb"
+  },
+  {
+   "id": "a9",
+   "side": "allies",
+   "type": "artillery",
+   "x": 15,
+   "y": 7,
+   "nation": "gb"
+  },
+  {
+   "id": "a10",
+   "side": "allies",
+   "type": "armor",
+   "x": 17,
+   "y": 7,
+   "nation": "gb",
+   "figs": 2
+  },
+  {
+   "id": "a11",
+   "side": "allies",
+   "type": "infantry",
+   "x": 19,
+   "y": 7,
+   "badge": "resistance",
+   "nation": "gr"
+  }
+ ]
+}
