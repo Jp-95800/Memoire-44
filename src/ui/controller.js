@@ -93,6 +93,12 @@ export class Controller {
     }
   }
 
+  /** Aucune unité choisie alors que la carte permet d'en activer au moins une : on ne peut pas continuer. */
+  mustChooseUnit() {
+    const g = this.game;
+    return g.phase === 'activate' && this.chosen.size === 0 && g.autoActivation().length > 0;
+  }
+
   _tapActivate(u) {
     if (!u || u.side !== this.game.turn) return;
     const next = new Set(this.chosen);
@@ -184,7 +190,9 @@ export class Controller {
     try {
       switch (name) {
         case 'playCard': break;
-        case 'validate': g.activate([...this.chosen]); this.chosen = new Set(); break;
+        case 'validate':
+          if (this.mustChooseUnit()) { this.ui.toast('Choisissez au moins une unité avant de continuer'); return; }
+          g.activate([...this.chosen]); this.chosen = new Set(); break;
         case 'selectAll': this.chosen = new Set(g.autoActivation()); break;
         case 'strikeGo': g.strike([...this.targets]); this.targets = new Set(); break;
         case 'ambushYes': g.respondAmbush(true); break;
@@ -502,8 +510,14 @@ export class Controller {
         break;
       }
       case 'activate': {
+        const must = this.mustChooseUnit();
+        if (!must && !this.chosen.size) { // aucune unité activable avec cette carte : on laisse continuer
+          d.message = `« ${g.playedCard.name} » : aucune unité ne peut recevoir d'ordre avec cette carte.`;
+          d.buttons.push({ id: 'validate', label: 'Continuer sans activer d\'unité', primary: true });
+          break;
+        }
         d.message = `« ${g.playedCard.name} » : ${this.orderText()}. Touchez les unités à activer (${this.chosen.size} choisie(s)).`;
-        d.buttons.push({ id: 'validate', label: `Valider l'activation (${this.chosen.size})`, primary: true });
+        d.buttons.push({ id: 'validate', label: must ? 'Choisissez au moins une unité' : `Valider l'activation (${this.chosen.size})`, primary: true, disabled: must });
         d.buttons.push({ id: 'selectAll', label: 'Tout sélectionner' });
         break;
       }
