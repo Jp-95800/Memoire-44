@@ -2,7 +2,7 @@
 
 import * as THREE from 'three';
 import { BoardView, hexWorld, groundY } from './board.js';
-import { makeUnitModel, makeBadge, faceBadge, setFigureCount } from './units.js';
+import { makeUnitModel, makeBadge, badgeModel, faceBadge, setFigureCount } from './units.js';
 import { OrbitControls } from './controls.js';
 import { Fx } from './fx.js';
 import { Dice3D } from './dice.js';
@@ -104,12 +104,13 @@ export class View {
     this.board.setObjectives(this.game.objectives);
   }
 
-  /** Image (data URL) du blason d'une spécialité : le même modèle que sur le plateau, photographié une seule fois. */
-  badgeIcon(name) {
+  /** Image (data URL) de l'écusson d'une unité : le même modèle que sur le plateau, photographié une seule fois. */
+  badgeIcon(unit) {
+    const name = badgeModel(unit);
     this._icons ??= {};
     if (this._icons[name]) return this._icons[name];
     const S = 128;
-    const badge = makeBadge(name, this.quality);
+    const badge = makeBadge(unit, this.quality);
     if (!badge) return '';
     if (!badge.userData.glb) badge.rotation.x = Math.PI / 2; // disques à plat : vus de dessus
     const scene = new THREE.Scene();

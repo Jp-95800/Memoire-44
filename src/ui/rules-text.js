@@ -193,7 +193,7 @@ export function hexSheet(game, x, y, camp = CAMP) {
   if (u) {
     const state = [`${u.figs} figurine${s(u.figs)} sur ${u.maxFigs}.`];
     if (u.medalValue > 1) state.push(`L'éliminer rapporte ${u.medalValue} médailles.`);
-    sections.push({ kind: 'unit', badge: u.badge, title: `Unité (${camp[u.side]}) : ${unitTitle(u)}`, lines: [...state, ...unitRules(game, u)] });
+    sections.push({ kind: 'unit', unit: u, title: `Unité (${camp[u.side]}) : ${unitTitle(u)}`, lines: [...state, ...unitRules(game, u)] });
   }
   return { title: [name, ...obstacles.map((o) => OBSTACLES[o].name)].join(' + '), sections };
 }

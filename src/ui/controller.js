@@ -116,7 +116,7 @@ export class Controller {
     const ids = g.phase === 'activate' ? [...this.chosen]
       : [this.selected ?? (g.pending?.type === 'breakthrough' ? g.pending.unitId : null)];
     const out = new Map();
-    for (const id of ids) { const u = id && g.unit(id); if (u?.badge && !out.has(u.badge)) out.set(u.badge, { badge: u.badge, unitId: u.id }); }
+    for (const id of ids) { const u = id && g.unit(id); if (u?.badge && !out.has(u.badge)) out.set(u.badge, u); }
     return [...out.values()];
   }
   openBadge(unitId) {

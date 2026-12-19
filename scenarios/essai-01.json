@@ -96,6 +96,8 @@
     {"id": "a14", "side": "allies", "type": "infantry", "x": 2, "y": 6, "nation": "ru"},
     {"id": "a15", "side": "allies", "type": "armor", "x": 13, "y": 7, "nation": "ru", "badge": "elite", "figs": 4},
     {"id": "a16", "side": "allies", "type": "infantry", "x": 4, "y": 8, "nation": "gr"},
+    {"id": "a17", "side": "allies", "type": "infantry", "x": 9, "y": 7, "badge": "at"},
+    {"id": "a18", "side": "allies", "type": "infantry", "x": 7, "y": 5, "nation": "ru", "badge": "at"},
     {"id": "x1", "side": "axis", "type": "infantry", "x": 5, "y": 1},
     {"id": "x2", "side": "axis", "type": "armor", "x": 12, "y": 0},
     {"id": "x3", "side": "axis", "type": "artillery", "x": 16, "y": 0},

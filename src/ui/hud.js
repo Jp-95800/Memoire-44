@@ -62,14 +62,14 @@ export class Hud {
     $('brief').classList.add('show');
   }
 
-  /** Fiche de règles (écusson ou hexagone) : { title, sections: [{ title, badge?, lines }] }. */
+  /** Fiche de règles (écusson ou hexagone) : { title, sections: [{ title, unit?, lines }] }. */
   openSheet({ title, sections }) {
     const body = $('brief-body');
     body.textContent = '';
     $('brief-title').textContent = title;
     for (const sec of sections) {
       const h = document.createElement('h3');
-      if (sec.badge) h.append(this._badgeImg(sec.badge));
+      if (sec.unit?.badge) h.append(this._badgeImg(sec.unit));
       h.append(sec.title);
       const ul = document.createElement('ul');
       for (const l of sec.lines) { const li = document.createElement('li'); li.textContent = l; ul.append(li); }
@@ -79,11 +79,11 @@ export class Hud {
     $('brief').firstElementChild.scrollTop = 0;
   }
 
-  _badgeImg(badge) {
+  _badgeImg(unit) {
     const img = document.createElement('img');
     img.className = 'badge-img';
     img.alt = '';
-    img.src = this.view.badgeIcon(badge);
+    img.src = this.view.badgeIcon(unit);
     return img;
   }
 
@@ -92,12 +92,12 @@ export class Hud {
     const box = $('badges');
     box.textContent = '';
     box.hidden = !list.length;
-    for (const { badge, unitId } of list) {
+    for (const unit of list) {
       const b = document.createElement('button');
       b.className = 'panel';
-      b.title = b.ariaLabel = `Règles : ${BADGES[badge].name}`;
-      b.append(this._badgeImg(badge));
-      b.onclick = () => this.ctl.openBadge(unitId);
+      b.title = b.ariaLabel = `Règles : ${BADGES[unit.badge].name}`;
+      b.append(this._badgeImg(unit));
+      b.onclick = () => this.ctl.openBadge(unit.id);
       box.append(b);
     }
     if (list.length) box.style.top = `${$('top').getBoundingClientRect().bottom + 8}px`; // la barre change de hauteur avec la consigne

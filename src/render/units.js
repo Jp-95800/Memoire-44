@@ -12,7 +12,7 @@ const SIDE_COLORS = {
 const BADGE_COLORS = {
   elite: ['#5a2a86', '#f2c230'], ranger: ['#1f4fa0', '#f2c230'], para: ['#8a2433', '#f6f3ea'], commando: ['#1f5a35', '#f6f3ea'],
   kommando: ['#2a2a30', '#f6f3ea'], resistance: ['#1f4fa0', '#f4f4f4', '#d2433a'], ski: ['#f6f3ea', '#1f4fa0'],
-  mortar: ['#f5cb2e', '#1d1a1f'], mg: ['#e8762a', '#1d1a1f'], at: ['#127c86', '#f6f3ea'], at1941: ['#d9b98a', '#1d1a1f'],
+  mortar: ['#f5cb2e', '#1d1a1f'], mg: ['#e8762a', '#1d1a1f'], at: ['#4c5c26', '#f6f3ea'], at1941: ['#4c5c26', '#f6f3ea'],
 };
 
 // Positions des figurines dans l'hexagone (x, z), selon l'effectif maximal
@@ -120,8 +120,17 @@ function frontMat(m) {
   return frontMats.get(m);
 }
 
+/** Nom du modèle d'écusson d'une unité : l'arme antichar dépend de l'armée (bazooka, Panzerfaust, PIAT, fusil antichar). */
+export function badgeModel(unit) {
+  if (unit.badge !== 'at' && unit.badge !== 'at1941') return unit.badge;
+  const own = `at_${unit.nation}`;
+  return AT_MODELS.has(own) ? own : unit.side === 'axis' ? 'at_de' : 'at_us';
+}
+const AT_MODELS = new Set(['us', 'de', 'gb', 'fr', 'ru', 'it', 'jp', 'fi', 'gr'].map((n) => `at_${n}`));
+
 /** Blason d'une spécialité : modèle .glb (debout, face à +z) ou, à défaut, disques de couleur posés à plat. */
-export function makeBadge(name, quality) {
+export function makeBadge(unit, quality) {
+  const name = badgeModel(unit);
   const glb = getAsset('badge_' + name, quality);
   if (glb) {
     glb.userData.glb = true;
@@ -129,9 +138,10 @@ export function makeBadge(name, quality) {
     glb.traverse((o) => { if (o.isMesh) { o.material = frontMat(o.material); o.castShadow = o.receiveShadow = false; } });
     return glb;
   }
-  if (!BADGE_COLORS[name]) return null;
+  const colors = BADGE_COLORS[unit.badge];
+  if (!colors) return null;
   const badge = new THREE.Group();
-  BADGE_COLORS[name].forEach((col, i, arr) => {
+  colors.forEach((col, i, arr) => {
     const r = 0.2 - i * (0.14 / arr.length);
     const disc = new THREE.Mesh(new THREE.CylinderGeometry(r, r, 0.03 + i * 0.012, 8), mat(col, quality === 'high'));
     disc.position.y = 0.015 + i * 0.006;
@@ -169,7 +179,7 @@ export function makeUnitModel(unit, quality, homeEdge) {
   root.userData.figs = figs;
 
   // blason posé sur le socle
-  const badge = unit.badge ? makeBadge(unit.badge, quality) : null;
+  const badge = unit.badge ? makeBadge(unit, quality) : null;
   if (badge) {
     badge.scale.setScalar(badge.userData.glb ? 3 : 1.6);
     root.userData.badge = badge;

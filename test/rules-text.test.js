@@ -81,3 +81,10 @@ test('infanterie japonaise limitée à une nation (japaneseNation)', () => {
   const g = new Game(load('essai-01'), { rng: makeRng(3), deck: makeDeck() });
   assert.deepEqual(g.units.filter((u) => g._isJapInf(u)).map((u) => u.nation), ['jp', 'jp']);
 });
+
+test('écussons : chaque modèle du manifeste existe, et chaque armée a son arme antichar', () => {
+  const names = JSON.parse(readFileSync(new URL('../assets/manifest.json', import.meta.url), 'utf8'));
+  for (const b of Object.keys(BADGES)) if (!b.startsWith('at')) assert.ok(names.includes(`badge_${b}`), b);
+  for (const n of ['us', 'de', 'gb', 'fr', 'ru', 'it', 'jp', 'fi', 'gr']) assert.ok(names.includes(`badge_at_${n}`), n);
+  for (const n of names) for (const q of ['hi', 'lo']) assert.ok(readFileSync(new URL(`../assets/glb/${n}_${q}.glb`, import.meta.url)).length > 100, n);
+});
