@@ -38,6 +38,7 @@ const CORE = [
   './src/ui/controller.js',
   './src/ui/hud.js',
   './src/ui/menu.js',
+  './src/ui/rules-text.js',
   './src/save.js',
   './src/remote.js',
   './src/ai/ai.js',

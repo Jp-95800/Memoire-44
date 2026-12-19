@@ -2,7 +2,7 @@
 
 import * as THREE from 'three';
 import { BoardView, hexWorld, groundY } from './board.js';
-import { makeUnitModel, setFigureCount } from './units.js';
+import { makeUnitModel, makeBadge, faceBadge, setFigureCount } from './units.js';
 import { OrbitControls } from './controls.js';
 import { Fx } from './fx.js';
 import { Dice3D } from './dice.js';
@@ -104,6 +104,47 @@ export class View {
     this.board.setObjectives(this.game.objectives);
   }
 
+  /** Image (data URL) du blason d'une spécialité : le même modèle que sur le plateau, photographié une seule fois. */
+  badgeIcon(name) {
+    this._icons ??= {};
+    if (this._icons[name]) return this._icons[name];
+    const S = 128;
+    const badge = makeBadge(name, this.quality);
+    if (!badge) return '';
+    if (!badge.userData.glb) badge.rotation.x = Math.PI / 2; // disques à plat : vus de dessus
+    const scene = new THREE.Scene();
+    const light = new THREE.DirectionalLight('#ffffff', 1.6);
+    light.position.set(1, 2, 5);
+    scene.add(new THREE.HemisphereLight('#ffffff', '#c8c8c8', 2), light, badge);
+    const box = new THREE.Box3().setFromObject(badge);
+    const c = box.getCenter(new THREE.Vector3()), size = box.getSize(new THREE.Vector3());
+    const r = Math.max(size.x, size.y) * 0.54;
+    const cam = new THREE.OrthographicCamera(-r, r, r, -r, 0.01, 20);
+    cam.position.set(c.x, c.y, c.z + 5);
+    const rt = new THREE.WebGLRenderTarget(S, S);
+    const R = this.renderer, px = new Uint8Array(S * S * 4);
+    const alpha = R.getClearAlpha();
+    R.setClearAlpha(0);
+    R.setRenderTarget(rt);
+    R.clear();
+    R.render(scene, cam);
+    R.readRenderTargetPixels(rt, 0, 0, S, S, px);
+    R.setRenderTarget(null);
+    R.setClearAlpha(alpha);
+    rt.dispose();
+    const cv = document.createElement('canvas');
+    cv.width = cv.height = S;
+    const ctx = cv.getContext('2d'), img = ctx.createImageData(S, S);
+    const srgb = (b) => { const l = b / 255; return 255 * (l <= 0.0031308 ? 12.92 * l : 1.055 * l ** (1 / 2.4) - 0.055); };
+    for (let y = 0; y < S; y++) for (let x = 0; x < S; x++) { // l'image lue est à l'envers et en couleurs linéaires
+      const i = ((S - 1 - y) * S + x) * 4, o = (y * S + x) * 4;
+      for (let k = 0; k < 3; k++) img.data[o + k] = srgb(px[i + k]);
+      img.data[o + 3] = px[i + 3];
+    }
+    ctx.putImageData(img, 0, 0);
+    return (this._icons[name] = cv.toDataURL());
+  }
+
   setHighlights(list) { this.board.setHighlights(list); }
 
   /** Position écran (pixels client) du centre d'un hexagone : utile pour les tests automatisés. */
@@ -188,6 +229,7 @@ export class View {
     }
     this.dice.update(dt);
     for (const g of this.unitGroups.values()) {
+      faceBadge(g, this.controls.azimuth);
       const moving = g.userData.target && g.position.distanceTo(g.userData.target) > 0.03;
       const shake = g.userData.shake = Math.max(0, (g.userData.shake ?? 0) - dt);
       g.userData.figs.children.forEach((f) => {

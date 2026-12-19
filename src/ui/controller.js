@@ -3,6 +3,7 @@
 
 import { distance } from '../engine/hex.js';
 import { Ai } from '../ai/ai.js';
+import { hexSheet, badgeSheet } from './rules-text.js';
 
 const other = (s) => (s === 'allies' ? 'axis' : 'allies');
 const TYPE_FR = { infantry: 'Infanterie', armor: 'Blindés', artillery: 'Artillerie' };
@@ -40,6 +41,8 @@ export class Controller {
     this.focus = [];               // dernière action de l'IA à mettre en évidence
     this.cardSel = null;           // carte touchée dans la main (en attente de confirmation)
     this.moveUndo = [];            // états avant chaque déplacement du tour (annulation)
+    this.inspecting = false;       // mode « Règles d'un hexagone » (Paramètres)
+    this.inspected = null;         // hexagone consulté
     this._acting = game.turn;
     // noms des camps (le scénario peut les changer : Finlandais, Soviétiques…)
     const sn = game.scenario.sides ?? {};
@@ -68,6 +71,7 @@ export class Controller {
 
   // ------------------------------------------------------------------ entrées
   tap(hit) {
+    if (this.inspecting) return this._tapInspect(hit);
     if (!hit || this.covered || this.game.phase === 'over' || this.aiBusy()) return;
     const g = this.game;
     const unitAtHit = hit.unitId ? g.unit(hit.unitId) : g.unitAt(hit.x, hit.y);
@@ -91,6 +95,33 @@ export class Controller {
       this.ui.toast(err.message);
       this.render();
     }
+  }
+
+  /** Mode « Règles d'un hexagone » : chaque toucher ouvre la fiche de l'hexagone, sans jouer. */
+  startInspect() { this.inspecting = true; this.inspected = null; this.render(); }
+  stopInspect() { this.inspecting = false; this.inspected = null; this.render(); }
+  _tapInspect(hit) {
+    if (!hit) return;
+    const h = hit.unitId ? this.game.unit(hit.unitId) : hit;
+    if (!h) return; // unité en train de disparaître
+    this.inspected = { x: h.x, y: h.y };
+    this.render();
+    this.ui.openSheet(hexSheet(this.game, h.x, h.y, this.camp));
+  }
+
+  /** Unités à écusson sélectionnées en ce moment (une par spécialité) : leur écusson s'affiche en haut à gauche. */
+  selectedBadges() {
+    const g = this.game;
+    if (this.covered || this.inspecting || this.aiBusy()) return [];
+    const ids = g.phase === 'activate' ? [...this.chosen]
+      : [this.selected ?? (g.pending?.type === 'breakthrough' ? g.pending.unitId : null)];
+    const out = new Map();
+    for (const id of ids) { const u = id && g.unit(id); if (u?.badge && !out.has(u.badge)) out.set(u.badge, { badge: u.badge, unitId: u.id }); }
+    return [...out.values()];
+  }
+  openBadge(unitId) {
+    const u = this.game.unit(unitId);
+    if (u) this.ui.openSheet(badgeSheet(this.game, u));
   }
 
   /** Aucune unité choisie alors que la carte permet d'en activer au moins une : on ne peut pas continuer. */
@@ -186,6 +217,7 @@ export class Controller {
   act(name) {
     const g = this.game;
     if (name === 'sendRemote') { this.onSend?.(); return; }
+    if (name === 'endInspect') { this.stopInspect(); return; }
     if (this.aiBusy() && name !== 'ready') return;
     try {
       switch (name) {
@@ -369,6 +401,10 @@ export class Controller {
         if (u && Number.isFinite(u.x) && Number.isFinite(u.y)) hl.push({ x: u.x, y: u.y, kind: f.kind });
       }
     }
+    if (this.inspecting) { // consultation : seul l'hexagone touché est mis en évidence
+      hl.length = 0;
+      if (this.inspected) hl.push({ ...this.inspected, kind: 'selected' });
+    }
     this.view.setHighlights(hl);
     this.ui.update(this.describe());
   }
@@ -407,6 +443,12 @@ export class Controller {
     };
     d.turnSide = g.turn;
     if (this.covered && g.phase !== 'over') { d.message = ''; return d; }
+    if (this.inspecting && g.phase !== 'over') {
+      d.message = 'Règles : touchez un hexagone du plateau pour lire son terrain, ses particularités et son unité.';
+      d.buttons.push({ id: 'endInspect', label: 'Revenir à la partie', primary: true });
+      return d;
+    }
+    d.badges = this.selectedBadges();
     // main consultable (bouton 🂠) quand on n'a pas de carte à choisir
     d.peekHand = this.humanSide ? g.hands[this.humanSide] : this.covered ? [] : g.hands[acting] ?? [];
     if (this.remote && g.phase !== 'over' && this.aiBusy()) {

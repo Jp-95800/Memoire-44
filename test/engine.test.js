@@ -12,7 +12,7 @@ import { setup, inf, arm, art, toCombat, reach } from './helpers.js';
 // Rappel : une coordonnée (x,y) n'existe que si x+y est pair.
 // Diagonale « haut-gauche » : (x-d, y-d) est à distance d de (x,y), sans hexagone « sur le bord ».
 const dice = (g, a, t) => g.legalTargets(a).find((x) => x.targetId === t)?.dice;
-const scenario = () => JSON.parse(readFileSync(new URL('../scenarios/essai-01.json', import.meta.url)));
+const scenario = () => JSON.parse(readFileSync(new URL('./essai-base.json', import.meta.url)));
 
 // ------------------------------------------------------------------ plateau
 test('plateau : 5 rangées de 13 + 4 rangées de 12 = 113 hexagones', () => {

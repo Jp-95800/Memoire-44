@@ -8,11 +8,11 @@ const SIDE_COLORS = {
   allies: { main: '#5b8a3a', dark: '#3d5f27' },
   axis: { main: '#7a8aa3', dark: '#505e74' },
 };
+// repli si le modèle de l'écusson manque (couleurs des écussons de modeles/src/pieces2.py)
 const BADGE_COLORS = {
-  elite: ['#6b2d8c'], ranger: ['#e0902a'], para: ['#c0392b'], commando: ['#c0392b'],
-  kommando: ['#6b2d8c'], resistance: ['#2a5db0', '#f4f4f4', '#c0392b'],
-  ski: ['#c8102e', '#f2c230'], // blason finlandais : lion d'or sur fond rouge
-  mortar: ['#f2c230', '#2b2b2b'], mg: ['#f2c230', '#2b2b2b'], at: ['#f2c230', '#2b2b2b'], at1941: ['#f2c230', '#2b2b2b'], // matériel : blason jaune
+  elite: ['#5a2a86', '#f2c230'], ranger: ['#1f4fa0', '#f2c230'], para: ['#8a2433', '#f6f3ea'], commando: ['#1f5a35', '#f6f3ea'],
+  kommando: ['#2a2a30', '#f6f3ea'], resistance: ['#1f4fa0', '#f4f4f4', '#d2433a'], ski: ['#f6f3ea', '#1f4fa0'],
+  mortar: ['#f5cb2e', '#1d1a1f'], mg: ['#e8762a', '#1d1a1f'], at: ['#127c86', '#f6f3ea'], at1941: ['#d9b98a', '#1d1a1f'],
 };
 
 // Positions des figurines dans l'hexagone (x, z), selon l'effectif maximal
@@ -110,6 +110,36 @@ function tint(model, nation) {
 
 const MAKERS = { infantry: soldier, armor: tank, artillery: gun };
 
+const frontMats = new Map();
+function frontMat(m) {
+  if (!frontMats.has(m)) {
+    const c = m.clone();
+    c.polygonOffset = true; c.polygonOffsetFactor = 0; c.polygonOffsetUnits = -2500;
+    frontMats.set(m, c);
+  }
+  return frontMats.get(m);
+}
+
+/** Blason d'une spécialité : modèle .glb (debout, face à +z) ou, à défaut, disques de couleur posés à plat. */
+export function makeBadge(name, quality) {
+  const glb = getAsset('badge_' + name, quality);
+  if (glb) {
+    glb.userData.glb = true;
+    // rapproché de la caméra dans le tampon de profondeur : ni arbre ni figurine de l'hexagone ne cache l'écusson
+    glb.traverse((o) => { if (o.isMesh) { o.material = frontMat(o.material); o.castShadow = o.receiveShadow = false; } });
+    return glb;
+  }
+  if (!BADGE_COLORS[name]) return null;
+  const badge = new THREE.Group();
+  BADGE_COLORS[name].forEach((col, i, arr) => {
+    const r = 0.2 - i * (0.14 / arr.length);
+    const disc = new THREE.Mesh(new THREE.CylinderGeometry(r, r, 0.03 + i * 0.012, 8), mat(col, quality === 'high'));
+    disc.position.y = 0.015 + i * 0.006;
+    badge.add(disc);
+  });
+  return badge;
+}
+
 /** Crée le groupe 3D d'une unité (figurines + blason). */
 export function makeUnitModel(unit, quality, homeEdge) {
   const hi = quality === 'high';
@@ -139,23 +169,11 @@ export function makeUnitModel(unit, quality, homeEdge) {
   root.userData.figs = figs;
 
   // blason posé sur le socle
-  const badgeGlb = unit.badge ? getAsset('badge_' + unit.badge, quality) : null;
-  if (badgeGlb) {
-    badgeGlb.scale.setScalar(1.6);
-    badgeGlb.position.set(0, 0.17, 0.7);
-    badgeGlb.rotation.x = -0.35;
-    badgeGlb.userData.isBadge = true;
-    root.add(badgeGlb);
-  } else if (unit.badge && BADGE_COLORS[unit.badge]) {
-    const badge = new THREE.Group();
-    BADGE_COLORS[unit.badge].forEach((col, i, arr) => {
-      const r = 0.2 - i * (0.14 / arr.length);
-      const disc = new THREE.Mesh(new THREE.CylinderGeometry(r, r, 0.03 + i * 0.012, 8), mat(col, hi));
-      disc.position.y = 0.015 + i * 0.006;
-      badge.add(disc);
-    });
-    badge.scale.setScalar(1.3);
-    badge.position.set(0, 0.02, 0.66);
+  const badge = unit.badge ? makeBadge(unit.badge, quality) : null;
+  if (badge) {
+    badge.scale.setScalar(badge.userData.glb ? 3 : 1.6);
+    root.userData.badge = badge;
+    faceBadge(root, 0);
     badge.userData.isBadge = true;
     root.add(badge);
   }
@@ -166,6 +184,19 @@ export function makeUnitModel(unit, quality, homeEdge) {
   base.raycast = () => {};
   root.add(base);
   return root;
+}
+
+/**
+ * Place l'écusson devant l'unité, tourné vers la caméra (`azimuth`) : sur téléphone, le plateau est vu de côté
+ * et un écusson fixe serait vu par la tranche.
+ */
+export function faceBadge(root, azimuth) {
+  const b = root.userData.badge;
+  if (!b || b.userData.azimuth === azimuth) return;
+  b.userData.azimuth = azimuth;
+  const glb = b.userData.glb;
+  b.position.set(Math.sin(azimuth) * 0.64, glb ? 0.26 : 0.02, Math.cos(azimuth) * 0.64);
+  if (glb) b.rotation.set(-0.75, azimuth, 0, 'YXZ');
 }
 
 /** Affiche autant de figurines que l'unité en compte encore. */

@@ -1,6 +1,8 @@
 // Interface (DOM) : barre d'état, consigne, boutons, main de cartes, journal, dés, relais.
 
 import { WEATHER_CHOICES, weatherPref } from '../render/weather.js';
+import { objectiveText } from './rules-text.js';
+import { BADGES } from '../engine/data/badges.js';
 
 const $ = (id) => document.getElementById(id);
 
@@ -19,6 +21,7 @@ export class Hud {
     for (const k of WEATHER_CHOICES) { const b = $('w-' + k); if (b) b.onclick = () => this.setWeather(k); }
     $('update').onclick = () => this.updateApp();
     $('to-menu').onclick = () => { if (this.confirmLoss()) location.href = location.pathname; };
+    $('hex-rules').onclick = () => { this.closeSettings(); this.ctl?.startInspect(); };
     $('brief-toggle').onclick = () => this.openBrief();
     // les cartes ne s'affichent que quand il faut en choisir une ; ce bouton permet de les consulter à tout moment
     this.peek = false;
@@ -44,11 +47,7 @@ export class Hud {
       for (const o of g.objectives) {
         const held = g.objectivesHeld(o.side).includes(o);
         const li = document.createElement('li');
-        const n = o.medals > 1 ? `${o.medals} médailles` : '1 médaille';
-        const nh = o.hexes?.length ?? 1;
-        const cond = o.majority ? `la majorité des ${nh} hexagones` : (o.count > 1 ? `${o.count} des ${nh} hexagones` : (nh > 1 ? 'un des hexagones' : 'l\'hexagone'));
-        const kind = (o.permanent ? 'définitive' : `tant que ${cond} ${o.majority || o.count > 1 ? 'sont tenus' : 'est tenu'}`) + (o.turnStart ? ', gagnée au début de votre tour' : '');
-        li.textContent = `${o.name} : ${n} pour les ${CAMP[o.side]} (${kind})`;
+        li.textContent = objectiveText(o, CAMP);
         if (held) { const s = document.createElement('span'); s.className = 'held'; s.textContent = ' — tenu'; li.append(s); }
         ul.append(li);
       }
@@ -63,10 +62,52 @@ export class Hud {
     $('brief').classList.add('show');
   }
 
+  /** Fiche de règles (écusson ou hexagone) : { title, sections: [{ title, badge?, lines }] }. */
+  openSheet({ title, sections }) {
+    const body = $('brief-body');
+    body.textContent = '';
+    $('brief-title').textContent = title;
+    for (const sec of sections) {
+      const h = document.createElement('h3');
+      if (sec.badge) h.append(this._badgeImg(sec.badge));
+      h.append(sec.title);
+      const ul = document.createElement('ul');
+      for (const l of sec.lines) { const li = document.createElement('li'); li.textContent = l; ul.append(li); }
+      body.append(h, ul);
+    }
+    $('brief').classList.add('show');
+    $('brief').firstElementChild.scrollTop = 0;
+  }
+
+  _badgeImg(badge) {
+    const img = document.createElement('img');
+    img.className = 'badge-img';
+    img.alt = '';
+    img.src = this.view.badgeIcon(badge);
+    return img;
+  }
+
+  /** Écussons des unités sélectionnées, en haut à gauche sous la barre : toucher = règles de l'unité. */
+  _showBadges(list) {
+    const box = $('badges');
+    box.textContent = '';
+    box.hidden = !list.length;
+    for (const { badge, unitId } of list) {
+      const b = document.createElement('button');
+      b.className = 'panel';
+      b.title = b.ariaLabel = `Règles : ${BADGES[badge].name}`;
+      b.append(this._badgeImg(badge));
+      b.onclick = () => this.ctl.openBadge(unitId);
+      box.append(b);
+    }
+    if (list.length) box.style.top = `${$('top').getBoundingClientRect().bottom + 8}px`; // la barre change de hauteur avec la consigne
+  }
+
   // ------------------------------------------------------------------ paramètres
   async openSettings() {
     const q = this.currentQuality();
     $('to-menu').hidden = !this.view;
+    $('hex-rules-section').hidden = !this.view;
     $('q-high').classList.toggle('on', q === 'high');
     $('q-low').classList.toggle('on', q === 'low');
     this.setAiSpeed(this.currentAiSpeed(), false);
@@ -252,6 +293,8 @@ export class Hud {
 
     $('message').textContent = d.message;
     $('message').style.display = d.message ? '' : 'none';
+
+    this._showBadges(d.badges ?? []);
 
     // boutons
     const bar = $('actions');

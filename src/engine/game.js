@@ -250,8 +250,8 @@ export class Game {
   /** Bunker ou casemate (Pacifique p. 9 : mêmes effets qu'un bunker, utilisable par les deux camps). */
   _inBunker(u) { return this.hasObstacle(u.x, u.y, 'bunker') || this.hasObstacle(u.x, u.y, 'casemate'); }
 
-  /** Infanterie japonaise (règle de scénario « japanese » : camp concerné), Pacifique p. 7. */
-  _isJapInf(u) { return u.type === 'infantry' && this.scenario.rules?.japanese === u.side; }
+  /** Infanterie japonaise (règle de scénario « japanese » : camp concerné ; `japaneseNation` la limite à une nation), Pacifique p. 7. */
+  _isJapInf(u) { const r = this.scenario.rules; return u.type === 'infantry' && r?.japanese === u.side && (!r.japaneseNation || u.nation === r.japaneseNation); }
 
   /** Drapeaux ignorés par l'unité attaquée : obstacle protecteur (1) + Yamato Damashi de l'infanterie japonaise (+1). */
   _ignoredFlags(u, noCover = false) {

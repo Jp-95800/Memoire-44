@@ -1,0 +1,35 @@
+{
+  "id": "essai-01",
+  "name": "Scénario d'essai (inventé, règles de base uniquement)",
+  "note": "Ce scénario n'existe pas dans le jeu : il sert à tester le moteur et le rendu. Coordonnées : row = rangée (0 en haut), col = colonne dans la rangée (0..12 rangées paires, 0..11 rangées impaires).",
+  "board": "campagne",
+  "firstPlayer": "allies",
+  "medalsToWin": 4,
+  "handSize": { "allies": 5, "axis": 4 },
+  "homeEdge": { "allies": "bottom", "axis": "top" },
+  "hexes": [
+    { "row": 3, "col": 5, "terrain": "river" },
+    { "row": 4, "col": 5, "terrain": "river", "obstacles": ["bridge"] },
+    { "row": 5, "col": 5, "terrain": "river" },
+    { "row": 3, "col": 8, "terrain": "forest" },
+    { "row": 4, "col": 9, "terrain": "forest" },
+    { "row": 3, "col": 2, "terrain": "village" },
+    { "row": 5, "col": 2, "terrain": "hill" },
+    { "row": 2, "col": 10, "terrain": "bocage" },
+    { "row": 2, "col": 6, "terrain": "plain", "obstacles": ["bunker"] },
+    { "row": 4, "col": 7, "terrain": "plain", "obstacles": ["sandbags"] },
+    { "row": 5, "col": 8, "terrain": "plain", "obstacles": ["barbed"] }
+  ],
+  "units": [
+    { "id": "a1", "side": "allies", "type": "infantry", "row": 6, "col": 3 },
+    { "id": "a2", "side": "allies", "type": "infantry", "row": 6, "col": 6, "badge": "ranger" },
+    { "id": "a3", "side": "allies", "type": "armor", "row": 7, "col": 5 },
+    { "id": "a4", "side": "allies", "type": "artillery", "row": 8, "col": 6 },
+    { "id": "a5", "side": "allies", "type": "infantry", "row": 6, "col": 9, "badge": "resistance" },
+    { "id": "x1", "side": "axis", "type": "infantry", "row": 2, "col": 3 },
+    { "id": "x2", "side": "axis", "type": "infantry", "row": 2, "col": 6 },
+    { "id": "x3", "side": "axis", "type": "armor", "row": 1, "col": 5 },
+    { "id": "x4", "side": "axis", "type": "artillery", "row": 0, "col": 6 },
+    { "id": "x5", "side": "axis", "type": "infantry", "row": 2, "col": 9 }
+  ]
+}
