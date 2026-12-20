@@ -28,7 +28,7 @@ export function aiSpeedFactor() {
 }
 
 export class Controller {
-  constructor(game, view, ui, { hotseat = true, humanSide = null, aiSide = null, onChange = null, remote = null, onSend = null, log = null } = {}) {
+  constructor(game, view, ui, { hotseat = true, humanSide = null, aiSide = null, onChange = null, remote = null, onSend = null, log = null, endStatus = null } = {}) {
     this.game = game; this.view = view; this.ui = ui;
     this.hotseat = hotseat;
     this.humanSide = humanSide;
@@ -54,6 +54,7 @@ export class Controller {
     // partie à distance : l'adversaire est « joué » par les actions reçues dans son lien
     this.remote = remote;          // RemotePlayer (ou null)
     this.onSend = onSend;          // envoi du lien à l'adversaire (WhatsApp)
+    this.endStatus = endStatus;    // fin de partie à distance : 'toSend' | 'sent' | null
     this.log = log;                // journal des actions (pour annuler un déplacement)
     this.ai = remote ?? (aiSide ? new Ai(game, aiSide) : null);
     view.controls.onTap = (x, y) => this.tap(view.pick(x, y));
@@ -614,9 +615,16 @@ export class Controller {
       }
       case 'over':
         d.message = `Victoire des ${this.camp[g.winner]} !`;
-        if (this.remote && this.log && this.log.length > (this.sentLen?.() ?? 0)) {
-          d.message += ' Envoyez le lien à votre adversaire pour qu\'il voie la fin de la partie.';
-          d.buttons.push({ id: 'sendRemote', label: '📨 Envoyer à mon adversaire (WhatsApp)', primary: true });
+        if (this.remote) { // l'écran de fin couvre le plateau : il porte lui-même le bouton d'envoi
+          const foe = this.camp[this.aiSide], st = this.endStatus?.();
+          d.end = {
+            title: g.winner === this.humanSide ? 'Victoire !' : 'Défaite',
+            text: `${d.message} Médailles : ${this.camp[this.humanSide]} ${d.medals[this.humanSide]}, ${foe} ${d.medals[this.aiSide]}.`
+              + (st === 'toSend' ? '\nVotre adversaire ne sait pas encore que la partie est finie : envoyez-lui le résultat.'
+                : st === 'sent' ? '\nLe lien du résultat a été préparé pour votre adversaire dans WhatsApp.' : ''),
+            send: st === 'toSend' ? '📨 Envoyer le résultat (WhatsApp)' : st === 'sent' ? '📨 Renvoyer le résultat' : null,
+            urgent: st === 'toSend',
+          };
         }
         break;
       default: break;

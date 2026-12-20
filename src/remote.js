@@ -83,6 +83,24 @@ export async function linkFor(rec, base = location.origin + location.pathname) {
   return `${base}#p=${await encodePayload(payloadOf(rec))}`;
 }
 
+/** Message WhatsApp qui accompagne le lien ; en fin de partie il annonce déjà le résultat. */
+export function messageFor(rec, game, camp, link) {
+  const head = `Mémoire 44 — ${rec.scenarioName} : `;
+  if (!game.winner) return `${head}à toi de jouer (les ${camp[rec.mySide]} ont joué).\n${link}`;
+  const foe = other(rec.mySide);
+  const score = `${game.medalCount(foe)} à ${game.medalCount(rec.mySide)} en médailles`;
+  return `${head}partie terminée ! ${game.winner === foe ? 'Tu as gagné' : 'Tu as perdu'} avec les ${camp[foe]} (${score}). Ouvre le lien pour voir la fin.\n${link}`;
+}
+
+/**
+ * Partie terminée : ce téléphone a-t-il le dernier coup, que l'adversaire n'a pas joué lui-même ?
+ * 'toSend' : résultat à envoyer ; 'sent' : déjà envoyé ; null : l'adversaire connaît déjà la fin.
+ */
+export function endStatus(rec) {
+  if (rec.log.length > (rec.sentLen ?? 0)) return 'toSend';
+  return rec.endSent ? 'sent' : null;
+}
+
 // ---------------------------------------------------------------- parties à distance enregistrées
 const KEY = 'm44remote';
 export function loadRemotes() {

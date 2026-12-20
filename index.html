@@ -71,7 +71,8 @@
     #cover, #win { position: fixed; inset: 0; background: rgba(12, 18, 12, .96); display: none; flex-direction: column; align-items: center; justify-content: center; gap: 18px; text-align: center; padding: 24px; }
     #cover.show, #win.show { display: flex; }
     #cover-text, #win-text { font-size: 28px; font-weight: 800; }
-    #cover p { margin: 0; opacity: .8; max-width: 420px; }
+    #win button[hidden] { display: none; }
+    #cover p, #win p { margin: 0; white-space: pre-line; opacity: .8; max-width: 420px; }
     #ready, #win button { font-size: 20px; padding: 16px 28px; }
     #side-buttons { display: flex; gap: 8px; }
     #settings { position: fixed; inset: 0; background: rgba(8, 12, 8, .7); display: none; align-items: center; justify-content: center; padding: 16px; z-index: 20; }
@@ -294,7 +295,9 @@
   </div>
   <div id="win">
     <div id="win-text"></div>
-    <button class="primary" onclick="location.href=location.pathname">Retour au menu</button>
+    <p id="win-detail"></p>
+    <button id="win-send" hidden></button>
+    <button id="win-menu" class="primary" onclick="location.href=location.pathname">Retour au menu</button>
   </div>
 
   <script src="./version.js"></script>

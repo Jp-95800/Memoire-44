@@ -334,6 +334,13 @@ export class Hud {
     // victoire
     const win = $('win');
     win.classList.toggle('show', !!d.winner);
-    if (d.winner) $('win-text').textContent = `Victoire des ${d.camp?.[d.winner] ?? (d.winner === 'allies' ? 'Alliés' : 'Allemands')} !`;
+    if (d.winner) $('win-text').textContent = d.end?.title ?? `Victoire des ${d.camp?.[d.winner] ?? (d.winner === 'allies' ? 'Alliés' : 'Allemands')} !`;
+    $('win-detail').textContent = d.end?.text ?? '';
+    const send = $('win-send');
+    send.hidden = !d.end?.send;
+    send.textContent = d.end?.send ?? '';
+    send.classList.toggle('primary', !!d.end?.urgent);
+    send.onclick = () => this.ctl.act('sendRemote');
+    $('win-menu').classList.toggle('primary', !d.end?.urgent);
   }
 }

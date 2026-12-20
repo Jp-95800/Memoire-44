@@ -8,7 +8,7 @@ import { Hud } from './ui/hud.js';
 import { showMenu } from './ui/menu.js';
 import { loadSave, writeSave, clearSave } from './save.js';
 import {
-  recordActions, replay, RemotePlayer, decodePayload, mergeIncoming, loadRemotes, saveRemote, newRemote,
+  recordActions, replay, RemotePlayer, messageFor, endStatus, decodePayload, mergeIncoming, loadRemotes, saveRemote, newRemote,
   linkFor, sendToOpponent, normPhone,
 } from './remote.js';
 
@@ -87,6 +87,7 @@ async function startRemote(rec, fresh) {
     location.href = location.pathname; return;
   }
   game.drainEvents();
+  rec.winner = game.winner ?? null; // affiché dans la liste des parties
   saveRemote(rec);
   await loadAssets(quality);
   const view = new View(document.getElementById('c'), game, quality);
@@ -101,20 +102,18 @@ async function startRemote(rec, fresh) {
     }
     let link;
     try { link = await linkFor(rec); } catch (err) { hud.toast(`Lien impossible : ${err.message}`); return; }
-    const who = ctl.camp[rec.mySide];
-    const text = game.winner
-      ? `Mémoire 44 — ${rec.scenarioName} : la partie est terminée ! Ouvre le lien pour voir la fin.\n${link}`
-      : `Mémoire 44 — ${rec.scenarioName} : à toi de jouer (les ${who} ont joué).\n${link}`;
+    const before = { sentLen: rec.sentLen, endSent: rec.endSent };
     rec.sentLen = rec.log.length;
-    saveRemote(rec);
-    await sendToOpponent(text, rec.phone);
+    if (game.winner) rec.endSent = true;
+    saveRemote(rec); // avant l'envoi : la page peut être quittée pour WhatsApp
+    if (await sendToOpponent(messageFor(rec, game, ctl.camp, link), rec.phone) === 'cancel') { Object.assign(rec, before); saveRemote(rec); }
     ctl.render();
   };
   ctl = new Controller(game, view, hud, {
     hotseat: false, humanSide: rec.mySide, aiSide: otherSide(rec.mySide), remote, onSend, log: rec.log,
-    onChange: () => saveRemote(rec),
+    onChange: () => { rec.winner = game.winner ?? null; saveRemote(rec); },
+    endStatus: () => endStatus(rec),
   });
-  ctl.sentLen = () => rec.sentLen ?? 0;
   if (!rec.log.length && !shown.length) ctl.after(); // nouvelle partie : premier enregistrement
   window.__m44 = { game, view, ctl, rec };
 }

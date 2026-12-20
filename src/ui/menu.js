@@ -5,7 +5,7 @@
 // Aucune partie ne démarre tant que le joueur n'a pas appuyé sur « Lancer la partie ».
 
 import { loadSave, clearSave } from '../save.js';
-import { loadRemotes, deleteRemote } from '../remote.js';
+import { loadRemotes, deleteRemote, endStatus } from '../remote.js';
 
 const $ = (id) => document.getElementById(id);
 const el = (tag, cls, text) => { const e = document.createElement(tag); if (cls) e.className = cls; if (text != null) e.textContent = text; return e; };
@@ -51,8 +51,9 @@ export async function showMenu({ onPlay, onResume, onSettings, onRemote }) {
     for (const r of list) {
       const row = el('div', 'remote-item');
       const when = r.updatedAt ? new Date(r.updatedAt).toLocaleString('fr-FR', { dateStyle: 'short', timeStyle: 'short' }) : '';
+      const end = !r.winner ? '' : `terminée, ${r.winner === r.mySide ? 'victoire' : 'défaite'}${endStatus(r) === 'toSend' ? ' (résultat à envoyer)' : ''} — `;
       const go = el('button', 'go', r.scenarioName ?? r.scenarioId);
-      go.append(el('small', null, `vous : ${SIDE_FR[r.mySide]} — ${r.log?.length ?? 0} actions — ${when}`));
+      go.append(el('small', null, `vous : ${SIDE_FR[r.mySide]} — ${end}${r.log?.length ?? 0} actions — ${when}`));
       go.onclick = () => { menu.hidden = true; onRemote?.(r); };
       const del = el('button', null, '🗑');
       del.title = 'Supprimer cette partie de ce téléphone';

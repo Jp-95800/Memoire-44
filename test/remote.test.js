@@ -6,7 +6,7 @@ import { Game } from '../src/engine/game.js';
 import { makeRng } from '../src/engine/rng.js';
 import { makeDeck } from '../src/engine/cards.js';
 import { Ai } from '../src/ai/ai.js';
-import { recordActions, replay, encodePayload, decodePayload, mergeIncoming, normPhone, RemotePlayer } from '../src/remote.js';
+import { recordActions, replay, encodePayload, decodePayload, mergeIncoming, normPhone, RemotePlayer, messageFor, endStatus } from '../src/remote.js';
 
 const load = (id) => JSON.parse(readFileSync(new URL(`../scenarios/${id}.json`, import.meta.url)));
 const fresh = (sc, seed) => new Game(sc, { rng: makeRng(seed), deck: makeDeck() });
@@ -66,4 +66,22 @@ test('numéros de téléphone', () => {
   assert.equal(normPhone('+33 6 12 34 56 78'), '33612345678');
   assert.equal(normPhone('0033612345678'), '33612345678');
   assert.equal(normPhone(''), '');
+});
+
+test('fin de partie : le résultat reste à envoyer tant que l\'adversaire ne l\'a pas', () => {
+  const log = [['a', []], ['b', []]];
+  assert.equal(endStatus({ log, sentLen: 1 }), 'toSend');            // j'ai joué le dernier coup
+  assert.equal(endStatus({ log, sentLen: 2, endSent: true }), 'sent');
+  assert.equal(endStatus({ log, sentLen: 2 }), null);                // c'est lui qui me l'a envoyé
+  const m = mergeIncoming({ v: 1, id: 'g', sc: 's', seed: 1, from: 'allies', log }, { id: 'g', mySide: 'axis', log: [['a', []]], sentLen: 1 });
+  assert.equal(endStatus({ ...m.rec, log }), null);
+});
+
+test('fin de partie : le message annonce à l\'adversaire sa défaite ou sa victoire', () => {
+  const camp = { allies: 'Alliés', axis: 'Allemands' };
+  const g = (winner) => ({ winner, medalCount: (s) => (s === 'allies' ? 6 : 4) });
+  const rec = { scenarioName: 'Test', mySide: 'allies' };
+  assert.match(messageFor(rec, g('allies'), camp, 'LIEN'), /Tu as perdu avec les Allemands \(4 à 6 en médailles\).*\nLIEN$/);
+  assert.match(messageFor(rec, g('axis'), camp, 'LIEN'), /Tu as gagné avec les Allemands/);
+  assert.match(messageFor(rec, g(null), camp, 'LIEN'), /à toi de jouer/);
 });
