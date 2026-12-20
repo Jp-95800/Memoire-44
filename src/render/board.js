@@ -5,6 +5,7 @@ import * as THREE from 'three';
 import { allHexes, planePos, key } from '../engine/hex.js';
 import { getAsset } from './glb.js';
 import { animatedWater } from './water.js';
+import { lakeGeometry } from './lake.js';
 
 export const hexWorld = (x, y) => {
   const p = planePos(x, y);
@@ -169,6 +170,28 @@ export class BoardView {
     return DIRS.filter(([dx, dy]) => test(this.game.board.get(key(x + dx, y + dy))?.terrain)).map((d) => d[2]);
   }
 
+  /**
+   * Hexagone d'eau qui fait partie d'un plan d'eau plus large : berge seulement du côté de la terre.
+   * Les couleurs sont celles du modèle `like` (étang ou rivage) ; null si ce modèle n'est pas disponible.
+   */
+  _waterTile(h, like, opts = {}) {
+    const model = getAsset(like, this.quality);
+    if (!model) return null;
+    const mats = {};
+    model.traverse((o) => { if (o.isMesh) mats[o.userData.matName] ??= o.material; });
+    const near = DIRS.map(([dx, dy]) => this.game.board.get(key(h.x + dx, h.y + dy))?.terrain);
+    const shore = near.map((t) => !WATERISH.has(t) && (t !== undefined || !opts.openEdge));
+    const geo = lakeGeometry(shore, { n: this.quality === 'high' ? 14 : 7, ...opts, sea: opts.level ? [] : near.map((t) => t === 'sea') });
+    const g = new THREE.Group();
+    for (const [name, matName] of [['bank', opts.bank ?? 'BANK'], ['water', 'WATER'], ['side', opts.side ?? 'EARTH']]) {
+      const m = new THREE.Mesh(geo[name], mats[matName]);
+      m.userData.matName = matName;
+      m.receiveShadow = this.quality === 'high';
+      g.add(m);
+    }
+    return { m: g, rot: 0 };
+  }
+
   /** Choisit le modèle .glb et la rotation (autour de y) d'une tuile ; null si indisponible. */
   _tileAsset(cell, h) {
     const q = this.quality;
@@ -184,15 +207,23 @@ export class BoardView {
     if (t === 'sea') {
       // mer en contact avec la plage (au nord) : rivage droit, comme sur le plateau imprimé
       const north = this._neighborAngles(h.x, h.y, (tt) => tt === 'beach').some((a) => a === 240 || a === 300);
+      // embouchure : le sable s'ouvre devant la rivière
+      if (north && this._neighborAngles(h.x, h.y, (tt) => tt === 'river' || tt === 'pond').length) {
+        const w = this._waterTile(h, 'tile_sea_shore', { level: -0.18, openEdge: true, bank: 'SAND', side: 'SAND_DARK' });
+        if (w) return w;
+      }
       if (north) return tile('tile_sea_shore');
       return tile(hash(h.x, h.y) < 0.5 ? 'tile_sea' : 'tile_sea_b', Math.floor(hash(h.x, h.y) * 6) * 60);
     }
-    if (t === 'pond') return tile('tile_pond');
+    if (t === 'pond') return (this._neighborAngles(h.x, h.y, (tt) => WATERISH.has(tt)).length && this._waterTile(h, 'tile_pond')) || tile('tile_pond');
     if (t === 'hill') return tile('tile_hill', Math.floor(hash(h.x, h.y) * 6) * 60); // falaise = colline (seule la règle d'escalade diffère)
     if (t === 'beach') return tile('tile_beach', Math.floor(hash(h.x, h.y) * 6) * 60);
     if (t === 'river' || t === 'frozenRiver') {
       const a = this._neighborAngles(h.x, h.y, (tt) => WATERISH.has(tt));
       if (!a.length) return tile('tile_pond');
+      // bassin, confluent, coude serré : aucune tuile de rivière ne relie tous les voisins
+      const bend = a.length === 2 && [120, 180, 240].includes(a[1] - a[0]);
+      if (a.length > 1 && !bend) { const w = this._waterTile(h, 'tile_pond'); if (w) return w; }
       for (const v of a) if (has(a, (v + 180) % 360)) return tile('tile_river_straight', -v);
       for (const v of a) if (has(a, (v + 120) % 360)) return tile('tile_river_curve', -v);
       return tile('tile_river_end', -(a[0] - 180));
