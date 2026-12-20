@@ -1,6 +1,7 @@
 // Interface (DOM) : barre d'état, consigne, boutons, main de cartes, journal, dés, relais.
 
 import { WEATHER_CHOICES, weatherPref } from '../render/weather.js';
+import { sfx, soundPref, SOUND_CHOICES } from '../audio/sound.js';
 import { objectiveText } from './rules-text.js';
 import { BADGES } from '../engine/data/badges.js';
 
@@ -19,6 +20,7 @@ export class Hud {
     $('q-low').onclick = () => this.setQuality('low');
     for (const k of ['slow', 'normal', 'fast']) $('ai-' + k).onclick = () => this.setAiSpeed(k);
     for (const k of WEATHER_CHOICES) { const b = $('w-' + k); if (b) b.onclick = () => this.setWeather(k); }
+    for (const k of SOUND_CHOICES) $('s-' + k).onclick = () => this.setSound(k);
     $('update').onclick = () => this.updateApp();
     $('to-menu').onclick = () => { if (this.confirmLoss()) location.href = location.pathname; };
     $('hex-rules').onclick = () => { this.closeSettings(); this.ctl?.startInspect(); };
@@ -112,6 +114,7 @@ export class Hud {
     $('q-low').classList.toggle('on', q === 'low');
     this.setAiSpeed(this.currentAiSpeed(), false);
     this.setWeather(weatherPref(), false);
+    this.setSound(soundPref(), false);
     $('update-status').textContent = '';
     $('settings').classList.add('show');
     const v = await this.swRequest('version');
@@ -138,6 +141,12 @@ export class Hud {
     if (save) { try { localStorage.setItem('m44weather', k); } catch { /* stockage indisponible */ } }
     for (const x of WEATHER_CHOICES) $('w-' + x)?.classList.toggle('on', x === k);
     if (save) this.view?.setWeather(k);
+  }
+
+  /** Effets sonores : volume, avec un exemple joué tout de suite. */
+  setSound(k, save = true) {
+    for (const x of SOUND_CHOICES) $('s-' + x).classList.toggle('on', x === k);
+    if (save) { sfx.setPref(k); sfx.play('rifle'); }
   }
 
   closeSettings() { $('settings').classList.remove('show'); }

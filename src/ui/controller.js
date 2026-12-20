@@ -3,6 +3,7 @@
 
 import { distance } from '../engine/hex.js';
 import { Ai } from '../ai/ai.js';
+import { sfx } from '../audio/sound.js';
 import { hexSheet, badgeSheet } from './rules-text.js';
 
 const other = (s) => (s === 'allies' ? 'axis' : 'allies');
@@ -140,6 +141,7 @@ export class Controller {
       if (!this.game.canActivate([...next])) { this.ui.toast('Plus d\'ordre disponible pour cette unité avec cette carte'); return; }
     }
     this.chosen = next;
+    sfx.play('click');
     this.render();
   }
 
@@ -155,7 +157,7 @@ export class Controller {
         return this.after();
       }
     }
-    if (u && u.side === g.turn && u.activated) this.selected = this.selected === u.id ? null : u.id;
+    if (u && u.side === g.turn && u.activated) { this.selected = this.selected === u.id ? null : u.id; sfx.play('click'); }
     else this.selected = null;
     this.render();
   }
@@ -178,6 +180,7 @@ export class Controller {
     }
     if (u && u.side === g.turn && u.activated) {
       this.selected = this.selected === u.id ? null : u.id;
+      sfx.play('click');
     } else this.selected = null;
     this.render();
   }
@@ -196,6 +199,7 @@ export class Controller {
       }
     }
     this.targets = next;
+    sfx.play('click');
     this.render();
   }
 
@@ -268,6 +272,7 @@ export class Controller {
     const g = this.game;
     if (this.aiBusy()) return;
     this.cardSel = this.cardSel === cardId ? null : cardId;
+    sfx.play('card', { vol: 0.5 });
     this.render();
   }
 
@@ -324,6 +329,7 @@ export class Controller {
   _consumeEvents() {
     for (const e of this.game.drainEvents()) {
       const L = (t) => { this.ui.log(t); this.recent.push(t.trim()); if (this.recent.length > 3) this.recent.shift(); };
+      this._sound(e);
       switch (e.type) {
         case 'cardPlayed': L(`${this.camp[e.side]} jouent « ${e.card.name} »`); break;
         case 'activated': L(`${e.unitIds.length} unité(s) activée(s)`); break;
@@ -359,6 +365,31 @@ export class Controller {
         case 'victory': L(`🏆 Victoire des ${this.camp[e.side]} !`); break;
         default: break;
       }
+    }
+  }
+
+  /** Effet sonore d'un événement. Tirs, explosions et dés sont joués par l'animation (fx.js, dice.js). */
+  _sound(e) {
+    switch (e.type) {
+      case 'cardPlayed': case 'commissar': sfx.play('card', { gap: 0.1 }); break;
+      case 'move': case 'retreat': case 'takeGround': case 'unitExited': case 'reinforcement': {
+        const type = this.game.unit(e.unitId)?.type ?? e.unitType;
+        sfx.play({ armor: 'engine', artillery: 'wheels' }[type] ?? 'march', { gap: 0.3 });
+        if (e.type === 'unitExited' && e.medal) sfx.play('medal', { delay: 0.5 });
+        break;
+      }
+      case 'mine': if (e.value) sfx.play(e.hits ? 'hit' : 'miss', { delay: this.view.rollDice ? 1 : 0 }); break; // à l'arrêt des dés
+      case 'ice': if (e.hits) sfx.play('ice', { delay: 1 }); break;
+      case 'heal': if (e.gain) sfx.play('heal', { delay: 1 }); break;
+      case 'ambush': sfx.play('whistle'); break;
+      case 'obstacleRemoved': if (e.obstacle === 'barbed') sfx.play('snip'); break;
+      case 'paradrop': sfx.play('plane'); break;
+      case 'victory': { // contre l'IA ou à distance : défaite si l'autre camp gagne
+        const lost = this.aiSide && e.side === this.aiSide;
+        sfx.play(lost ? 'defeat' : 'victory', { delay: 1.6 });
+        break;
+      }
+      default: break;
     }
   }
 

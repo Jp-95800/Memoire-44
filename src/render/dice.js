@@ -5,6 +5,7 @@
 // Un dé de Mémoire 44 : 2 faces soldat, 1 char, 1 grenade, 1 étoile, 1 drapeau.
 
 import * as THREE from 'three';
+import { sfx } from '../audio/sound.js';
 
 // ordre des faces d'un cube Three.js : +x, -x, +y, -y, +z, -z
 const LAYOUT = ['infantry', 'armor', 'infantry', 'grenade', 'star', 'flag'];
@@ -109,6 +110,8 @@ export class Dice3D {
       this.scene.add(mesh, shadow);
       this.dice.push({ mesh, shadow, start, end, final, axis, spins: 3 + Math.random() * 2, delay: i * 0.06 });
     });
+    // un choc à chaque rebond (voir `bounce` dans update), de plus en plus faible
+    for (const d of this.dice) [[0.2, 1], [0.6, 0.6], [0.97, 0.3]].forEach(([k, vol]) => sfx.play('die', { delay: d.delay + k * ROLL + Math.random() * 0.03, vol }));
     this.t = 0;
     this.active = true;
   }

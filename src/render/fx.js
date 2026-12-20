@@ -4,6 +4,7 @@
 // lumière ponctuelle.
 
 import * as THREE from 'three';
+import { sfx } from '../audio/sound.js';
 
 const V = (x = 0, y = 0, z = 0) => new THREE.Vector3(x, y, z);
 const rand = (a, b) => a + Math.random() * (b - a);
@@ -120,6 +121,7 @@ export class Fx {
   shot(from, to, type, hits) {
     const dir = to.clone().sub(from).setY(0).normalize();
     this.muzzle(from, dir, type);
+    sfx.play({ armor: 'cannon', artillery: 'howitzer' }[type] ?? 'rifle');
     const start = from.clone().add(V(0, 0.3, 0)).addScaledVector(dir, 0.3);
     const end = to.clone().add(V(0, 0.25, 0));
     let travel;
@@ -146,6 +148,8 @@ export class Fx {
   strike(to, kind, hits, homeDir = 1) {
     const n = kind === 'airstrike' ? 3 : 2;
     let last = 0;
+    if (kind === 'airstrike') sfx.play('plane', { gap: 1 }); // un seul passage pour toutes les cibles
+    sfx.play('shell', { gap: 0.2 });
     for (let i = 0; i < n; i++) {
       const d = i * 0.22;
       const target = to.clone().add(V(rand(-0.35, 0.35), 0, rand(-0.35, 0.35)));
@@ -180,6 +184,7 @@ export class Fx {
   /** Arrivée d'un coup : explosion si touché, gerbes de terre à côté si manqué. */
   impact(pos, hits, type = 'infantry') {
     const ground = pos.clone().add(V(0, 0.15, 0));
+    sfx.play(hits > 0 ? 'hit' : 'miss', { vol: type === 'infantry' ? 0.7 : 1, gap: 0.05 });
     if (hits > 0) {
       const big = type !== 'infantry';
       const power = Math.min(1.6, 0.7 + hits * 0.3 + (big ? 0.3 : 0));
@@ -243,6 +248,8 @@ export class Fx {
       this._explosion(p, type === 'infantry' ? 1.2 : 1.7);
       this.shake = Math.max(this.shake, 0.18);
       this._scorch(pos);
+      sfx.play('boom', { vol: type === 'infantry' ? 0.75 : 1 });
+      sfx.play('medal', { delay: 0.7, gap: 0.5 });
       this.columns.push({ p, until: this.time + (type === 'infantry' ? 4 : 8), acc: 0, fire: type !== 'infantry' });
     });
   }

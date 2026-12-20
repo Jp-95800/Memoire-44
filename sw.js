@@ -40,6 +40,8 @@ const CORE = [
   './src/ui/menu.js',
   './src/ui/rules-text.js',
   './src/save.js',
+  './src/audio/synth.js',
+  './src/audio/sound.js',
   './src/remote.js',
   './src/ai/ai.js',
   './scenarios/index.json',

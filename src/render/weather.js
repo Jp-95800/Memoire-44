@@ -5,6 +5,7 @@
 // y compris en qualité « Économe ».
 
 import * as THREE from 'three';
+import { sfx } from '../audio/sound.js';
 
 export const WEATHER_CHOICES = ['auto', 'none', 'snow', 'blizzard', 'fog'];
 
@@ -65,6 +66,7 @@ export class Weather {
   set(kind) {
     if (!SETTINGS[kind]) kind = 'none';
     this.kind = kind;
+    sfx.setWind(kind === 'blizzard');
     if (this.points) { this.scene.remove(this.points); this.points.geometry.dispose(); this.points.material.dispose(); this.points = null; }
     this.scene.fog = null;
     if (this.background) this.scene.background = this.background.clone();
