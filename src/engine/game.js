@@ -22,6 +22,11 @@ const AIRSTRIKE_AS_ARTILLERY = {
   text: 'Règle du scénario : cette carte se joue comme un Tir d\'artillerie. Activez toutes vos unités d\'artillerie : avancer jusqu\'à 3 hexagones, ou tirer deux fois de suite. Sans artillerie : 1 autre unité.',
 };
 
+const AIRSTRIKE_AS_BARRAGE = {
+  name: 'Attaque aérienne (jouée en Tir de barrage)', effect: 'barrage', orders: {},
+  text: 'Règle du scénario : cette carte se joue comme un Tir de barrage. Ciblez 1 unité ennemie. 4 dés, sans tenir compte du terrain. Une perte par symbole de l\'unité visée et par grenade (l\'étoile ne touche pas) ; un drapeau = retraite d\'1 hexagone (jamais ignoré).',
+};
+
 // Jetons de champ de mines (valeur = nombre de dés ; 0 = leurre). Valeurs 0 à 4 ; répartition supposée (voir reponses/questions_v0.15.xlsx).
 const MINE_TOKENS = [0, 0, 1, 1, 2, 2, 2, 3, 3, 4];
 
@@ -91,6 +96,7 @@ export class Game {
     // Règle de scénario (Front de l'Est) : l'Attaque aérienne se joue comme un Tir d'artillerie
     // Règle de scénario : cartes retirées du paquet (Vercors : Attaque aérienne et Tir de barrage)
     if (scenario.rules?.removeCards) this.deck = this.deck.filter((c) => !scenario.rules.removeCards.includes(c.effect));
+    if (scenario.rules?.airstrikeAsBarrage) this.deck = this.deck.map((c) => (c.effect === 'airstrike' ? { ...c, ...AIRSTRIKE_AS_BARRAGE } : c));
     if (scenario.rules?.airstrikeAsArtillery) this.deck = this.deck.map((c) => (c.effect === 'airstrike' ? { ...c, ...AIRSTRIKE_AS_ARTILLERY } : c));
     this.discard = [];
     this.hands = { allies: [], axis: [] };
@@ -110,10 +116,11 @@ export class Game {
 
     // médaille « zone » : par défaut, n'importe quel hexagone de la liste ;
     // count = nombre d'hexagones à tenir (Héraklion : 3 villes), majority = majorité absolue des hexagones (Crète),
+    // most = plus d'hexagones que l'adversaire (Ponyri),
     // turnStart = médaille gagnée seulement si la condition est remplie au début du tour du camp, perdue dès qu'elle ne l'est plus
     for (const z of scenario.zoneObjectives ?? []) {
       this.objectives.push({ id: z.id, name: z.name ?? 'Zone', side: z.side, x: z.hexes[0].x, y: z.hexes[0].y, hexes: z.hexes, medals: z.medals ?? 1,
-        permanent: !!z.permanent, claimed: false, count: z.count ?? null, majority: !!z.majority, turnStart: !!z.turnStart, armed: false });
+        permanent: !!z.permanent, claimed: false, count: z.count ?? null, majority: !!z.majority, most: !!z.most, turnStart: !!z.turnStart, armed: false });
     }
 
     this.turn = scenario.firstPlayer ?? 'allies';
@@ -221,7 +228,8 @@ export class Game {
   _objOccupied(o, side) {
     const hexes = o.hexes ?? [o];
     const need = o.majority ? Math.floor(hexes.length / 2) + 1 : (o.count ?? 1);
-    return hexes.filter((h) => this.unitAt(h.x, h.y)?.side === side).length >= need;
+    const held = (s) => hexes.filter((h) => this.unitAt(h.x, h.y)?.side === s).length;
+    return o.most ? held(side) > held(side === 'allies' ? 'axis' : 'allies') : held(side) >= need;
   }
   _updateObjectives() {
     for (const o of this.objectives) {

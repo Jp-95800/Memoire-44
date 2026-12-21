@@ -1,3 +1,4 @@
+import { makeDeck } from '../src/engine/cards.js';
 // Règles de scénario ajoutées avec les scénarios 5–16 (falaise, colline haute, pont, Rhin, pioche, victoire immédiate…).
 import test from 'node:test';
 import assert from 'node:assert/strict';
@@ -176,4 +177,33 @@ test('verger : mêmes règles que la forêt', async () => {
   const { TERRAINS } = await import('../src/engine/data/terrains.js');
   const { name: _a, ...o } = TERRAINS.orchard, { name: _b, ...f } = TERRAINS.forest;
   assert.deepEqual(o, f);
+});
+
+test('zone « most » : plus d\'hexagones que l\'adversaire (Ponyri), personne à égalité', () => {
+  const hexes = [{ x: 2, y: 0 }, { x: 4, y: 0 }, { x: 6, y: 0 }, { x: 8, y: 0 }, { x: 10, y: 0 }];
+  const z = (side) => ({ id: side, side, hexes, most: true, medals: 2 });
+  const g = mk({ zoneObjectives: [z('allies'), z('axis')], units: [inf('a', 'allies', 2, 0), inf('b', 'allies', 1, 1), inf('e', 'axis', 20, 8)] });
+  assert.deepEqual([g.medalCount('allies'), g.medalCount('axis')], [2, 0], '1 contre 0');
+  g.units.push({ ...g.unit('e'), id: 'f', x: 10, y: 0 });
+  assert.deepEqual([g.medalCount('allies'), g.medalCount('axis')], [0, 0], '1 partout');
+  g.units.push({ ...g.unit('e'), id: 'h', x: 8, y: 0 });
+  assert.deepEqual([g.medalCount('allies'), g.medalCount('axis')], [0, 2], '1 contre 2');
+});
+
+test('église : règles de la ville, et le premier drapeau est ignoré', async () => {
+  const { TERRAINS } = await import('../src/engine/data/terrains.js');
+  const { name: _a, ignoreFirstFlag, ...c } = TERRAINS.church, { name: _b, ...v } = TERRAINS.village;
+  assert.deepEqual(c, v);
+  const g = mk({ hexes: [{ x: 2, y: 0, terrain: 'church' }], units: [inf('a', 'allies', 2, 0), inf('e', 'axis', 20, 8)] });
+  assert.ok(ignoreFirstFlag);
+  assert.equal(g._ignoredFlags(g.unit('a')), 1);
+});
+
+test('airstrikeAsBarrage : l\'Attaque aérienne se joue en Tir de barrage (Vetko)', () => {
+  const g = new Game({ handSize: { allies: 0, axis: 0 }, medalsToWin: 6, firstPlayer: 'axis', rules: { airstrikeAsBarrage: true }, units: [inf('a', 'allies', 2, 0), inf('e', 'axis', 20, 8)] },
+    { rng: makeRng(1), deck: makeDeck() });
+  assert.ok(!g.deck.some((c) => c.effect === 'airstrike'));
+  const card = g.deck.find((c) => c.name.startsWith('Attaque aérienne'));
+  g.hands.axis.push(card); g.playCard('axis', card.id);
+  assert.equal(g.pending.kind, 'barrage');
 });

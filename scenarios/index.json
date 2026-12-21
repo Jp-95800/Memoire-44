@@ -471,6 +471,86 @@
    },
    "description": "Opération Epsom : la 49e division britannique attaque Fontenay-le-Pesnel et Raury, tenus par des SS et la Panzer Lehr. Premiers vergers du jeu (joués comme des forêts). Victoire à 5 médailles.",
    "collection": "campaign-book"
+  },
+  {
+   "id": "sidi-omar",
+   "name": "Retranchés à Sidi Omar",
+   "tag": "25 nov. 1941",
+   "playableSides": [
+    "allies",
+    "axis"
+   ],
+   "optionalModules": [],
+   "sides": {
+    "allies": "Britanniques",
+    "axis": "Allemands"
+   },
+   "description": "Opération Crusader : l'Afrika Korps veut franchir la ligne tenue par la 7e brigade indienne retranchée et les blindés d'élite britanniques. Sortie par le bord, victoire à 6 médailles.",
+   "collection": "mediterranee"
+  },
+  {
+   "id": "gazala-engagement-blinde",
+   "name": "Gazala : engagement blindé",
+   "tag": "27 mai 1942",
+   "playableSides": [
+    "allies",
+    "axis"
+   ],
+   "optionalModules": [],
+   "sides": {
+    "allies": "Britanniques",
+    "axis": "Allemands"
+   },
+   "description": "La 22e brigade blindée britannique, en colonne sur la route, tombe sur les Panzers. Chaque bout de route est un objectif. Victoire à 5 médailles.",
+   "collection": "mediterranee"
+  },
+  {
+   "id": "ponyri",
+   "name": "Ponyri (Koursk)",
+   "tag": "5-9 juillet 1943",
+   "playableSides": [
+    "allies",
+    "axis"
+   ],
+   "optionalModules": [],
+   "sides": {
+    "allies": "Soviétiques",
+    "axis": "Allemands"
+   },
+   "description": "Koursk : les Allemands attaquent le village de Ponyri, défendu par des champs de mines et une longue ligne retranchée. Le village vaut 2 médailles. Victoire à 7 médailles.",
+   "collection": "front-est"
+  },
+  {
+   "id": "vetko",
+   "name": "Encerclement à Vetko",
+   "tag": "12 janvier 1940",
+   "playableSides": [
+    "allies",
+    "axis"
+   ],
+   "optionalModules": [],
+   "sides": {
+    "allies": "Soviétiques",
+    "axis": "Finlandais"
+   },
+   "description": "Guerre d'Hiver : uniquement des troupes à skis, dans la neige et la forêt. Les Finlandais peuvent sortir par les routes. Victoire à 5 médailles.",
+   "collection": "equipement"
+  },
+  {
+   "id": "defense-de-sasselie",
+   "name": "La défense de Sasselié",
+   "tag": "15 août 1941",
+   "playableSides": [
+    "allies",
+    "axis"
+   ],
+   "optionalModules": [],
+   "sides": {
+    "allies": "Soviétiques",
+    "axis": "Allemands"
+   },
+   "description": "Barbarossa : les Soviétiques doivent percer le village tenu par un groupe de reconnaissance allemand et sortir du plateau. Victoire à 6 médailles.",
+   "collection": "remembrance"
   }
  ],
  "collections": [

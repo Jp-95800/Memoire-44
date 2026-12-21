@@ -60,6 +60,7 @@
     {"x": 10, "y": 6, "terrain": "road"},
     {"x": 12, "y": 6, "obstacles": ["sandbags"]},
     {"x": 14, "y": 6, "terrain": "hill", "impassable": true},
+    {"x": 16, "y": 6, "terrain": "church"},
     {"x": 18, "y": 6, "terrain": "village"},
     {"x": 20, "y": 6, "terrain": "hill", "cliff": true},
     {"x": 22, "y": 6, "terrain": "hill", "cliff": true},

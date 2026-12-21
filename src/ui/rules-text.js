@@ -155,7 +155,7 @@ export function objectiveText(o, camp = CAMP) {
   const n = o.medals > 1 ? `${o.medals} médailles` : '1 médaille';
   const nh = o.hexes?.length ?? 1;
   const cond = o.majority ? `la majorité des ${nh} hexagones` : (o.count > 1 ? `${o.count} des ${nh} hexagones` : (nh > 1 ? 'un des hexagones' : "l'hexagone"));
-  const kind = (o.permanent ? 'définitive' : `tant que ${cond} ${o.majority || o.count > 1 ? 'sont tenus' : 'est tenu'}`) + (o.turnStart ? ', gagnée au début de votre tour' : '');
+  const kind = (o.permanent ? 'définitive' : (o.most ? `tant que ce camp tient plus de ces ${nh} hexagones que l'adversaire` : `tant que ${cond} ${o.majority || o.count > 1 ? 'sont tenus' : 'est tenu'}`)) + (o.turnStart ? ', gagnée au début de votre tour' : '');
   return `${o.name} : ${n} pour les ${camp[o.side]} (${kind})`;
 }
 

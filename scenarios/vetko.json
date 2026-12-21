@@ -1,0 +1,435 @@
+{
+ "modules": {
+  "required": [],
+  "optional": []
+ },
+ "homeEdge": {
+  "allies": "bottom",
+  "axis": "top"
+ },
+ "objectives": [],
+ "id": "vetko",
+ "name": "[Guerre d'Hiver] Encerclement à Vetko — 12 janvier 1940",
+ "source": "Mémoire 44 — Equipment Pack, scénario bonus 3 / 10923 (« mm_equipement pack_bonus.pdf », p. 4). Légende : routes 1 embranchement + 3 virages + 13 droites, collines ×6, villages ×2, forêts ×14, pions Exit ×2.",
+ "board": "hiver",
+ "sides": {
+  "allies": {
+   "name": "Soviétiques",
+   "adj": "soviétique"
+  },
+  "axis": {
+   "name": "Finlandais",
+   "adj": "finlandaise"
+  }
+ },
+ "firstPlayer": "axis",
+ "medalsToWin": 5,
+ "handSize": {
+  "allies": 5,
+  "axis": 5
+ },
+ "rules": {
+  "commissar": "allies",
+  "airstrikeAsBarrage": true,
+  "exit": {
+   "side": "axis",
+   "hexes": [
+    [
+     6,
+     8
+    ],
+    [
+     20,
+     8
+    ]
+   ],
+   "medals": 1
+  }
+ },
+ "briefing": {
+  "axis": [
+   "Les skieurs finlandais encerclent la 2e brigade soviétique de chasseurs à skis.",
+   "Vous prenez 5 cartes de Commandement. Vous jouez en premier.",
+   "Chaque unité qui quitte le plateau par un des deux bouts de route côté soviétique (hexagones dorés en bas) rapporte une médaille.",
+   "Toutes les unités sont des troupes à skis : 3 figurines, déplacement jusqu'à 3 hexagones puis combat (3 dés au contact, 2 dés à 2 hexagones), combat même en entrant en forêt ou dans un village, retraite jusqu'à 3 hexagones par drapeau."
+  ],
+  "allies": [
+   "La brigade du colonel Dolin, repliée dans la forêt autour du village de Vetko.",
+   "Vous prenez 5 cartes de Commandement.",
+   "Toutes les unités sont des troupes à skis : 3 figurines, déplacement jusqu'à 3 hexagones puis combat (3 dés au contact, 2 dés à 2 hexagones), combat même en entrant en forêt ou dans un village, retraite jusqu'à 3 hexagones par drapeau.",
+   "Commissaire politique : la carte jouée est d'abord posée sous le commissaire et ne s'applique qu'au tour suivant (Reconnaissance et Contre-attaque peuvent être jouées directement)."
+  ]
+ },
+ "victory": "5 médailles. Chaque unité finlandaise qui quitte le plateau par un bout de route côté soviétique rapporte une médaille.",
+ "note": "Dans ce scénario, la carte Attaque aérienne se joue comme un Tir de barrage. Pas de règles aériennes.",
+ "hexes": [
+  {
+   "x": 14,
+   "y": 0,
+   "terrain": "road"
+  },
+  {
+   "x": 3,
+   "y": 1,
+   "terrain": "forest"
+  },
+  {
+   "x": 15,
+   "y": 1,
+   "terrain": "road"
+  },
+  {
+   "x": 10,
+   "y": 2,
+   "terrain": "hill"
+  },
+  {
+   "x": 12,
+   "y": 2,
+   "terrain": "hill"
+  },
+  {
+   "x": 14,
+   "y": 2,
+   "terrain": "hill"
+  },
+  {
+   "x": 16,
+   "y": 2,
+   "terrain": "road"
+  },
+  {
+   "x": 22,
+   "y": 2,
+   "terrain": "forest"
+  },
+  {
+   "x": 11,
+   "y": 3,
+   "terrain": "road"
+  },
+  {
+   "x": 13,
+   "y": 3,
+   "terrain": "road"
+  },
+  {
+   "x": 15,
+   "y": 3,
+   "terrain": "road"
+  },
+  {
+   "x": 17,
+   "y": 3,
+   "terrain": "road"
+  },
+  {
+   "x": 21,
+   "y": 3,
+   "terrain": "forest"
+  },
+  {
+   "x": 2,
+   "y": 4,
+   "terrain": "hill"
+  },
+  {
+   "x": 4,
+   "y": 4,
+   "terrain": "hill"
+  },
+  {
+   "x": 6,
+   "y": 4,
+   "terrain": "forest"
+  },
+  {
+   "x": 10,
+   "y": 4,
+   "terrain": "road"
+  },
+  {
+   "x": 12,
+   "y": 4,
+   "terrain": "forest"
+  },
+  {
+   "x": 14,
+   "y": 4,
+   "terrain": "forest"
+  },
+  {
+   "x": 16,
+   "y": 4,
+   "terrain": "forest"
+  },
+  {
+   "x": 18,
+   "y": 4,
+   "terrain": "road"
+  },
+  {
+   "x": 5,
+   "y": 5,
+   "terrain": "hill"
+  },
+  {
+   "x": 9,
+   "y": 5,
+   "terrain": "road"
+  },
+  {
+   "x": 13,
+   "y": 5,
+   "terrain": "forest"
+  },
+  {
+   "x": 17,
+   "y": 5,
+   "terrain": "forest"
+  },
+  {
+   "x": 19,
+   "y": 5,
+   "terrain": "road"
+  },
+  {
+   "x": 21,
+   "y": 5,
+   "terrain": "forest"
+  },
+  {
+   "x": 8,
+   "y": 6,
+   "terrain": "road"
+  },
+  {
+   "x": 10,
+   "y": 6,
+   "terrain": "forest"
+  },
+  {
+   "x": 20,
+   "y": 6,
+   "terrain": "road"
+  },
+  {
+   "x": 3,
+   "y": 7,
+   "terrain": "forest"
+  },
+  {
+   "x": 5,
+   "y": 7,
+   "terrain": "forest"
+  },
+  {
+   "x": 7,
+   "y": 7,
+   "terrain": "road"
+  },
+  {
+   "x": 19,
+   "y": 7,
+   "terrain": "village"
+  },
+  {
+   "x": 21,
+   "y": 7,
+   "terrain": "road"
+  },
+  {
+   "x": 23,
+   "y": 7,
+   "terrain": "village"
+  },
+  {
+   "x": 6,
+   "y": 8,
+   "terrain": "road"
+  },
+  {
+   "x": 14,
+   "y": 8,
+   "terrain": "forest"
+  },
+  {
+   "x": 20,
+   "y": 8,
+   "terrain": "road"
+  }
+ ],
+ "units": [
+  {
+   "id": "g1",
+   "side": "axis",
+   "type": "infantry",
+   "x": 6,
+   "y": 0,
+   "nation": "fi",
+   "badge": "ski"
+  },
+  {
+   "id": "g2",
+   "side": "axis",
+   "type": "infantry",
+   "x": 22,
+   "y": 0,
+   "nation": "fi",
+   "badge": "ski"
+  },
+  {
+   "id": "g3",
+   "side": "axis",
+   "type": "infantry",
+   "x": 3,
+   "y": 1,
+   "nation": "fi",
+   "badge": "ski"
+  },
+  {
+   "id": "g4",
+   "side": "axis",
+   "type": "infantry",
+   "x": 5,
+   "y": 1,
+   "nation": "fi",
+   "badge": "ski"
+  },
+  {
+   "id": "g5",
+   "side": "axis",
+   "type": "infantry",
+   "x": 7,
+   "y": 1,
+   "nation": "fi",
+   "badge": "ski"
+  },
+  {
+   "id": "g6",
+   "side": "axis",
+   "type": "infantry",
+   "x": 9,
+   "y": 1,
+   "nation": "fi",
+   "badge": "ski"
+  },
+  {
+   "id": "g7",
+   "side": "axis",
+   "type": "infantry",
+   "x": 15,
+   "y": 1,
+   "nation": "fi",
+   "badge": "ski"
+  },
+  {
+   "id": "g8",
+   "side": "axis",
+   "type": "infantry",
+   "x": 17,
+   "y": 1,
+   "nation": "fi",
+   "badge": "ski"
+  },
+  {
+   "id": "g9",
+   "side": "axis",
+   "type": "infantry",
+   "x": 19,
+   "y": 1,
+   "nation": "fi",
+   "badge": "ski"
+  },
+  {
+   "id": "g10",
+   "side": "axis",
+   "type": "infantry",
+   "x": 21,
+   "y": 1,
+   "nation": "fi",
+   "badge": "ski"
+  },
+  {
+   "id": "a1",
+   "side": "allies",
+   "type": "infantry",
+   "x": 2,
+   "y": 4,
+   "nation": "ru",
+   "badge": "ski"
+  },
+  {
+   "id": "a2",
+   "side": "allies",
+   "type": "infantry",
+   "x": 4,
+   "y": 4,
+   "nation": "ru",
+   "badge": "ski"
+  },
+  {
+   "id": "a3",
+   "side": "allies",
+   "type": "infantry",
+   "x": 6,
+   "y": 4,
+   "nation": "ru",
+   "badge": "ski"
+  },
+  {
+   "id": "a4",
+   "side": "allies",
+   "type": "infantry",
+   "x": 12,
+   "y": 4,
+   "nation": "ru",
+   "badge": "ski"
+  },
+  {
+   "id": "a5",
+   "side": "allies",
+   "type": "infantry",
+   "x": 16,
+   "y": 4,
+   "nation": "ru",
+   "badge": "ski"
+  },
+  {
+   "id": "a6",
+   "side": "allies",
+   "type": "infantry",
+   "x": 9,
+   "y": 5,
+   "nation": "ru",
+   "badge": "ski"
+  },
+  {
+   "id": "a7",
+   "side": "allies",
+   "type": "infantry",
+   "x": 17,
+   "y": 5,
+   "nation": "ru",
+   "badge": "ski"
+  },
+  {
+   "id": "a8",
+   "side": "allies",
+   "type": "infantry",
+   "x": 17,
+   "y": 7,
+   "nation": "ru",
+   "badge": "ski"
+  },
+  {
+   "id": "a9",
+   "side": "allies",
+   "type": "infantry",
+   "x": 21,
+   "y": 7,
+   "nation": "ru",
+   "badge": "ski"
+  }
+ ]
+}

@@ -59,6 +59,15 @@ export const TERRAINS = {
     armorAttackPenalty: 2,
     blocksLOS: true,
   },
+  church: { // Terrain Pack p. 10 : comme une ville, et l'unité ignore le premier drapeau
+    name: 'Église',
+    stopOnEnter: true,
+    noCombatOnEnter: true,
+    defense: { infantry: 1, armor: 2 },
+    armorAttackPenalty: 2,
+    ignoreFirstFlag: true,
+    blocksLOS: true,
+  },
   jungle: { // Pacifique p. 5 : arrêt obligatoire, combat seulement si l'on vient d'un hexagone adjacent, aucune protection
     name: 'Jungle',
     stopOnEnter: true,

@@ -20,9 +20,9 @@ export function groundY(terrain) {
 const hash = (x, y) => (((x * 73856093) ^ (y * 19349663)) >>> 0) % 1000 / 1000;
 const rnd = (seed) => { let s = seed; return () => { s = (s * 16807) % 2147483647; return s / 2147483647; }; };
 
-const TOP = { plain: 0, forest: 0, jungle: 0, bocage: 0, hill: 0, village: 0, river: -0.1, frozenRiver: -0.1, pond: -0.1, sea: -0.18, beach: 0 };
+const TOP = { plain: 0, forest: 0, jungle: 0, bocage: 0, hill: 0, village: 0, church: 0, river: -0.1, frozenRiver: -0.1, pond: -0.1, sea: -0.18, beach: 0 };
 const COLORS = {
-  plain: '#8fb060', forest: '#5f8a45', orchard: '#86a94f', jungle: '#3f6a2e', bocage: '#78a352', hill: '#9aa766', village: '#9fb26c',
+  plain: '#8fb060', forest: '#5f8a45', orchard: '#86a94f', jungle: '#3f6a2e', bocage: '#78a352', hill: '#9aa766', village: '#9fb26c', church: '#9fb26c',
   river: '#3d7fbf', frozenRiver: '#c9dfea', pond: '#3d7fbf', sea: '#2a6fa8', beach: '#e3d29b',
 };
 // Plateau d'hiver (« board »: "hiver") : couleurs de remplacement par nom de matériau des modèles .glb
@@ -126,6 +126,20 @@ export class BoardView {
         crown.position.set(Math.cos(a) * d, 0.62, Math.sin(a) * d);
         for (const m of [trunk, crown]) { m.castShadow = this.quality === 'high'; m.raycast = () => {}; g.add(m); }
       }
+    } else if (t === 'church') {
+      // église en croix au fond de l'hexagone (le devant reste libre pour les figurines) : nef, transept, clocher
+      const add = (geo, color, x, y, z, ry = 0) => {
+        const m = new THREE.Mesh(geo, this.mat(color));
+        m.position.set(x, y, z); m.rotation.y = ry; m.castShadow = this.quality === 'high'; m.raycast = () => {}; g.add(m);
+      };
+      const wall = '#e6dcc3', roof = this.winter ? '#dfe5e9' : '#a5563a';
+      const gable = (w, len, hgt) => { // toit à deux pentes, faîte dans le sens x
+        const s = new THREE.Shape([new THREE.Vector2(-w / 2, 0), new THREE.Vector2(w / 2, 0), new THREE.Vector2(0, hgt)]);
+        return new THREE.ExtrudeGeometry(s, { depth: len, bevelEnabled: false }).translate(0, 0, -len / 2).rotateY(Math.PI / 2);
+      };
+      add(new THREE.BoxGeometry(0.8, 0.26, 0.26), wall, 0.05, 0.13, -0.5); add(gable(0.32, 0.84, 0.2), roof, 0.05, 0.26, -0.5);
+      add(new THREE.BoxGeometry(0.24, 0.24, 0.5), wall, 0.2, 0.12, -0.46); add(gable(0.3, 0.54, 0.17), roof, 0.2, 0.24, -0.46, Math.PI / 2);
+      add(new THREE.BoxGeometry(0.24, 0.6, 0.24), wall, -0.42, 0.3, -0.5); add(new THREE.ConeGeometry(0.2, 0.4, 4), roof, -0.42, 0.8, -0.5, Math.PI / 4);
     } else if (t === 'mountain') {
       // sommets rocheux aux cimes enneigées, sur le pourtour (le centre reste libre pour les figurines)
       const r = rnd(5 + Math.floor(hash(h.x, h.y) * 1e6));
@@ -198,7 +212,7 @@ export class BoardView {
     const t = cell.terrain;
     const has = (a, b) => a.includes(b);
     const tile = (name, rotDeg = 0) => { const m = getAsset(name, q); return m ? { m, rot: rotDeg } : null; };
-    if (t === 'road' || t === 'airfield' || t === 'rail' || t === 'railRoad' || t === 'oasis') return tile(['tile_plain', 'tile_plain_1', 'tile_plain_2'][Math.floor(hash(h.x, h.y) * 3)]);
+    if (t === 'road' || t === 'airfield' || t === 'rail' || t === 'railRoad' || t === 'oasis' || t === 'church') return tile(['tile_plain', 'tile_plain_1', 'tile_plain_2'][Math.floor(hash(h.x, h.y) * 3)]);
     if (t === 'escarpment' || t === 'mountain') return tile('tile_hill', Math.floor(hash(h.x, h.y) * 6) * 60);
     if (t === 'plain') return tile(['tile_plain', 'tile_plain_1', 'tile_plain_2'][Math.floor(hash(h.x, h.y) * 3)]);
     if (t === 'forest' || t === 'jungle' || t === 'orchard') return tile('tile_forest', Math.floor(hash(h.x, h.y) * 6) * 60);

@@ -1,0 +1,543 @@
+{
+ "modules": {
+  "required": [],
+  "optional": []
+ },
+ "homeEdge": {
+  "allies": "bottom",
+  "axis": "top"
+ },
+ "objectives": [],
+ "id": "ponyri",
+ "name": "[Koursk] Ponyri — 5-9 juillet 1943",
+ "source": "Mémoire 44 — Front de l'Est, scénario 42 (p. 16-17). Légende : villages ×5, forêts ×8, collines ×3, champs de mines ×5, sacs de sable ×11. « Joueur finlandais » = coquille du livret (Allemands).",
+ "board": "campagne",
+ "sides": {
+  "allies": {
+   "name": "Soviétiques",
+   "adj": "soviétique"
+  },
+  "axis": {
+   "name": "Allemands",
+   "adj": "allemande"
+  }
+ },
+ "firstPlayer": "axis",
+ "medalsToWin": 7,
+ "handSize": {
+  "allies": 4,
+  "axis": 6
+ },
+ "zoneObjectives": [
+  {
+   "id": "ponyri-allies",
+   "name": "Ponyri",
+   "side": "allies",
+   "hexes": [
+    {
+     "x": 12,
+     "y": 4
+    },
+    {
+     "x": 14,
+     "y": 4
+    },
+    {
+     "x": 13,
+     "y": 5
+    },
+    {
+     "x": 12,
+     "y": 6
+    },
+    {
+     "x": 14,
+     "y": 6
+    }
+   ],
+   "most": true,
+   "medals": 2
+  },
+  {
+   "id": "ponyri-axis",
+   "name": "Ponyri",
+   "side": "axis",
+   "hexes": [
+    {
+     "x": 12,
+     "y": 4
+    },
+    {
+     "x": 14,
+     "y": 4
+    },
+    {
+     "x": 13,
+     "y": 5
+    },
+    {
+     "x": 12,
+     "y": 6
+    },
+    {
+     "x": 14,
+     "y": 6
+    }
+   ],
+   "most": true,
+   "medals": 2
+  }
+ ],
+ "rules": {
+  "mines": "allies"
+ },
+ "briefing": {
+  "axis": [
+   "Trois divisions d'infanterie et deux Panzerdivisions attaquent le village, point clé de la percée de Model.",
+   "Vous prenez 6 cartes de Commandement. Vous jouez en premier.",
+   "Vos deux unités de blindés à badge (forces spéciales) ont 4 figurines.",
+   "Ponyri rapporte 2 médailles à qui occupe plus de villages que son adversaire."
+  ],
+  "allies": [
+   "L'Armée rouge, retranchée derrière ses champs de mines.",
+   "Vous prenez 4 cartes de Commandement.",
+   "Ponyri rapporte 2 médailles à qui occupe plus de villages que son adversaire : vous les avez au départ.",
+   "Vos champs de mines vous arrêtent sans exploser ; ils piègent les Allemands."
+  ]
+ },
+ "victory": "7 médailles. Le camp qui occupe plus d'hexagones de Ponyri que l'autre a 2 médailles (les Soviétiques au départ) ; à égalité, personne.",
+ "note": "Le scénario ne demande ni le commissaire politique ni les règles de Blitz. Égalité à Ponyri : le livret demande d'occuper « plus » d'hexagones, donc personne n'a les médailles.",
+ "hexes": [
+  {
+   "x": 17,
+   "y": 1,
+   "terrain": "forest"
+  },
+  {
+   "x": 19,
+   "y": 1,
+   "terrain": "forest"
+  },
+  {
+   "x": 18,
+   "y": 2,
+   "terrain": "forest"
+  },
+  {
+   "x": 17,
+   "y": 3,
+   "terrain": "forest"
+  },
+  {
+   "x": 19,
+   "y": 3,
+   "terrain": "forest"
+  },
+  {
+   "x": 0,
+   "y": 4,
+   "obstacles": [
+    "mines"
+   ]
+  },
+  {
+   "x": 2,
+   "y": 4,
+   "obstacles": [
+    "mines"
+   ]
+  },
+  {
+   "x": 4,
+   "y": 4,
+   "obstacles": [
+    "mines"
+   ]
+  },
+  {
+   "x": 6,
+   "y": 4,
+   "obstacles": [
+    "mines"
+   ]
+  },
+  {
+   "x": 8,
+   "y": 4,
+   "obstacles": [
+    "mines"
+   ]
+  },
+  {
+   "x": 12,
+   "y": 4,
+   "terrain": "village"
+  },
+  {
+   "x": 14,
+   "y": 4,
+   "terrain": "village"
+  },
+  {
+   "x": 16,
+   "y": 4,
+   "terrain": "hill"
+  },
+  {
+   "x": 18,
+   "y": 4,
+   "terrain": "hill"
+  },
+  {
+   "x": 13,
+   "y": 5,
+   "terrain": "village"
+  },
+  {
+   "x": 17,
+   "y": 5,
+   "terrain": "hill"
+  },
+  {
+   "x": 0,
+   "y": 6,
+   "obstacles": [
+    "sandbags"
+   ]
+  },
+  {
+   "x": 2,
+   "y": 6,
+   "obstacles": [
+    "sandbags"
+   ]
+  },
+  {
+   "x": 4,
+   "y": 6,
+   "obstacles": [
+    "sandbags"
+   ]
+  },
+  {
+   "x": 6,
+   "y": 6,
+   "obstacles": [
+    "sandbags"
+   ]
+  },
+  {
+   "x": 8,
+   "y": 6,
+   "obstacles": [
+    "sandbags"
+   ]
+  },
+  {
+   "x": 10,
+   "y": 6,
+   "obstacles": [
+    "sandbags"
+   ]
+  },
+  {
+   "x": 12,
+   "y": 6,
+   "terrain": "village"
+  },
+  {
+   "x": 14,
+   "y": 6,
+   "terrain": "village"
+  },
+  {
+   "x": 16,
+   "y": 6,
+   "obstacles": [
+    "sandbags"
+   ]
+  },
+  {
+   "x": 18,
+   "y": 6,
+   "obstacles": [
+    "sandbags"
+   ]
+  },
+  {
+   "x": 20,
+   "y": 6,
+   "obstacles": [
+    "sandbags"
+   ]
+  },
+  {
+   "x": 22,
+   "y": 6,
+   "obstacles": [
+    "sandbags"
+   ]
+  },
+  {
+   "x": 24,
+   "y": 6,
+   "obstacles": [
+    "sandbags"
+   ]
+  },
+  {
+   "x": 13,
+   "y": 7,
+   "terrain": "forest"
+  },
+  {
+   "x": 12,
+   "y": 8,
+   "terrain": "forest"
+  },
+  {
+   "x": 14,
+   "y": 8,
+   "terrain": "forest"
+  }
+ ],
+ "units": [
+  {
+   "id": "g1",
+   "side": "axis",
+   "type": "armor",
+   "x": 0,
+   "y": 0
+  },
+  {
+   "id": "g2",
+   "side": "axis",
+   "type": "armor",
+   "x": 2,
+   "y": 0
+  },
+  {
+   "id": "g3",
+   "side": "axis",
+   "type": "armor",
+   "x": 4,
+   "y": 0
+  },
+  {
+   "id": "g4",
+   "side": "axis",
+   "type": "armor",
+   "x": 6,
+   "y": 0
+  },
+  {
+   "id": "g5",
+   "side": "axis",
+   "type": "armor",
+   "x": 18,
+   "y": 0
+  },
+  {
+   "id": "g6",
+   "side": "axis",
+   "type": "infantry",
+   "x": 12,
+   "y": 0
+  },
+  {
+   "id": "g7",
+   "side": "axis",
+   "type": "infantry",
+   "x": 22,
+   "y": 0
+  },
+  {
+   "id": "g8",
+   "side": "axis",
+   "type": "armor",
+   "x": 1,
+   "y": 1,
+   "badge": "elite",
+   "figs": 4
+  },
+  {
+   "id": "g9",
+   "side": "axis",
+   "type": "armor",
+   "x": 5,
+   "y": 1,
+   "badge": "elite",
+   "figs": 4
+  },
+  {
+   "id": "g10",
+   "side": "axis",
+   "type": "infantry",
+   "x": 9,
+   "y": 1
+  },
+  {
+   "id": "g11",
+   "side": "axis",
+   "type": "infantry",
+   "x": 13,
+   "y": 1
+  },
+  {
+   "id": "g12",
+   "side": "axis",
+   "type": "infantry",
+   "x": 17,
+   "y": 1
+  },
+  {
+   "id": "g13",
+   "side": "axis",
+   "type": "infantry",
+   "x": 21,
+   "y": 1
+  },
+  {
+   "id": "g14",
+   "side": "axis",
+   "type": "infantry",
+   "x": 10,
+   "y": 2
+  },
+  {
+   "id": "g15",
+   "side": "axis",
+   "type": "infantry",
+   "x": 18,
+   "y": 2
+  },
+  {
+   "id": "a1",
+   "side": "allies",
+   "type": "armor",
+   "x": 0,
+   "y": 6,
+   "nation": "ru"
+  },
+  {
+   "id": "a2",
+   "side": "allies",
+   "type": "armor",
+   "x": 2,
+   "y": 6,
+   "nation": "ru"
+  },
+  {
+   "id": "a3",
+   "side": "allies",
+   "type": "armor",
+   "x": 4,
+   "y": 6,
+   "nation": "ru"
+  },
+  {
+   "id": "a4",
+   "side": "allies",
+   "type": "armor",
+   "x": 6,
+   "y": 6,
+   "nation": "ru"
+  },
+  {
+   "id": "a5",
+   "side": "allies",
+   "type": "infantry",
+   "x": 8,
+   "y": 6,
+   "nation": "ru"
+  },
+  {
+   "id": "a6",
+   "side": "allies",
+   "type": "infantry",
+   "x": 10,
+   "y": 6,
+   "nation": "ru"
+  },
+  {
+   "id": "a7",
+   "side": "allies",
+   "type": "infantry",
+   "x": 12,
+   "y": 6,
+   "nation": "ru"
+  },
+  {
+   "id": "a8",
+   "side": "allies",
+   "type": "infantry",
+   "x": 14,
+   "y": 6,
+   "nation": "ru"
+  },
+  {
+   "id": "a9",
+   "side": "allies",
+   "type": "infantry",
+   "x": 16,
+   "y": 6,
+   "nation": "ru"
+  },
+  {
+   "id": "a10",
+   "side": "allies",
+   "type": "infantry",
+   "x": 18,
+   "y": 6,
+   "nation": "ru"
+  },
+  {
+   "id": "a11",
+   "side": "allies",
+   "type": "infantry",
+   "x": 20,
+   "y": 6,
+   "nation": "ru"
+  },
+  {
+   "id": "a12",
+   "side": "allies",
+   "type": "infantry",
+   "x": 22,
+   "y": 6,
+   "nation": "ru"
+  },
+  {
+   "id": "a13",
+   "side": "allies",
+   "type": "infantry",
+   "x": 24,
+   "y": 6,
+   "nation": "ru"
+  },
+  {
+   "id": "a14",
+   "side": "allies",
+   "type": "artillery",
+   "x": 13,
+   "y": 7,
+   "nation": "ru"
+  },
+  {
+   "id": "a15",
+   "side": "allies",
+   "type": "artillery",
+   "x": 4,
+   "y": 8,
+   "nation": "ru"
+  },
+  {
+   "id": "a16",
+   "side": "allies",
+   "type": "artillery",
+   "x": 20,
+   "y": 8,
+   "nation": "ru"
+  }
+ ]
+}

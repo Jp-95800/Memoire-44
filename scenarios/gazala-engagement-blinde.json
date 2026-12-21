@@ -1,0 +1,370 @@
+{
+ "modules": {
+  "required": [],
+  "optional": []
+ },
+ "homeEdge": {
+  "allies": "bottom",
+  "axis": "top"
+ },
+ "objectives": [
+  {
+   "id": "route-nord",
+   "name": "Bout de route allemand",
+   "side": "allies",
+   "x": 20,
+   "y": 0,
+   "medals": 1,
+   "permanent": false
+  },
+  {
+   "id": "route-sud",
+   "name": "Bout de route britannique",
+   "side": "axis",
+   "x": 6,
+   "y": 8,
+   "medals": 1,
+   "permanent": false
+  }
+ ],
+ "id": "gazala-engagement-blinde",
+ "name": "[Gazala] Engagement blindé — 27 mai 1942",
+ "source": "Mémoire 44 — Théâtre méditerranéen, scénario 06 / 4232 (p. 22-23). Légende : routes 10 droites + 2 virages, collines ×11, médailles 1 alliée + 1 allemande.",
+ "board": "desert",
+ "sides": {
+  "allies": {
+   "name": "Britanniques",
+   "adj": "britannique"
+  },
+  "axis": {
+   "name": "Allemands",
+   "adj": "allemande"
+  }
+ },
+ "firstPlayer": "axis",
+ "medalsToWin": 5,
+ "handSize": {
+  "allies": 5,
+  "axis": 6
+ },
+ "rules": {
+  "desert": true,
+  "bcf": "allies",
+  "armorMove": {
+   "allies": 2
+  }
+ },
+ "briefing": {
+  "axis": [
+   "Les Panzers attendent en ordre de bataille la 22e brigade blindée britannique.",
+   "Vous prenez 6 cartes de Commandement. Vous jouez en premier.",
+   "Le bout de la route côté britannique (en bas) vous rapporte une médaille tant que vous l'occupez.",
+   "Vos deux unités à badge ont une arme antichar : portée 3, l'étoile touche les blindés ; elles se déplacent OU combattent.",
+   "Règles du désert : après une prise de terrain, un blindé peut avancer d'un hexagone de plus puis combattre de nouveau."
+  ],
+  "allies": [
+   "La 22e brigade blindée, surprise en colonne sur la route.",
+   "Vous prenez 5 cartes de Commandement.",
+   "Le bout de la route côté allemand (en haut) vous rapporte une médaille tant que vous l'occupez.",
+   "Vos blindés ne se déplacent que de 1 ou 2 hexagones (et combattent).",
+   "Votre unité à badge a une arme antichar : portée 3, l'étoile touche les blindés ; elle se déplace OU combat.",
+   "Flegme britannique : une de vos unités réduite à 1 figurine au corps à corps, sans reculer, riposte aussitôt avec 1 dé.",
+   "Règles du désert : après une prise de terrain, un blindé peut avancer d'un hexagone de plus puis combattre de nouveau."
+  ]
+ },
+ "victory": "5 médailles. Chaque bout de route rapporte une médaille-objectif temporaire à l'adversaire du camp dont c'est le bord.",
+ "hexes": [
+  {
+   "x": 20,
+   "y": 0,
+   "terrain": "road"
+  },
+  {
+   "x": 11,
+   "y": 1,
+   "terrain": "hill"
+  },
+  {
+   "x": 13,
+   "y": 1,
+   "terrain": "hill"
+  },
+  {
+   "x": 19,
+   "y": 1,
+   "terrain": "road"
+  },
+  {
+   "x": 6,
+   "y": 2,
+   "terrain": "hill"
+  },
+  {
+   "x": 12,
+   "y": 2,
+   "terrain": "hill"
+  },
+  {
+   "x": 18,
+   "y": 2,
+   "terrain": "road"
+  },
+  {
+   "x": 3,
+   "y": 3,
+   "terrain": "hill"
+  },
+  {
+   "x": 17,
+   "y": 3,
+   "terrain": "road"
+  },
+  {
+   "x": 2,
+   "y": 4,
+   "terrain": "hill"
+  },
+  {
+   "x": 16,
+   "y": 4,
+   "terrain": "road"
+  },
+  {
+   "x": 22,
+   "y": 4,
+   "terrain": "hill"
+  },
+  {
+   "x": 3,
+   "y": 5,
+   "terrain": "hill"
+  },
+  {
+   "x": 15,
+   "y": 5,
+   "terrain": "road"
+  },
+  {
+   "x": 21,
+   "y": 5,
+   "terrain": "hill"
+  },
+  {
+   "x": 8,
+   "y": 6,
+   "terrain": "road"
+  },
+  {
+   "x": 10,
+   "y": 6,
+   "terrain": "road"
+  },
+  {
+   "x": 12,
+   "y": 6,
+   "terrain": "road"
+  },
+  {
+   "x": 14,
+   "y": 6,
+   "terrain": "road"
+  },
+  {
+   "x": 7,
+   "y": 7,
+   "terrain": "road"
+  },
+  {
+   "x": 15,
+   "y": 7,
+   "terrain": "hill"
+  },
+  {
+   "x": 6,
+   "y": 8,
+   "terrain": "road"
+  },
+  {
+   "x": 14,
+   "y": 8,
+   "terrain": "hill"
+  }
+ ],
+ "units": [
+  {
+   "id": "g1",
+   "side": "axis",
+   "type": "artillery",
+   "x": 4,
+   "y": 0
+  },
+  {
+   "id": "g2",
+   "side": "axis",
+   "type": "artillery",
+   "x": 20,
+   "y": 0
+  },
+  {
+   "id": "g3",
+   "side": "axis",
+   "type": "infantry",
+   "x": 6,
+   "y": 0
+  },
+  {
+   "id": "g4",
+   "side": "axis",
+   "type": "infantry",
+   "x": 16,
+   "y": 0
+  },
+  {
+   "id": "g5",
+   "side": "axis",
+   "type": "armor",
+   "x": 9,
+   "y": 1
+  },
+  {
+   "id": "g6",
+   "side": "axis",
+   "type": "armor",
+   "x": 11,
+   "y": 1
+  },
+  {
+   "id": "g7",
+   "side": "axis",
+   "type": "armor",
+   "x": 15,
+   "y": 1
+  },
+  {
+   "id": "g8",
+   "side": "axis",
+   "type": "armor",
+   "x": 19,
+   "y": 1
+  },
+  {
+   "id": "g9",
+   "side": "axis",
+   "type": "armor",
+   "x": 21,
+   "y": 1
+  },
+  {
+   "id": "g10",
+   "side": "axis",
+   "type": "infantry",
+   "x": 17,
+   "y": 1,
+   "badge": "at1941"
+  },
+  {
+   "id": "g11",
+   "side": "axis",
+   "type": "armor",
+   "x": 4,
+   "y": 2
+  },
+  {
+   "id": "g12",
+   "side": "axis",
+   "type": "infantry",
+   "x": 6,
+   "y": 2,
+   "badge": "at1941"
+  },
+  {
+   "id": "a1",
+   "side": "allies",
+   "type": "infantry",
+   "x": 14,
+   "y": 4,
+   "nation": "gb"
+  },
+  {
+   "id": "a2",
+   "side": "allies",
+   "type": "armor",
+   "x": 16,
+   "y": 4,
+   "nation": "gb"
+  },
+  {
+   "id": "a3",
+   "side": "allies",
+   "type": "armor",
+   "x": 15,
+   "y": 5,
+   "nation": "gb"
+  },
+  {
+   "id": "a4",
+   "side": "allies",
+   "type": "infantry",
+   "x": 17,
+   "y": 5,
+   "nation": "gb"
+  },
+  {
+   "id": "a5",
+   "side": "allies",
+   "type": "infantry",
+   "x": 6,
+   "y": 6,
+   "nation": "gb"
+  },
+  {
+   "id": "a6",
+   "side": "allies",
+   "type": "infantry",
+   "x": 8,
+   "y": 6,
+   "nation": "gb",
+   "badge": "at1941"
+  },
+  {
+   "id": "a7",
+   "side": "allies",
+   "type": "armor",
+   "x": 10,
+   "y": 6,
+   "nation": "gb"
+  },
+  {
+   "id": "a8",
+   "side": "allies",
+   "type": "armor",
+   "x": 14,
+   "y": 6,
+   "nation": "gb"
+  },
+  {
+   "id": "a9",
+   "side": "allies",
+   "type": "infantry",
+   "x": 5,
+   "y": 7,
+   "nation": "gb"
+  },
+  {
+   "id": "a10",
+   "side": "allies",
+   "type": "armor",
+   "x": 7,
+   "y": 7,
+   "nation": "gb"
+  },
+  {
+   "id": "a11",
+   "side": "allies",
+   "type": "armor",
+   "x": 6,
+   "y": 8,
+   "nation": "gb"
+  }
+ ]
+}
