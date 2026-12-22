@@ -61,6 +61,18 @@
    "collection": "essai"
   },
   {
+   "id": "essai-02",
+   "name": "Scénario d'essai : règles du Jour J",
+   "tag": "Essai",
+   "playableSides": [
+    "allies",
+    "axis"
+   ],
+   "optionalModules": [],
+   "description": "Plateau inventé pour essayer les règles de l'extension Jour J : jet de renforts, contrôle des villages, des plages et du pont, et les 17 nouvelles unités (Tigre, FLAK 88, infanterie soutenue, camions…). Victoire à 9 médailles.",
+   "collection": "essai"
+  },
+  {
    "id": "omaha-beach",
    "name": "Omaha Beach",
    "tag": "6 juin 1944",

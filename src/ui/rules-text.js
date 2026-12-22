@@ -2,6 +2,7 @@
 // Les textes sont construits à partir des attributs du moteur (terrains.js, badges.js, rules.* du scénario) :
 // ils disent ce que le jeu applique vraiment. Aucune dépendance au rendu ni au DOM (testé dans test/rules-text.test.js).
 
+import { neighbors } from '../engine/hex.js';
 import { TERRAINS, OBSTACLES } from '../engine/data/terrains.js';
 import { BADGES, DEFAULT_FIGURES } from '../engine/data/badges.js';
 
@@ -28,6 +29,8 @@ function moveLine(game, u) {
   if (u.type === 'artillery' && game._inBunker(u)) return 'Posée dans un bunker : elle ne peut pas se déplacer.';
   // déplacement normal, sans l'effet de la carte jouée ce tour-ci
   const n = game.movementAllowance({ ...u, noMove: false, infiltrator: false, artyCard: false, assault: false });
+  if (B.noFight) return `Se déplace de ${hexes(n)} au maximum${B.roadBonus ? ` (${B.roadBonus} de plus en restant sur une route)` : ''}. Ne combat pas.`;
+  if (B.mobile) return `Se déplace d'1 hexagone et peut combattre, ou de ${hexes(n)} sans combattre.`;
   if (u.type === 'artillery' || B.moveOrFight) return `Se déplace de ${hexes(n)}${n > 1 ? ' au maximum' : ''} OU combat.`;
   if (u.type === 'armor' || B.moveAndFight) return `Se déplace de ${hexes(n)} au maximum et peut combattre.`;
   return `Se déplace d'1 hexagone et peut combattre, ou de ${hexes(n)} sans combattre.`;
@@ -37,19 +40,41 @@ function moveLine(game, u) {
 export function unitRules(game, u) {
   const B = BADGES[u.badge] ?? {};
   const r = game.scenario.rules ?? {};
-  const out = [moveLine(game, u), diceLine(game, u)];
+  const out = [moveLine(game, u)];
+  if (!B.noFight) out.push(diceLine(game, u));
   const std = DEFAULT_FIGURES[u.type];
   if (u.maxFigs !== std) out.unshift(`Effectif complet : ${u.maxFigs} figurine${s(u.maxFigs)} au lieu de ${std}.`);
   if (B.ignoreEnterNoCombat) out.push("Peut combattre juste après être entrée dans un terrain qui l'interdit (forêt, village, bocage…).");
-  if (u.type === 'artillery' || (B.noLOS && B.ignoreTerrain)) out.push('Tire sans ligne de mire et ignore les protections du terrain.');
-  for (const t of B.starHits ?? []) out.push(`Une étoile touche aussi ${AGAINST[t]}.`);
+  if (B.needsLOS) out.push('Doit voir sa cible (ligne de mire), mais ignore les protections du terrain.');
+  else if (u.type === 'artillery' || (B.noLOS && B.ignoreTerrain)) out.push('Tire sans ligne de mire et ignore les protections du terrain.');
+  for (const t of B.starHits ?? []) out.push(`Une étoile touche aussi ${AGAINST[t]}${B.starStill ? ", si l'unité ne s'est pas déplacée ce tour-ci" : ''}.`);
+  if (B.still?.dice) out.push(`Sans se déplacer : tire jusqu'à ${hexes(B.still.dice.length - 1)} (${B.still.dice.slice(1).join(', ')} dés), sans ligne de mire et sans tenir compte du terrain.`);
+  else if (B.still) out.push("Sans se déplacer : ignore les protections du terrain de sa cible.");
+  if (B.closeDefense === 0) out.push('Au contact : ignore les protections du terrain et des obstacles.');
+  else if (B.closeDefense) out.push(`Au contact : le terrain ne lui retire jamais plus de ${B.closeDefense} dé.`);
+  if (B.closeAsInfantry) out.push("Au contact : le terrain lui retire des dés comme à l'infanterie, pas comme aux blindés.");
+  if (B.clearsMines) out.push('Champ de mines : le retire en y entrant, sans explosion, mais ne combat pas ce tour-ci.');
+  if (B.targetMarker) out.push("Une cible touchée qui reste en place reçoit un jeton : +1 dé contre elle pour toute artillerie lourde, tant que ni la cible ni l'artillerie ne bougent.");
+  if (B.flagsNotIgnored) out.push('Obus incendiaires : la cible ne peut ignorer aucun drapeau.');
+  if (B.noCover) out.push('Aucun terrain ne la protège.');
+  if (B.support) out.push(`À sa ${B.support}e perte, la figurine de soutien et l'écusson sont retirés : l'unité redevient ordinaire (${DEFAULT_FIGURES[u.type]} figurines au complet).`);
+  if (B.command) out.push('Quand vous jouez une carte Section qui couvre sa section, vous y activez 1 unité de plus.');
+  if (B.resupply) {
+    out.push("Pendant les combats, peut rendre 1 figurine à une unité amie voisine qui a subi des pertes : le véhicule quitte alors le plateau, sans médaille, et l'unité renforcée ne combat pas ce tour-ci.");
+    out.push('Trois véhicules détruits rapportent 1 médaille.');
+  }
   const sym = { infantry: 'soldat ou grenade', armor: 'char ou grenade', artillery: 'grenade seulement' }[u.type];
-  out.push(`Quand elle est attaquée, elle perd une figurine par symbole ${sym}.`);
-  if (game._isItalian(u)) out.push('Armée italienne : retraite de 1 à 3 hexagones par drapeau.');
+  if (B.tough) out.push(`Difficile à détruire : chaque dé qui la touche (${sym}) est relancé, et il faut alors une grenade. Les drapeaux ne la font pas reculer.`);
+  else out.push(`Quand elle est attaquée, elle perd une figurine par symbole ${sym}.`);
+  if (B.starVulnerable) out.push("Une étoile la touche aussi, sauf si l'attaque vient de l'infanterie.");
+  if (B.tough) { /* pas de retraite */ }
+  else if (game.scenario.rules?.retreatAnyDir?.some((d) => d.side === u.side && (!d.badge || d.badge === u.badge))) out.push('Retraite : 1 hexagone par drapeau, dans la direction de votre choix.');
+  else if (game._isItalian(u)) out.push('Armée italienne : retraite de 1 à 3 hexagones par drapeau.');
   else if (B.retreatPerFlag > 1) out.push(`Retraite : jusqu'à ${hexes(B.retreatPerFlag)} par drapeau, au choix.`);
   else out.push('Retraite : 1 hexagone par drapeau.');
-  if (u.type === 'artillery' || B.noTakeGround) out.push('Ne fait pas de prise de terrain.');
-  else if (u.type === 'armor') out.push("Après un combat au contact, si l'hexagone se vide : prise de terrain, puis percée (un second combat)" + (r.desert ? ", avec 1 hexagone d'avance en plus dans le désert." : '.'));
+  if (u.type === 'infantry' && B.overrun) out.push("Après un combat au contact, si l'hexagone se vide : prise de terrain, puis un second combat, au contact seulement.");
+  else if (u.type === 'artillery' || B.noTakeGround) out.push('Ne fait pas de prise de terrain.');
+  else if (u.type === 'armor' && !B.noOverrun) out.push("Après un combat au contact, si l'hexagone se vide : prise de terrain, puis percée (un second combat)" + (r.desert ? ", avec 1 hexagone d'avance en plus dans le désert." : '.'));
   else out.push("Après un combat au contact, si l'hexagone se vide : prise de terrain possible.");
   // règles de nation
   if (game._isJapInf(u)) {
@@ -96,6 +121,14 @@ function terrainRules(game, cell) {
   if (T.stopTypes) out.push("Les blindés et l'artillerie qui y entrent doivent s'arrêter.");
   if (T.noCombatOnEnter) out.push("L'unité qui y entre ne peut pas combattre ce tour-ci (sauf Résistance et troupes à skis).");
   if (T.jungle) out.push("On ne peut combattre en y entrant que si l'on vient d'un hexagone voisin.");
+  if (T.fightPenalty) out.push(`L'unité qui l'occupe combat avec ${T.fightPenalty} dé de moins.`);
+  if (T.noBridgeAccess) out.push("On ne passe pas directement de cet hexagone à un pont, ni l'inverse.");
+  if (T.coast) out.push('Ne compte pas comme plage pour le contrôle des plages.');
+  if (r.bluffs && T.hillAdvantage) {
+    const near = ['sea', 'coast', 'beach'].filter((k) => neighbors(cell.x, cell.y).some((h) => game._bluff(cell, h) === k));
+    if (near.includes('sea') || near.includes('coast')) out.push("Falaise du côté de la mer : l'infanterie seule y monte ou en descend par le littoral, pour 2 hexagones de déplacement ; jamais de prise de terrain par là.");
+    if (near.includes('beach')) out.push("Escarpement du côté de la plage : l'infanterie seule y monte ou en descend, pour 2 hexagones de déplacement.");
+  }
   if (T.enterOnlyFromStart) out.push("On n'y entre que depuis un hexagone voisin, occupé au début du déplacement.");
   if (T.leaveStops) out.push("On n'en sort que d'1 hexagone.");
   if (T.mountain) {
@@ -153,6 +186,15 @@ function obstacleRules(game, cell, name, camp) {
 /** Texte d'un objectif à médaille (briefing et fiche d'un hexagone). */
 export function objectiveText(o, camp = CAMP) {
   const n = o.medals > 1 ? `${o.medals} médailles` : '1 médaille';
+  if (o.control) {
+    const how = {
+      village: `tant que les Alliés contrôlent ${o.side === 'axis' ? `moins de ${o.count}` : `au moins ${o.count}`} villages`,
+      beach: o.side === 'axis' ? 'tant qu\'une de ses unités est sur cette plage ou à côté' : 'tant qu\'aucun ennemi n\'est sur cette plage ni à côté',
+      bridge: 'tant qu\'une de ses unités est sur le pont ou à côté, sans ennemi sur le pont ni à côté',
+      sections: 'tant que l\'adversaire n\'a pas d\'unité dans chacune des trois sections',
+    }[o.control].replace('les Alliés', `les ${camp.allies}`);
+    return `${o.name} : ${n} pour les ${camp[o.side]} (${how})`;
+  }
   const nh = o.hexes?.length ?? 1;
   const cond = o.majority ? `la majorité des ${nh} hexagones` : (o.count > 1 ? `${o.count} des ${nh} hexagones` : (nh > 1 ? 'un des hexagones' : "l'hexagone"));
   const kind = (o.permanent ? 'définitive' : (o.most ? `tant que ce camp tient plus de ces ${nh} hexagones que l'adversaire` : `tant que ${cond} ${o.majority || o.count > 1 ? 'sont tenus' : 'est tenu'}`)) + (o.turnStart ? ', gagnée au début de votre tour' : '');
@@ -166,6 +208,9 @@ function scenarioLines(game, x, y, camp) {
     if (!(o.hexes ?? [o]).some((h) => h.x === x && h.y === y)) continue;
     out.push(objectiveText(o, camp) + (game.objectivesHeld(o.side).includes(o) ? ' — tenu.' : '.'));
   }
+  const v = game.villages?.[`${x},${y}`];
+  if (v) out.push(`Village contrôlé par les ${camp[v]} : il change de camp dès qu'une unité ennemie y entre, et le reste quand elle repart.`);
+  for (const side of ['allies', 'axis']) if (r.reinforcements?.[side]?.entry?.some(([a, b]) => a === x && b === y)) out.push(`Hexagone d'arrivée des renforts des ${camp[side]}.`);
   if (r.exit && game.isExitHex(x, y, r.exit.side)) {
     out.push(`Sortie : une unité des ${camp[r.exit.side]} peut quitter le plateau par ici et rapporte ${r.exit.medals > 1 ? `${r.exit.medals} médailles` : '1 médaille'}`
       + (r.exit.fullStrengthOnly ? ', si son effectif est complet' : '') + (r.exit.startOnly ? '. Elle doit commencer son tour sur cet hexagone.' : '.'));

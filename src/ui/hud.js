@@ -53,6 +53,7 @@ export class Hud {
         if (held) { const s = document.createElement('span'); s.className = 'held'; s.textContent = ' — tenu'; li.append(s); }
         ul.append(li);
       }
+      if (g.villages) add('p', `Villages contrôlés (drapeaux sur le plateau) : ${CAMP.allies} ${g.villageCount('allies')}, ${CAMP.axis} ${g.villageCount('axis')}.`);
     }
     for (const side of ['allies', 'axis']) {
       const lines = sc.briefing?.[side] ?? [];
@@ -76,6 +77,26 @@ export class Hud {
       const ul = document.createElement('ul');
       for (const l of sec.lines) { const li = document.createElement('li'); li.textContent = l; ul.append(li); }
       body.append(h, ul);
+    }
+    $('brief').classList.add('show');
+    $('brief').firstElementChild.scrollTop = 0;
+  }
+
+  /** Liste de choix (renforts) : { title, intro, items: [{ id, label, note, unit }], onPick }. */
+  openList({ title, intro, items, onPick }) {
+    const body = $('brief-body');
+    body.textContent = '';
+    $('brief-title').textContent = title;
+    const p = document.createElement('p'); p.textContent = intro; body.append(p);
+    for (const it of items) {
+      const b = document.createElement('button');
+      b.className = 'choice';
+      if (it.unit?.badge) b.append(this._badgeImg(it.unit));
+      const name = document.createElement('span'), note = document.createElement('small');
+      name.textContent = it.label; note.textContent = it.note ?? '';
+      b.append(name, note);
+      b.onclick = () => { $('brief').classList.remove('show'); onPick(it.id); };
+      body.append(b);
     }
     $('brief').classList.add('show');
     $('brief').firstElementChild.scrollTop = 0;
@@ -260,7 +281,7 @@ export class Hud {
   }
 
   /** Résultat des dés. `roll3d` = durée du roulé des dés 3D (s) : on n'écrit alors que le résultat, une fois les dés arrêtés. */
-  showDice(faces, hits, flags, FACE, FACE_FR, roll3d = 0) {
+  showDice(faces, hits, flags, FACE, FACE_FR, roll3d = 0, text = null) {
     const p = $('dice');
     p.innerHTML = '';
     p.classList.remove('show');
@@ -273,7 +294,7 @@ export class Hud {
     }
     const r = document.createElement('div');
     r.className = 'dice-result';
-    r.textContent = `${hits} touche(s)` + (flags ? ` · ${flags} drapeau(x)` : '');
+    r.textContent = text ?? `${hits} touche(s)` + (flags ? ` · ${flags} drapeau(x)` : '');
     p.appendChild(r);
     clearTimeout(this._diceTimer);
     this._diceShow = setTimeout(() => {

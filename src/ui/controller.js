@@ -5,6 +5,7 @@ import { distance } from '../engine/hex.js';
 import { Ai } from '../ai/ai.js';
 import { sfx } from '../audio/sound.js';
 import { hexSheet, badgeSheet } from './rules-text.js';
+import { BADGES } from '../engine/data/badges.js';
 
 const other = (s) => (s === 'allies' ? 'axis' : 'allies');
 const TYPE_FR = { infantry: 'Infanterie', armor: 'Blindés', artillery: 'Artillerie' };
@@ -12,6 +13,8 @@ const BADGE_FR = {
   elite: "d'élite", ranger: 'Rangers', para: 'parachutistes', commando: 'Commandos',
   kommando: 'Kommandos', resistance: 'Résistance', ski: 'à skis',
   mortar: 'avec mortier', mg: 'avec mitrailleuse', at1941: 'avec arme antichar', at: 'avec arme antichar',
+  airborne: 'parachutistes', at1942: 'avec arme antichar', mortar1942: 'avec mortier', mg1942: 'avec mitrailleuse', engineer: 'du Génie',
+  supInf: 'soutenue', supArm: 'soutenus', flame: 'lance-flammes', heavyArt: 'lourde', mobile: 'mobile',
 };
 const FACE = { infantry: '🪖', armor: '🛡️', grenade: '💣', flag: '🚩', star: '⭐' };
 const FACE_FR = { infantry: 'soldat', armor: 'char', grenade: 'grenade', flag: 'drapeau', star: 'étoile' };
@@ -66,6 +69,7 @@ export class Controller {
   }
 
   _makeLabel(u) {
+    if (u.badge && !BADGE_FR[u.badge]) return `${BADGES[u.badge].name} (${this.camp[u.side]})`; // Tigre, FLAK 88, camion…
     const badge = u.badge ? ` ${BADGE_FR[u.badge]}` : '';
     return `${TYPE_FR[u.type]}${badge} ${this.adj[u.side]}`;
   }
@@ -145,21 +149,49 @@ export class Controller {
     this.render();
   }
 
+  /** Destinations de l'unité choisie : ordre de la carte, ou drapeau du jet de renforts pour une unité non activée. */
+  _moves(id) { const g = this.game; return g.unit(id)?.activated ? g.legalMoves(id) : g.flagMoves(id); }
+
   _tapMove(hit, u) {
     const g = this.game;
+    if (this.calling) { // renfort choisi dans la liste : on touche l'hexagone d'arrivée
+      const h = g.reinforcementOptions().find((o) => o.id === this.calling)?.hexes.find((q) => q.x === hit.x && q.y === hit.y);
+      if (!h) { this.ui.toast('Touchez un hexagone bleu pour placer le renfort'); return; }
+      const snap = g.serialize();
+      g.callReinforcement(this.calling, h.x, h.y);
+      this.moveUndo.push({ snap, mark: this.log?.length });
+      this.calling = null;
+      return this.after();
+    }
     if (this.selected) {
-      const dest = hit.unitId ? null : g.legalMoves(this.selected).find((m) => m.x === hit.x && m.y === hit.y);
+      const dest = hit.unitId ? null : this._moves(this.selected).find((m) => m.x === hit.x && m.y === hit.y);
       if (dest) {
         const snap = g.serialize(); // pour « Annuler le déplacement » (aucun dé n'est lancé pendant les déplacements)
-        g.move(this.selected, dest.x, dest.y);
+        if (g.unit(this.selected).activated) g.move(this.selected, dest.x, dest.y);
+        else g.flagMove(this.selected, dest.x, dest.y);
         this.moveUndo.push({ snap, mark: this.log?.length });
         this.selected = null;
         return this.after();
       }
     }
-    if (u && u.side === g.turn && u.activated) { this.selected = this.selected === u.id ? null : u.id; sfx.play('click'); }
+    if (u && u.side === g.turn && (u.activated || g.canFlagMove(u))) { this.selected = this.selected === u.id ? null : u.id; sfx.play('click'); }
     else this.selected = null;
     this.render();
+  }
+
+  /** Liste des renforts que les dés permettent d'appeler. */
+  openReinforcements() {
+    const g = this.game, r = g.reinf;
+    const pool = ['star', 'infantry', 'armor', 'grenade'].filter((f) => r.pool[f]).map((f) => `${r.pool[f]} ${FACE[f]}`).join('  ');
+    this.ui.openList({
+      title: 'Renforts',
+      intro: `Dés disponibles : ${pool}. Choisissez une unité, puis touchez son hexagone d'arrivée. Ce qui n'est pas utilisé ce tour-ci est perdu.`,
+      items: g.reinforcementOptions().map((o) => ({
+        id: o.id, label: o.name, unit: { side: r.side, type: o.type, badge: o.badge ?? null, nation: o.nation ?? null },
+        note: Object.entries(o.hexes[0].cost).map(([f, n]) => FACE[f].repeat(n)).join(' '),
+      })),
+      onPick: (id) => { this.calling = id; this.selected = null; this.render(); },
+    });
   }
 
   _tapCombat(hit, u) {
@@ -177,6 +209,11 @@ export class Controller {
         g.attack(id, u.id);
         return this.after();
       }
+    }
+    if (fighterId && u && g.resupplyTargets(fighterId).includes(u)) { // camion, half-track : renforcement d'effectif
+      g.resupply(fighterId, u.id);
+      this.selected = null;
+      return this.after();
     }
     if (u && u.side === g.turn && u.activated) {
       this.selected = this.selected === u.id ? null : u.id;
@@ -237,6 +274,9 @@ export class Controller {
         case 'moveAgain': g.moveAgain(this.selected); this.selected = null; break;
         case 'skipMedics': g.skipMedics(); break;
         case 'playAir': { const id = this.cardSel; this.cardSel = null; g.playCard(g.turn, id, { asAirstrike: true }); this.chosen = new Set(); break; }
+        case 'playBarrage': { const id = this.cardSel; this.cardSel = null; g.playCard(g.turn, id, { asBarrage: true }); this.chosen = new Set(); break; }
+        case 'reinforcements': this.openReinforcements(); return;
+        case 'cancelCall': this.calling = null; break;
         case 'playCommissar': { const id = this.cardSel; this.cardSel = null; g.playCard(g.turn, id, { commissar: true }); this.chosen = new Set(); break; }
         case 'playCommissarOnly': this.cardSel = null; g.playCard(g.turn, null, { commissar: true }); this.chosen = new Set(); break;
         case 'placeCommissar': { const id = this.cardSel; this.cardSel = null; g.placeCommissar(id); break; }
@@ -252,7 +292,7 @@ export class Controller {
           if (u) { g.restore(u.snap); if (this.log && u.mark != null) this.log.length = u.mark; this.selected = null; this.view.sync({ instant: true }); this.ui.log('   Déplacement annulé'); }
           break;
         }
-        case 'endMove': g.endMovePhase(); this.selected = null; break;
+        case 'endMove': g.endMovePhase(); this.selected = null; this.calling = null; break;
         case 'endTurn':
           g.endTurn(); this.selected = null; this.cardSel = null;
           break;
@@ -327,6 +367,7 @@ export class Controller {
   }
 
   _consumeEvents() {
+    for (const u of this.game.units) if (!this.labels.has(u.id)) this.labels.set(u.id, this._makeLabel(u)); // renforts
     for (const e of this.game.drainEvents()) {
       const L = (t) => { this.ui.log(t); this.recent.push(t.trim()); if (this.recent.length > 3) this.recent.shift(); };
       this._sound(e);
@@ -337,7 +378,7 @@ export class Controller {
         case 'attack': {
           const faces = e.faces.map((f) => FACE[f]).join(' ') || '—';
           const who = e.strike ? (e.strike === 'airstrike' ? 'Attaque aérienne' : 'Tir de barrage') : this.label(e.attackerId);
-          L(`${who} → ${this.label(e.targetId)} : ${faces}${e.ambush ? ' (embuscade)' : ''}${e.riposte ? ' (riposte : flegme britannique)' : ''}`);
+          L(`${who} → ${this.label(e.targetId)} : ${faces}${e.reroll ? ` — relance : ${e.reroll.map((f) => FACE[f]).join(' ')}` : ''}${e.ambush ? ' (embuscade)' : ''}${e.riposte ? ' (riposte : flegme britannique)' : ''}`);
           this.ui.showDice(e.faces, e.hits, e.flags, FACE, FACE_FR, this.view.rollDice?.(e.faces));
           this.focus = [...(e.attackerId ? [{ id: e.attackerId, kind: 'selected' }] : []), { id: e.targetId, kind: 'target' }]; // Attaque aérienne / barrage : pas d'attaquant
           this.view.fire?.(e);
@@ -345,7 +386,7 @@ export class Controller {
         }
         case 'casualty': L(`   ${this.label(e.unitId)} : −${e.figs} figurine(s), il en reste ${e.remaining}`); break;
         case 'unitExited': L(`⇲ ${this.label(e.unitId)} quitte le plateau${e.medal ? ` : médaille pour les ${this.camp[e.side]}` : ' (unité incomplète : pas de médaille)'}`); this.view.exited?.(e); break;
-        case 'unitDestroyed': L(`★ Unité éliminée : médaille pour les ${this.camp[e.medalFor]}`); this.view.destroyed?.(e); break;
+        case 'unitDestroyed': L(e.medals === 0 ? '★ Véhicule détruit (1 médaille pour 3 véhicules)' : `★ Unité éliminée : ${e.medals > 1 ? `${e.medals} médailles` : 'médaille'} pour les ${this.camp[e.medalFor]}`); this.view.destroyed?.(e); break;
         case 'retreat': L(`${this.label(e.unitId)} bat en retraite`); break;
         case 'takeGround': L(`${this.label(e.unitId)} prend le terrain`); break;
         case 'paradrop': L(`Parachutage des ${this.camp[e.side]} : ${e.created} unité(s) posée(s), ${e.lost} figurine(s) perdue(s)`); break;
@@ -360,7 +401,13 @@ export class Controller {
           break;
         case 'furia': L(`Furia Francese ! ${this.label(e.unitId)} attaque ${this.label(e.targetId)} (1 dé, sans protection du terrain)`); break;
         case 'reinforceRoll': L(`Renforts britanniques : dé ${FACE[e.face] ?? e.face} — ${e.unitType ? { infantry: 'une unité d\'infanterie', armor: 'une unité de blindés', artillery: 'une unité d\'artillerie' }[e.unitType] + ' arrive' : 'pas de renfort'}`); this.ui.showDice([e.face], 0, 0, FACE, FACE_FR, this.view.rollDice?.([e.face])); break;
-        case 'reinforcement': L(`Renfort placé en ${e.x},${e.y}`); break;
+        case 'reinforcement': L(e.name ? `➕ Renfort des ${this.camp[e.side]} : ${e.name}` : `Renfort placé en ${e.x},${e.y}`); if (e.name) this.focus = [{ x: e.x, y: e.y, kind: 'selected' }]; break;
+        case 'reinforceDice': L(`Jet de renforts des ${this.camp[e.side]} : ${e.faces.map((f) => FACE[f]).join(' ')}`);
+          this.ui.showDice(e.faces, 0, 0, FACE, FACE_FR, this.view.rollDice?.(e.faces), 'Jet de renforts'); break;
+        case 'reinforceDenied': L(`Supériorité aérienne : pas de renforts pour les ${this.camp[e.side]} ce tour-ci`); break;
+        case 'resupply': L(`${this.label(e.unitId)} est renforcée : ${e.figs} figurines`); break;
+        case 'supportLost': this.labels.set(e.unitId, this._makeLabel(this.game.unit(e.unitId) ?? {})); L(`   ${this.label(e.unitId)} : la figurine de soutien est perdue`); break;
+        case 'marked': L(`🎯 ${this.label(e.unitId)} est repérée par l'artillerie lourde (+1 dé)`); break;
         case 'obstacleRemoved': L(`Obstacle retiré (${e.obstacle})`); break;
         case 'victory': L(`🏆 Victoire des ${this.camp[e.side]} !`); break;
         default: break;
@@ -380,6 +427,7 @@ export class Controller {
       }
       case 'mine': if (e.value) sfx.play(e.hits ? 'hit' : 'miss', { delay: this.view.rollDice ? 1 : 0 }); break; // à l'arrêt des dés
       case 'ice': if (e.hits) sfx.play('ice', { delay: 1 }); break;
+      case 'resupply': sfx.play('heal'); break;
       case 'heal': if (e.gain) sfx.play('heal', { delay: 1 }); break;
       case 'ambush': sfx.play('whistle'); break;
       case 'obstacleRemoved': if (e.obstacle === 'barbed') sfx.play('snip'); break;
@@ -408,7 +456,8 @@ export class Controller {
     if (this.selected) {
       const u = g.unit(this.selected);
       hl.push({ x: u.x, y: u.y, kind: 'selected' });
-      if (g.phase === 'move') for (const m of g.legalMoves(u.id)) hl.push({ x: m.x, y: m.y, kind: 'move' });
+      if (g.phase === 'combat') for (const t of g.resupplyTargets(u.id)) hl.push({ x: t.x, y: t.y, kind: 'move' });
+      if (g.phase === 'move') for (const m of this._moves(u.id)) hl.push({ x: m.x, y: m.y, kind: 'move' });
       if (g.phase === 'combat') for (const t of g.legalTargets(u.id)) { const e = g.unit(t.targetId); hl.push({ x: e.x, y: e.y, kind: 'target' }); }
     }
     if (g.pending?.type === 'breakthrough') {
@@ -426,6 +475,8 @@ export class Controller {
       if (g.pending.ground !== false) hl.push({ x: g.pending.to.x, y: g.pending.to.y, kind: 'ground' });
       for (const e of g.furiaTargets()) hl.push({ x: e.x, y: e.y, kind: 'target' });
     }
+    if (g.phase !== 'move') this.calling = null;
+    if (this.calling) { hl.length = 0; for (const h of g.reinforcementOptions().find((o) => o.id === this.calling)?.hexes ?? []) hl.push({ x: h.x, y: h.y, kind: 'move' }); }
     if (g.phase === 'reinforce') for (const h of g.reinforceHexes()) hl.push({ x: h.x, y: h.y, kind: 'move' });
     if (this.aiBusy()) { // montre où l'IA vient d'agir
       for (const f of this.focus ?? []) {
@@ -457,7 +508,7 @@ export class Controller {
     const parts = ['left', 'center', 'right', 'any'].filter((k) => o[k] > 0)
       .map((k) => (k === 'any' ? `${qty(o[k])} ${kind}` : `${qty(o[k])} ${r.filter ? kind : 'unité(s)'} ${SECTION_FR[k] === 'centre' ? 'au centre' : `sur le ${SECTION_FR[k]}`}`));
     let t = parts.join(' + ');
-    if (o.bonus > 0 && r.bonusSecs) t += ` + 1 unité de plus (Gung-Ho !) ${r.bonusSecs.length > 1 ? 'dans l\'une de ces sections' : 'dans cette section'}`;
+    if (o.bonus > 0 && r.bonusSecs) t += ` + 1 unité de plus ${g.playedCard?.kind === 'section' && g.units.some((u) => u.side === g.turn && u.badge === 'car') ? '(voiture de commandement)' : '(Gung-Ho !)'} ${r.bonusSecs.length > 1 ? 'dans l\'une de ces sections' : 'dans cette section'}`;
     if (r.chosenSection) t += ` — section : ${SECTION_FR[r.chosenSection]}`;
     if (r.fellBack) t += ' (aucune unité de ce type : 1 autre unité)';
     return t;
@@ -539,6 +590,7 @@ export class Controller {
             : g.canPlayCard(c) ? { id: 'playSelected', label: 'Jouer cette carte', primary: true }
               : { id: 'none', label: 'Pas jouable maintenant', disabled: true });
           if (g.canReconAirstrike(g.turn, c)) d.buttons.push({ id: 'playAir', label: g.scenario.rules?.blitz ? 'Jouer en Attaque aérienne (règles de Blitz : 1 dé par hexagone, dans cette section)' : 'Jouer en Attaque aérienne (colline tenue)' });
+          if (g.canReconBarrage(g.turn, c)) d.buttons.push({ id: 'playBarrage', label: 'Jouer en Tir de barrage (soutien d\'artillerie hors-carte)' });
         } else d.message = 'Touchez une carte de Commandement pour la lire, puis « Jouer cette carte ».';
         if (!g.canPlayAny()) {
           d.message = 'Aucune de vos cartes ne peut être jouée maintenant (Embuscade, ou Contre-attaque sans ordre à copier) : passez votre tour.';
@@ -599,6 +651,16 @@ export class Controller {
         d.message = this.selected
           ? `${this.label(this.selected)} : touchez un hexagone bleu pour la déplacer.`
           : 'Déplacement : touchez une unité activée (cerclée de blanc), puis sa destination.';
+        if (g.reinf) {
+          const n = g.reinf.flags, opts = g.reinforcementOptions();
+          if (this.calling) {
+            d.message = `${opts.find((o) => o.id === this.calling)?.name ?? 'Renfort'} : touchez l'hexagone d'arrivée (en bleu).`;
+            d.buttons.push({ id: 'cancelCall', label: 'Annuler', primary: true });
+            break;
+          }
+          if (n > 0 && !this.selected) d.message += ` Renforts : ${n} drapeau${n > 1 ? 'x' : ''}, donc ${n} unité${n > 1 ? 's' : ''} non activée${n > 1 ? 's' : ''} au choix peu${n > 1 ? 'ven' : ''}t aussi se déplacer (sans combattre).`;
+          if (opts.length) d.buttons.push({ id: 'reinforcements', label: `Appeler des renforts (${opts.length} choix)`, primary: true });
+        }
         if (this.selected && g.canExit(g.unit(this.selected))) d.buttons.push({ id: 'exitBoard', label: 'Quitter le plateau par ce bord (médaille)', primary: true });
         if (this.moveUndo.length) d.buttons.push({ id: 'undoMove', label: 'Annuler le dernier déplacement' });
         d.buttons.push({ id: 'endMove', label: 'Fin des déplacements → Combat', primary: true });
@@ -608,14 +670,17 @@ export class Controller {
         if (pend?.type === 'breakthrough') {
           d.message = pend.extraMove
             ? 'Percée de blindés (désert) : vous pouvez d\'abord avancer d\'un hexagone de plus (hexagone bleu), puis attaquer à nouveau (cible rouge) — ou renoncer.'
+            : g.unit(pend.unitId)?.type === 'infantry' ? 'Infanterie soutenue : combattez une seconde fois au contact (cible rouge) ou renoncez.'
             : 'Percée de blindés : attaquez à nouveau (cible rouge) ou renoncez.';
-          d.buttons.push({ id: 'noBreak', label: 'Renoncer à la percée' });
+          d.buttons.push({ id: 'noBreak', label: g.unit(pend.unitId)?.type === 'infantry' ? 'Renoncer au second combat' : 'Renoncer à la percée' });
         } else if (this.selected) {
           const ts = g.legalTargets(this.selected);
           const u = g.unit(this.selected);
           d.message = ts.length
             ? `${this.label(u.id)} : touchez une cible rouge — ${ts.map((t) => `${this.label(t.targetId)} (${t.dice} dé${t.dice > 1 ? 's' : ''})`).join(' ; ')}.`
             : `${this.label(u.id)} ne peut pas combattre (aucune cible, ou déjà déplacée / bloquée).`;
+          const rs = g.resupplyTargets(u.id);
+          if (rs.length) d.message += ` Renforcement d'effectif : touchez une unité amie voisine (hexagone bleu) pour lui rendre 1 figurine ; le véhicule quitte le plateau.`;
           if (u.inBarbed && !u.fought && !u.cannotFight) d.buttons.push({ id: 'barbed', label: 'Enlever les barbelés (au lieu de combattre)' });
           if (g.canMoveAgain(u.id)) d.buttons.push({ id: 'moveAgain', label: 'Se déplacer de nouveau (jusqu\'à 3)', primary: true });
         } else {

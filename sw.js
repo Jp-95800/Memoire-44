@@ -25,6 +25,7 @@ const CORE = [
   './src/engine/cards.js',
   './src/engine/data/terrains.js',
   './src/engine/data/badges.js',
+  './src/engine/data/reinforcements.js',
   './src/render/view.js',
   './src/render/fx.js',
   './src/render/dice.js',

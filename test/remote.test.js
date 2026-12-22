@@ -12,7 +12,7 @@ const load = (id) => JSON.parse(readFileSync(new URL(`../scenarios/${id}.json`, 
 const fresh = (sc, seed) => new Game(sc, { rng: makeRng(seed), deck: makeDeck() });
 const strip = (st) => { const s = JSON.parse(JSON.stringify(st)); return s; };
 
-for (const id of ['pegasus-bridge', 'passe-d-halfaya', 'portes-de-moscou', 'defense-d-arras', 'riviere-matanikau']) {
+for (const id of ['pegasus-bridge', 'passe-d-halfaya', 'portes-de-moscou', 'defense-d-arras', 'riviere-matanikau', 'essai-02']) {
   test(`partie à distance rejouée à l'identique : ${id}`, () => {
     const sc = load(id);
     const seed = 12345;

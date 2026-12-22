@@ -125,6 +125,17 @@ export const TERRAINS = {
     name: 'Plage',
     isBeach: true, // 2 hexagones maximum dans le sable
   },
+  coast: { // Jour J p. 2 : règles de la plage ; une colline voisine est une falaise (rules.bluffs). Ne compte pas comme plage à contrôler.
+    name: 'Littoral',
+    isBeach: true,
+    coast: true,
+  },
+  estuary: { // Jour J p. 3 : comme un gué (arrêt, -1 dé pour l'unité qui y combat) ; jamais de passage vers un pont
+    name: 'Embouchure',
+    stopOnEnter: true,
+    fightPenalty: 1,
+    noBridgeAccess: true,
+  },
 };
 
 export const OBSTACLES = {

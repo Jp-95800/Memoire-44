@@ -44,7 +44,8 @@ export const BADGES = {
     starHits: ['armor'],
     noTakeGround: true,
   },
-  at1941: { // Méditerranée p. 9 (avant 1942) : 1-2 hex OU combat, portée 3, une étoile touche les blindés
+  at1941: {
+    model: 'at', // Méditerranée p. 9 (avant 1942) : 1-2 hex OU combat, portée 3, une étoile touche les blindés
     name: 'Arme antichar',
     moveOrFight: true,
     range: 3,
@@ -57,6 +58,29 @@ export const BADGES = {
     retreatPerFlag: 3,
     figures: 3,
   },
+  // ---- Jour J (livret p. 4, 6 et 7), Equipment Pack p. 15-19 et Compendium ----
+  // still : capacités de l'unité qui ne s'est pas déplacée ce tour-ci (starStill : pareil pour l'étoile)
+  airborne: { name: 'Parachutistes américains', moveAndFight: true },
+  // model : dessin de l'écusson, s'il est partagé avec une autre spécialité
+  at1942: { model: 'at', name: 'Arme antichar (après 1942)', starHits: ['armor'], starStill: true, noTakeGround: true },
+  mortar1942: { model: 'mortar', name: 'Mortier (après 1942)', noTakeGround: true, still: { dice: [0, 3, 2, 1, 1], ignoreTerrain: true, noLOS: true } },
+  mg1942: { model: 'mg', name: 'Mitrailleuse (après 1942)', starHits: ['infantry'], starStill: true, noTakeGround: true },
+  engineer: { name: 'Troupes du Génie', closeDefense: 0, clearsMines: true },
+  supInf: { name: 'Infanterie soutenue', figures: 5, dice: [0, 3, 3, 2], support: 3, overrun: true },
+  supArm: { name: 'Blindés soutenus', figures: 4, support: 3, closeAsInfantry: true },
+  flame: { name: 'Blindés lance-flammes', closeDefense: 1 },
+  hunter: { // chasseurs de chars : 2 hexagones, 2 dés jusqu'à 4 ; à l'arrêt, ignorent les protections
+    name: 'Chasseurs de chars', figures: 4, move: 2, dice: [0, 2, 2, 2, 2], starHits: ['armor'], starVulnerable: true,
+    still: { ignoreTerrain: true }, retreatPerFlag: 2, noOverrun: true,
+  },
+  tiger: { name: 'Tigre', figures: 1, tough: true },
+  heavyArt: { name: 'Artillerie lourde', dice: [0, 3, 3, 2, 2, 1, 1, 1, 1], targetMarker: true },
+  mobile: { name: 'Artillerie mobile', move: 2, mobile: true },
+  flak: { name: 'FLAK 88 (canons antichars lourds)', dice: [0, 2, 2, 2, 2], starHits: ['armor'], needsLOS: true },
+  nebel: { name: 'Nebelwerfer', noCover: true, flagsNotIgnored: true },
+  truck: { name: 'Camion de transport', figures: 1, vehicle: true, onWheels: true, noFight: true, noTakeGround: true, roadBonus: 2, resupply: true },
+  halftrack: { name: 'Half-track', figures: 1, vehicle: true, onWheels: true, move: 2, dice: [0, 2, 2], noOverrun: true, resupply: true },
+  car: { name: 'Voiture de commandement', figures: 1, onWheels: true, move: 3, noFight: true, noTakeGround: true, tough: true, command: true },
 };
 
 // Effectif standard par type (livret p.4 : 4 soldats, 3 tanks, 2 canons)

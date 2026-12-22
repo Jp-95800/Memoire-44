@@ -11,12 +11,23 @@
 
 import { distance, sectionsFor } from '../engine/hex.js';
 import { TERRAINS, OBSTACLES } from '../engine/data/terrains.js';
+import { BADGES } from '../engine/data/badges.js';
 
 const TYPE_VALUE = { infantry: 1, armor: 1.3, artillery: 1.1 };
 const other = (s) => (s === 'allies' ? 'axis' : 'allies');
 
 /** Probabilité qu'un dé touche une unité de ce type. */
 const hitProb = (type) => ({ infantry: 3 / 6, armor: 2 / 6, artillery: 1 / 6 }[type]);
+
+/** Probabilité qu'un dé lancé par `u` touche `t`, écussons compris (étoiles, Tigre). */
+function hitProbOn(g, u, t) {
+  const B = BADGES[u.badge] ?? {}, TB = BADGES[t.badge] ?? {};
+  let p = hitProb(t.type);
+  if ((B.starHits?.includes(t.type) && (!B.starStill || g._still(u))) || (TB.starVulnerable && u.type !== 'infantry')) p += 1 / 6;
+  return TB.tough ? p / 6 : p;
+}
+/** Une unité qui ne combat pas (camion, voiture de commandement). */
+const unarmed = (u) => !!BADGES[u.badge]?.noFight;
 
 /** P(Binomiale(n, p) >= k). */
 function probAtLeast(n, p, k) {
@@ -73,7 +84,7 @@ export class Ai {
   /** Valeur d'une cible qui reçoit `dice` dés de `attacker`. */
   attackValue(g, attacker, target, dice) {
     if (dice <= 0) return 0;
-    const p = hitProb(target.type);
+    const p = hitProbOn(g, attacker, target);
     let expected = 0;
     for (let k = 1; k <= Math.min(dice, target.figs); k++) expected += probAtLeast(dice, p, k);
     const kill = probAtLeast(dice, p, target.figs);
@@ -87,21 +98,22 @@ export class Ai {
   /** Meilleure attaque possible de `u` depuis sa position actuelle (hors phase de combat : on calcule à la main). */
   bestAttackNow(g, u) {
     let best = 0;
+    if (unarmed(u)) return 0;
     for (const e of g.units) {
       if (e.side === u.side) continue;
       const d = distance(u, e);
       if (d > g.range(u)) continue;
-      if (u.type !== 'artillery' && d > 1 && !g.lineOfSight(u, e)) continue;
+      if (g._needsLOS(u) && d > 1 && !g.lineOfSight(u, e)) continue;
       best = Math.max(best, this.attackValue(g, u, e, g.diceCount(u, e)));
     }
     return best;
   }
 
   /** Objectifs que mon camp doit prendre / tenir. */
-  myObjectives(g) { return g.objectives.filter((o) => o.side === this.side); }
+  myObjectives(g) { return [...g.objectives.filter((o) => o.side === this.side && !o.control), ...g.controlGoals(this.side)]; }
 
   /** Objectifs de l'adversaire (que je dois empêcher de tenir). */
-  foeObjectives(g) { return g.objectives.filter((o) => o.side !== this.side); }
+  foeObjectives(g) { return [...g.objectives.filter((o) => o.side !== this.side && !o.control), ...g.controlGoals(other(this.side))]; }
 
   /** Ce que l'unité gagne à être activée (estimation grossière, avant déplacement). */
   potential(g, u) {
@@ -140,7 +152,7 @@ export class Ai {
     try {
       if (opts.ignoreCommissar) sim.commissar = null; // valeur de la carte « dans l'absolu »
       if (opts.commissar) sim.playCard(side, card?.id ?? null, { commissar: true });
-      else sim.playCard(side, card.id, opts.asAir ? { asAirstrike: true } : {});
+      else sim.playCard(side, card.id, opts.asAir ? { asAirstrike: true } : opts.asBarrage ? { asBarrage: true } : {});
       return this._scoreSim(sim) + this.rand() * 0.1;
     } catch { return -1; }
   }
@@ -198,8 +210,12 @@ export class Ai {
         const sa = this.scoreCard(c, { asAir: true });
         if (sa > best.s) best = { c, s: sa, asAir: true };
       }
+      if (g.canReconBarrage(this.side, c)) { // soutien d'artillerie hors-carte (Jour J)
+        const sb = this.scoreCard(c, { asBarrage: true });
+        if (sb > best.s) best = { c, s: sb, asBarrage: true };
+      }
     }
-    g.playCard(this.side, best.c.id, best.asAir ? { asAirstrike: true } : {});
+    g.playCard(this.side, best.c.id, best.asAir ? { asAirstrike: true } : best.asBarrage ? { asBarrage: true } : {});
     return true;
   }
 
@@ -235,9 +251,9 @@ export class Ai {
     const foes = g.strikeCandidates();
     const max = g.pending.max;
     const per = g.strikeDice();
-    const star = g.pending.kind === 'airstrike' ? 1 / 6 : 0; // l'étoile ne touche qu'avec l'Attaque aérienne
+    const star = g.pending.kind === 'airstrike' || g.pending.star ? 1 / 6 : 0; // l'étoile ne touche qu'avec l'Attaque aérienne (et le soutien hors-carte)
     const val = (t) => {
-      const p = { infantry: 3 / 6, armor: 2 / 6, artillery: 1 / 6 }[t.type] + star;
+      const p = (hitProb(t.type) + star) / (BADGES[t.badge]?.tough ? 6 : 1);
       let v = 0;
       for (let k = 1; k <= Math.min(per, t.figs); k++) v += probAtLeast(per, p, k) * TYPE_VALUE[t.type];
       const kill = probAtLeast(per, p, t.figs);
@@ -304,7 +320,7 @@ export class Ai {
     // danger : ce que les ennemis peuvent me faire au prochain tour
     let threat = 0;
     for (const e of sim.units) {
-      if (e.side === u.side) continue;
+      if (e.side === u.side || unarmed(e)) continue;
       const d = distance(e, u);
       const reach = sim.movementAllowance({ ...e, noMove: false, infiltrator: false, assault: false, artyCard: false }) + sim.range(e);
       if (d > reach) continue;
@@ -350,6 +366,48 @@ export class Ai {
     return att * 1.2 + this.hexValue(sim, su, from) + this.rand() * 0.05;
   }
 
+  /** Renfort du Jour J : l'unité la plus forte que les dés permettent, sur son meilleur hexagone. */
+  bestReinforcement() {
+    const g = this.g;
+    const opts = g.reinforcementOptions();
+    if (!opts.length) return null;
+    const VALUE = { tiger: 4, supInf: 3.6, supArm: 3.8, eliteArmor: 3.7, hunter: 3.4, flame: 3.3, armor: 3, mobile: 2.9, flak: 2.8, nebel: 2.7, artillery: 2.6, elite: 2.8, airborne: 2.8, engineer: 2.6, mg: 2.4, mortar: 2.4, at: 2.3, resistance: 1.8, infantry: 2.2, halftrack: 1.4, truck: 1, car: 1.2 };
+    const sim = g.clone();
+    const ghost = { id: 'ghost', side: this.side, ...sim._freshFlags() };
+    sim.units.push(ghost);
+    const start = { x: 12, y: g.homeEdge[this.side] === 'top' ? 0 : 8 };
+    let best = null;
+    for (const o of opts) {
+      Object.assign(ghost, { type: o.type, badge: o.badge ?? null, nation: null, figs: BADGES[o.badge]?.figures ?? 4, maxFigs: 4, deployed: true, moved: 1 });
+      for (const h of o.hexes) {
+        ghost.x = h.x; ghost.y = h.y;
+        const v = (VALUE[o.id] ?? 2) + this.hexValue(sim, ghost, start) * 0.5 - (h.cost.star > 1 ? 0.6 : 0) + this.rand() * 0.05;
+        if (!best || v > best.v) best = { id: o.id, x: h.x, y: h.y, v };
+      }
+    }
+    return best;
+  }
+
+  /** Drapeau du jet de renforts : l'unité non activée qui gagne le plus à bouger (sans combattre). */
+  bestFlagMove() {
+    const g = this.g;
+    if (!(g.reinf?.flags > 0)) return null;
+    let best = null;
+    const sim = g.clone();
+    for (const u of g.units) {
+      if (!g.canFlagMove(u)) continue;
+      const su = sim.unit(u.id), from = { x: u.x, y: u.y };
+      const here = this.hexValue(sim, su, from);
+      for (const m of g.flagMoves(u.id)) {
+        su.x = m.x; su.y = m.y;
+        const v = this.hexValue(sim, su, from) - here;
+        if (v > (best?.v ?? 0.3)) best = { id: u.id, x: m.x, y: m.y, v };
+      }
+      su.x = from.x; su.y = from.y;
+    }
+    return best;
+  }
+
   /** Déplace UNE unité par appel (le joueur peut suivre) ; quand il n'y en a plus, passe au combat. */
   doMove() {
     const g = this.g;
@@ -359,6 +417,8 @@ export class Ai {
     // unité déjà sur un hexagone de sortie : elle quitte le plateau (médaille)
     const out = g.units.find((u) => u.side === this.side && g.canExit(u) && (!g.scenario.rules.exit.fullStrengthOnly || u.figs >= u.maxFigs));
     if (out) { g.exitBoard(out.id); return true; }
+    const call = g.reinf && this.bestReinforcement();
+    if (call) { g.callReinforcement(call.id, call.x, call.y); return true; }
     const todo = g.units.filter((u) => u.side === this.side && u.activated && u.moved === 0 && !u.noMove
       && !(u.fought && !u.infiltrator) && !this._stay.ids.has(u.id));
     todo.sort((a, b) => this.potential(g, b) - this.potential(g, a));
@@ -373,6 +433,8 @@ export class Ai {
       if (best.dest) { g.move(u.id, best.dest.x, best.dest.y); return true; }
       this._stay.ids.add(u.id); // reste sur place : on passe à la suivante sans attendre
     }
+    const f = g.phase === 'move' && this.bestFlagMove();
+    if (f) { g.flagMove(f.id, f.x, f.y); return true; }
     if (g.phase === 'move') g.endMovePhase();
     return true;
   }
@@ -399,6 +461,10 @@ export class Ai {
       const best = opts.map((t) => ({ t, v: this.attackValue(g, g.unit(g.pending.unitId), g.unit(t.targetId), t.dice) })).sort((a, b) => b.v - a.v)[0];
       g.attack(g.pending.unitId, best.t.targetId);
       return true;
+    }
+    for (const u of g.units) { // camion, half-track : rendre une figurine à une unité qui n'a rien à attaquer, ou très affaiblie
+      const t = g.resupplyTargets(u.id).sort((a, b) => a.figs - b.figs).find((q) => q.figs === 1 || !g.legalTargets(q.id).length);
+      if (t) { g.resupply(u.id, t.id); return true; }
     }
     let best = null;
     for (const u of g.units) {

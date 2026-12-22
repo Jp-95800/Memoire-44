@@ -20,10 +20,10 @@ export function groundY(terrain) {
 const hash = (x, y) => (((x * 73856093) ^ (y * 19349663)) >>> 0) % 1000 / 1000;
 const rnd = (seed) => { let s = seed; return () => { s = (s * 16807) % 2147483647; return s / 2147483647; }; };
 
-const TOP = { plain: 0, forest: 0, jungle: 0, bocage: 0, hill: 0, village: 0, church: 0, river: -0.1, frozenRiver: -0.1, pond: -0.1, sea: -0.18, beach: 0 };
+const TOP = { plain: 0, forest: 0, jungle: 0, bocage: 0, hill: 0, village: 0, church: 0, river: -0.1, frozenRiver: -0.1, pond: -0.1, sea: -0.18, beach: 0, estuary: -0.1 };
 const COLORS = {
   plain: '#8fb060', forest: '#5f8a45', orchard: '#86a94f', jungle: '#3f6a2e', bocage: '#78a352', hill: '#9aa766', village: '#9fb26c', church: '#9fb26c',
-  river: '#3d7fbf', frozenRiver: '#c9dfea', pond: '#3d7fbf', sea: '#2a6fa8', beach: '#e3d29b',
+  river: '#3d7fbf', frozenRiver: '#c9dfea', pond: '#3d7fbf', sea: '#2a6fa8', beach: '#e3d29b', coast: '#c9b382', estuary: '#4a8fc4',
 };
 // Plateau d'hiver (« board »: "hiver") : couleurs de remplacement par nom de matériau des modèles .glb
 const WINTER = {
@@ -44,11 +44,13 @@ const MOUNTAIN = { GRASS: '#8d8f86', GRASS_DARK: '#77796f', HUMUS: '#6a6a60', EA
 // Verger : feuillage clair et jaune-vert (pommiers), herbe claire
 const ORCHARD = { GRASS: '#9dbb5c', GRASS_DARK: '#8aa94e', LEAF_A: '#7fa83a', LEAF_B: '#9cc24a', LEAF_C: '#c2d66a' };
 const JUNGLE = { GRASS: '#4d7a34', GRASS_DARK: '#3d6a2a', HUMUS: '#3a4f25', LEAF_A: '#1f5a22', LEAF_B: '#2f7a2a', LEAF_C: '#3f8f35' };
+// Littoral (Jour J) : sable mouillé, plus sombre que la plage
+const WET_SAND = { SAND: '#c2a878', SAND_DARK: '#a98e62' };
 // Rivière gelée : glace mate, sans animation
 const ICE = { WATER: '#cfe2ec', WATER_DEEP: '#b3cfdf', FOAM: '#f2f7fa', BANK: '#dfe6ea', REED: '#d6dde1', SEAWEED: '#c5d2d8' };
 
 const DIRS = [[2, 0, 0], [1, 1, 60], [-1, 1, 120], [-2, 0, 180], [-1, -1, 240], [1, -1, 300]]; // dx, dy (coordonnées doublées), angle monde (°)
-const WATERISH = new Set(['river', 'frozenRiver', 'pond', 'sea']);
+const WATERISH = new Set(['river', 'frozenRiver', 'pond', 'sea', 'estuary']);
 const rad = (d) => (d * Math.PI) / 180;
 
 export class BoardView {
@@ -220,7 +222,7 @@ export class BoardView {
     if (t === 'village') return tile('tile_village', Math.floor(hash(h.x, h.y) * 6) * 60);
     if (t === 'sea') {
       // mer en contact avec la plage (au nord) : rivage droit, comme sur le plateau imprimé
-      const north = this._neighborAngles(h.x, h.y, (tt) => tt === 'beach').some((a) => a === 240 || a === 300);
+      const north = this._neighborAngles(h.x, h.y, (tt) => tt === 'beach' || tt === 'coast').some((a) => a === 240 || a === 300);
       // embouchure : le sable s'ouvre devant la rivière
       if (north && this._neighborAngles(h.x, h.y, (tt) => tt === 'river' || tt === 'pond').length) {
         const w = this._waterTile(h, 'tile_sea_shore', { level: -0.18, openEdge: true, bank: 'SAND', side: 'SAND_DARK' });
@@ -231,7 +233,8 @@ export class BoardView {
     }
     if (t === 'pond') return (this._neighborAngles(h.x, h.y, (tt) => WATERISH.has(tt)).length && this._waterTile(h, 'tile_pond')) || tile('tile_pond');
     if (t === 'hill') return tile('tile_hill', Math.floor(hash(h.x, h.y) * 6) * 60); // falaise = colline (seule la règle d'escalade diffère)
-    if (t === 'beach') return tile('tile_beach', Math.floor(hash(h.x, h.y) * 6) * 60);
+    if (t === 'estuary') return this._waterTile(h, 'tile_sea_shore', { openEdge: true, bank: 'SAND', side: 'SAND_DARK' }) ?? tile('tile_pond');
+    if (t === 'beach' || t === 'coast') return tile('tile_beach', Math.floor(hash(h.x, h.y) * 6) * 60);
     if (t === 'river' || t === 'frozenRiver') {
       const a = this._neighborAngles(h.x, h.y, (tt) => WATERISH.has(tt));
       if (!a.length) return tile('tile_pond');
@@ -288,11 +291,12 @@ export class BoardView {
       const jungle = cell.terrain === 'jungle';
       const mount = cell.terrain === 'mountain';
       const orchard = cell.terrain === 'orchard';
-      if (glb && (this.palette || frozen || rocky || jungle || mount || orchard)) tile.traverse((o) => {
+      const coast = cell.terrain === 'coast';
+      if (glb && (coast || this.palette || frozen || rocky || jungle || mount || orchard)) tile.traverse((o) => {
         if (!o.isMesh) return;
         const n = o.userData.matName;
         // hiver : l'eau des villages (mares, puits) est gelée aussi
-        const c = (frozen && ICE[n]) || (rocky && ROCKY[n]) || (mount && MOUNTAIN[n]) || (jungle && JUNGLE[n]) || (orchard && ORCHARD[n]) || this.palette?.[n] || (this.winter && !WATERISH.has(cell.terrain) && ICE[n]);
+        const c = (frozen && ICE[n]) || (rocky && ROCKY[n]) || (mount && MOUNTAIN[n]) || (jungle && JUNGLE[n]) || (orchard && ORCHARD[n]) || (coast && WET_SAND[n]) || this.palette?.[n] || (this.winter && !WATERISH.has(cell.terrain) && ICE[n]);
         if (c) { o.material = this._recolor(o.material, n, c); o.userData.iced = !!ICE[n]; }
       });
       // eau animée (mer, rivière, étang)
@@ -502,7 +506,8 @@ export class BoardView {
     }
   }
 
-  setObjectives(objectives) {
+  setObjectives(all) {
+    const objectives = all.filter((o) => !o.hidden); // villages, plages, sections : voir setControl
     this._drawExits();
     if (!this.objGroup) { this.objGroup = new THREE.Group(); this.group.add(this.objGroup); }
     const sig = objectives.map((o) => `${o.id}:${o.claimed}`).join('|');
@@ -541,6 +546,34 @@ export class BoardView {
         const extra = medal.clone(); extra.position.y += 0.34 * k; this.objGroup.add(extra);
       }
     }
+  }
+
+  /** Jour J : drapeau du camp qui contrôle chaque village, pions d'arrivée des renforts et jetons « cible » de l'artillerie lourde. */
+  setControl(game) {
+    const marks = Object.values(game.marks ?? {}), entries = game.scenario.rules?.reinforcements ?? {};
+    const sig = JSON.stringify([game.villages, marks, !!entries.allies, !!entries.axis]);
+    if (sig === this._ctlSig) return;
+    this._ctlSig = sig;
+    if (!this.ctlGroup) { this.ctlGroup = new THREE.Group(); this.group.add(this.ctlGroup); }
+    this.ctlGroup.clear();
+    const SIDE = { allies: '#5b9a35', axis: '#6d84b0' };
+    const add = (geo, color, h, dx, dy, dz) => {
+      const m = new THREE.Mesh(geo, this.mat(color)), p = hexWorld(h.x, h.y);
+      m.position.set(p.x + dx, groundY(this.game.cell(h.x, h.y).terrain) + dy, p.z + dz);
+      m.raycast = () => {}; this.ctlGroup.add(m); return m;
+    };
+    this._ctlGeo ??= { pole: new THREE.CylinderGeometry(0.025, 0.025, 1.15, 5), flag: new THREE.BoxGeometry(0.42, 0.26, 0.03), entry: new THREE.ConeGeometry(0.13, 0.3, 4).rotateX(Math.PI / 2),
+      rings: [0.34, 0.24, 0.12].map((r, i) => new THREE.CylinderGeometry(r, r, 0.04 + i * 0.015, 16)) };
+    for (const [k, side] of Object.entries(game.villages ?? {})) {
+      const [x, y] = k.split(',').map(Number);
+      add(this._ctlGeo.pole, '#5a4426', { x, y }, 0.66, 0.57, -0.3); add(this._ctlGeo.flag, SIDE[side], { x, y }, 0.45, 1.0, -0.3);
+    }
+    for (const side of ['allies', 'axis']) for (const [x, y] of entries[side]?.entry ?? []) {
+      const up = (game.homeEdge?.[side] ?? 'top') === 'top';
+      const m = add(this._ctlGeo.entry, SIDE[side], { x, y }, 0, 0.05, up ? -0.68 : 0.68); // flèche vers l'intérieur du plateau
+      m.scale.y = 0.3; if (!up) m.rotation.y = Math.PI;
+    }
+    for (const t of marks) this._ctlGeo.rings.forEach((geo, i) => add(geo, i % 2 ? '#f4f4f4' : '#c0392b', t, -0.55, 0.03, 0.4));
   }
 
   _medal(color) {

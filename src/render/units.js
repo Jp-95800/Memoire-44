@@ -3,6 +3,7 @@
 
 import * as THREE from 'three';
 import { getAsset } from './glb.js';
+import { BADGES } from '../engine/data/badges.js';
 
 const SIDE_COLORS = {
   allies: { main: '#5b8a3a', dark: '#3d5f27' },
@@ -28,6 +29,12 @@ const SLOTS_GLB = {
   armor: [[0, -0.61], [-0.61, 0.41], [0.61, 0.41]],
   artillery: [[-0.46, 0.0], [0.46, 0.0]],
 };
+// Jour J : figurine de soutien au milieu de l'unité (retirée à la 3e perte : les figurines disparaissent en partant de la fin)
+const MIXED = {
+  supInf: [['infantry', -0.5, -0.45], ['infantry', 0.5, -0.45], ['tank', 0, 0], ['infantry', -0.5, 0.45], ['infantry', 0.5, 0.45]],
+  supArm: [['tank', 0, -0.55], ['infantry', 0, 0.12], ['tank', -0.52, 0.42], ['tank', 0.52, 0.42]],
+};
+const FOUR_TANKS = [[-0.36, -0.5], [0.36, -0.5], [-0.42, 0.5], [0.42, 0.5]]; // blindés d'élite, chasseurs de chars
 const NATION = { allies: 'us', axis: 'de' };
 const KIND = { infantry: 'infantry', armor: 'tank', artillery: 'gun' };
 
@@ -87,6 +94,28 @@ function gun(side, hi) {
   return g;
 }
 
+/** Camion, half-track, voiture de commandement (Jour J) : quelques boîtes, avant vers +x, taille réelle des figurines. */
+function vehicle(kind, side, hi) {
+  const c = side === 'allies' ? SIDE_COLORS.allies : { main: '#7d8a78', dark: '#4f5a4c' };
+  const g = new THREE.Group();
+  const box = (w, h, d, x, y, z, col) => { const m = new THREE.Mesh(new THREE.BoxGeometry(w, h, d), mat(col, hi)); m.position.set(x, y, z); g.add(m); };
+  const wheel = (x, z, r = 0.12) => { const m = new THREE.Mesh(new THREE.CylinderGeometry(r, r, 0.08, hi ? 12 : 8), mat('#2b2b2b', hi)); m.rotation.x = Math.PI / 2; m.position.set(x, r, z); g.add(m); };
+  const zs = [-0.2, 0.2];
+  if (kind === 'truck') { // plateau bâché et cabine
+    box(1.1, 0.06, 0.4, 0, 0.2, 0, c.dark); box(0.66, 0.34, 0.46, -0.2, 0.42, 0, '#b9a878'); box(0.24, 0.3, 0.42, 0.25, 0.38, 0, c.main); box(0.2, 0.16, 0.34, 0.45, 0.3, 0, c.main); box(0.02, 0.1, 0.34, 0.375, 0.45, 0, '#9cc4d6');
+    for (const z of zs) for (const x of [-0.4, -0.14, 0.42]) wheel(x, z);
+  } else if (kind === 'halftrack') { // caisse ouverte, chenilles à l'arrière, roues à l'avant
+    box(0.7, 0.24, 0.42, -0.14, 0.33, 0, c.main); box(0.62, 0.02, 0.32, -0.14, 0.46, 0, '#2b2b2b'); box(0.34, 0.17, 0.32, 0.36, 0.29, 0, c.main); box(0.3, 0.03, 0.03, 0.1, 0.52, 0, '#3a3a3a');
+    for (const z of zs) { box(0.68, 0.18, 0.1, -0.18, 0.11, z, '#2b2b2b'); wheel(0.4, z, 0.11); }
+  } else { // voiture découverte et son fanion
+    box(0.86, 0.13, 0.36, 0, 0.22, 0, c.main); box(0.3, 0.1, 0.32, 0.28, 0.32, 0, c.main); box(0.02, 0.13, 0.32, 0.12, 0.4, 0, '#9cc4d6'); box(0.3, 0.1, 0.3, -0.16, 0.3, 0, '#5a4636');
+    box(0.015, 0.34, 0.015, 0.4, 0.5, 0.15, '#3a3a3a'); box(0.14, 0.09, 0.012, 0.33, 0.62, 0.15, '#b3261e');
+    for (const z of zs) for (const x of [-0.29, 0.29]) wheel(x, z, 0.11);
+  }
+  g.traverse((m) => { m.castShadow = hi; });
+  return g;
+}
+
 // Couleurs d'uniforme par nation (le modèle de base allié est américain, vert).
 const NATION_TINT = {
   fr: { TEAM_MAIN: '#5b7fb5', TEAM_DARK: '#3d5a88' },   // bleu horizon
@@ -122,7 +151,8 @@ function frontMat(m) {
 
 /** Nom du modèle d'écusson d'une unité : l'arme antichar dépend de l'armée (bazooka, Panzerfaust, PIAT, fusil antichar). */
 export function badgeModel(unit) {
-  if (unit.badge !== 'at' && unit.badge !== 'at1941') return unit.badge;
+  const name = BADGES[unit.badge]?.model ?? unit.badge;
+  if (name !== 'at') return name;
   const own = `at_${unit.nation}`;
   return AT_MODELS.has(own) ? own : unit.side === 'axis' ? 'at_de' : 'at_us';
 }
@@ -138,7 +168,7 @@ export function makeBadge(unit, quality) {
     glb.traverse((o) => { if (o.isMesh) { o.material = frontMat(o.material); o.castShadow = o.receiveShadow = false; } });
     return glb;
   }
-  const colors = BADGE_COLORS[unit.badge];
+  const colors = BADGE_COLORS[BADGES[unit.badge]?.model ?? unit.badge] ?? ['#59606b', '#f2c230'];
   if (!colors) return null;
   const badge = new THREE.Group();
   colors.forEach((col, i, arr) => {
@@ -150,29 +180,40 @@ export function makeBadge(unit, quality) {
   return badge;
 }
 
+/** Ce qui change la composition du modèle (une unité soutenue redevient ordinaire à sa 3e perte). */
+export const modelSig = (u) => `${u.badge ?? ''}:${u.maxFigs}`;
+
 /** Crée le groupe 3D d'une unité (figurines + blason). */
 export function makeUnitModel(unit, quality, homeEdge) {
   const hi = quality === 'high';
   const root = new THREE.Group();
   root.userData.unitId = unit.id;
+  root.userData.sig = modelSig(unit);
   const figs = new THREE.Group();
   const glbName = `${NATION[unit.side] ?? 'us'}_${KIND[unit.type]}`;
   const useGlb = !!getAsset(glbName, quality);
   figs.scale.setScalar(useGlb ? 1.0 : 1.45); // les figurines doivent rester lisibles depuis la caméra
   root.add(figs);
-  const slots = useGlb ? SLOTS_GLB[unit.type] : SLOTS[unit.type];
   const total = unit.maxFigs;
+  const wheels = BADGES[unit.badge]?.onWheels;
+  const mixed = useGlb && MIXED[unit.badge];
+  let slots = useGlb ? SLOTS_GLB[unit.type] : SLOTS[unit.type];
+  if (mixed) slots = mixed.map((s) => [s[1], s[2]]);
+  else if (total === 1) slots = [[0, 0]];                          // Tigre et véhicules : une seule figurine, au centre
+  else if (unit.type === 'armor' && total === 4 && useGlb) slots = FOUR_TANKS;
   // les unités à effectif réduit (Résistance : 3 figurines) utilisent les premiers emplacements
   for (let i = 0; i < Math.min(total, slots.length); i++) {
-    const m = useGlb ? getAsset(glbName, quality) : MAKERS[unit.type](unit.side, hi);
+    const m = wheels ? vehicle(unit.badge, unit.side, hi)
+      : useGlb ? getAsset(mixed ? `${NATION[unit.side] ?? 'us'}_${mixed[i][0]}` : glbName, quality) : MAKERS[unit.type](unit.side, hi);
     if (useGlb && unit.nation && (unit.side === 'allies' || unit.nation === 'it' || unit.nation === 'jp')) tint(m, unit.nation);
-    m.userData.glb = useGlb; m.userData.kind = unit.type; m.userData.phase = i * 1.7 + (unit.id.length * 0.9);
+    m.userData.glb = useGlb; m.userData.kind = wheels ? 'armor' : mixed ? { infantry: 'infantry', tank: 'armor' }[mixed[i][0]] : unit.type; m.userData.phase = i * 1.7 + (unit.id.length * 0.9);
     m.position.set(slots[i][0], 0, slots[i][1]);
     // chaque camp regarde vers le bord adverse : le camp parti du bas regarde vers le haut (-z), l'autre vers le bas
     // (les modèles regardent vers +x : une rotation de +90° autour de y les tourne vers -z).
     // Le bord de départ vient du scénario (homeEdge ; à Wake, les Alliés partent du haut).
     const edge = homeEdge?.[unit.side] ?? (unit.side === 'allies' ? 'bottom' : 'top');
     m.rotation.y = edge === 'bottom' ? Math.PI / 2 : -Math.PI / 2;
+    if (total === 1) m.scale.setScalar(wheels ? 1.2 : 1.3);
     m.userData.slot = i;
     figs.add(m);
   }

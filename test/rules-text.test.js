@@ -64,15 +64,16 @@ test('fiche : la valeur d\'un jeton de mine caché n\'est pas révélée', () =>
 
 test('scénario d\'essai : contient chaque terrain, chaque obstacle et chaque écusson du moteur', () => {
   const g = new Game(load('essai-01'), { rng: makeRng(3), deck: makeDeck() });
-  const cells = [...g.board.values()];
-  // une nouveauté du moteur doit aussi être ajoutée à outils/essai/generer.py
+  const j = new Game(load('essai-02'), { rng: makeRng(3), deck: makeDeck() }); // unités et terrains du Jour J
+  const cells = [...g.board.values(), ...j.board.values()];
+  // une nouveauté du moteur doit aussi être ajoutée à outils/essai/generer.py (ou generer_jourj.py)
   assert.deepEqual(Object.keys(TERRAINS).filter((t) => !cells.some((c) => c.terrain === t)), []);
   assert.deepEqual(Object.keys(OBSTACLES).filter((o) => !cells.some((c) => c.obstacles.includes(o))), []);
-  assert.deepEqual(Object.keys(BADGES).filter((b) => !g.units.some((u) => u.badge === b)), []);
+  assert.deepEqual(Object.keys(BADGES).filter((b) => ![...g.units, ...j.units].some((u) => u.badge === b)), []);
   assert.deepEqual([...new Set(g.units.map((u) => u.nation))].filter(Boolean).sort(), ['fi', 'fr', 'gb', 'gr', 'it', 'jp', 'ru']);
-  for (const u of g.units) { // personne ne démarre sur un hexagone interdit
-    const c = g.cell(u.x, u.y);
-    assert.ok(!g._blocked(c), u.id);
+  for (const p of [g, j]) for (const u of p.units) { // personne ne démarre sur un hexagone interdit
+    const c = p.cell(u.x, u.y);
+    assert.ok(!p._blocked(c), u.id);
     if (u.type !== 'infantry') assert.ok(!c.obstacles.includes('antitank'), u.id);
   }
 });
@@ -84,7 +85,7 @@ test('infanterie japonaise limitée à une nation (japaneseNation)', () => {
 
 test('écussons : chaque modèle du manifeste existe, et chaque armée a son arme antichar', () => {
   const names = JSON.parse(readFileSync(new URL('../assets/manifest.json', import.meta.url), 'utf8'));
-  for (const b of Object.keys(BADGES)) if (!b.startsWith('at')) assert.ok(names.includes(`badge_${b}`), b);
+  for (const [b, B] of Object.entries(BADGES)) if (B.model !== 'at' && b !== 'at') assert.ok(names.includes(`badge_${B.model ?? b}`), b);
   for (const n of ['us', 'de', 'gb', 'fr', 'ru', 'it', 'jp', 'fi', 'gr']) assert.ok(names.includes(`badge_at_${n}`), n);
   for (const n of names) for (const q of ['hi', 'lo']) assert.ok(readFileSync(new URL(`../assets/glb/${n}_${q}.glb`, import.meta.url)).length > 100, n);
 });

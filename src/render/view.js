@@ -2,7 +2,7 @@
 
 import * as THREE from 'three';
 import { BoardView, hexWorld, groundY } from './board.js';
-import { makeUnitModel, makeBadge, badgeModel, faceBadge, setFigureCount } from './units.js';
+import { makeUnitModel, modelSig, makeBadge, badgeModel, faceBadge, setFigureCount } from './units.js';
 import { OrbitControls } from './controls.js';
 import { Fx } from './fx.js';
 import { Dice3D } from './dice.js';
@@ -81,11 +81,13 @@ export class View {
     for (const u of this.game.units) {
       alive.add(u.id);
       let g = this.unitGroups.get(u.id);
-      if (!g) {
+      const old = g && g.userData.sig !== modelSig(u) ? g : null; // plus de figurine de soutien ni d'écusson
+      if (!g || old) {
         g = makeUnitModel(u, this.quality, this.game.homeEdge);
         g.userData.first = true;
         this.unitGroups.set(u.id, g);
         this.unitLayer.add(g);
+        if (old) { g.position.copy(old.position); g.userData.first = false; this.unitLayer.remove(old); }
       }
       const p = hexWorld(u.x, u.y);
       const target = new THREE.Vector3(p.x, groundY(this.game.cell(u.x, u.y).terrain), p.z);
@@ -102,6 +104,7 @@ export class View {
     }
     this.board.refreshObstacles();
     this.board.setObjectives(this.game.objectives);
+    this.board.setControl(this.game);
   }
 
   /** Image (data URL) de l'écusson d'une unité : le même modèle que sur le plateau, photographié une seule fois. */
