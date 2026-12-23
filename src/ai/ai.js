@@ -60,7 +60,7 @@ export class Ai {
     if (!this.isMyMove()) return false;
     switch (g.phase) {
       case 'play': return this.playCard();
-      case 'equip': g.equipUnit(this.bestForEquip().id); return true;
+      case 'equip': { const u = this.bestForEquip(); g.equipUnit(u.id, this.bestAccessory()); return true; }
       case 'commissar': g.placeCommissar(this.bestForCommissar().id); return true;
       case 'drawChoice': return this.chooseDraw();
       case 'sectionChoice': return this.chooseSection();
@@ -128,8 +128,9 @@ export class Ai {
       pot = Math.max(pot, d <= 6 ? 0.9 : 0.35);
     }
     const ex = g.scenario.rules?.exit; // sortie par le bord : avancer rapporte des médailles
-    if (ex?.side === this.side && u.type !== 'artillery' && (!ex.fullStrengthOnly || u.figs >= u.maxFigs)) pot = Math.max(pot, 0.4);
+    if (this.exitGoals(g).length && u.type !== 'artillery' && (!ex.fullStrengthOnly || u.figs >= u.maxFigs)) pot = Math.max(pot, 0.4);
     if (near <= 1) pot += 0.5; // au contact : il faut agir
+    if (!g.isNaval(u) && TERRAINS[g.cell(u.x, u.y).terrain].isSea) pot += 0.5; // encore en mer : débarquer
     return pot + this.rand() * 0.05;
   }
 
@@ -191,9 +192,26 @@ export class Ai {
 
   /** Matériel d'avant la bataille : l'unité qui a le plus d'ennemis à portée de l'arme, sans contact. */
   bestForEquip() {
-    const g = this.g, B = BADGES[g.pending.left[0]], reach = (B.still?.dice?.length ?? 4) - 1;
+    const g = this.g, B = BADGES[g.pending.left[0]] ?? {}, reach = (B.still?.dice?.length ?? 4) - 1;
     const val = (u) => g.units.reduce((n, e) => { const d = distance(u, e); return e.side === u.side ? n : n + (d === 1 ? -0.5 : d <= reach ? 1 : d <= reach + 2 ? 0.2 : 0); }, this.rand() * 0.1);
     return g.units.filter((u) => g.canEquip(u)).map((u) => ({ u, v: val(u) })).sort((a, b) => b.v - a.v)[0].u;
+  }
+
+  /** Accessoire des Funnies : le pont s'il y a une médaille à gagner, sinon le mortier contre les bunkers, puis la bobine. */
+  bestAccessory() {
+    const g = this.g, opts = g.pending.choose;
+    if (!opts) return null;
+    const has = (b) => g.units.some((u) => u.badge === b);
+    const want = [];
+    if (g.scenario.rules?.bridgeMedal && !g.bridgeBuilt && !has('funBridge')) want.push('funBridge');
+    if (!has('funPetard') && [...g.board.values()].some((c) => c.obstacles.includes('bunker'))) want.push('funPetard');
+    return [...want, 'funBobbin', ...opts].find((b) => opts.includes(b));
+  }
+
+  /** Sorties par le bord qui rapportent encore une médaille. */
+  exitGoals(g) {
+    const ex = g.scenario.rules?.exit;
+    return ex?.side === this.side ? ex.hexes.filter(([x, y]) => !(ex.once && g.exitUsed(x, y))) : [];
   }
 
   playCard() {
@@ -337,12 +355,17 @@ export class Ai {
       threat += dice * hitProb(u.type) * TYPE_VALUE[u.type] * 0.4;
     }
     v -= Math.min(threat, 3) * (0.5 + 0.1 * u.figs);
+    if (sim.isNaval(u)) return v; // destroyer : il tire de loin, rien à atteindre
+    if (T.isSea) v -= 0.6;         // en mer : ne combat pas, ne tient rien
     // progression vers l'objectif
     const goals = [];
     for (const o of this.myObjectives(sim)) if (sim.unitAt(o.x, o.y)?.side !== this.side || (o.x === u.x && o.y === u.y)) goals.push(o);
     const ex = sim.scenario.rules?.exit; // hexagones de sortie : des objectifs comme les autres
-    const exitGoal = ex?.side === this.side && u.type !== 'artillery' && (!ex.fullStrengthOnly || u.figs >= u.maxFigs);
-    if (exitGoal) for (const [x, y] of ex.hexes) if (!sim.unitAt(x, y) || (x === u.x && y === u.y)) goals.push({ x, y });
+    const exits = this.exitGoals(sim);
+    const exitGoal = exits.length > 0 && u.type !== 'artillery' && (!ex.fullStrengthOnly || u.figs >= u.maxFigs);
+    const bm = sim.scenario.rules?.bridgeMedal; // premier pont posé par les Funnies : approcher de la rivière désignée
+    if (bm?.side === this.side && !sim.bridgeBuilt && !u.bridgeLaid && BADGES[u.badge]?.layBridge) { goals.length = 0; for (const [x, y] of bm.hexes) goals.push({ x, y }); }
+    if (exitGoal) for (const [x, y] of exits) if (!sim.unitAt(x, y) || (x === u.x && y === u.y)) goals.push({ x, y });
     let pull = 0;
     if (goals.length) {
       const dist = (p) => Math.min(...goals.map((o) => distance(p, o)));
@@ -379,7 +402,7 @@ export class Ai {
     const g = this.g;
     const opts = g.reinforcementOptions();
     if (!opts.length) return null;
-    const VALUE = { tiger: 4, supInf: 3.6, supArm: 3.8, eliteArmor: 3.7, hunter: 3.4, flame: 3.3, armor: 3, mobile: 2.9, flak: 2.8, nebel: 2.7, artillery: 2.6, elite: 2.8, airborne: 2.8, engineer: 2.6, mg: 2.4, mortar: 2.4, at: 2.3, resistance: 1.8, infantry: 2.2, halftrack: 1.4, truck: 1, car: 1.2 };
+    const VALUE = { tiger: 4, supInf: 3.6, supArm: 3.8, eliteArmor: 3.7, hunter: 3.4, flame: 3.3, armor: 3, funBobbin: 3.1, funPetard: 3.05, funBridge: 2.9, funPlough: 2.8, funFascine: 2.8, mobile: 2.9, flak: 2.8, nebel: 2.7, artillery: 2.6, elite: 2.8, airborne: 2.8, engineer: 2.6, mg: 2.4, mortar: 2.4, at: 2.3, resistance: 1.8, infantry: 2.2, halftrack: 1.4, truck: 1, car: 1.2 };
     const sim = g.clone();
     const ghost = { id: 'ghost', side: this.side, ...sim._freshFlags() };
     sim.units.push(ghost);
@@ -423,8 +446,15 @@ export class Ai {
     if (this._stay?.key !== key) this._stay = { key, ids: new Set() };
     const base = { constructor: g.constructor, scenario: g.scenario, state: g.serialize(), medalsBefore: g.medalCount(this.side) };
     // unité déjà sur un hexagone de sortie : elle quitte le plateau (médaille)
-    const out = g.units.find((u) => u.side === this.side && g.canExit(u) && (!g.scenario.rules.exit.fullStrengthOnly || u.figs >= u.maxFigs));
+    const out = g.units.find((u) => u.side === this.side && g.canExit(u) && g.exitScores(u));
     if (out) { g.exitBoard(out.id); return true; }
+    for (const u of g.units) { // pont des Funnies : sur la rivière à médaille, sinon là où l'unité ne peut pas passer autrement
+      if (u.side !== this.side || !u.activated) continue;
+      const sites = g.bridgeSites(u.id), bm = g.scenario.rules?.bridgeMedal;
+      const h = bm && !g.bridgeBuilt ? sites.find((s) => bm.hexes.some(([x, y]) => x === s.x && y === s.y)) : sites.length && !g.legalTargets(u.id).length && u.moved > 0 ? sites[0] : null;
+      if (h) { g.layBridge(u.id, h.x, h.y); return true; }
+      if (u.bridgeStep) { const [m] = g.legalMoves(u.id); if (m) { g.move(u.id, m.x, m.y); return true; } }
+    }
     const call = g.reinf && this.bestReinforcement();
     if (call) { g.callReinforcement(call.id, call.x, call.y); return true; }
     const todo = g.units.filter((u) => u.side === this.side && u.activated && u.moved === 0 && !u.noMove
@@ -483,6 +513,7 @@ export class Ai {
       }
     }
     if (best) { g.attack(best.u.id, best.t.targetId); return true; }
+    for (const u of g.units) { const [h] = g.emptyBunkers(u.id); if (h) { g.attackBunker(u.id, h.x, h.y); return true; } } // mortier « pétard »
     // barbelés : l'unité qui n'a pas d'attaque les retire
     for (const u of g.units) {
       if (u.side === this.side && u.activated && u.inBarbed && !u.fought && !u.cannotFight && g.legalTargets(u.id).length === 0) {

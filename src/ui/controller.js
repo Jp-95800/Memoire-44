@@ -14,6 +14,7 @@ const BADGE_FR = {
   kommando: 'Kommandos', resistance: 'Résistance', ski: 'à skis',
   mortar: 'avec mortier', mg: 'avec mitrailleuse', at1941: 'avec arme antichar', at: 'avec arme antichar',
   airborne: 'parachutistes', at1942: 'avec arme antichar', mortar1942: 'avec mortier', mg1942: 'avec mitrailleuse', engineer: 'du Génie', airborneMortar: 'parachutistes avec mortier', airborneMg: 'parachutistes avec mitrailleuse',
+  commandoAt: 'Commandos avec arme antichar', commandoMortar: 'Commandos avec mortier', commandoMg: 'Commandos avec mitrailleuse',
   supInf: 'soutenue', supArm: 'soutenus', flame: 'lance-flammes', heavyArt: 'lourde', mobile: 'mobile',
 };
 const FACE = { infantry: '🪖', armor: '🛡️', grenade: '💣', flag: '🚩', star: '⭐' };
@@ -95,7 +96,10 @@ export class Controller {
           return undefined;
         case 'strike': return this._tapStrike(unitAtHit);
         case 'medics': return this._tapMedics(unitAtHit);
-        case 'equip': if (g.canEquip(unitAtHit)) { g.equipUnit(unitAtHit.id); this.after(); } return undefined;
+        case 'equip':
+          if (!g.canEquip(unitAtHit)) return undefined;
+          if (g.pending.choose) { this.selected = unitAtHit.id; return this.render(); } // l'accessoire se choisit ensuite, avec les boutons
+          g.equipUnit(unitAtHit.id); return this.after();
         default: return undefined;
       }
     } catch (err) {
@@ -164,6 +168,15 @@ export class Controller {
       this.calling = null;
       return this.after();
     }
+    if (this.bridging && this.selected && !hit.unitId && g.bridgeSites(this.selected).some((h) => h.x === hit.x && h.y === hit.y)) { // pont des Funnies
+      const snap = g.serialize();
+      g.layBridge(this.selected, hit.x, hit.y);
+      this.moveUndo.push({ snap, mark: this.log?.length });
+      this.bridging = false;
+      if (!g.legalMoves(this.selected).length) this.selected = null;
+      return this.after();
+    }
+    this.bridging = false;
     if (this.selected) {
       const dest = hit.unitId ? null : this._moves(this.selected).find((m) => m.x === hit.x && m.y === hit.y);
       if (dest) {
@@ -200,6 +213,12 @@ export class Controller {
     const fighterId = this.selected ?? (g.pending?.type === 'breakthrough' ? g.pending.unitId : null);
     if (!u && g.overrunMoves().some((h) => h.x === hit.x && h.y === hit.y)) { // désert : avance d'un hexagone de plus
       g.overrunMove(hit.x, hit.y);
+      return this.after();
+    }
+    if (this.selected && !u && g.emptyBunkers(this.selected).some((h) => h.x === hit.x && h.y === hit.y)) { // mortier « pétard » contre un bunker vide
+      const id = this.selected;
+      this.selected = null;
+      g.attackBunker(id, hit.x, hit.y);
       return this.after();
     }
     if (fighterId && u && u.side !== g.turn) {
@@ -262,9 +281,17 @@ export class Controller {
     if (name === 'sendRemote') { this.onSend?.(); return; }
     if (name === 'endInspect') { this.stopInspect(); return; }
     if (this.aiBusy() && name !== 'ready') return;
+    if (name.startsWith('equip:')) { // accessoire choisi pour les Funnies
+      const id = this._equipping();
+      this.selected = null;
+      try { g.equipUnit(id, name.slice(6)); } catch (err) { this.ui.toast(err.message); }
+      this.after();
+      return;
+    }
     try {
       switch (name) {
         case 'playCard': break;
+        case 'layBridge': this.bridging = !this.bridging; break;
         case 'validate':
           if (this.mustChooseUnit()) { this.ui.toast('Choisissez au moins une unité avant de continuer'); return; }
           g.activate([...this.chosen]); this.chosen = new Set(); break;
@@ -306,6 +333,12 @@ export class Controller {
       }
     } catch (err) { this.ui.toast(err.message); }
     this.after();
+  }
+
+  /** Unité qui reçoit l'accessoire : celle qu'on a touchée, ou la seule possible. */
+  _equipping() {
+    const g = this.game, can = g.units.filter((u) => g.canEquip(u));
+    return can.find((u) => u.id === this.selected)?.id ?? (can.length === 1 ? can[0].id : null);
   }
 
   /** Touche sur une carte de la main : 1er toucher = lire la carte, bouton « Jouer » pour la jouer. */
@@ -398,7 +431,11 @@ export class Controller {
         case 'ice': this.moveUndo = []; L(`Rivière gelée : ${this.label(e.unitId)} ${e.faces.map((f) => FACE[f]).join(' ')}${e.hits ? ` — la glace cède (−${e.hits})` : ''}`); this.ui.showDice(e.faces, e.hits, 0, FACE, FACE_FR, this.view.rollDice?.(e.faces)); break;
         case 'commissar': L(e.initial ? `${this.camp[e.side]} : carte préparée sous le commissaire politique` : `${this.camp[e.side]} : nouvelle carte sous le commissaire politique`); break;
         case 'ambush': L(`${this.camp[e.side]} jouent « Embuscade »`); break;
-        case 'obstacleAdded': L('Sacs de sable posés'); break;
+        case 'obstacleAdded': L(e.obstacle === 'bridge' ? 'Pont posé sur la rivière' : 'Sacs de sable posés'); break;
+        case 'bridgeMedal': L(`★ Premier pont construit : ${e.medals} médailles pour les ${this.camp[e.side]}`); break;
+        case 'bargeReturn': L('   Une barge vide repart au large'); break;
+        case 'bargeLost': L('   La barge est perdue avec son unité'); break;
+        case 'bunkerAttack': L(`${this.label(e.unitId)} → bunker vide : ${e.faces.map((f) => FACE[f]).join(' ')}${e.hit ? '' : ' (il résiste)'}`); this.ui.showDice(e.faces, e.hit ? 1 : 0, 0, FACE, FACE_FR, this.view.rollDice?.(e.faces)); this.focus = [{ id: e.unitId, kind: 'selected' }, { x: e.x, y: e.y, kind: 'target' }]; break;
         case 'mine': this.moveUndo = []; if (!e.value) L(`Champ de mines : ${this.label(e.unitId)} découvre un leurre (jeton retiré)`);
           else { L(`Champ de mines (${e.value} dé${e.value > 1 ? 's' : ''}) : ${this.label(e.unitId)} ${e.faces.map((f) => FACE[f]).join(' ')}${e.hits ? ` — explosion (−${e.hits})` : ''}`); this.ui.showDice(e.faces, e.hits, 0, FACE, FACE_FR, this.view.rollDice?.(e.faces)); }
           break;
@@ -411,7 +448,7 @@ export class Controller {
         case 'resupply': L(`${this.label(e.unitId)} est renforcée : ${e.figs} figurines`); break;
         case 'supportLost': this.labels.set(e.unitId, this._makeLabel(this.game.unit(e.unitId) ?? {})); L(`   ${this.label(e.unitId)} : la figurine de soutien est perdue`); break;
         case 'marked': L(`🎯 ${this.label(e.unitId)} est repérée par l'artillerie lourde (+1 dé)`); break;
-        case 'obstacleRemoved': L(`Obstacle retiré (${e.obstacle})`); break;
+        case 'obstacleRemoved': L(e.reason === 'petard' ? '💥 Le bunker est détruit' : `Obstacle retiré (${e.obstacle})`); break;
         case 'victory': L(`🏆 Victoire des ${this.camp[e.side]} !`); break;
         default: break;
       }
@@ -456,11 +493,14 @@ export class Controller {
       for (const u of g.units) if (u.side === me && u.activated) hl.push({ x: u.x, y: u.y, kind: 'activated' });
     }
     if (this.selected && !g.unit(this.selected)) this.selected = null;
+    if (g.phase !== 'move' || !this.selected) this.bridging = false;
     if (this.selected) {
       const u = g.unit(this.selected);
       hl.push({ x: u.x, y: u.y, kind: 'selected' });
       if (g.phase === 'combat') for (const t of g.resupplyTargets(u.id)) hl.push({ x: t.x, y: t.y, kind: 'move' });
-      if (g.phase === 'move') for (const m of this._moves(u.id)) hl.push({ x: m.x, y: m.y, kind: 'move' });
+      if (g.phase === 'combat') for (const h of g.emptyBunkers(u.id)) hl.push({ ...h, kind: 'target' });
+      if (g.phase === 'move' && this.bridging) for (const h of g.bridgeSites(u.id)) hl.push({ ...h, kind: 'ground' });
+      else if (g.phase === 'move') for (const m of this._moves(u.id)) hl.push({ x: m.x, y: m.y, kind: 'move' });
       if (g.phase === 'combat') for (const t of g.legalTargets(u.id)) { const e = g.unit(t.targetId); hl.push({ x: e.x, y: e.y, kind: 'target' }); }
     }
     if (g.pending?.type === 'breakthrough') {
@@ -557,7 +597,14 @@ export class Controller {
 
     switch (g.phase) {
       case 'equip': {
-        const what = { airborneMortar: 'le mortier (tire jusqu\'à 4 hexagones)', airborneMg: 'la mitrailleuse (une étoile touche aussi l\'infanterie)' }[g.pending.left[0]] ?? BADGES[g.pending.left[0]].name;
+        if (g.pending.choose) { // Funnies : un accessoire au choix par unité
+          const id = this._equipping();
+          d.message = id ? `Avant la bataille : choisissez l'accessoire des Funnies${g.pending.left.length > 1 ? ' (unité jaune)' : ''}. Pont : à poser une fois sur une rivière. Bobine : plage, marais et barbelés sans gêne. Fascines : gués et embouchures sans gêne. Soc : enlève les mines. Pétard : détruit les bunkers.`
+            : `Avant la bataille : touchez une de vos ${g.pending.left.length} unités de Funnies (cerclées) pour choisir son accessoire.`;
+          if (id) for (const b of g.pending.choose) d.buttons.push({ id: `equip:${b}`, label: { funBridge: 'Pont', funBobbin: 'Bobine', funFascine: 'Fascines', funPlough: 'Soc démineur', funPetard: 'Mortier « pétard »' }[b] ?? BADGES[b].name, primary: true });
+          break;
+        }
+        const what = { airborneMortar: 'le mortier (tire jusqu\'à 4 hexagones)', airborneMg: 'la mitrailleuse (une étoile touche aussi l\'infanterie)', commandoAt: 'l\'arme antichar (une étoile touche aussi les blindés)', commandoMortar: 'le mortier (tire jusqu\'à 4 hexagones)', commandoMg: 'la mitrailleuse (une étoile touche aussi l\'infanterie)' }[g.pending.left[0]] ?? BADGES[g.pending.left[0]].name;
         d.message = `Avant la bataille : touchez l'unité cerclée qui reçoit ${what}. Elle s'en sert quand elle ne se déplace pas.`;
         break;
       }
@@ -683,7 +730,11 @@ export class Controller {
           if (n > 0 && !this.selected) d.message += ` Renforts : ${n} drapeau${n > 1 ? 'x' : ''}, donc ${n} unité${n > 1 ? 's' : ''} non activée${n > 1 ? 's' : ''} au choix peu${n > 1 ? 'ven' : ''}t aussi se déplacer (sans combattre).`;
           if (opts.length) d.buttons.push({ id: 'reinforcements', label: `Appeler des renforts (${opts.length} choix)`, primary: true });
         }
-        if (this.selected && g.canExit(g.unit(this.selected))) d.buttons.push({ id: 'exitBoard', label: 'Quitter le plateau par ce bord (médaille)', primary: true });
+        if (this.selected && g.bridgeSites(this.selected).length) {
+          if (this.bridging) d.message = 'Pont : touchez l\'hexagone de rivière (vert) où le poser. L\'unité ne combattra pas ce tour-ci.';
+          d.buttons.push({ id: 'layBridge', label: this.bridging ? 'Ne pas poser le pont' : 'Poser le pont', primary: !this.bridging });
+        }
+        if (this.selected && g.canExit(g.unit(this.selected))) { const pays = g.exitScores(g.unit(this.selected)); d.buttons.push({ id: 'exitBoard', label: `Quitter le plateau par ce bord (${pays ? 'médaille' : 'sans médaille'})`, primary: pays }); }
         if (this.moveUndo.length) d.buttons.push({ id: 'undoMove', label: 'Annuler le dernier déplacement' });
         d.buttons.push({ id: 'endMove', label: 'Fin des déplacements → Combat', primary: true });
         break;
@@ -701,6 +752,7 @@ export class Controller {
           d.message = ts.length
             ? `${this.label(u.id)} : touchez une cible rouge — ${ts.map((t) => `${this.label(t.targetId)} (${t.dice} dé${t.dice > 1 ? 's' : ''})`).join(' ; ')}.`
             : `${this.label(u.id)} ne peut pas combattre (aucune cible, ou déjà déplacée / bloquée).`;
+          if (g.emptyBunkers(u.id).length) d.message = `${this.label(u.id)} : ${ts.length ? 'touchez une cible rouge. Vous pouvez aussi attaquer' : 'vous pouvez attaquer'} le bunker vide voisin (en rouge) : une étoile le détruit.`;
           const rs = g.resupplyTargets(u.id);
           if (rs.length) d.message += ` Renforcement d'effectif : touchez une unité amie voisine (hexagone bleu) pour lui rendre 1 figurine ; le véhicule quitte le plateau.`;
           if (u.inBarbed && !u.fought && !u.cannotFight) d.buttons.push({ id: 'barbed', label: 'Enlever les barbelés (au lieu de combattre)' });

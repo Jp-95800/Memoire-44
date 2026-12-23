@@ -2,7 +2,7 @@
 // cost  : dés à dépenser (chaque dé ne sert qu'une fois) ; symboles : infantry, armor, grenade, star.
 // place : règle de placement propre à l'unité (forest = forêt voisine d'une unité amie, near = à côté d'une unité amie,
 //         supply = camion ou half-track : village contrôlé, et littoral pour le camion).
-// Les Funnies de Hobart arriveront avec les plateaux britanniques (Sword, Juno, Gold), les seuls où on peut les appeler.
+// funnies : seulement si la règle du scénario le permet (Sword, Juno, Gold) ; l'accessoire est choisi à l'appel.
 
 export const REINFORCEMENTS = [
   { id: 'infantry', name: 'Infanterie', type: 'infantry', cost: { star: 1, infantry: 2 } },
@@ -14,6 +14,11 @@ export const REINFORCEMENTS = [
   { id: 'airborne', name: 'Parachutistes', type: 'infantry', badge: 'airborne', side: 'allies', place: 'near', cost: { star: 1, infantry: 4 } },
   { id: 'engineer', name: 'Génie', type: 'infantry', badge: 'engineer', cost: { star: 1, infantry: 4 } },
   { id: 'armor', name: 'Blindés', type: 'armor', cost: { star: 1, armor: 2 } },
+  { id: 'funBridge', name: 'Funnies avec pont', type: 'armor', badge: 'funBridge', side: 'allies', funnies: true, cost: { star: 1, armor: 2 } },
+  { id: 'funBobbin', name: 'Funnies avec bobine', type: 'armor', badge: 'funBobbin', side: 'allies', funnies: true, cost: { star: 1, armor: 2 } },
+  { id: 'funFascine', name: 'Funnies avec fascines', type: 'armor', badge: 'funFascine', side: 'allies', funnies: true, cost: { star: 1, armor: 2 } },
+  { id: 'funPlough', name: 'Funnies avec soc démineur', type: 'armor', badge: 'funPlough', side: 'allies', funnies: true, cost: { star: 1, armor: 2 } },
+  { id: 'funPetard', name: 'Funnies avec mortier « pétard »', type: 'armor', badge: 'funPetard', side: 'allies', funnies: true, cost: { star: 1, armor: 2 } },
   { id: 'eliteArmor', name: "Blindés d'élite", type: 'armor', badge: 'elite', figs: 4, cost: { star: 1, armor: 3 } },
   { id: 'flame', name: 'Blindés lance-flammes', type: 'armor', badge: 'flame', side: 'allies', cost: { star: 1, armor: 3 } },
   { id: 'hunter', name: 'Chasseurs de chars', type: 'armor', badge: 'hunter', side: 'axis', cost: { star: 1, armor: 3 } },

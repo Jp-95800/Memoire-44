@@ -579,6 +579,86 @@
    },
    "description": "Jour J, sur un plateau de 13 × 23 hexagones avec les cartes Breakthrough : les parachutistes américains dispersés dans le Cotentin prennent villages et ponts. Partie longue. Victoire à 9 médailles.",
    "collection": "jour-j"
+  },
+  {
+   "id": "jourj-sword",
+   "name": "Sword Beach (grand plateau)",
+   "tag": "6 juin 1944",
+   "playableSides": [
+    "allies",
+    "axis"
+   ],
+   "optionalModules": [],
+   "sides": {
+    "allies": "Britanniques",
+    "axis": "Allemands"
+   },
+   "description": "Jour J, à l'est du Débarquement : barges, destroyer et char spécial « Funnies » sur la plage, commandos britanniques déjà posés près des ponts de l'Orne. Partie longue. Victoire à 16 médailles.",
+   "collection": "jour-j"
+  },
+  {
+   "id": "jourj-juno",
+   "name": "Juno Beach (grand plateau)",
+   "tag": "6 juin 1944",
+   "playableSides": [
+    "allies",
+    "axis"
+   ],
+   "optionalModules": [],
+   "sides": {
+    "allies": "Canadiens",
+    "axis": "Allemands"
+   },
+   "description": "Jour J : les Canadiens débarquent à Juno Beach avec barges, destroyer et deux chars spéciaux « Funnies », vers l'aérodrome de Carpiquet. Partie longue. Victoire à 13 médailles.",
+   "collection": "jour-j"
+  },
+  {
+   "id": "jourj-gold",
+   "name": "Gold Beach (grand plateau)",
+   "tag": "6 juin 1944",
+   "playableSides": [
+    "allies",
+    "axis"
+   ],
+   "optionalModules": [],
+   "sides": {
+    "allies": "Britanniques",
+    "axis": "Allemands"
+   },
+   "description": "Jour J : la 50e division britannique débarque à Gold Beach avec barges et deux chars spéciaux « Funnies », et doit rejoindre Omaha par l'ouest. Partie longue. Victoire à 12 médailles.",
+   "collection": "jour-j"
+  },
+  {
+   "id": "jourj-omaha",
+   "name": "Omaha Beach (grand plateau)",
+   "tag": "6 juin 1944",
+   "playableSides": [
+    "allies",
+    "axis"
+   ],
+   "optionalModules": [],
+   "sides": {
+    "allies": "Américains",
+    "axis": "Allemands"
+   },
+   "description": "Jour J : la plage la mieux défendue. Les Américains débarquent sous le feu des escarpements, avec barges et destroyer. Partie longue. Victoire à 16 médailles.",
+   "collection": "jour-j"
+  },
+  {
+   "id": "jourj-utah",
+   "name": "Utah Beach (grand plateau)",
+   "tag": "6 juin 1944",
+   "playableSides": [
+    "allies",
+    "axis"
+   ],
+   "optionalModules": [],
+   "sides": {
+    "allies": "Américains",
+    "axis": "Allemands"
+   },
+   "description": "Jour J : la 4e division américaine débarque à Utah Beach pendant que les Rangers escaladent la Pointe-du-Hoc. Barges et destroyer. Partie longue. Victoire à 12 médailles.",
+   "collection": "jour-j"
   }
  ],
  "collections": [

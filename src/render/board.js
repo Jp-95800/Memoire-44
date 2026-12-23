@@ -86,6 +86,16 @@ export class BoardView {
   /** Détails ajoutés par le code : piste (route), croix de l'aérodrome, rochers de l'escarpement. */
   _extras(g, cell, h) {
     const t = cell.terrain;
+    if (cell.fordPenalty) { // gué : pierres plates en travers du courant
+      const rot = this.bridgeAngle(h.x, h.y), r = rnd(11 + Math.floor(hash(h.x, h.y) * 1e6));
+      this._stoneGeo ??= new THREE.CylinderGeometry(0.15, 0.17, 0.08, 7);
+      for (let i = 0; i < 8; i++) {
+        const along = -0.56 + (i >> 1) * 0.375, side = (i % 2 ? 0.17 : -0.17) + (r() - 0.5) * 0.08;
+        const s = new THREE.Mesh(this._stoneGeo, this.mat(i % 3 ? '#a9a497' : '#8f8b80'));
+        s.position.set(Math.sin(rot) * along + Math.cos(rot) * side, -0.05, Math.cos(rot) * along - Math.sin(rot) * side);
+        s.rotation.y = r() * 3; s.raycast = () => {}; g.add(s);
+      }
+    }
     const flat = (w, l, color, ang, off = 0, y = 0.012) => {
       const m = new THREE.Mesh(new THREE.BoxGeometry(w, 0.02, l), this.mat(color));
       m.rotation.y = -rad(ang) + Math.PI / 2;
@@ -581,21 +591,38 @@ export class BoardView {
     this._exitsDrawn = true;
     const ring = new THREE.RingGeometry(0.8, 0.95, 6, 1, Math.PI / 2).rotateX(-Math.PI / 2);
     const mat = new THREE.MeshBasicMaterial({ color: '#e0a526', transparent: true, opacity: 0.85, depthWrite: false, side: THREE.DoubleSide });
+    this._exitMarks = new Map(); // sortie à usage unique : effacée après la première unité
     const arrow = new THREE.ConeGeometry(0.2, 0.42, 3).rotateX(Math.PI / 2);
+    const sideways = ex.hexes.length > 1 && new Set(ex.hexes.map(([x]) => x < 12)).size === 1 && ex.hexes.every(([x]) => x < 2 || x > 22); // toutes sur le même côté
     for (const [x, y] of ex.hexes) {
       const p = hexWorld(x, y);
       const gy = groundY(this.game.cell(x, y).terrain) + 0.03;
       const r = new THREE.Mesh(ring, mat); r.position.set(p.x, gy, p.z); r.raycast = () => {}; this.group.add(r);
       const a = new THREE.Mesh(arrow, mat); // pointe vers le bord du plateau (haut, bas, sinon gauche ou droite)
-      const [ox, oz] = y === 0 ? [0, -1] : y === this.game.rows - 1 ? [0, 1] : x < 12 ? [-1, 0] : [1, 0];
+      const [ox, oz] = sideways ? [x < 12 ? -1 : 1, 0] : y === 0 ? [0, -1] : y === this.game.rows - 1 ? [0, 1] : x < 12 ? [-1, 0] : [1, 0];
       a.rotation.y = Math.atan2(ox, oz);
       a.position.set(p.x + ox * 0.6, gy + 0.02, p.z + oz * 0.6); a.scale.y = 0.15; a.raycast = () => {}; this.group.add(a);
+      this._exitMarks.set(key(x, y), [r, a]);
+    }
+  }
+
+  /** Icônes de barge : anneau clair sur les hexagones où reviennent les barges vides. */
+  _drawBargeIcons() {
+    if (this._iconsDrawn) return;
+    this._iconsDrawn = true;
+    const ring = new THREE.RingGeometry(0.78, 0.86, 6, 1, Math.PI / 2).rotateX(-Math.PI / 2);
+    const mat = new THREE.MeshBasicMaterial({ color: '#e8f3fa', transparent: true, opacity: 0.6, depthWrite: false, side: THREE.DoubleSide });
+    for (const { x, y } of this.game.bargeIcons) {
+      const p = hexWorld(x, y), r = new THREE.Mesh(ring, mat);
+      r.position.set(p.x, 0, p.z); r.raycast = () => {}; this.group.add(r);
     }
   }
 
   setObjectives(all) {
     const objectives = all.filter((o) => !o.hidden); // villages, plages, sections : voir setControl
     this._drawExits();
+    this._drawBargeIcons();
+    for (const [k, marks] of this._exitMarks ?? []) { const [x, y] = k.split(',').map(Number); for (const m of marks) m.visible = !(this.game.scenario.rules.exit.once && this.game.exitUsed(x, y)); }
     if (!this.objGroup) { this.objGroup = new THREE.Group(); this.group.add(this.objGroup); }
     const sig = objectives.map((o) => `${o.id}:${o.claimed}`).join('|');
     if (sig === this._objSig) return;
@@ -604,6 +631,7 @@ export class BoardView {
     const SIDE = { allies: '#5b9a35', axis: '#6d84b0' };
     this._objRing ??= new THREE.RingGeometry(0.83, 0.95, 6, 1, Math.PI / 2).rotateX(-Math.PI / 2);
     this._objMat ??= new THREE.MeshBasicMaterial({ color: '#f2c94c', transparent: true, opacity: 0.9, depthWrite: false, side: THREE.DoubleSide });
+    const taken = new Set(); // deux médailles sur le même hexagone (zone disputée) : côte à côte
     for (const o of objectives) {
       const hexes = o.hexes ?? [{ x: o.x, y: o.y }];
       for (const h of hexes) {
@@ -628,6 +656,8 @@ export class BoardView {
         medal.children[0].rotation.x = Math.PI / 2; // debout ; le groupe tourne lentement sur lui-même
         medal.userData.spin = true;
       }
+      if (taken.has(key(h.x, h.y))) medal.position.x += 0.75;
+      taken.add(key(h.x, h.y));
       this.objGroup.add(medal);
       for (let k = 1; k < n; k++) { // objectif qui rapporte plusieurs médailles : médailles empilées
         const extra = medal.clone(); extra.position.y += 0.34 * k; this.objGroup.add(extra);

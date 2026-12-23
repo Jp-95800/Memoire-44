@@ -28,7 +28,9 @@ function moveLine(game, u) {
   const B = BADGES[u.badge] ?? {};
   if (u.type === 'artillery' && game._inBunker(u)) return 'Posée dans un bunker : elle ne peut pas se déplacer.';
   // déplacement normal, sans l'effet de la carte jouée ce tour-ci
+  if (game.isAboard(u)) return "À bord d'une barge : 2 hexagones au maximum en mer. Elle s'arrête à la côte, où l'unité débarque sans combattre ce tour-ci.";
   const n = game.movementAllowance({ ...u, noMove: false, infiltrator: false, artyCard: false, assault: false });
+  if (B.naval) return 'Navigue seulement en pleine mer, jamais à côté de la côte : 2 hexagones au maximum, et peut tirer.';
   if (B.noFight) return `Se déplace de ${hexes(n)} au maximum${B.roadBonus ? ` (${B.roadBonus} de plus en restant sur une route)` : ''}. Ne combat pas.`;
   if (B.mobile) return `Se déplace d'1 hexagone et peut combattre, ou de ${hexes(n)} sans combattre.`;
   if (u.type === 'artillery' || B.moveOrFight) return `Se déplace de ${hexes(n)}${n > 1 ? ' au maximum' : ''} OU combat.`;
@@ -53,7 +55,12 @@ export function unitRules(game, u) {
   if (B.closeDefense === 0) out.push('Au contact : ignore les protections du terrain et des obstacles.');
   else if (B.closeDefense) out.push(`Au contact : le terrain ne lui retire jamais plus de ${B.closeDefense} dé.`);
   if (B.closeAsInfantry) out.push("Au contact : le terrain lui retire des dés comme à l'infanterie, pas comme aux blindés.");
-  if (B.clearsMines) out.push('Champ de mines : le retire en y entrant, sans explosion, mais ne combat pas ce tour-ci.');
+  if (B.funnies && !B.layBridge && !B.asPlain && !B.petard && !B.clearsMines) out.push('Char spécial : reçoit un accessoire avant la bataille.');
+  if (B.layBridge) out.push(`Pose un pont, une fois par partie, sur une rivière voisine pendant les déplacements ; l'unité ne combat pas ce tour-ci${u.bridgeLaid ? ' (pont déjà posé)' : ''}.`);
+  if (B.asPlain) out.push(`${B.asPlain.includes('ford') ? 'Gués et embouchures' : 'Plages, marais et barbelés'} : elle les traverse et y combat comme en plaine${B.asPlain.includes('barbed') ? ', et enlève les barbelés traversés' : ''}.`);
+  if (B.petard) out.push("Au contact d'un bunker : 1 dé de plus, et une étoile détruit le bunker. Peut aussi attaquer un bunker vide.");
+  if (B.clearsMines === 'free') out.push('Champ de mines : le retire en y entrant, sans explosion, et peut encore combattre.');
+  else if (B.clearsMines) out.push('Champ de mines : le retire en y entrant, sans explosion, mais ne combat pas ce tour-ci.');
   if (B.targetMarker) out.push("Une cible touchée qui reste en place reçoit un jeton : +1 dé contre elle pour toute artillerie lourde, tant que ni la cible ni l'artillerie ne bougent.");
   if (B.flagsNotIgnored) out.push('Obus incendiaires : la cible ne peut ignorer aucun drapeau.');
   if (B.noCover) out.push('Aucun terrain ne la protège.');
@@ -66,8 +73,9 @@ export function unitRules(game, u) {
   const sym = { infantry: 'soldat ou grenade', armor: 'char ou grenade', artillery: 'grenade seulement' }[u.type];
   if (B.tough) out.push(`Difficile à détruire : chaque dé qui la touche (${sym}) est relancé, et il faut alors une grenade. Les drapeaux ne la font pas reculer.`);
   else out.push(`Quand elle est attaquée, elle perd une figurine par symbole ${sym}.`);
+  if (B.naval) out.push('Ignore le premier drapeau ; les suivants la font reculer en pleine mer.', "Pas activée par « Tir d'artillerie » ; par « Action héroïque », seulement avec une étoile. Ne peut pas être réparée.");
   if (B.starVulnerable) out.push("Une étoile la touche aussi, sauf si l'attaque vient de l'infanterie.");
-  if (B.tough) { /* pas de retraite */ }
+  if (B.tough || B.naval) { /* pas de retraite ordinaire */ }
   else if (game.scenario.rules?.retreatAnyDir?.some((d) => d.side === u.side && (!d.badge || d.badge === u.badge))) out.push('Retraite : 1 hexagone par drapeau, dans la direction de votre choix.');
   else if (game._isItalian(u)) out.push('Armée italienne : retraite de 1 à 3 hexagones par drapeau.');
   else if (B.retreatPerFlag > 1) out.push(`Retraite : jusqu'à ${hexes(B.retreatPerFlag)} par drapeau, au choix.`);
@@ -113,9 +121,9 @@ function terrainRules(game, cell) {
   const out = [];
   const blocked = game._blocked(cell);
   if (blocked) out.push(T.impassableUnless === 'bridge' && !cell.impassable ? 'Infranchissable, sauf par un pont.' : 'Infranchissable.');
-  else if (cell.ford) out.push('Franchissable à gué : on doit s\'arrêter en y entrant.');
+  else if (cell.ford) out.push('Franchissable à gué : on doit s\'arrêter en y entrant.' + (cell.fordPenalty ? ' L\'unité qui y combat lance 1 dé de moins.' : ''));
   else if (T.impassableUnless === 'bridge') out.push('Franchissable ici grâce au pont.');
-  if (T.isSea) out.push("On s'y déplace d'1 hexagone par tour.", 'Une unité en mer ne peut pas combattre.', 'On ne peut pas battre en retraite vers la mer.');
+  if (T.isSea) out.push(`On s'y déplace d'1 hexagone par tour${r.barges ? ' (2 à bord d\'une barge)' : ''}.`, 'Une unité en mer ne peut pas combattre.', 'On ne peut pas battre en retraite vers la mer.');
   if (T.isBeach) out.push('2 hexagones de déplacement au maximum.');
   if (T.stopOnEnter) out.push("L'unité qui y entre doit s'arrêter.");
   if (T.stopTypes) out.push("Les blindés et l'artillerie qui y entrent doivent s'arrêter.");
@@ -213,9 +221,14 @@ function scenarioLines(game, x, y, camp) {
   const v = game.villages?.[`${x},${y}`];
   if (v) out.push(`Village contrôlé par les ${camp[v]} : il change de camp dès qu'une unité ennemie y entre, et le reste quand elle repart.`);
   for (const side of ['allies', 'axis']) if (r.reinforcements?.[side]?.entry?.some(([a, b]) => a === x && b === y)) out.push(`Hexagone d'arrivée des renforts des ${camp[side]}.`);
-  if (r.exit && game.isExitHex(x, y, r.exit.side)) {
+  if (game.bargeAt(x, y)) out.push(game.isAboard(game.unitAt(x, y)) ? 'Barge de débarquement, avec une unité à bord.' : 'Barge vide : aucune autre unité ne peut entrer ici.' + (r.reinforcements?.[r.barges.side]?.barges ? ' Un renfort peut y arriver.' : ''));
+  else if (game.bargeIcons.some((h) => h.x === x && h.y === y)) out.push('Les barges vides reviennent ici.');
+  const bm = r.bridgeMedal;
+  if (bm && !game.bridgeBuilt && bm.hexes.some(([a, b]) => a === x && b === y)) out.push(`Rivière ${bm.name ?? 'désignée'} : le premier pont posé ici par des Funnies rapporte ${bm.medals ?? 1} médailles aux ${camp[bm.side]}.`);
+  if (r.exit?.once && game.exitUsed(x, y) && game.isExitHex(x, y, r.exit.side)) out.push('Sortie déjà empruntée : elle ne rapporte plus de médaille.');
+  else if (r.exit && game.isExitHex(x, y, r.exit.side)) {
     out.push(`Sortie : une unité des ${camp[r.exit.side]} peut quitter le plateau par ici et rapporte ${r.exit.medals > 1 ? `${r.exit.medals} médailles` : '1 médaille'}`
-      + (r.exit.fullStrengthOnly ? ', si son effectif est complet' : '') + (r.exit.startOnly ? '. Elle doit commencer son tour sur cet hexagone.' : '.'));
+      + (r.exit.fullStrengthOnly ? ', si son effectif est complet' : '') + (r.exit.once ? ' (une seule fois)' : '') + (r.exit.startOnly ? '. Elle doit commencer son tour sur cet hexagone.' : '.'));
   }
   const w = r.instantWin;
   if (w?.hexes.some(([a, b]) => a === x && b === y)) out.push(`Les ${camp[w.side]} gagnent aussitôt s'ils tiennent ${w.count} des ${w.hexes.length} hexagones désignés par le scénario à la fin de leur tour.`);

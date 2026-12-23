@@ -71,6 +71,19 @@ export const BADGES = {
   engineer: { name: 'Troupes du Génie', closeDefense: 0, clearsMines: true },
   supInf: { name: 'Infanterie soutenue', figures: 5, dice: [0, 3, 3, 2], support: 3, overrun: true },
   supArm: { name: 'Blindés soutenus', figures: 4, support: 3, closeAsInfantry: true },
+  // commandos équipés (Sword Beach) : comme les parachutistes équipés
+  commandoAt: { model: 'at', name: 'Commandos avec arme antichar', moveAndFight: true, starHits: ['armor'], starStill: true, noTakeGround: true },
+  commandoMortar: { model: 'mortar', name: 'Commandos avec mortier', moveAndFight: true, noTakeGround: true, still: { dice: [0, 3, 2, 1, 1], ignoreTerrain: true, noLOS: true } },
+  commandoMg: { model: 'mg', name: 'Commandos avec mitrailleuse', moveAndFight: true, starHits: ['infantry'], starStill: true, noTakeGround: true },
+  // Funnies de Hobart (Equipment Pack p. 15) : blindés standard avec un accessoire ; asPlain = terrains et obstacles qui comptent comme une plaine
+  funnies: { name: 'Funnies de Hobart', funnies: true },
+  funBridge: { name: 'Funnies : pont', funnies: true, layBridge: true },
+  funBobbin: { name: 'Funnies : bobine', funnies: true, asPlain: ['beach', 'marsh', 'barbed'] },
+  funFascine: { name: 'Funnies : fascines', funnies: true, asPlain: ['ford'] },
+  funPlough: { name: 'Funnies : soc démineur', funnies: true, clearsMines: 'free' },
+  funPetard: { name: 'Funnies : mortier « pétard »', funnies: true, petard: true },
+  // destroyer (Jour J p. 6-7) : unité de type artillerie, mais navale
+  destroyer: { name: 'Destroyer', figures: 3, naval: true, move: 2, dice: [0, 3, 3, 2, 2, 1, 1, 1, 1], targetMarker: true, noTakeGround: true },
   flame: { name: 'Blindés lance-flammes', closeDefense: 1 },
   hunter: { // chasseurs de chars : 2 hexagones, 2 dés jusqu'à 4 ; à l'arrêt, ignorent les protections
     name: 'Chasseurs de chars', figures: 4, move: 2, dice: [0, 2, 2, 2, 2], starHits: ['armor'], starVulnerable: true,

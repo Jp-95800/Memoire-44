@@ -2,7 +2,7 @@
 
 import * as THREE from 'three';
 import { BoardView, hexWorld, groundY } from './board.js';
-import { makeUnitModel, modelSig, makeBadge, badgeModel, faceBadge, setFigureCount } from './units.js';
+import { makeUnitModel, makeBarge, modelSig, makeBadge, badgeModel, faceBadge, setFigureCount } from './units.js';
 import { OrbitControls } from './controls.js';
 import { Fx } from './fx.js';
 import { Dice3D } from './dice.js';
@@ -52,6 +52,9 @@ export class View {
     this.unitGroups = new Map();
     this.unitLayer = new THREE.Group();
     this.scene.add(this.unitLayer);
+    this.bargeGroups = new Map();
+    this.bargeLayer = new THREE.Group();
+    this.scene.add(this.bargeLayer);
     this.fx = new Fx(this.scene, quality);
     this.dice = new Dice3D(quality);
     this._impactAt = 0;          // instant (horloge des effets) où le dernier coup arrive
@@ -92,7 +95,9 @@ export class View {
         if (old) { g.position.copy(old.position); g.userData.first = false; this.unitLayer.remove(old); }
       }
       const p = hexWorld(u.x, u.y);
-      const target = new THREE.Vector3(p.x, groundY(this.game.cell(u.x, u.y).terrain), p.z);
+      const aboard = this.game.isAboard(u); // à bord d'une barge : figurines plus petites, posées dans la caisse
+      const target = new THREE.Vector3(p.x, this.game.isNaval(u) ? -0.12 : groundY(this.game.cell(u.x, u.y).terrain), p.z);
+      if (g.userData.aboard !== aboard) { g.userData.aboard = aboard; g.userData.full ??= g.userData.figs.scale.x; g.userData.figs.scale.setScalar(g.userData.full * (aboard ? 0.72 : 1)); }
       g.userData.target = target;
       if (g.userData.first || instant) { g.position.copy(target); g.userData.first = false; }
       setFigureCount(g, u.figs);
@@ -104,9 +109,30 @@ export class View {
       g.userData.sink = 0; // disparaît après l'explosion (voir _animate)
       this._dying.push(g);
     }
+    this._syncBarges(instant);
     this.board.refreshObstacles();
     this.board.setObjectives(this.game.objectives);
     this.board.setControl(this.game);
+  }
+
+  /** Barges de débarquement : un modèle par barge à flot. */
+  _syncBarges(instant) {
+    const afloat = new Set();
+    for (const b of this.game.barges) {
+      if (b.x === null) continue;
+      afloat.add(b.id);
+      let g = this.bargeGroups.get(b.id);
+      const fresh = !g;
+      if (fresh) {
+        g = makeBarge(this.quality);
+        const side = this.game.scenario.rules.barges.side, edge = this.game.homeEdge?.[side] ?? 'bottom';
+        g.rotation.y = edge === 'bottom' ? Math.PI / 2 : -Math.PI / 2; // la rampe vers la côte
+        this.bargeGroups.set(b.id, g); this.bargeLayer.add(g);
+      }
+      g.userData.target = hexWorld(b.x, b.y);
+      if (fresh || instant) g.position.copy(g.userData.target);
+    }
+    for (const [id, g] of this.bargeGroups) if (!afloat.has(id)) { this.bargeGroups.delete(id); this.bargeLayer.remove(g); }
   }
 
   /** Image (data URL) de l'écusson d'une unité : le même modèle que sur le plateau, photographié une seule fois. */
@@ -241,7 +267,8 @@ export class View {
       g.userData.figs.children.forEach((f) => {
         if (!f.userData.glb) return;
         const ph = f.userData.phase;
-        const inf = f.userData.kind === 'infantry';
+        const inf = f.userData.kind === 'infantry', sea = f.userData.kind === 'ship';
+        if (sea) return;
         let y = 0, rz = 0;
         if (moving) { y = inf ? Math.abs(Math.sin(t * 14 + ph)) * 0.07 : Math.sin(t * 22 + ph) * 0.006; rz = inf ? 0 : Math.sin(t * 9 + ph) * 0.02; }
         else if (inf) { y = (Math.sin(t * 2 + ph) * 0.5 + 0.5) * 0.012; rz = Math.sin(t * 1.3 + ph) * 0.02; }
@@ -264,7 +291,7 @@ export class View {
     // véhicules en mouvement : poussière
     for (const g of this.unitGroups.values()) {
       const kind = g.userData.figs.children[0]?.userData.kind;
-      if (kind === 'infantry' || !g.userData.target || g.position.distanceTo(g.userData.target) < 0.08) continue;
+      if (kind === 'infantry' || kind === 'ship' || g.userData.aboard || !g.userData.target || g.position.distanceTo(g.userData.target) < 0.08) continue;
       g.userData.dustAcc = (g.userData.dustAcc ?? 0) + dt;
       if (g.userData.dustAcc > (this.quality === 'high' ? 0.06 : 0.12)) { g.userData.dustAcc = 0; this.fx.dust(g.position); }
     }
@@ -286,6 +313,7 @@ export class View {
     this._last = now;
     const k = 1 - Math.exp(-dt * 10);
     for (const g of this.unitGroups.values()) if (g.userData.target) g.position.lerp(g.userData.target, k);
+    for (const g of this.bargeGroups.values()) g.position.lerp(g.userData.target, k);
     this._animate(now, dt);
     this.controls.update(dt);
     if (this.fx.shake > 0) { // secousse de caméra lors des grosses explosions

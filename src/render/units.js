@@ -116,6 +116,44 @@ function vehicle(kind, side, hi) {
   return g;
 }
 
+/** Destroyer (Jour J) : trois petits navires, un par figurine ; avant vers +x. */
+function ship(hi) {
+  const g = new THREE.Group();
+  const add = (geo, x, y, z, col) => { const m = new THREE.Mesh(geo, mat(col, hi)); m.position.set(x, y, z); m.castShadow = hi; g.add(m); return m; };
+  add(new THREE.BoxGeometry(0.8, 0.16, 0.26), -0.12, 0.05, 0, '#7f8e99');
+  const bow = add(new THREE.CylinderGeometry(0.15, 0.15, 0.16, 3), 0.33, 0.05, 0, '#7f8e99'); bow.rotation.y = Math.PI / 2; bow.scale.set(1, 1, 1.7);
+  add(new THREE.BoxGeometry(0.3, 0.13, 0.16), 0, 0.19, 0, '#aab6bf'); add(new THREE.BoxGeometry(0.13, 0.12, 0.13), 0.08, 0.31, 0, '#c3ccd3');
+  add(new THREE.CylinderGeometry(0.04, 0.045, 0.2, 7), -0.08, 0.33, 0, '#4b555d'); add(new THREE.CylinderGeometry(0.008, 0.008, 0.3, 4), 0.08, 0.48, 0, '#3a3a3a');
+  for (const x of [0.25, -0.36]) { add(new THREE.BoxGeometry(0.11, 0.07, 0.11), x, 0.165, 0, '#5d6a74'); add(new THREE.BoxGeometry(0.17, 0.02, 0.02), x + (x > 0 ? 0.1 : -0.1), 0.18, 0, '#3a3a3a'); }
+  return g;
+}
+
+/** Barge de débarquement : caisse ouverte dont la rampe est à l'avant (vers +x) ; l'unité transportée se tient dedans. */
+export function makeBarge(quality) {
+  const hi = quality === 'high', g = new THREE.Group();
+  const box = (w, h, d, x, y, z, col) => { const m = new THREE.Mesh(new THREE.BoxGeometry(w, h, d), mat(col, hi)); m.position.set(x, y, z); m.castShadow = m.receiveShadow = hi; m.raycast = () => {}; g.add(m); return m; };
+  box(1.5, 0.1, 1.12, -0.02, -0.08, 0, '#6d7468');
+  for (const z of [-0.56, 0.56]) box(1.5, 0.3, 0.07, -0.02, 0.04, z, '#7f887a');
+  box(0.2, 0.36, 1.12, -0.76, 0.06, 0, '#59614f');
+  const ramp = box(0.06, 0.34, 1.05, 0.77, 0.08, 0, '#939c8c'); ramp.rotation.z = -0.35;
+  return g;
+}
+
+/** Accessoire des chars « Funnies », ajouté au char (avant vers +x). */
+function accessory(m, badge, hi) {
+  const add = (geo, x, y, z, col, rx = 0, rz = 0) => { const o = new THREE.Mesh(geo, mat(col, hi)); o.position.set(x, y, z); o.rotation.set(rx, 0, rz); o.castShadow = hi; m.add(o); };
+  const roll = (r, l) => new THREE.CylinderGeometry(r, r, l, hi ? 12 : 7), box = (w, h, d) => new THREE.BoxGeometry(w, h, d), Q = Math.PI / 2;
+  if (badge === 'funBridge') { // pont replié sur le toit
+    add(box(1.05, 0.05, 0.34), 0.06, 0.58, 0, '#8b6b3e', 0, 0.1); for (const z of [-0.18, 0.18]) add(box(1.05, 0.09, 0.03), 0.06, 0.61, z, '#5a4426', 0, 0.1);
+  } else if (badge === 'funBobbin') { // rouleau de toile porté devant
+    add(roll(0.17, 0.5), 0.52, 0.44, 0, '#d8c48f', Q); for (const z of [-0.27, 0.27]) { add(roll(0.2, 0.03), 0.52, 0.44, z, '#4d4d4a', Q); add(box(0.4, 0.04, 0.04), 0.34, 0.33, z, '#4d4d4a', 0, 0.5); }
+  } else if (badge === 'funFascine') { // fagots de bois
+    for (const [x, y] of [[0.3, 0.45], [0.44, 0.45], [0.37, 0.57]]) add(roll(0.085, 0.52), x, y, 0, '#8a5f34', Q);
+  } else if (badge === 'funPlough') { // soc devant les chenilles
+    for (const z of [-0.2, 0.2]) add(box(0.34, 0.04, 0.05), 0.5, 0.16, z, '#4d4d4a'); add(box(0.05, 0.17, 0.62), 0.67, 0.1, 0, '#c9a227', 0, -0.35); for (const z of [-0.22, 0, 0.22]) add(box(0.14, 0.05, 0.04), 0.72, 0.03, z, '#4d4d4a');
+  } else if (badge === 'funPetard') add(roll(0.075, 0.26), 0.3, 0.37, 0, '#2b2b2b', 0, Q); // mortier court et épais
+}
+
 // Couleurs d'uniforme par nation (le modèle de base allié est américain, vert).
 const NATION_TINT = {
   fr: { TEAM_MAIN: '#5b7fb5', TEAM_DARK: '#3d5a88' },   // bleu horizon
@@ -136,6 +174,41 @@ function tint(model, nation) {
     o.material = cache[k];
   });
 }
+
+/**
+ * Niveau « lo » : les pièces d'une figurine sont réunies en un seul maillage coloré par sommet (5 fois moins de dessins
+ * pour le téléphone). Le canon ou l'arme, animés par le recul, restent à part. Géométries partagées par `k`.
+ */
+const baked = new Map();
+let bakedMat = null;
+function bake(model, k) {
+  if (!baked.has(k)) {
+    model.updateMatrixWorld(true);
+    const inv = model.matrixWorld.clone().invert(), pos = [], nor = [], col = [];
+    const v = new THREE.Vector3(), M = new THREE.Matrix4(), N = new THREE.Matrix3();
+    model.traverse((o) => {
+      if (!o.isMesh || moving(o, model)) return;
+      M.multiplyMatrices(inv, o.matrixWorld); N.getNormalMatrix(M);
+      const { position: p, normal: q } = o.geometry.attributes, idx = o.geometry.index, c = o.material.color;
+      for (let i = 0; i < (idx?.count ?? p.count); i++) {
+        const j = idx ? idx.getX(i) : i;
+        v.fromBufferAttribute(p, j).applyMatrix4(M).toArray(pos, pos.length);
+        v.fromBufferAttribute(q, j).applyMatrix3(N).normalize().toArray(nor, nor.length);
+        col.push(c.r, c.g, c.b);
+      }
+    });
+    const geo = new THREE.BufferGeometry();
+    for (const [n, a] of [['position', pos], ['normal', nor], ['color', col]]) geo.setAttribute(n, new THREE.Float32BufferAttribute(a, 3));
+    baked.set(k, geo);
+  }
+  const old = [];
+  model.traverse((o) => { if (o.isMesh && !moving(o, model)) old.push(o); });
+  for (const o of old) { if (o.children.length) { const keep = new THREE.Group(); keep.position.copy(o.position); keep.quaternion.copy(o.quaternion); keep.scale.copy(o.scale); keep.name = o.name; keep.add(...o.children); o.parent.add(keep); } o.removeFromParent(); }
+  bakedMat ??= new THREE.MeshLambertMaterial({ vertexColors: true, flatShading: true });
+  model.add(new THREE.Mesh(baked.get(k), bakedMat));
+}
+/** Pièce animée par le recul (ou contenue dans une telle pièce). */
+function moving(o, root) { for (let p = o; p && p !== root; p = p.parent) if (p.name === 'Barrel' || p.name === 'Weapon') return true; return false; }
 
 const MAKERS = { infantry: soldier, armor: tank, artillery: gun };
 
@@ -195,18 +268,22 @@ export function makeUnitModel(unit, quality, homeEdge) {
   figs.scale.setScalar(useGlb ? 1.0 : 1.45); // les figurines doivent rester lisibles depuis la caméra
   root.add(figs);
   const total = unit.maxFigs;
+  const naval = BADGES[unit.badge]?.naval;
   const wheels = BADGES[unit.badge]?.onWheels;
   const mixed = useGlb && MIXED[unit.badge];
   let slots = useGlb ? SLOTS_GLB[unit.type] : SLOTS[unit.type];
-  if (mixed) slots = mixed.map((s) => [s[1], s[2]]);
+  if (naval) { slots = [[0, -0.05], [-0.52, 0.15], [0.52, 0.15]]; figs.scale.setScalar(1); }
+  else if (mixed) slots = mixed.map((s) => [s[1], s[2]]);
   else if (total === 1) slots = [[0, 0]];                          // Tigre et véhicules : une seule figurine, au centre
   else if (unit.type === 'armor' && total === 4 && useGlb) slots = FOUR_TANKS;
   // les unités à effectif réduit (Résistance : 3 figurines) utilisent les premiers emplacements
   for (let i = 0; i < Math.min(total, slots.length); i++) {
-    const m = wheels ? vehicle(unit.badge, unit.side, hi)
+    const m = naval ? ship(hi) : wheels ? vehicle(unit.badge, unit.side, hi)
       : useGlb ? getAsset(mixed ? `${NATION[unit.side] ?? 'us'}_${mixed[i][0]}` : glbName, quality) : MAKERS[unit.type](unit.side, hi);
+    if (BADGES[unit.badge]?.funnies) accessory(m, unit.badge, hi);
     if (useGlb && unit.nation && (unit.side === 'allies' || unit.nation === 'it' || unit.nation === 'jp')) tint(m, unit.nation);
-    m.userData.glb = useGlb; m.userData.kind = wheels ? 'armor' : mixed ? { infantry: 'infantry', tank: 'armor' }[mixed[i][0]] : unit.type; m.userData.phase = i * 1.7 + (unit.id.length * 0.9);
+    if (!hi) bake(m, [unit.side, unit.type, mixed ? mixed[i][0] : '', unit.nation ?? '', wheels || naval || BADGES[unit.badge]?.funnies ? unit.badge : ''].join());
+    m.userData.glb = useGlb; m.userData.kind = wheels ? 'armor' : naval ? 'ship' : mixed ? { infantry: 'infantry', tank: 'armor' }[mixed[i][0]] : unit.type; m.userData.phase = i * 1.7 + (unit.id.length * 0.9);
     m.position.set(slots[i][0], 0, slots[i][1]);
     // chaque camp regarde vers le bord adverse : le camp parti du bas regarde vers le haut (-z), l'autre vers le bas
     // (les modèles regardent vers +x : une rotation de +90° autour de y les tourne vers -z).
