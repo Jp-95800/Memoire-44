@@ -65,6 +65,9 @@ export const BADGES = {
   at1942: { model: 'at', name: 'Arme antichar (après 1942)', starHits: ['armor'], starStill: true, noTakeGround: true },
   mortar1942: { model: 'mortar', name: 'Mortier (après 1942)', noTakeGround: true, still: { dice: [0, 3, 2, 1, 1], ignoreTerrain: true, noLOS: true } },
   mg1942: { model: 'mg', name: 'Mitrailleuse (après 1942)', starHits: ['infantry'], starStill: true, noTakeGround: true },
+  // parachutistes équipés (American Airborne) : matériel utilisable sans bouger ; sinon, 2 hexagones et combat comme une élite
+  airborneMortar: { model: 'mortar', name: 'Parachutistes américains avec mortier', moveAndFight: true, noTakeGround: true, still: { dice: [0, 3, 2, 1, 1], ignoreTerrain: true, noLOS: true } },
+  airborneMg: { model: 'mg', name: 'Parachutistes américains avec mitrailleuse', moveAndFight: true, starHits: ['infantry'], starStill: true, noTakeGround: true },
   engineer: { name: 'Troupes du Génie', closeDefense: 0, clearsMines: true },
   supInf: { name: 'Infanterie soutenue', figures: 5, dice: [0, 3, 3, 2], support: 3, overrun: true },
   supArm: { name: 'Blindés soutenus', figures: 4, support: 3, closeAsInfantry: true },

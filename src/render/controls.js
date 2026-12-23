@@ -6,7 +6,10 @@
 import * as THREE from 'three';
 
 export class OrbitControls {
-  constructor(camera, element, target) {
+  /** `depth` : longueur du plateau du haut vers le bas (12 ; 33 pour le grand plateau de 23 rangées). */
+  constructor(camera, element, target, depth = 12) {
+    this.depth = depth;
+    this.tall = depth > 20;
     this.camera = camera;
     this.el = element;
     this.target = target.clone();
@@ -14,7 +17,7 @@ export class OrbitControls {
     this.azimuth = 0;                 // 0 = on regarde le plateau depuis le camp du bas
     this.polar = THREE.MathUtils.degToRad(46);
     this.distance = 19.5;
-    this.minDistance = 6; this.maxDistance = 60;
+    this.minDistance = 6; this.maxDistance = depth > 20 ? 85 : 60;
     this.onTap = null;
     this._aspectBoost = 1;
     this._pointers = new Map();
@@ -52,7 +55,13 @@ export class OrbitControls {
   reset() {
     this.target.copy(this.home);
     const flip = this._side === 'axis' ? Math.PI : 0;
-    if (this._portrait) {
+    if (this.tall) { // grand plateau, plus long que large : dans le sens de l'écran, au-dessus de sa propre moitié
+      this.azimuth = flip;
+      this.polar = THREE.MathUtils.degToRad(this._portrait ? 34 : 46);
+      this.distance = this._portrait ? 44 : 23;
+      const near = this._portrait ? 10.5 : 7.5;
+      this.target.z = flip ? near : this.depth - near;
+    } else if (this._portrait) {
       this.azimuth = Math.PI / 2 + flip;
       this.polar = THREE.MathUtils.degToRad(40);
       this.distance = 43;
@@ -86,7 +95,7 @@ export class OrbitControls {
     this._userMoved = true;
     this.target.addScaledVector(right, -dx * scale).addScaledVector(fwd, dy * scale);
     this.target.x = THREE.MathUtils.clamp(this.target.x, -2, 23);
-    this.target.z = THREE.MathUtils.clamp(this.target.z, -2, 14);
+    this.target.z = THREE.MathUtils.clamp(this.target.z, -2, this.depth + 2);
     this._dirty = true;
   }
 

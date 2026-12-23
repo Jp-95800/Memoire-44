@@ -26,8 +26,9 @@ export class View {
     this.camera = new THREE.PerspectiveCamera(42, 1, 0.1, 200);
 
     // légèrement décalé vers le camp du bas : la barre de cartes masque le bas de l'écran
-    const center = new THREE.Vector3(24 * (Math.sqrt(3) / 2) / 2, 0, 6.9);
-    this.controls = new OrbitControls(this.camera, canvas, center);
+    const depth = (game.rows - 1) * 1.5; // 12 sur le plateau habituel
+    const center = new THREE.Vector3(24 * (Math.sqrt(3) / 2) / 2, 0, depth / 2 + 0.9);
+    this.controls = new OrbitControls(this.camera, canvas, center, depth);
 
     this.scene.add(new THREE.HemisphereLight('#ffffff', '#5b6b4a', hi ? 0.9 : 1.1));
     const sun = new THREE.DirectionalLight('#fff4dd', hi ? 1.6 : 0.9);
@@ -37,14 +38,15 @@ export class View {
       sun.castShadow = true;
       sun.shadow.mapSize.set(2048, 2048);
       const s = sun.shadow.camera;
-      s.left = -16; s.right = 16; s.top = 16; s.bottom = -16; s.near = 1; s.far = 70;
+      const r = Math.max(16, depth * 0.62);
+      s.left = -r; s.right = r; s.top = r; s.bottom = -r; s.near = 1; s.far = 70;
       sun.shadow.bias = -0.0008;
     }
     this.scene.add(sun, sun.target);
 
     this.board = new BoardView(game, quality);
     this.scene.add(this.board.group);
-    this.weather = new Weather(this.scene, quality, this.renderer.getPixelRatio());
+    this.weather = new Weather(this.scene, quality, this.renderer.getPixelRatio(), depth);
     this.setWeather(weatherPref());
 
     this.unitGroups = new Map();

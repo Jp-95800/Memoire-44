@@ -563,6 +563,22 @@
    },
    "description": "Barbarossa : les Soviétiques doivent percer le village tenu par un groupe de reconnaissance allemand et sortir du plateau. Victoire à 6 médailles.",
    "collection": "remembrance"
+  },
+  {
+   "id": "american-airborne",
+   "name": "American Airborne (grand plateau)",
+   "tag": "6 juin 1944",
+   "playableSides": [
+    "allies",
+    "axis"
+   ],
+   "optionalModules": [],
+   "sides": {
+    "allies": "Américains",
+    "axis": "Allemands"
+   },
+   "description": "Jour J, sur un plateau de 13 × 23 hexagones avec les cartes Breakthrough : les parachutistes américains dispersés dans le Cotentin prennent villages et ponts. Partie longue. Victoire à 9 médailles.",
+   "collection": "jour-j"
   }
  ],
  "collections": [

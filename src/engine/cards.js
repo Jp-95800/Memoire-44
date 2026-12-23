@@ -3,7 +3,7 @@
 //
 // Carte Section : orders = { left, center, right } (nombre d'unités par section ; 99 = toutes).
 // Carte Tactique : `effect` désigne la règle spéciale (voir game.js, _setupTactic).
-//   filter    : type d'unités activables ('infantry' | 'armor' | 'artillery' | 'contact' | 'free')
+//   filter    : type d'unités activables ('infantry' | 'armor' | 'artillery' | 'infArt' | 'contact' | 'free')
 //   fallback  : si aucune unité ne convient, on active à la place 1 unité au choix
 // Le champ `text` reprend le texte de la carte (affiché au joueur).
 
@@ -73,11 +73,59 @@ export function makeDeck() {
   return cards;
 }
 
-function describeOrders(o) {
+/**
+ * Paquet Breakthrough (80 cartes : 52 Section + 28 Tactiques), relevé dans docs/CARTES_BREAKTHROUGH_ET_AERIENNES.md.
+ * `moves` : ordres de déplacement en plus, pour des unités prises n'importe où, qui bougent sans combattre.
+ */
+export function makeBreakthroughDeck() {
+  const base = Object.fromEntries(makeDeck().map((c) => [c.name, c]));
+  const cards = [];
+  const add = (count, card) => { for (let i = 0; i < count; i++) cards.push({ ...card, id: `b${cards.length + 1}` }); };
+  const sec = (name, count, moves = 0) => add(count, { ...base[name], ...(moves ? { moves } : {}), text: describeOrders(base[name].orders, moves) });
+  const tac = (name, count, extra = {}) => add(count, { ...base[name], ...extra });
+  const three = (name, [l, c, r], moves) => { sec(`${name} (flanc gauche)`, l, moves); sec(`${name} (centre)`, c, moves); sec(`${name} (flanc droit)`, r, moves); };
+
+  // --- 52 cartes Section ---
+  three('Reconnaissance', [2, 2, 2], 2);
+  three('Accrochage', [5, 6, 5], 2);
+  three('Attaque', [4, 5, 4], 1);
+  three('Assaut', [3, 3, 3]);
+  sec('Reconnaissance en force', 4);
+  sec('Attaque frontale', 2);
+  sec('Encerclement', 2);
+
+  // --- 28 cartes Tactiques ---
+  tac('Ordre du QG', 3);
+  tac('À l\'assaut !', 3);
+  tac('Assaut d\'infanterie', 2);
+  tac('Assaut de blindés', 3);
+  tac('Contre-attaque', 3);
+  tac('Tir d\'artillerie', 2);
+  tac('Fusillade', 2);
+  tac('Embuscade', 2);
+  tac('Action héroïque', 2);
+  tac('Combat rapproché', 1);
+  tac('Infiltration', 1);
+  tac('Consolidation de position', 1, { filter: 'infArt',
+    text: 'Activez 4 unités d\'infanterie et/ou d\'artillerie : elles placent des sacs de sable sur leur hexagone.' });
+  tac('Médecins & Mécaniciens', 1, { multi: 4,
+    text: 'Lancez 4 dés. Chaque symbole infanterie ou blindé rend une figurine à une de vos unités de ce type, chaque étoile à une unité de votre choix (sans dépasser l\'effectif initial). Vous pouvez activer toutes les unités ainsi soignées.' });
+  tac('Attaque aérienne', 1, { bothSides: true,
+    text: 'Ciblez 1 à 4 unités ennemies adjacentes. 2 dés par hexagone, sans tenir compte du terrain. Une perte par symbole de l\'unité, grenade ou étoile ; un drapeau = retraite d\'1 hexagone (jamais ignoré).' });
+  tac('Tir de barrage', 1, { starHits: true,
+    text: 'Ciblez 1 unité ennemie. 4 dés, sans tenir compte du terrain. Une perte par symbole de l\'unité visée, grenade ou étoile ; un drapeau = retraite d\'1 hexagone (jamais ignoré).' });
+  return cards;
+}
+
+/** Paquet demandé par le scénario (`deck: "breakthrough"`) ; sinon celui du jeu de base. */
+export const deckFor = (scenario) => (scenario?.deck === 'breakthrough' ? makeBreakthroughDeck() : makeDeck());
+
+function describeOrders(o, moves = 0) {
   const q = (n) => (n >= ALL ? 'toutes vos unités' : `${n} unité${n > 1 ? 's' : ''}`);
   const parts = [];
   for (const k of ['left', 'center', 'right']) if (o[k]) parts.push(`${q(o[k])} (${SECTION_LABEL[k]})`);
-  return `Activez ${parts.join(' + ')}.`;
+  const more = moves ? ` Puis déplacez ${moves} autre${moves > 1 ? 's' : ''} unité${moves > 1 ? 's' : ''} de votre choix, n'importe où, sans combattre.` : '';
+  return `Activez ${parts.join(' + ')}.${more}`;
 }
 
 /** Petit paquet simplifié pour les tests automatiques (pas le vrai paquet). */

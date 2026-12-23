@@ -4,7 +4,7 @@
 // ou l'IA pourront lire (animations, journal, etc.).
 
 import {
-  key, fromRowCol, isValid, neighbors, distance, allHexes, sectionsFor, retreatNeighbors,
+  key, fromRowCol, isValid, neighbors, distance, allHexes, sectionsFor, retreatNeighbors, ROWS,
 } from './hex.js';
 import { TERRAINS, OBSTACLES } from './data/terrains.js';
 import { BADGES, DEFAULT_FIGURES } from './data/badges.js';
@@ -47,9 +47,11 @@ export class Game {
     this.modules = opts.modules ?? [];      // extensions optionnelles choisies (réservé)
     this.humanSide = opts.humanSide ?? null;
 
-    // --- plateau ---
+    // --- plateau --- (`rows` : 9 rangées, ou 23 pour le grand plateau)
+    this.rows = scenario.rows ?? ROWS;
+    this.hexes = allHexes(this.rows);
     this.board = new Map();
-    for (const h of allHexes()) this.board.set(key(h.x, h.y), { x: h.x, y: h.y, terrain: 'plain', obstacles: [] });
+    for (const h of this.hexes) this.board.set(key(h.x, h.y), { x: h.x, y: h.y, terrain: 'plain', obstacles: [] });
     for (const h of scenario.hexes ?? []) {
       const { x, y } = h.row !== undefined ? fromRowCol(h.row, h.col) : h;
       const cell = this.board.get(key(x, y));
@@ -65,6 +67,7 @@ export class Game {
         cell.obstacles.push(o);
       }
       if (h.ford) cell.ford = true;
+      if (h.road) cell.road = true; // pont emprunté par une route : compte comme un hexagone de route (Jour J p. 3)
     }
     // Champs de mines (Terrain Pack p. 10) : un jeton tiré au hasard, face cachée, par hexagone miné
     this.mines = {};
@@ -143,6 +146,9 @@ export class Game {
     // Avant la partie, le camp concerné choisit cette première carte.
     this.commissar = scenario.rules?.commissar ? { side: scenario.rules.commissar, card: null } : null;
     if (this.commissar) { this.phase = 'commissar'; this.pending = { type: 'commissar', side: this.commissar.side }; }
+    // Matériel au choix du joueur (American Airborne) : `equip` {side, from, badges:[…]}, une unité `from` par écusson de la liste
+    const eq = scenario.rules?.equip;
+    if (eq) { this.phase = 'equip'; this.pending = { type: 'equip', side: eq.side, from: eq.from, left: [...eq.badges] }; }
   }
 
   /**
@@ -150,7 +156,7 @@ export class Game {
    * Hexagone libre → l'unité est créée (complétée à `figures` figurines) ; sinon la figurine est perdue.
    */
   _paradrop({ side, count, figures = 4, missChance = 0.1 }) {
-    const hexes = allHexes();
+    const hexes = this.hexes;
     let created = 0, lost = 0;
     for (let i = 0; i < count; i++) {
       const h = this.rng.next() < missChance ? null : hexes[this.rng.int(hexes.length)];
@@ -222,7 +228,7 @@ export class Game {
   /** Camp qui doit prendre la décision en cours (retraite : le propriétaire de l'unité qui recule). */
   actor() {
     const p = this.pending;
-    if (['ambushOffer', 'drawChoice', 'commissar', 'reinforce'].includes(this.phase)) return p.side;
+    if (['ambushOffer', 'drawChoice', 'commissar', 'reinforce', 'equip'].includes(this.phase)) return p.side;
     if (this.phase === 'retreat') return this.unit(p.targetId)?.side ?? this.turn;
     return this.turn;
   }
@@ -256,7 +262,7 @@ export class Game {
       activated: false, moved: 0, cannotFight: false, fought: false,
       extraAttack: false, inBarbed: false, barbedRemoved: false,
       bonusDice: 0, bonusClose: 0, noMove: false, assault: false, artyCard: false, shotTwice: false,
-      infiltrator: false, stage: 0, banzai: false, furiaUsed: false, deployed: false,
+      infiltrator: false, stage: 0, banzai: false, furiaUsed: false, deployed: false, moveOnly: false,
     };
   }
 
@@ -386,6 +392,15 @@ export class Game {
     this.phase = 'play';
     this._emit({ type: 'commissar', side: p.side, initial: true });
   }
+  /** Avant la partie : le joueur donne le premier matériel de la liste à une de ses unités. */
+  canEquip(u) { const p = this.pending; return p?.type === 'equip' && !!u && u.side === p.side && u.badge === p.from; }
+  equipUnit(unitId) {
+    const u = this.unit(unitId), p = this.pending;
+    this._assert(this.canEquip(u), 'Cette unité ne peut pas recevoir ce matériel');
+    u.badge = p.left.shift();
+    this._emit({ type: 'equipped', side: u.side, unitId: u.id, badge: u.badge });
+    if (!p.left.length) { this.pending = null; this.phase = 'play'; }
+  }
   _takeForCommissar(side, cardId) {
     const i = this.hands[side].findIndex((c) => c.id === cardId);
     this._assert(i >= 0, 'Carte absente de la main');
@@ -413,13 +428,13 @@ export class Game {
     const recon = !!card.drawTwo;
     if (opts.asBarrage) {
       this._assert(this.canReconBarrage(side, card), 'Cette carte ne peut pas être jouée en Tir de barrage');
-      card = { ...card, effect: 'barrage', kind: 'tactic', orders: {}, drawTwo: false, starHits: true, name: 'Reconnaissance (soutien d\'artillerie hors-carte)' };
+      card = { ...card, effect: 'barrage', kind: 'tactic', orders: {}, moves: 0, drawTwo: false, starHits: true, name: 'Reconnaissance (soutien d\'artillerie hors-carte)' };
     }
     if (opts.asAirstrike) {
       this._assert(this.canReconAirstrike(side, card), 'Cette carte ne peut pas être jouée en Attaque aérienne');
       // Blitz : la cible doit toucher la section de la carte, 1 dé par hexagone (attaque aérienne de l'Axe)
       const blitz = this.scenario.rules?.blitz ? { airSection: Object.keys(card.orders ?? {}).find((k) => card.orders[k] > 0), airDice: 1 } : {};
-      card = { ...card, ...blitz, effect: 'airstrike', kind: 'tactic', orders: {}, drawTwo: false, name: 'Reconnaissance (Attaque aérienne)' };
+      card = { ...card, ...blitz, effect: 'airstrike', kind: 'tactic', orders: {}, moves: 0, drawTwo: false, name: 'Reconnaissance (Attaque aérienne)' };
     }
     let preset = {};
     if (card.effect === 'counter') ({ card, preset } = this._counterCopy(card, side));
@@ -471,7 +486,8 @@ export class Game {
 
   /** Prépare les ordres / la phase suivante pour la carte jouée. Retourne false si une phase spéciale a démarré. */
   _setupCard(card, side, preset = {}) {
-    this.rule = { filter: card.filter ?? null, sameSection: !!card.sameSection };
+    // `moves` : ordres de déplacement des cartes Breakthrough (unités non activées, sans combattre ; voir flagMove)
+    this.rule = { filter: card.filter ?? null, sameSection: !!card.sameSection, moves: card.moves ?? 0 };
     this.orders = { left: 0, center: 0, right: 0, any: 0, ...(card.orders ?? {}) };
     this.phase = 'activate';
     // Gung-Ho ! (US Marines, Pacifique p. 7) : carte Section → 1 unité de plus dans une des sections de la carte ;
@@ -491,9 +507,17 @@ export class Game {
       case 'airstrike':
       case 'barrage':
         this.phase = 'strike';
-        this.pending = { type: 'strike', kind: card.effect, max: card.effect === 'airstrike' ? 4 : 1, section: card.airSection ?? null, perHex: card.airDice ?? null, star: !!card.starHits };
+        this.pending = { type: 'strike', kind: card.effect, max: card.effect === 'airstrike' ? 4 : 1, section: card.airSection ?? null, perHex: card.airDice ?? null, both: !!card.bothSides, star: !!card.starHits };
         return false;
       case 'medics':
+        if (card.multi) { // Breakthrough : 4 dés lancés d'abord, puis répartis entre les unités blessées
+          const faces = this.rollDice(card.multi);
+          const n = (f) => faces.filter((x) => x === f).length;
+          this.phase = 'medics';
+          this.pending = { type: 'medics', multi: true, faces, pool: { infantry: n('infantry'), armor: n('armor'), star: n('star') }, healed: [] };
+          this._emit({ type: 'medicsRoll', side, faces });
+          return false;
+        }
         this.phase = 'medics';
         this.pending = { type: 'medics', diceCount: this.hands[side].length + 1 };
         return false;
@@ -542,6 +566,7 @@ export class Game {
       case null: case undefined: return true;
       case 'contact': return !BADGES[u.badge]?.noFight && (u.type === 'infantry' || u.type === 'armor') && this._adjacentEnemy(u);
       case 'free': return !BADGES[u.badge]?.noFight && !this._adjacentEnemy(u);
+      case 'infArt': return u.type === 'infantry' || u.type === 'artillery';
       default: return u.type === filter;
     }
   }
@@ -670,7 +695,7 @@ export class Game {
     const cell = this.cell(to.x, to.y);
     if (!cell || this.unitAt(to.x, to.y)) return false;
     const T = TERRAINS[cell.terrain];
-    if (this._blocked(cell)) return false;
+    if (this._blocked(cell) || (T.noArtillery && u.type === 'artillery')) return false;
     for (const o of cell.obstacles) if (OBSTACLES[o].infantryOnly && !this._onFoot(u)) return false;
     if (this._bunkerForbidden(cell, u)) return false;
     if (!this._bridgeStepOk(path.length ? path[path.length - 1] : { x: u.x, y: u.y }, to)) return false;
@@ -755,9 +780,9 @@ export class Game {
     while (todo.length) {
       const h = todo.pop();
       if (h.x === b.x && h.y === b.y) return true;
-      for (const n of neighbors(h.x, h.y)) {
+      for (const n of neighbors(h.x, h.y, this.rows)) {
         const k = key(n.x, n.y);
-        if (seen.has(k) || !isValid(n.x, n.y) || !isM(n)) continue;
+        if (seen.has(k) || !isValid(n.x, n.y, this.rows) || !isM(n)) continue;
         seen.add(k); todo.push(n);
       }
     }
@@ -791,7 +816,7 @@ export class Game {
     this._movingType = u.type;
     const dfs = (pos, path, spent) => {
       if (spent >= max) return;
-      for (const nb of neighbors(pos.x, pos.y)) {
+      for (const nb of neighbors(pos.x, pos.y, this.rows)) {
         if (!this._stepLegal(u, path, nb)) continue;
         const cost = spent + this._stepCost(pos, nb);
         if (cost > max) continue;
@@ -805,12 +830,12 @@ export class Game {
     dfs({ x: u.x, y: u.y }, [], 0);
     // Route (Théâtre méditerranéen p. 6) : une unité qui part d'une route et reste dessus gagne 1 hexagone.
     // Ce hexagone en plus ne compte pas pour le droit de combattre (dest.road).
-    if (!u.infiltrator && TERRAINS[this.cell(u.x, u.y).terrain].road) {
+    if (!u.infiltrator && this._isRoad(u)) {
       const bonus = BADGES[u.badge]?.roadBonus ?? 1; // camions : +2 hexagones
       const rdfs = (pos, path, spent) => {
         if (spent >= max + bonus) return;
-        for (const nb of neighbors(pos.x, pos.y)) {
-          if (!isValid(nb.x, nb.y) || !TERRAINS[this.cell(nb.x, nb.y).terrain].road || !this._stepLegal(u, path, nb)) continue;
+        for (const nb of neighbors(pos.x, pos.y, this.rows)) {
+          if (!isValid(nb.x, nb.y, this.rows) || !this._roadLinked(pos, nb) || !this._stepLegal(u, path, nb)) continue;
           const cost = spent + 1;
           const np = [...path, nb];
           const k = key(nb.x, nb.y);
@@ -822,6 +847,14 @@ export class Game {
       rdfs({ x: u.x, y: u.y }, [], 0);
     }
     return out;
+  }
+
+  _isRoad(h) { const c = this.cell(h.x, h.y); return !!c && (!!TERRAINS[c.terrain].road || !!c.road); }
+  /** Deux hexagones de route voisins, sur la même route (`rules.roadBreaks` : paires voisines que la route ne relie pas ; FAQ sup. p. 4). */
+  _roadLinked(a, b) {
+    if (!this._isRoad(a) || !this._isRoad(b)) return false;
+    const is = (h, x, y) => h.x === x && h.y === y;
+    return !this.scenario.rules?.roadBreaks?.some(([x1, y1, x2, y2]) => (is(a, x1, y1) && is(b, x2, y2)) || (is(b, x1, y1) && is(a, x2, y2)));
   }
 
   legalMoves(unitId) {
@@ -893,6 +926,7 @@ export class Game {
       this._emit({ type: 'obstacleRemoved', obstacle: o, x: u.x, y: u.y, reason: 'unitLeft' });
     }
     u.inBarbed = false;
+    if (u.type === 'armor' && TERRAINS[cell.terrain].armorNoCombat) u.cannotFight = true; // sortie d'un marécage
   }
 
   /** Effets de l'entrée sur un hexagone (déplacement ou prise de terrain). */
@@ -900,6 +934,7 @@ export class Game {
     const cell = this.cell(u.x, u.y);
     const T = TERRAINS[cell.terrain];
     if (T.noCombatOnEnter && !BADGES[u.badge]?.ignoreEnterNoCombat) u.cannotFight = true;
+    if (T.armorNoCombat && u.type === 'armor') u.cannotFight = true;
     if (cell.obstacles.includes('barbed')) {
       if (u.type === 'armor') {
         cell.obstacles.splice(cell.obstacles.indexOf('barbed'), 1);
@@ -953,7 +988,7 @@ export class Game {
   /** Règles de scénario qui interdisent un tir (Rhin pour l'infanterie, collines pour l'artillerie). */
   ruleBlocksFire(u, e) {
     const r = this.scenario.rules ?? {};
-    const crosses = (pred) => !hasLineOfSight(u, e, (x, y) => pred(this.cell(x, y)), allHexes());
+    const crosses = (pred) => !hasLineOfSight(u, e, (x, y) => pred(this.cell(x, y)), this.hexes);
     if (r.noInfantryFireAcrossRiver && u.type === 'infantry' && distance(u, e) > 1 && crosses((c) => c.terrain === 'river')) return true;
     if (r.artilleryNoFireOverHills && u.type === 'artillery' && crosses((c) => c.terrain === 'hill')) return true;
     return false;
@@ -969,7 +1004,7 @@ export class Game {
       if (T.blocksLOS === 'unlessSameMassif' && !(this._sameMassif(from, { x, y }) && this._sameMassif(from, to))) return true;
       return cell.obstacles.some((o) => OBSTACLES[o].blocksLOS);
     };
-    return hasLineOfSight(from, to, isBlocker, allHexes());
+    return hasLineOfSight(from, to, isBlocker, this.hexes);
   }
 
   // ---------------------------------------------------------------- combat
@@ -1243,11 +1278,11 @@ export class Game {
     const maxSteps = flags * perFlag;
     const edge = this.homeEdge[t.side];
     const canEnter = (x, y, from) => {
-      if (!isValid(x, y) || this.unitAt(x, y)) return false;
+      if (!isValid(x, y, this.rows) || this.unitAt(x, y)) return false;
       const cell = this.cell(x, y);
       const T = TERRAINS[cell.terrain];
       if (T.isSea) return false;
-      if (this._blocked(cell)) return false;
+      if (this._blocked(cell) || (T.noArtillery && t.type === 'artillery')) return false;
       if (this._bunkerForbidden(cell, t)) return false;
       if (!this._mountainStepOk(from ?? t, { x, y }, this._onFoot(t) ? 'infantry' : 'armor')) return false;
       return !cell.obstacles.some((o) => OBSTACLES[o].infantryOnly && !this._onFoot(t));
@@ -1260,7 +1295,7 @@ export class Game {
     const dirs = !free && r.retreatAnyEdge === t.side ? ['top', 'bottom'] : [edge];
     const dfs = (pos, path, dir) => {
       if (path.length >= maxSteps) return;
-      for (const nb of free ? neighbors(pos.x, pos.y) : retreatNeighbors(pos.x, pos.y, dir)) {
+      for (const nb of free ? neighbors(pos.x, pos.y, this.rows) : retreatNeighbors(pos.x, pos.y, dir, this.rows)) {
         if (!canEnter(nb.x, nb.y, pos)) continue;
         if (free && path.some((h) => h.x === nb.x && h.y === nb.y)) continue;
         const np = [...path, nb];
@@ -1397,7 +1432,7 @@ export class Game {
     if (p?.type !== 'breakthrough' || !p.extraMove) return [];
     const u = this.unit(p.unitId);
     this._movingType = u.type;
-    return neighbors(u.x, u.y).filter((nb) => isValid(nb.x, nb.y) && this._stepLegal(u, [], nb));
+    return neighbors(u.x, u.y, this.rows).filter((nb) => isValid(nb.x, nb.y, this.rows) && this._stepLegal(u, [], nb));
   }
   overrunMove(x, y) {
     const p = this.pending;
@@ -1444,7 +1479,7 @@ export class Game {
   strikeDice() {
     const p = this.pending;
     const air = this.scenario.rules?.airPowerDice; // ex. Saint-Roche : 2 dés pour l'Axe, 1 pour les Alliés
-    return p.kind === 'barrage' ? 4 : p.perHex ?? air?.[this.turn] ?? (this.scenario.rules?.airSuperiority ? (this.scenario.rules.airSuperiority === this.turn ? 2 : 1) : null) ?? (this.turn === 'allies' ? 2 : 1);
+    return p.kind === 'barrage' ? 4 : p.perHex ?? air?.[this.turn] ?? (this.scenario.rules?.airSuperiority ? (this.scenario.rules.airSuperiority === this.turn ? 2 : 1) : null) ?? (p.both || this.turn === 'allies' ? 2 : 1);
   }
 
   strikeValid(targetIds) {
@@ -1496,7 +1531,9 @@ export class Game {
 
   // ---------------------------------------------------------------- Médecins & Mécaniciens
   woundedUnits() {
-    return this.units.filter((u) => u.side === this.turn && u.figs < u.maxFigs);
+    const p = this.pending;
+    const ok = (u) => !p?.multi || p.pool.star > 0 || p.pool[u.type] > 0; // Breakthrough : seulement celles que les dés restants peuvent soigner
+    return this.units.filter((u) => u.side === this.turn && u.figs < u.maxFigs && ok(u));
   }
 
   /** Choisit l'unité soignée, lance les dés ; si une figurine revient, l'unité peut être activée. */
@@ -1505,6 +1542,16 @@ export class Game {
     this._assert(p?.type === 'medics', 'Pas de soin en cours');
     const u = this.unit(unitId);
     this._assert(u && u.side === this.turn && u.figs < u.maxFigs, 'Choisissez une de vos unités qui a subi des pertes');
+    if (p.multi) { // une figurine par dé : symbole de l'unité d'abord, étoile ensuite
+      const f = p.pool[u.type] > 0 ? u.type : 'star';
+      this._assert(p.pool[f] > 0, 'Aucun dé ne permet de soigner cette unité');
+      p.pool[f]--;
+      u.figs++;
+      if (!p.healed.includes(u.id)) p.healed.push(u.id);
+      this._emit({ type: 'heal', unitId: u.id, gain: 1, figs: u.figs });
+      if (!this.woundedUnits().length) this._endMedics();
+      return { faces: [f], gain: 1 };
+    }
     const faces = forcedDice ?? this.rollDice(p.diceCount);
     const sym = u.type === 'artillery' ? 'grenade' : u.type;
     const gain = Math.min(u.maxFigs - u.figs, faces.filter((f) => f === sym || f === 'star').length);
@@ -1521,8 +1568,19 @@ export class Game {
     return { faces, gain };
   }
 
-  /** Médecins & Mécaniciens sans unité blessée : la carte est perdue. */
+  /** Breakthrough : toutes les unités soignées peuvent être activées. */
+  _endMedics() {
+    const { healed } = this.pending;
+    this.pending = null;
+    if (!healed.length) { this._toCombat(); return; }
+    this.rule = { filter: null, only: healed };
+    this.orders = { left: 0, center: 0, right: 0, any: healed.length };
+    this.phase = 'activate';
+  }
+
+  /** Médecins & Mécaniciens sans unité blessée : la carte est perdue. (Breakthrough : on peut aussi s'arrêter de soigner.) */
   skipMedics() {
+    if (this.pending?.multi) { this._endMedics(); return; }
     this._assert(this.pending?.type === 'medics' && this.woundedUnits().length === 0, 'Action impossible');
     this.pending = null;
     this._toCombat();
@@ -1627,8 +1685,8 @@ export class Game {
   }
   /** Hexagones libres de la ligne de départ du camp. */
   reinforceHexes(side = this.pending?.side) {
-    const y = this.homeEdge[side] === 'top' ? 0 : 8;
-    return allHexes().filter((h) => h.y === y && !this.unitAt(h.x, h.y) && !this._seaOrImpassable(h.x, h.y));
+    const y = this.homeEdge[side] === 'top' ? 0 : this.rows - 1;
+    return this.hexes.filter((h) => h.y === y && !this.unitAt(h.x, h.y) && !this._seaOrImpassable(h.x, h.y));
   }
   placeReinforcement(x, y) {
     const p = this.pending;
@@ -1721,7 +1779,7 @@ export class Game {
   /** Reste-t-il un renfort à placer ou une unité à déplacer grâce à un drapeau ? */
   reinforcementsLeft() {
     const r = this.reinf;
-    return !!r && ((r.flags > 0 && this.units.some((u) => this.canFlagMove(u))) || this.reinforcementOptions().length > 0);
+    return (this.moveOrdersLeft() > 0 && this.units.some((u) => this.canFlagMove(u))) || (!!r && this.reinforcementOptions().length > 0);
   }
   /** Fin des ordres d'une carte sans déplacement : on passe quand même par la phase de déplacement s'il y a des renforts. */
   _toCombat() { this.phase = this.reinforcementsLeft() ? 'move' : 'combat'; }
@@ -1733,7 +1791,8 @@ export class Game {
     const conf = this.scenario.rules.reinforcements[r.side];
     const pay = (c) => Object.entries(c).every(([f, n]) => r.pool[f] >= n);
     const out = [];
-    for (const o of REINFORCEMENTS) {
+    for (const std of REINFORCEMENTS) {
+      const o = { ...std, ...(conf.override?.[std.id] ?? {}) }; // ex. artillerie parachutée : à côté d'une unité amie
       if ((o.side && o.side !== r.side) || (conf.only && !conf.only.includes(o.id))) continue;
       if (o.max && this.units.filter((u) => u.side === r.side && u.badge === o.badge).length >= o.max) continue;
       // façons de payer, de la moins chère à la plus chère ; 5 étoiles : l'unité arrive aussi à côté d'une unité amie
@@ -1753,6 +1812,7 @@ export class Game {
     const landing = (c) => !!TERRAINS[c.terrain].isBeach && sectionsFor(c.x, c.y, 'bottom').some((s) => beach.includes(s));
     return [...this.board.values()].filter((c) => {
       if (this.unitAt(c.x, c.y) || this._seaOrImpassable(c.x, c.y) || this._bunkerForbidden(c, ghost)) return false;
+      if (o.type === 'artillery' && TERRAINS[c.terrain].noArtillery) return false;
       if (!this._onFoot(ghost) && (TERRAINS[c.terrain].mountain || c.obstacles.some((x) => OBSTACLES[x].infantryOnly))) return false;
       if (anyNear && friend(c)) return true;
       if (o.place === 'forest') return c.terrain === 'forest' && friend(c);
@@ -1788,8 +1848,10 @@ export class Game {
     return u;
   }
 
-  /** Drapeau du jet de renforts : une unité non activée peut se déplacer, sans combattre. */
-  canFlagMove(u) { return !!u && this.reinf?.side === u.side && this.reinf.flags > 0 && !u.activated; }
+  /** Ordres de déplacement restants : ceux de la carte Breakthrough, puis les drapeaux du jet de renforts (Jour J p. 5 : ils s'ajoutent). */
+  moveOrdersLeft() { return (this.rule?.moves ?? 0) + (this.reinf?.flags ?? 0); }
+  /** Ordre de déplacement : une unité non activée peut se déplacer, sans combattre. */
+  canFlagMove(u) { return !!u && u.side === this.turn && !u.activated && this.moveOrdersLeft() > 0; }
   flagMoves(unitId) {
     const u = this.unit(unitId);
     return this.phase === 'move' && this.canFlagMove(u) ? [...this.reachable(unitId).values()] : [];
@@ -1797,8 +1859,9 @@ export class Game {
   flagMove(unitId, x, y) {
     const u = this.unit(unitId);
     this._assert(this.flagMoves(unitId).some((h) => h.x === x && h.y === y), 'Déplacement impossible');
-    this.reinf.flags--;
-    u.activated = true;
+    if (this.rule?.moves > 0) this.rule.moves--;
+    else this.reinf.flags--;
+    u.activated = true; u.moveOnly = true;
     const dest = this.move(unitId, x, y);
     u.cannotFight = true;
     return dest;
@@ -1807,7 +1870,7 @@ export class Game {
   // ---------------------------------------------------------------- camions et half-tracks : renforcement d'effectif (Actions 24)
   resupplyTargets(unitId) {
     const u = this.unit(unitId);
-    if (this.phase !== 'combat' || this.pending || !u?.activated || u.fought || u.deployed || !BADGES[u.badge]?.resupply) return [];
+    if (this.phase !== 'combat' || this.pending || !u?.activated || u.fought || u.deployed || u.moveOnly || !BADGES[u.badge]?.resupply) return [];
     return this.units.filter((t) => t.side === u.side && t !== u && distance(t, u) === 1 && t.figs < t.maxFigs && t.maxFigs > 1 && !t.fought);
   }
   /** Le véhicule quitte le plateau (sans médaille) et rend une figurine ; l'unité renforcée ne combat pas ce tour-ci. */

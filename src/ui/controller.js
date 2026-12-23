@@ -13,14 +13,14 @@ const BADGE_FR = {
   elite: "d'élite", ranger: 'Rangers', para: 'parachutistes', commando: 'Commandos',
   kommando: 'Kommandos', resistance: 'Résistance', ski: 'à skis',
   mortar: 'avec mortier', mg: 'avec mitrailleuse', at1941: 'avec arme antichar', at: 'avec arme antichar',
-  airborne: 'parachutistes', at1942: 'avec arme antichar', mortar1942: 'avec mortier', mg1942: 'avec mitrailleuse', engineer: 'du Génie',
+  airborne: 'parachutistes', at1942: 'avec arme antichar', mortar1942: 'avec mortier', mg1942: 'avec mitrailleuse', engineer: 'du Génie', airborneMortar: 'parachutistes avec mortier', airborneMg: 'parachutistes avec mitrailleuse',
   supInf: 'soutenue', supArm: 'soutenus', flame: 'lance-flammes', heavyArt: 'lourde', mobile: 'mobile',
 };
 const FACE = { infantry: '🪖', armor: '🛡️', grenade: '💣', flag: '🚩', star: '⭐' };
 const FACE_FR = { infantry: 'soldat', armor: 'char', grenade: 'grenade', flag: 'drapeau', star: 'étoile' };
 const SECTION_FR = { left: 'flanc gauche', center: 'centre', right: 'flanc droit', any: 'n\'importe où' };
 const TYPE_PLURAL = {
-  infantry: 'unités d\'infanterie', armor: 'unités de blindés', artillery: 'unités d\'artillerie',
+  infantry: 'unités d\'infanterie', armor: 'unités de blindés', artillery: 'unités d\'artillerie', infArt: 'unités d\'infanterie et/ou d\'artillerie',
   contact: 'unités au contact de l\'ennemi (infanterie / blindés)', free: 'unités non adjacentes à l\'ennemi',
 };
 
@@ -95,6 +95,7 @@ export class Controller {
           return undefined;
         case 'strike': return this._tapStrike(unitAtHit);
         case 'medics': return this._tapMedics(unitAtHit);
+        case 'equip': if (g.canEquip(unitAtHit)) { g.equipUnit(unitAtHit.id); this.after(); } return undefined;
         default: return undefined;
       }
     } catch (err) {
@@ -149,7 +150,7 @@ export class Controller {
     this.render();
   }
 
-  /** Destinations de l'unité choisie : ordre de la carte, ou drapeau du jet de renforts pour une unité non activée. */
+  /** Destinations de l'unité choisie : ordre de la carte, ou ordre de déplacement (carte Breakthrough, drapeau de renfort) pour une unité non activée. */
   _moves(id) { const g = this.game; return g.unit(id)?.activated ? g.legalMoves(id) : g.flagMoves(id); }
 
   _tapMove(hit, u) {
@@ -391,7 +392,9 @@ export class Controller {
         case 'takeGround': L(`${this.label(e.unitId)} prend le terrain`); break;
         case 'paradrop': L(`Parachutage des ${this.camp[e.side]} : ${e.created} unité(s) posée(s), ${e.lost} figurine(s) perdue(s)`); break;
         case 'heroicRoll': L(`Action héroïque : ${e.byType.infantry} infanterie, ${e.byType.armor} blindés, ${e.byType.artillery} artillerie, ${e.star} étoile(s)`); break;
-        case 'heal': L(`${this.label(e.unitId)} : +${e.gain} figurine(s) (${e.figs})`); this.ui.showDice(e.faces, e.gain, 0, FACE, FACE_FR, this.view.rollDice?.(e.faces)); break;
+        case 'equipped': this.labels.set(e.unitId, this._makeLabel(this.game.unit(e.unitId))); L(`${this.label(e.unitId)} : matériel attribué`); break;
+        case 'medicsRoll': L(`Médecins & Mécaniciens : ${e.faces.map((f) => FACE[f]).join(' ')}`); this.ui.showDice(e.faces, 0, 0, FACE, FACE_FR, this.view.rollDice?.(e.faces), 'Médecins & Mécaniciens'); break;
+        case 'heal': L(`${this.label(e.unitId)} : +${e.gain} figurine(s) (${e.figs})`); if (e.faces) this.ui.showDice(e.faces, e.gain, 0, FACE, FACE_FR, this.view.rollDice?.(e.faces)); break;
         case 'ice': this.moveUndo = []; L(`Rivière gelée : ${this.label(e.unitId)} ${e.faces.map((f) => FACE[f]).join(' ')}${e.hits ? ` — la glace cède (−${e.hits})` : ''}`); this.ui.showDice(e.faces, e.hits, 0, FACE, FACE_FR, this.view.rollDice?.(e.faces)); break;
         case 'commissar': L(e.initial ? `${this.camp[e.side]} : carte préparée sous le commissaire politique` : `${this.camp[e.side]} : nouvelle carte sous le commissaire politique`); break;
         case 'ambush': L(`${this.camp[e.side]} jouent « Embuscade »`); break;
@@ -469,6 +472,7 @@ export class Controller {
     if (g.phase === 'strike') {
       for (const e of g.strikeCandidates()) hl.push({ x: e.x, y: e.y, kind: this.targets.has(e.id) ? 'target' : 'activated' });
     }
+    if (g.phase === 'equip') for (const u of g.units) if (g.canEquip(u)) hl.push({ x: u.x, y: u.y, kind: 'selected' });
     if (g.phase === 'medics') for (const u of g.woundedUnits()) hl.push({ x: u.x, y: u.y, kind: 'selected' });
     if (g.pending?.type === 'retreat') for (const d of g.pending.options.dests) hl.push({ x: d.x, y: d.y, kind: 'retreat' });
     if (g.pending?.type === 'takeGround') {
@@ -509,6 +513,7 @@ export class Controller {
       .map((k) => (k === 'any' ? `${qty(o[k])} ${kind}` : `${qty(o[k])} ${r.filter ? kind : 'unité(s)'} ${SECTION_FR[k] === 'centre' ? 'au centre' : `sur le ${SECTION_FR[k]}`}`));
     let t = parts.join(' + ');
     if (o.bonus > 0 && r.bonusSecs) t += ` + 1 unité de plus ${g.playedCard?.kind === 'section' && g.units.some((u) => u.side === g.turn && u.badge === 'car') ? '(voiture de commandement)' : '(Gung-Ho !)'} ${r.bonusSecs.length > 1 ? 'dans l\'une de ces sections' : 'dans cette section'}`;
+    if (r.moves > 0) t += ` ; ensuite, ${r.moves} autre${r.moves > 1 ? 's' : ''} unité${r.moves > 1 ? 's' : ''} n'importe où pourr${r.moves > 1 ? 'ont' : 'a'} se déplacer sans combattre`;
     if (r.chosenSection) t += ` — section : ${SECTION_FR[r.chosenSection]}`;
     if (r.fellBack) t += ' (aucune unité de ce type : 1 autre unité)';
     return t;
@@ -520,7 +525,7 @@ export class Controller {
     const acting = this.actingSide();
     const d = {
       aiThinking: false,
-      turnText: g.phase === 'commissar' ? `Avant la bataille — ${this.camp[acting]}` : `Tour ${g.turnCount} — ${this.camp[g.turn]}`, side: acting,
+      turnText: ['commissar', 'equip'].includes(g.phase) ? `Avant la bataille — ${this.camp[acting]}` : `Tour ${g.turnCount} — ${this.camp[g.turn]}`, side: acting,
       medals: { allies: g.medalCount('allies'), axis: g.medalCount('axis') }, medalsToWin: g.medalsToWin, camp: this.camp,
       phase: g.phase, covered: this.covered, hand: [], buttons: [], message: '', winner: g.winner, selectedCard: null,
     };
@@ -551,6 +556,11 @@ export class Controller {
     }
 
     switch (g.phase) {
+      case 'equip': {
+        const what = { airborneMortar: 'le mortier (tire jusqu\'à 4 hexagones)', airborneMg: 'la mitrailleuse (une étoile touche aussi l\'infanterie)' }[g.pending.left[0]] ?? BADGES[g.pending.left[0]].name;
+        d.message = `Avant la bataille : touchez l'unité cerclée qui reçoit ${what}. Elle s'en sert quand elle ne se déplace pas.`;
+        break;
+      }
       case 'commissar': {
         d.hand = g.hands[g.pending.side];
         const c = d.hand.find((x) => x.id === this.cardSel);
@@ -628,7 +638,15 @@ export class Controller {
       }
       case 'medics': {
         const w = g.woundedUnits();
-        if (w.length) d.message = `Médecins & Mécaniciens : touchez une de vos unités qui a subi des pertes (cerclée) — ${g.pending.diceCount} dés.`;
+        if (g.pending.multi && w.length) {
+          const p = g.pending.pool;
+          const left = ['infantry', 'armor', 'star'].filter((f) => p[f] > 0).map((f) => `${p[f]} ${FACE[f]}`).join('  ');
+          d.message = `Médecins & Mécaniciens : il reste ${left}. Touchez une unité cerclée pour lui rendre 1 figurine (⭐ : unité au choix).`;
+          d.buttons.push({ id: 'skipMedics', label: 'Terminer les soins' });
+        } else if (g.pending.multi) {
+          d.message = 'Les dés ne permettent de soigner aucune unité.';
+          d.buttons.push({ id: 'skipMedics', label: 'Continuer', primary: true });
+        } else if (w.length) d.message = `Médecins & Mécaniciens : touchez une de vos unités qui a subi des pertes (cerclée) — ${g.pending.diceCount} dés.`;
         else {
           d.message = 'Aucune de vos unités n\'a subi de pertes : la carte n\'a pas d\'effet.';
           d.buttons.push({ id: 'skipMedics', label: 'Continuer', primary: true });
@@ -651,6 +669,10 @@ export class Controller {
         d.message = this.selected
           ? `${this.label(this.selected)} : touchez un hexagone bleu pour la déplacer.`
           : 'Déplacement : touchez une unité activée (cerclée de blanc), puis sa destination.';
+        if (g.rule?.moves > 0 && !this.selected && !this.calling) {
+          const n = g.rule.moves;
+          d.message += ` La carte permet aussi de déplacer ${n} autre${n > 1 ? 's' : ''} unité${n > 1 ? 's' : ''} de votre choix (sans combattre).`;
+        }
         if (g.reinf) {
           const n = g.reinf.flags, opts = g.reinforcementOptions();
           if (this.calling) {

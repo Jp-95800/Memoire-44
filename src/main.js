@@ -1,5 +1,5 @@
 import { Game } from './engine/game.js';
-import { makeDeck } from './engine/cards.js';
+import { deckFor } from './engine/cards.js';
 import { makeRng } from './engine/rng.js';
 import { View } from './render/view.js';
 import { loadAssets } from './render/glb.js';
@@ -47,7 +47,7 @@ async function startGame({ scenarioId, hotseat, humanSide = null, aiSide = null,
   if (params.get('q')) quality = params.get('q');
   const scenario = await (await fetch(`./scenarios/${scenarioId}.json`)).json();
   const seed = params.get('seed') ? Number(params.get('seed')) : undefined;
-  const game = new Game(scenario, { rng: makeRng(seed), deck: makeDeck(), modules, humanSide });
+  const game = new Game(scenario, { rng: makeRng(seed), deck: deckFor(scenario), modules, humanSide });
   if (resume) game.restore(resume.state);
   await loadAssets(quality);
   const view = new View(document.getElementById('c'), game, quality);
@@ -76,7 +76,7 @@ async function startRemote(rec, fresh) {
   if (params.get('q')) quality = params.get('q');
   const scenario = await (await fetch(`./scenarios/${rec.scenarioId}.json`)).json();
   rec.scenarioName ??= scenario.name;
-  const game = new Game(scenario, { rng: makeRng(rec.seed), deck: makeDeck() });
+  const game = new Game(scenario, { rng: makeRng(rec.seed), deck: deckFor(scenario) });
   // au-delà de 40 actions reçues (nouveau téléphone…), les plus anciennes sont rejouées sans animation
   const shown = fresh.slice(-40);
   const silent = [...rec.log, ...fresh.slice(0, fresh.length - shown.length)];

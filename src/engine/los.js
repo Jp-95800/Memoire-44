@@ -48,7 +48,12 @@ export function hasLineOfSight(from, to, isBlocker, candidates) {
   const EPS = 1e-4;
   let left = false, right = false;
 
+  // seuls les hexagones du rectangle qui entoure le segment peuvent le toucher (utile sur le grand plateau)
+  const x0 = Math.min(from.x, to.x) - 2, x1 = Math.max(from.x, to.x) + 2;
+  const y0 = Math.min(from.y, to.y) - 1, y1 = Math.max(from.y, to.y) + 1;
+
   for (const h of candidates) {
+    if (h.y < y0 || h.y > y1 || h.x < x0 || h.x > x1) continue;
     if ((h.x === from.x && h.y === from.y) || (h.x === to.x && h.y === to.y)) continue;
     if (!isBlocker(h.x, h.y)) continue;
     const c = planePos(h.x, h.y);

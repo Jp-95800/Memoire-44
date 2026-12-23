@@ -112,6 +112,15 @@ export const TERRAINS = {
     impassableUnless: 'escarpment-never',
     blocksLOS: true,
   },
+  marsh: { // Terrain Pack p. 4 et Front de l'Est p. 3 : arrêt en entrant ET en sortant, jamais d'artillerie ;
+    // les blindés ne combattent pas le tour où ils entrent ou sortent (donc pas de percée après la prise de terrain)
+    name: 'Marécage',
+    stopOnEnter: true,
+    leaveStops: true,
+    noArtillery: true,
+    armorNoCombat: true,
+    // ne bloque pas la ligne de mire
+  },
   pond: {
     name: 'Étang',
     impassableUnless: 'pond-never', // infranchissable, aucun pont possible

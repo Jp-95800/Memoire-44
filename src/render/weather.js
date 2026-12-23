@@ -54,7 +54,9 @@ void main() {
 }`;
 
 export class Weather {
-  constructor(scene, quality, pixelRatio) {
+  /** `depth` : longueur du plateau (12 ; 33 pour le grand plateau). */
+  constructor(scene, quality, pixelRatio, depth = 12) {
+    this.z1 = depth + 5;
     this.scene = scene;
     this.quality = quality;
     this.pixelRatio = pixelRatio;
@@ -72,7 +74,7 @@ export class Weather {
     if (this.background) this.scene.background = this.background.clone();
     if (kind === 'none') return;
     const s = SETTINGS[kind];
-    const n = this.quality === 'high' ? s.hi : s.lo;
+    const n = Math.round((this.quality === 'high' ? s.hi : s.lo) * (this.z1 - BOX.z0) / (BOX.z1 - BOX.z0));
     if (n) {
       const pos = new Float32Array(n * 3), seed = new Float32Array(n);
       // avec du vent, les flocons partent plus en amont pour couvrir tout le plateau
@@ -80,7 +82,7 @@ export class Weather {
       for (let i = 0; i < n; i++) {
         pos[i * 3] = BOX.x0 - sx + Math.random() * (BOX.x1 - BOX.x0);
         pos[i * 3 + 1] = Math.random() * BOX.h;
-        pos[i * 3 + 2] = BOX.z0 - sz + Math.random() * (BOX.z1 - BOX.z0);
+        pos[i * 3 + 2] = BOX.z0 - sz + Math.random() * (this.z1 - BOX.z0);
         seed[i] = Math.random();
       }
       const geo = new THREE.BufferGeometry();

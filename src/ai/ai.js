@@ -60,6 +60,7 @@ export class Ai {
     if (!this.isMyMove()) return false;
     switch (g.phase) {
       case 'play': return this.playCard();
+      case 'equip': g.equipUnit(this.bestForEquip().id); return true;
       case 'commissar': g.placeCommissar(this.bestForCommissar().id); return true;
       case 'drawChoice': return this.chooseDraw();
       case 'sectionChoice': return this.chooseSection();
@@ -188,6 +189,13 @@ export class Ai {
     return best.c;
   }
 
+  /** Matériel d'avant la bataille : l'unité qui a le plus d'ennemis à portée de l'arme, sans contact. */
+  bestForEquip() {
+    const g = this.g, B = BADGES[g.pending.left[0]], reach = (B.still?.dice?.length ?? 4) - 1;
+    const val = (u) => g.units.reduce((n, e) => { const d = distance(u, e); return e.side === u.side ? n : n + (d === 1 ? -0.5 : d <= reach ? 1 : d <= reach + 2 ? 0.2 : 0); }, this.rand() * 0.1);
+    return g.units.filter((u) => g.canEquip(u)).map((u) => ({ u, v: val(u) })).sort((a, b) => b.v - a.v)[0].u;
+  }
+
   playCard() {
     const g = this.g;
     if (!g.canPlayAny()) { g.passTurn(); return true; }
@@ -296,7 +304,7 @@ export class Ai {
 
   doMedics() {
     const best = this.bestMedic(this.g);
-    if (best.id) this.g.chooseMedic(best.id); else this.g.skipMedics();
+    if (best.id) this.g.chooseMedic(best.id); else this.g.skipMedics(); // Breakthrough : une figurine par appel
     return true;
   }
 
@@ -375,7 +383,7 @@ export class Ai {
     const sim = g.clone();
     const ghost = { id: 'ghost', side: this.side, ...sim._freshFlags() };
     sim.units.push(ghost);
-    const start = { x: 12, y: g.homeEdge[this.side] === 'top' ? 0 : 8 };
+    const start = { x: 12, y: g.homeEdge[this.side] === 'top' ? 0 : g.rows - 1 };
     let best = null;
     for (const o of opts) {
       Object.assign(ghost, { type: o.type, badge: o.badge ?? null, nation: null, figs: BADGES[o.badge]?.figures ?? 4, maxFigs: 4, deployed: true, moved: 1 });
@@ -388,10 +396,10 @@ export class Ai {
     return best;
   }
 
-  /** Drapeau du jet de renforts : l'unité non activée qui gagne le plus à bouger (sans combattre). */
+  /** Ordre de déplacement (carte Breakthrough ou drapeau de renfort) : l'unité non activée qui gagne le plus à bouger (sans combattre). */
   bestFlagMove() {
     const g = this.g;
-    if (!(g.reinf?.flags > 0)) return null;
+    if (!(g.moveOrdersLeft() > 0)) return null;
     let best = null;
     const sim = g.clone();
     for (const u of g.units) {

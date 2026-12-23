@@ -125,19 +125,21 @@ function terrainRules(game, cell) {
   if (T.noBridgeAccess) out.push("On ne passe pas directement de cet hexagone à un pont, ni l'inverse.");
   if (T.coast) out.push('Ne compte pas comme plage pour le contrôle des plages.');
   if (r.bluffs && T.hillAdvantage) {
-    const near = ['sea', 'coast', 'beach'].filter((k) => neighbors(cell.x, cell.y).some((h) => game._bluff(cell, h) === k));
+    const near = ['sea', 'coast', 'beach'].filter((k) => neighbors(cell.x, cell.y, game.rows).some((h) => game._bluff(cell, h) === k));
     if (near.includes('sea') || near.includes('coast')) out.push("Falaise du côté de la mer : l'infanterie seule y monte ou en descend par le littoral, pour 2 hexagones de déplacement ; jamais de prise de terrain par là.");
     if (near.includes('beach')) out.push("Escarpement du côté de la plage : l'infanterie seule y monte ou en descend, pour 2 hexagones de déplacement.");
   }
   if (T.enterOnlyFromStart) out.push("On n'y entre que depuis un hexagone voisin, occupé au début du déplacement.");
   if (T.leaveStops) out.push("On n'en sort que d'1 hexagone.");
+  if (T.noArtillery) out.push("L'artillerie ne peut pas y entrer.");
+  if (T.armorNoCombat) out.push('Les blindés ne combattent pas le tour où ils y entrent ou en sortent.');
   if (T.mountain) {
     out.push("Seule l'infanterie peut y entrer, depuis une colline ou une montagne voisine ; elle en sort de la même façon.");
     out.push("Pas de protection contre un attaquant placé sur la même chaîne de montagnes.");
     out.push("Une artillerie placée ici tire à 7 hexagones.");
   }
   if (T.iceDice) out.push(`En y entrant (ou en y reculant), on lance ${T.iceDice} dés : une figurine perdue par étoile.`);
-  if (T.road) out.push('Une unité qui part d\'une route et reste dessus avance d\'1 hexagone de plus.');
+  if (T.road || cell.road) out.push('Une unité qui part d\'une route et reste dessus avance d\'1 hexagone de plus.');
   if (cell.cliff) out.push("Falaise : depuis la plage ou la mer, y monter compte pour 2 hexagones ; les blindés ne peuvent pas.");
   if (T.hillAdvantage && r.highHills) out.push("Colline haute : y monter compte pour 2 hexagones, 1 seul de colline à colline.");
   if (T.defense && !blocked) out.push(defenseLine(T.defense));

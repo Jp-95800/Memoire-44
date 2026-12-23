@@ -11,7 +11,7 @@ export const ACTIONS = [
   'playCard', 'placeCommissar', 'passTurn', 'chooseSection', 'activate', 'move', 'exitBoard', 'removeBarbed',
   'endMovePhase', 'moveAgain', 'attack', 'respondAmbush', 'chooseRetreat', 'furiaAttack', 'takeGround',
   'overrunMove', 'declineBreakthrough', 'strike', 'chooseMedic', 'skipMedics', 'endTurn', 'chooseDraw',
-  'placeReinforcement', 'callReinforcement', 'flagMove', 'resupply',
+  'placeReinforcement', 'callReinforcement', 'flagMove', 'resupply', 'equipUnit',
 ];
 
 /**

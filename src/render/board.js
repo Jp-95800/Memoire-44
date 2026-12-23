@@ -2,7 +2,7 @@
 // Les tuiles et obstacles utilisent les modèles .glb (assets/glb) ; à défaut, formes simples générées par le code.
 
 import * as THREE from 'three';
-import { allHexes, planePos, key } from '../engine/hex.js';
+import { planePos, key } from '../engine/hex.js';
 import { getAsset } from './glb.js';
 import { animatedWater } from './water.js';
 import { lakeGeometry } from './lake.js';
@@ -23,7 +23,7 @@ const rnd = (seed) => { let s = seed; return () => { s = (s * 16807) % 214748364
 const TOP = { plain: 0, forest: 0, jungle: 0, bocage: 0, hill: 0, village: 0, church: 0, river: -0.1, frozenRiver: -0.1, pond: -0.1, sea: -0.18, beach: 0, estuary: -0.1 };
 const COLORS = {
   plain: '#8fb060', forest: '#5f8a45', orchard: '#86a94f', jungle: '#3f6a2e', bocage: '#78a352', hill: '#9aa766', village: '#9fb26c', church: '#9fb26c',
-  river: '#3d7fbf', frozenRiver: '#c9dfea', pond: '#3d7fbf', sea: '#2a6fa8', beach: '#e3d29b', coast: '#c9b382', estuary: '#4a8fc4',
+  marsh: '#5f9c86', river: '#3d7fbf', frozenRiver: '#c9dfea', pond: '#3d7fbf', sea: '#2a6fa8', beach: '#e3d29b', coast: '#c9b382', estuary: '#4a8fc4',
 };
 // Plateau d'hiver (« board »: "hiver") : couleurs de remplacement par nom de matériau des modèles .glb
 const WINTER = {
@@ -44,6 +44,8 @@ const MOUNTAIN = { GRASS: '#8d8f86', GRASS_DARK: '#77796f', HUMUS: '#6a6a60', EA
 // Verger : feuillage clair et jaune-vert (pommiers), herbe claire
 const ORCHARD = { GRASS: '#9dbb5c', GRASS_DARK: '#8aa94e', LEAF_A: '#7fa83a', LEAF_B: '#9cc24a', LEAF_C: '#c2d66a' };
 const JUNGLE = { GRASS: '#4d7a34', GRASS_DARK: '#3d6a2a', HUMUS: '#3a4f25', LEAF_A: '#1f5a22', LEAF_B: '#2f7a2a', LEAF_C: '#3f8f35' };
+// Marécage : herbe détrempée, vert-bleu
+const MARSH = { GRASS: '#6aa089', GRASS_DARK: '#548a78', HUMUS: '#4c7a68', EARTH: '#5d6b4a', REED: '#7fa05a' };
 // Littoral (Jour J) : sable mouillé, plus sombre que la plage
 const WET_SAND = { SAND: '#c2a878', SAND_DARK: '#a98e62' };
 // Rivière gelée : glace mate, sans animation
@@ -106,7 +108,9 @@ export class BoardView {
     }
     if (t === 'road' || t === 'railRoad') {
       const col = this.winter ? '#b9c3c9' : this.desert ? '#a77f4c' : '#9b7d55';
-      const angs = this._neighborAngles(h.x, h.y, (tt) => tt === 'road' || tt === 'railRoad');
+      // seulement vers les hexagones de la même route, ponts compris (voir Game._roadLinked)
+      const angs = DIRS.filter(([dx, dy]) => this.game._roadLinked(h, { x: h.x + dx, y: h.y + dy })).map((d) => d[2]);
+      if (angs.length === 1 && this.game.rows > 9) { const out = this._wayOut(h, angs[0]); if (out !== undefined) angs.push(out); }
       for (const a of angs.length ? angs : [0, 180]) flat(0.34, 0.9, col, a, 0.43);
       const hub = new THREE.Mesh(new THREE.CylinderGeometry(0.19, 0.19, 0.02, 12), this.mat(col));
       hub.position.y = 0.013; hub.raycast = () => {}; g.add(hub);
@@ -114,6 +118,23 @@ export class BoardView {
       const col = this.desert ? '#b39c74' : '#8d8b82';
       flat(0.36, 1.6, col, 30); flat(0.36, 1.6, col, 150);
       for (const a of [30, 210]) flat(0.05, 0.2, '#f1ede1', a, 0.45, 0.024);
+    } else if (t === 'marsh') {
+      // flaques et touffes de roseaux, sur le pourtour (le centre reste libre pour les figurines)
+      const r = rnd(9 + Math.floor(hash(h.x, h.y) * 1e6));
+      this._marshGeo ??= { pool: new THREE.CylinderGeometry(1, 1, 0.02, 9), reed: new THREE.ConeGeometry(0.07, 0.34, 4) };
+      for (let i = 0; i < 3; i++) {
+        const a = (i / 3) * Math.PI * 2 + r(), d = 0.42 + r() * 0.12, s = 0.2 + r() * 0.1;
+        const pool = new THREE.Mesh(this._marshGeo.pool, this.mat(this.winter ? '#c9dfea' : '#3f8f9c'));
+        pool.scale.set(s, 1, s * 0.8); pool.position.set(Math.cos(a) * d, 0.012, Math.sin(a) * d);
+        pool.raycast = () => {}; g.add(pool);
+      }
+      const n = this.quality === 'high' ? 9 : 4;
+      for (let i = 0; i < n; i++) {
+        const a = (i / n) * Math.PI * 2 + r() * 0.5, d = 0.6 + r() * 0.12;
+        const reed = new THREE.Mesh(this._marshGeo.reed, this.mat(i % 2 ? '#7f9a4a' : '#557f45'));
+        reed.position.set(Math.cos(a) * d, 0.16, Math.sin(a) * d); reed.rotation.z = (r() - 0.5) * 0.3;
+        reed.castShadow = this.quality === 'high'; reed.raycast = () => {}; g.add(reed);
+      }
     } else if (t === 'oasis') {
       // mare et palmiers
       const pool = new THREE.Mesh(new THREE.CylinderGeometry(0.34, 0.34, 0.03, 14), this.mat('#3d8fb5'));
@@ -181,6 +202,11 @@ export class BoardView {
     return this._recolored.get(k);
   }
 
+  /** Hexagone du bord : angle par lequel une rivière ou une route venue de l'angle `a` quitte le plateau (undefined si elle y reste). */
+  _wayOut(h, a) {
+    return [180, 120, 240].map((d) => (a + d) % 360).find((v) => { const d = DIRS.find((q) => q[2] === v); return !this.game.cell(h.x + d[0], h.y + d[1]); });
+  }
+
   /** Angles (°) des voisins dont le terrain vérifie le test. */
   _neighborAngles(x, y, test) {
     return DIRS.filter(([dx, dy]) => test(this.game.board.get(key(x + dx, y + dy))?.terrain)).map((d) => d[2]);
@@ -214,7 +240,7 @@ export class BoardView {
     const t = cell.terrain;
     const has = (a, b) => a.includes(b);
     const tile = (name, rotDeg = 0) => { const m = getAsset(name, q); return m ? { m, rot: rotDeg } : null; };
-    if (t === 'road' || t === 'airfield' || t === 'rail' || t === 'railRoad' || t === 'oasis' || t === 'church') return tile(['tile_plain', 'tile_plain_1', 'tile_plain_2'][Math.floor(hash(h.x, h.y) * 3)]);
+    if (t === 'road' || t === 'airfield' || t === 'rail' || t === 'railRoad' || t === 'oasis' || t === 'church' || t === 'marsh') return tile(['tile_plain', 'tile_plain_1', 'tile_plain_2'][Math.floor(hash(h.x, h.y) * 3)]);
     if (t === 'escarpment' || t === 'mountain') return tile('tile_hill', Math.floor(hash(h.x, h.y) * 6) * 60);
     if (t === 'plain') return tile(['tile_plain', 'tile_plain_1', 'tile_plain_2'][Math.floor(hash(h.x, h.y) * 3)]);
     if (t === 'forest' || t === 'jungle' || t === 'orchard') return tile('tile_forest', Math.floor(hash(h.x, h.y) * 6) * 60);
@@ -238,6 +264,11 @@ export class BoardView {
     if (t === 'river' || t === 'frozenRiver') {
       const a = this._neighborAngles(h.x, h.y, (tt) => WATERISH.has(tt));
       if (!a.length) return tile('tile_pond');
+      if (a.length === 1) { // la rivière sort du plateau (tout droit de préférence) ; sinon elle finit là, en petit bassin
+        const out = this._wayOut(h, a[0]);
+        if (out !== undefined) { a.push(out); a.sort((p, q) => p - q); }
+        else { const w = this._waterTile(h, 'tile_pond'); if (w) return w; }
+      }
       // bassin, confluent, coude serré : aucune tuile de rivière ne relie tous les voisins
       const bend = a.length === 2 && [120, 180, 240].includes(a[1] - a[0]);
       if (a.length > 1 && !bend) { const w = this._waterTile(h, 'tile_pond'); if (w) return w; }
@@ -249,16 +280,17 @@ export class BoardView {
   }
 
   _build() {
-    const hexes = allHexes();
+    const hexes = this.game.hexes;
+    const depth = (this.game.rows - 1) * 1.5; // 12 sur le plateau habituel, 33 sur le grand (23 rangées)
     const maxPx = 24 * (Math.sqrt(3) / 2);
     // plaque du plateau
-    const plate = new THREE.Mesh(new THREE.BoxGeometry(maxPx + 3.2, 0.3, 12 + 3.2), this.mat('#4a3f2c'));
-    plate.position.set(maxPx / 2, -0.42, 6);
+    const plate = new THREE.Mesh(new THREE.BoxGeometry(maxPx + 3.2, 0.3, depth + 3.2), this.mat('#4a3f2c'));
+    plate.position.set(maxPx / 2, -0.42, depth / 2);
     plate.receiveShadow = true;
     plate.raycast = () => {};
     this.group.add(plate);
     const table = new THREE.Mesh(new THREE.PlaneGeometry(120, 120), this.mat('#2f3b2a'));
-    table.rotation.x = -Math.PI / 2; table.position.set(maxPx / 2, -0.6, 6);
+    table.rotation.x = -Math.PI / 2; table.position.set(maxPx / 2, -0.6, depth / 2);
     table.receiveShadow = true; table.raycast = () => {};
     this.group.add(table);
 
@@ -292,24 +324,25 @@ export class BoardView {
       const mount = cell.terrain === 'mountain';
       const orchard = cell.terrain === 'orchard';
       const coast = cell.terrain === 'coast';
-      if (glb && (coast || this.palette || frozen || rocky || jungle || mount || orchard)) tile.traverse((o) => {
+      const marsh = cell.terrain === 'marsh';
+      if (glb && (coast || marsh || this.palette || frozen || rocky || jungle || mount || orchard)) tile.traverse((o) => {
         if (!o.isMesh) return;
         const n = o.userData.matName;
         // hiver : l'eau des villages (mares, puits) est gelée aussi
-        const c = (frozen && ICE[n]) || (rocky && ROCKY[n]) || (mount && MOUNTAIN[n]) || (jungle && JUNGLE[n]) || (orchard && ORCHARD[n]) || (coast && WET_SAND[n]) || this.palette?.[n] || (this.winter && !WATERISH.has(cell.terrain) && ICE[n]);
+        const c = (frozen && ICE[n]) || (rocky && ROCKY[n]) || (mount && MOUNTAIN[n]) || (jungle && JUNGLE[n]) || (orchard && ORCHARD[n]) || (coast && WET_SAND[n]) || (marsh && !this.winter && MARSH[n]) || this.palette?.[n] || (this.winter && !WATERISH.has(cell.terrain) && ICE[n]);
         if (c) { o.material = this._recolor(o.material, n, c); o.userData.iced = !!ICE[n]; }
       });
-      // eau animée (mer, rivière, étang)
+      // eau animée (mer, rivière, étang) ; mate sur le grand plateau, où le reflet du soleil l'éblouissait
       if (glb && !frozen) tile.traverse((o) => {
         if (!o.isMesh || o.userData.iced) return;
-        if (o.userData.matName === 'WATER' || o.userData.matName === 'WATER_DEEP') o.material = animatedWater(o.material, this.quality);
+        if (o.userData.matName === 'WATER' || o.userData.matName === 'WATER_DEEP') o.material = animatedWater(o.material, this.game.rows > 9 ? 'low' : this.quality);
         if (o.userData.matName === 'FOAM') { // écume : glisse et respire doucement (voir view._animate)
           o.userData.base = o.position.clone();
           o.userData.phase = hash(h.x, h.y) * 6.28 + this.foam.length * 0.7;
           this.foam.push(o);
         }
       });
-      else if (WATERISH.has(cell.terrain) && !frozen) tile.material = animatedWater(tile.material, this.quality);
+      else if (WATERISH.has(cell.terrain) && !frozen) tile.material = animatedWater(tile.material, this.game.rows > 9 ? 'low' : this.quality);
       this.tiles.set(key(h.x, h.y), tile);
       tile.userData.hex = { x: h.x, y: h.y };
 
@@ -321,7 +354,56 @@ export class BoardView {
       this.group.add(g);
     }
     this._sectionLines();
+    if (this.game.rows > 9) this._mergeScenery(); // avant les obstacles, qui changent en cours de partie
     this.refreshObstacles();
+  }
+
+  /**
+   * Grand plateau : le décor fixe est réuni en un maillage par matière et par bande de 4 rangées
+   * (beaucoup moins de dessins pour le téléphone). Les originaux, invisibles, restent la cible des touchers.
+   */
+  _mergeScenery() {
+    const lots = new Map();
+    const foam = new Set(this.foam);
+    this.group.updateMatrixWorld(true);
+    this.group.traverse((o) => {
+      if (!o.isMesh || o.isInstancedMesh || foam.has(o) || Array.isArray(o.material)) return;
+      const a = o.geometry.attributes, names = Object.keys(a).sort();
+      if (names.some((n) => a[n].isInterleavedBufferAttribute)) return;
+      const band = Math.floor(o.getWorldPosition(new THREE.Vector3()).z / 6);
+      const k = [o.material.uuid, band, o.castShadow, o.receiveShadow, o.renderOrder, ...names.map((n) => n + a[n].itemSize)].join();
+      if (!lots.has(k)) lots.set(k, []);
+      lots.get(k).push(o);
+    });
+    const v = new THREE.Vector3(), nm = new THREE.Matrix3();
+    for (const list of lots.values()) {
+      if (list.length < 2) continue;
+      const size = (o) => o.geometry.index?.count ?? o.geometry.attributes.position.count;
+      const total = list.reduce((n, o) => n + size(o), 0);
+      const geo = new THREE.BufferGeometry();
+      for (const [name, ref] of Object.entries(list[0].geometry.attributes)) {
+        const s = ref.itemSize, out = new Float32Array(total * s);
+        let at = 0;
+        for (const o of list) {
+          const src = o.geometry.attributes[name], idx = o.geometry.index, n = size(o);
+          nm.getNormalMatrix(o.matrixWorld);
+          for (let i = 0; i < n; i++, at += s) {
+            const j = idx ? idx.getX(i) : i;
+            if (name === 'position' || name === 'normal') {
+              v.fromBufferAttribute(src, j);
+              if (name === 'position') v.applyMatrix4(o.matrixWorld); else v.applyMatrix3(nm).normalize();
+              v.toArray(out, at);
+            } else for (let c = 0; c < s; c++) out[at + c] = src.getComponent(j, c);
+          }
+        }
+        geo.setAttribute(name, new THREE.BufferAttribute(out, s));
+      }
+      const m = new THREE.Mesh(geo, list[0].material);
+      m.castShadow = list[0].castShadow; m.receiveShadow = list[0].receiveShadow; m.renderOrder = list[0].renderOrder;
+      m.raycast = () => {};
+      for (const o of list) o.visible = false;
+      this.group.add(m);
+    }
   }
 
   _sectionLines() {
@@ -329,7 +411,7 @@ export class BoardView {
     const mat = this.mat('#c0392b');
     for (const x of [7, 17]) {
       const px = x * (Math.sqrt(3) / 2);
-      for (let z = -0.9; z <= 12.9; z += 0.45) {
+      for (let z = -0.9; z <= (this.game.rows - 1) * 1.5 + 0.9; z += 0.45) {
         const m = new THREE.Mesh(new THREE.BoxGeometry(0.07, 0.03, 0.22), mat);
         m.position.set(px, 0.02, z);
         m.raycast = () => {};
@@ -473,6 +555,11 @@ export class BoardView {
   /** Angle (autour de l'axe vertical) du pont de l'hexagone x,y : perpendiculaire à la rivière voisine. */
   bridgeAngle(x, y) {
     const offs = [[2, 0], [-2, 0], [1, 1], [-1, 1], [1, -1], [-1, -1]];
+    const road = this.game.cell(x, y).road ? offs.filter(([dx, dy]) => this.game._roadLinked({ x, y }, { x: x + dx, y: y + dy })) : [];
+    if (road.length) { // pont d'une route : dans le sens de la route
+      const [a, b = [0, 0]] = road;
+      return Math.atan2((a[0] - b[0]) * Math.sqrt(3) / 2, (a[1] - b[1]) * 1.5);
+    }
     const river = offs.filter(([dx, dy]) => this.game.board.get(key(x + dx, y + dy))?.terrain === 'river');
     if (!river.length) return 0;
     const vec = ([dx, dy]) => [dx * Math.sqrt(3) / 2, dy * 1.5];
@@ -499,10 +586,10 @@ export class BoardView {
       const p = hexWorld(x, y);
       const gy = groundY(this.game.cell(x, y).terrain) + 0.03;
       const r = new THREE.Mesh(ring, mat); r.position.set(p.x, gy, p.z); r.raycast = () => {}; this.group.add(r);
-      const a = new THREE.Mesh(arrow, mat); // pointe vers le bord du plateau le plus proche (haut ou bas)
-      const out = y === 0 ? -1 : 1;
-      a.rotation.y = out < 0 ? Math.PI : 0;
-      a.position.set(p.x, gy + 0.02, p.z + out * 0.6); a.scale.y = 0.15; a.raycast = () => {}; this.group.add(a);
+      const a = new THREE.Mesh(arrow, mat); // pointe vers le bord du plateau (haut, bas, sinon gauche ou droite)
+      const [ox, oz] = y === 0 ? [0, -1] : y === this.game.rows - 1 ? [0, 1] : x < 12 ? [-1, 0] : [1, 0];
+      a.rotation.y = Math.atan2(ox, oz);
+      a.position.set(p.x + ox * 0.6, gy + 0.02, p.z + oz * 0.6); a.scale.y = 0.15; a.raycast = () => {}; this.group.add(a);
     }
   }
 
@@ -569,7 +656,7 @@ export class BoardView {
       add(this._ctlGeo.pole, '#5a4426', { x, y }, 0.66, 0.57, -0.3); add(this._ctlGeo.flag, SIDE[side], { x, y }, 0.45, 1.0, -0.3);
     }
     for (const side of ['allies', 'axis']) for (const [x, y] of entries[side]?.entry ?? []) {
-      const up = (game.homeEdge?.[side] ?? 'top') === 'top';
+      const up = y < game.rows / 2;
       const m = add(this._ctlGeo.entry, SIDE[side], { x, y }, 0, 0.05, up ? -0.68 : 0.68); // flèche vers l'intérieur du plateau
       m.scale.y = 0.3; if (!up) m.rotation.y = Math.PI;
     }
