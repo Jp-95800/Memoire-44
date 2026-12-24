@@ -44,7 +44,15 @@
     ]
    ],
    "medals": 1
-  }
+  },
+  "roadBreaks": [
+   [
+    15,
+    3,
+    17,
+    3
+   ]
+  ]
  },
  "briefing": {
   "axis": [

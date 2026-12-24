@@ -230,7 +230,8 @@
    "terrain": "village",
    "obstacles": [
     "sandbags"
-   ]
+   ],
+   "rail": true
   },
   {
    "x": 22,

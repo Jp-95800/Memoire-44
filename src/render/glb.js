@@ -60,11 +60,13 @@ export async function loadAssets(quality) {
   await Promise.all(names.map(async (n) => {
     const k = `${quality}:${n}`;
     if (store.has(k)) return;
-    try {
-      const res = await fetch(`./assets/glb/${n}_${suffix}.glb`);
-      if (!res.ok) return;
-      store.set(k, parse(await res.arrayBuffer(), quality));
-    } catch { /* repli sur les formes du code */ }
+    for (let essai = 0; essai < 3; essai++) { // connexion coupée : on réessaie, sinon il manque des morceaux de plateau
+      try {
+        const res = await fetch(`./assets/glb/${n}_${suffix}.glb`);
+        if (res.ok) store.set(k, parse(await res.arrayBuffer(), quality));
+        return;
+      } catch { await new Promise((ok) => setTimeout(ok, 300 * (essai + 1))); }
+    } // repli sur les formes du code
   }));
   return store.size;
 }

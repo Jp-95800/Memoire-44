@@ -112,6 +112,20 @@ export const TERRAINS = {
     impassableUnless: 'escarpment-never',
     blocksLOS: true,
   },
+  dune: { // Théâtre méditerranéen p. 4, ergs et dunes : une colline où l'on s'arrête en montant (combat permis)
+    name: 'Dune',
+    stopOnEnter: true,
+    hillAdvantage: true,
+    blocksLOS: 'unlessViewerOnHill',
+  },
+  wadi: { // Terrain Pack p. 3 et Théâtre méditerranéen p. 6 : berges infranchissables, passage par les extrémités
+    // (`openings` de l'hexagone) ; infanterie et blindés n'y combattent, et ne l'attaquent, qu'au contact ;
+    // -1 dé pour tout attaquant, artillerie comprise ; ne bloque pas la ligne de mire
+    name: 'Oued',
+    banks: true,
+    closeOnly: true,
+    defenseAll: 1,
+  },
   marsh: { // Terrain Pack p. 4 et Front de l'Est p. 3 : arrêt en entrant ET en sortant, jamais d'artillerie ;
     // les blindés ne combattent pas le tour où ils entrent ou sortent (donc pas de percée après la prise de terrain)
     name: 'Marécage',

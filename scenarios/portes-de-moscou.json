@@ -1,7 +1,7 @@
 {
  "id": "portes-de-moscou",
  "name": "[Typhon] Aux portes de Moscou — 18 octobre 1941",
- "source": "Mémoire 44 — Front de l'Est, scénario 39 (p. 10-11). Carte relevée sur une grille. Légende : villages russes ×4, forêts enneigées ×15, forêts ×9, rivière 6 droites + 2 courbes, villages ×2, pont ×1 (un 2e pont est dessiné sur la carte en 9,7 sous la médaille : gardé), médailles ×2, sacs de sable ×5.",
+ "source": "Mémoire 44 — Front de l'Est, scénario 39 (p. 10-11). Carte relevée sur une grille. Légende : villages russes ×4, forêts enneigées ×15, collines ×9, rivière 6 droites + 2 courbes, villages ×2, pont ×1 (un 2e pont est dessiné sur la carte en 9,7 sous la médaille : gardé), médailles ×2, sacs de sable ×5.",
  "board": "hiver",
  "sides": {
   "allies": {
@@ -125,7 +125,7 @@
   {
    "x": 10,
    "y": 4,
-   "terrain": "forest",
+   "terrain": "hill",
    "obstacles": [
     "sandbags"
    ]
@@ -133,7 +133,7 @@
   {
    "x": 12,
    "y": 4,
-   "terrain": "forest",
+   "terrain": "hill",
    "obstacles": [
     "sandbags"
    ]
@@ -141,7 +141,7 @@
   {
    "x": 14,
    "y": 4,
-   "terrain": "forest",
+   "terrain": "hill",
    "obstacles": [
     "sandbags"
    ]
@@ -149,12 +149,12 @@
   {
    "x": 16,
    "y": 4,
-   "terrain": "forest"
+   "terrain": "hill"
   },
   {
    "x": 18,
    "y": 4,
-   "terrain": "forest",
+   "terrain": "hill",
    "obstacles": [
     "sandbags"
    ]
@@ -162,7 +162,7 @@
   {
    "x": 20,
    "y": 4,
-   "terrain": "forest",
+   "terrain": "hill",
    "obstacles": [
     "sandbags"
    ]
@@ -170,7 +170,7 @@
   {
    "x": 22,
    "y": 4,
-   "terrain": "forest"
+   "terrain": "hill"
   },
   {
    "x": 1,
@@ -243,12 +243,12 @@
   {
    "x": 21,
    "y": 7,
-   "terrain": "forest"
+   "terrain": "hill"
   },
   {
    "x": 23,
    "y": 7,
-   "terrain": "forest"
+   "terrain": "hill"
   },
   {
    "x": 10,

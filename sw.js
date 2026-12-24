@@ -1,6 +1,6 @@
 // Service worker : permet d'installer le jeu comme une application et de jouer hors ligne.
 // Stratégie : les fichiers du jeu sont mis en cache à l'installation ; ensuite on répond depuis le
-// cache et on rafraîchit en arrière-plan (la nouvelle version apparaît au lancement suivant).
+// cache. Une nouvelle version s'installe en entier, à part, et apparaît au lancement suivant.
 // Le nom du cache vient de version.js : changer le numéro de version à chaque déploiement.
 // Les scénarios sont découverts via scenarios/index.json : ajouter un scénario ne demande
 // aucune modification de ce fichier.
@@ -35,6 +35,7 @@ const CORE = [
   './src/render/board.js',
   './src/render/units.js',
   './src/render/glb.js',
+  './src/render/coast.js',
   './assets/manifest.json',
   './src/render/controls.js',
   './src/ui/controller.js',
@@ -74,10 +75,22 @@ async function scenarioFiles(fetchOpts) {
 self.addEventListener('install', (event) => {
   event.waitUntil((async () => {
     const cache = await caches.open(VERSION);
-    await cache.addAll(CORE); // indispensable
+    // toujours depuis le serveur : une copie périmée du navigateur mélangerait deux versions du jeu ;
+    // trois essais par fichier si la connexion coupe ; rien n'est rangé tant qu'il manque un fichier indispensable
+    const fresh = async (u) => {
+      for (let essai = 1; ; essai++) {
+        try {
+          const res = await fetch(u, { cache: 'reload' });
+          if (!res.ok) throw new Error(`${u} : ${res.status}`);
+          return new Response(await res.blob(), { headers: res.headers });
+        } catch (err) { if (essai >= 3) throw err; }
+      }
+    };
+    const core = await Promise.all(CORE.map(async (u) => [u, await fresh(u)])); // indispensable
+    await Promise.all(core.map(([u, res]) => cache.put(u, res)));
     // scénarios et modèles 3D : au mieux (un fichier manquant ou un réseau lent ne doit pas bloquer la mise à jour)
     const extra = [...(await scenarioFiles({ cache: 'reload' })), ...(await assetFiles({ cache: 'reload' }))];
-    await Promise.allSettled(extra.map((u) => cache.add(u)));
+    await Promise.allSettled(extra.map(async (u) => cache.put(u, await fresh(u))));
     await self.skipWaiting();
   })());
 });
@@ -126,11 +139,11 @@ self.addEventListener('fetch', (event) => {
   if (req.method !== 'GET' || new URL(req.url).origin !== self.location.origin) return;
   event.respondWith((async () => {
     const cache = await caches.open(VERSION);
+    // une version installée ne bouge plus : la rafraîchir fichier par fichier mélangerait deux versions
     const hit = await cache.match(req, { ignoreSearch: true });
-    const refresh = fetch(req).then((res) => {
-      if (res.ok) cache.put(req, res.clone());
-      return res;
-    }).catch(() => hit);
-    return hit ?? refresh;
+    if (hit) return hit;
+    const res = await fetch(req, { cache: 'no-cache' });
+    if (res.ok) cache.put(req, res.clone());
+    return res;
   })());
 });

@@ -1,7 +1,7 @@
 {
  "id": "sidi-rezegh",
  "name": "L'aérodrome de Sidi Rezegh — 22 novembre 1941",
- "source": "Mémoire 44 — Théâtre méditerranéen, scénario 02 (p. 14-15). Carte relevée sur une grille. Légende : aérodrome ×1, route ×11 (4 virages + 7 droites, piste du Trigh Capuzzo), collines ×10, escarpements rocheux ×3 (1 bout + 2 milieux), village ×1 (Sidi Rezegh), médailles ×2 alliées + 1 allemande, sacs de sable ×1.",
+ "source": "Mémoire 44 — Théâtre méditerranéen, scénario 02 (p. 14-15). Carte relevée sur une grille. Légende : aérodrome ×1, route ×11 (4 virages + 7 droites, piste du Trigh Capuzzo), escarpements rocheux ×10, oued ×3 (1 courbe + 2 droits), village ×1 (Sidi Rezegh), médailles ×2 alliées + 1 allemande, sacs de sable ×1.",
  "board": "desert",
  "sides": {
   "allies": {
@@ -73,7 +73,7 @@
   {
    "x": 7,
    "y": 1,
-   "terrain": "hill"
+   "terrain": "escarpment"
   },
   {
    "x": 13,
@@ -83,7 +83,7 @@
   {
    "x": 19,
    "y": 1,
-   "terrain": "hill"
+   "terrain": "escarpment"
   },
   {
    "x": 23,
@@ -93,7 +93,7 @@
   {
    "x": 18,
    "y": 2,
-   "terrain": "hill"
+   "terrain": "escarpment"
   },
   {
    "x": 22,
@@ -103,7 +103,7 @@
   {
    "x": 5,
    "y": 3,
-   "terrain": "hill"
+   "terrain": "escarpment"
   },
   {
    "x": 19,
@@ -118,12 +118,12 @@
   {
    "x": 6,
    "y": 4,
-   "terrain": "hill"
+   "terrain": "escarpment"
   },
   {
    "x": 16,
    "y": 4,
-   "terrain": "hill"
+   "terrain": "escarpment"
   },
   {
    "x": 18,
@@ -133,12 +133,22 @@
   {
    "x": 22,
    "y": 4,
-   "terrain": "escarpment"
+   "terrain": "wadi",
+   "openings": [
+    [
+     23,
+     3
+    ],
+    [
+     21,
+     5
+    ]
+   ]
   },
   {
    "x": 15,
    "y": 5,
-   "terrain": "hill"
+   "terrain": "escarpment"
   },
   {
    "x": 17,
@@ -148,12 +158,22 @@
   {
    "x": 21,
    "y": 5,
-   "terrain": "escarpment"
+   "terrain": "wadi",
+   "openings": [
+    [
+     22,
+     4
+    ],
+    [
+     20,
+     6
+    ]
+   ]
   },
   {
    "x": 14,
    "y": 6,
-   "terrain": "hill"
+   "terrain": "escarpment"
   },
   {
    "x": 16,
@@ -163,12 +183,22 @@
   {
    "x": 20,
    "y": 6,
-   "terrain": "escarpment"
+   "terrain": "wadi",
+   "openings": [
+    [
+     21,
+     5
+    ],
+    [
+     21,
+     7
+    ]
+   ]
   },
   {
    "x": 9,
    "y": 7,
-   "terrain": "hill"
+   "terrain": "escarpment"
   },
   {
    "x": 13,
@@ -183,7 +213,7 @@
   {
    "x": 8,
    "y": 8,
-   "terrain": "hill"
+   "terrain": "escarpment"
   },
   {
    "x": 12,
@@ -335,5 +365,5 @@
   ]
  },
  "victory": "5 médailles. L'aérodrome rapporte une médaille-objectif temporaire à qui l'occupe ; Sidi Rezegh, une médaille-objectif temporaire aux Alliés.",
- "note": "Règles du désert nord-africain : après une prise de terrain, un blindé peut avancer d'un hexagone de plus puis combattre de nouveau. Route : +1 hexagone si tout le déplacement se fait dessus. Escarpements rocheux infranchissables, ils bloquent la ligne de mire."
+ "note": "Règles du désert nord-africain : après une prise de terrain, un blindé peut avancer d'un hexagone de plus puis combattre de nouveau. Route : +1 hexagone si tout le déplacement se fait dessus. Escarpements rocheux infranchissables, ils bloquent la ligne de mire. Oued : on n'y entre et n'en sort que par ses extrémités ; combat au contact seulement ; -1 dé, même pour l'artillerie."
 }

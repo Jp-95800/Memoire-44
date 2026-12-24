@@ -339,7 +339,7 @@ export class Ai {
     const T = TERRAINS[cell.terrain];
     // protection du terrain / des obstacles
     let cover = T.defense?.[u.type] ?? 0;
-    if (T.hillAdvantage) cover = Math.max(cover, 1);
+    if (T.hillAdvantage || T.defenseAll) cover = Math.max(cover, 1);
     for (const o of cell.obstacles) cover = Math.max(cover, OBSTACLES[o].defense?.[u.type] ?? 0);
     let v = cover * 0.6;
     if (cell.obstacles.includes('barbed') && u.type === 'infantry') v -= 0.8;

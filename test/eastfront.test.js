@@ -1,6 +1,7 @@
 // Règles du Front de l'Est utilisées par Suomussalmi : troupes à skis, rivière gelée,
 // Attaque aérienne jouée en Tir d'artillerie, commissaire politique.
 import test from 'node:test';
+import { readFileSync } from 'node:fs';
 import assert from 'node:assert/strict';
 import { Game } from '../src/engine/game.js';
 import { makeRng } from '../src/engine/rng.js';
@@ -352,4 +353,51 @@ test('renforts aux dés : à égalité de médailles, un dé « fantassin » pla
   k.medals.allies = 1; k.rollDice = () => ['infantry'];
   k.endTurn();
   assert.equal(k.phase, 'play'); // en avance : pas de renfort
+});
+
+test('oued : berges infranchissables, passage par les extrémités, combat au contact, -1 dé même pour l\'artillerie', () => {
+  const hexes = [{ x: 10, y: 4, terrain: 'wadi', openings: [[9, 3], [11, 5]] }];
+  const g = mk({ hexes, units: [inf('i', 'allies', 8, 4), inf('j', 'allies', 11, 5), inf('e', 'axis', 20, 0)] });
+  const to = (id) => g.reachable(id).get('10,4')?.steps;
+  assert.equal(to('j'), 1, 'par une extrémité');
+  assert.notEqual(to('i'), 1, 'pas par la berge');
+  const w = mk({ hexes, units: [inf('i', 'allies', 10, 4), inf('far', 'axis', 14, 4), inf('e', 'axis', 20, 0)] });
+  assert.deepEqual([...w.reachable('i').values()].filter((m) => m.steps === 1).map((m) => `${m.x},${m.y}`).sort(), ['11,5', '9,3'], 'on ne sort que par les extrémités');
+  w.phase = 'combat'; w.unit('i').activated = true;
+  assert.deepEqual(w.legalTargets('i').map((t) => t.targetId), [], 'pas de tir à distance depuis l\'oued');
+  const a = mk({ hexes, units: [{ id: 'c', side: 'allies', type: 'artillery', x: 14, y: 4 }, inf('far', 'allies', 6, 4), inf('near', 'allies', 12, 4), inf('t', 'axis', 10, 4)] });
+  assert.equal(a.diceCount(a.unit('c'), a.unit('t')), 2, 'artillerie à 2 hexagones : 3 - 1');
+  assert.equal(a.diceCount(a.unit('near'), a.unit('t')), 2, 'infanterie au contact : 3 - 1');
+  a.phase = 'combat'; for (const id of ['c', 'far', 'near']) a.unit(id).activated = true;
+  assert.deepEqual(a.legalTargets('far'), [], 'infanterie : au contact seulement');
+  assert.equal(a.legalTargets('c').length, 1);
+  assert.equal(a._canTakeGround(a.unit('near'), { x: 10, y: 4 }), false, 'pas de prise de terrain par la berge');
+  assert.ok(!a._retreatOptions(a.unit('t'), 1).dests.some((d) => d.x === 11 && d.y === 3), 'pas de retraite par la berge');
+});
+
+test('dune : comme une colline, mais on s\'arrête en y montant (combat permis)', () => {
+  const g = mk({ hexes: [{ x: 10, y: 4, terrain: 'dune' }], units: [{ id: 't', side: 'allies', type: 'armor', x: 14, y: 4 }, inf('e', 'axis', 10, 4), inf('i', 'allies', 12, 4)] });
+  assert.equal(g.diceCount(g.unit('i'), g.unit('e')), 2);
+  const h = mk({ hexes: [{ x: 10, y: 4, terrain: 'dune' }, { x: 9, y: 3, terrain: 'river' }, { x: 9, y: 5, terrain: 'river' }], units: [{ id: 't', side: 'allies', type: 'armor', x: 12, y: 4 }, inf('e', 'axis', 20, 0)] });
+  assert.equal(h.reachable('t').get('10,4').steps, 1);
+  assert.notEqual(h.reachable('t').get('8,4')?.steps, 2, 'arrêt sur la dune');
+});
+
+test('tuiles relevées sur les légendes : oueds, dunes, collines', () => {
+  const load = (id) => JSON.parse(readFileSync(new URL(`../scenarios/${id}.json`, import.meta.url), 'utf8'));
+  const count = (id, t) => load(id).hexes.filter((h) => h.terrain === t).length;
+  assert.deepEqual(['wadi', 'hill', 'forest'].map((t) => count('knightsbridge', t)), [3, 3, 0]);
+  assert.deepEqual(['wadi', 'escarpment', 'hill'].map((t) => count('sidi-rezegh', t)), [3, 10, 0]);
+  assert.deepEqual(['dune', 'hill'].map((t) => count('passe-d-halfaya', t)), [15, 0]);
+  assert.deepEqual(['hill', 'forest'].map((t) => count('portes-de-moscou', t)), [9, 15]);
+  assert.deepEqual(['hill', 'bocage'].map((t) => count('gare-de-saint-roche', t)), [5, 0]);
+  // un oued s'ouvre toujours sur ses hexagones voisins, et deux oueds qui se suivent s'ouvrent l'un sur l'autre
+  for (const id of ['knightsbridge', 'sidi-rezegh']) {
+    const ws = load(id).hexes.filter((h) => h.terrain === 'wadi');
+    for (const h of ws) for (const [x, y] of h.openings) {
+      assert.ok(Math.abs(x - h.x) + Math.abs(y - h.y) === 2, `${id} ${h.x},${h.y}`);
+      const n = ws.find((o) => o.x === x && o.y === y);
+      if (n) assert.ok(n.openings.some(([a, b]) => a === h.x && b === h.y));
+    }
+  }
 });

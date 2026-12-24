@@ -39,7 +39,15 @@
   }
  ],
  "rules": {
-  "frenchArmy": "allies"
+  "frenchArmy": "allies",
+  "roadBreaks": [
+   [
+    14,
+    4,
+    13,
+    5
+   ]
+  ]
  },
  "briefing": {
   "axis": [

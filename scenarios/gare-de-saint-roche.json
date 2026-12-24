@@ -1,7 +1,7 @@
 {
  "id": "gare-de-saint-roche",
  "name": "Gare de Saint-Roche — 20 mai 1940",
- "source": "Mémoire 44 — Equipment Pack, scénario bonus 1 (« mm_equipement pack_bonus.pdf », p. 2). Carte relevée sur une grille. Légende : passage à niveau ×1, routes 8 virages + 1 fourche + 14 droites, voie ferrée 3 virages + 5 droites, villes ×4 (dont la gare), forêts ×12, haies ×5, médailles 1 alliée + 1 allemande (gare), sacs de sable ×8. Badges : mortier (Allemands), mitrailleuses ×2 et armes antichars ×2 (Britanniques).",
+ "source": "Mémoire 44 — Equipment Pack, scénario bonus 1 (« mm_equipement pack_bonus.pdf », p. 2). Carte relevée sur une grille. Légende : passage à niveau ×1, routes 8 virages + 1 fourche + 14 droites, voie ferrée 3 virages + 5 droites, villes ×4 (dont la gare), forêts ×12, collines ×5, médailles 1 alliée + 1 allemande (gare), sacs de sable ×8. Badges : mortier (Allemands), mitrailleuses ×2 et armes antichars ×2 (Britanniques).",
  "sides": {
   "allies": {
    "name": "Britanniques",
@@ -215,7 +215,7 @@
   {
    "x": 5,
    "y": 5,
-   "terrain": "bocage"
+   "terrain": "hill"
   },
   {
    "x": 11,
@@ -245,12 +245,12 @@
   {
    "x": 6,
    "y": 6,
-   "terrain": "bocage"
+   "terrain": "hill"
   },
   {
    "x": 8,
    "y": 6,
-   "terrain": "bocage"
+   "terrain": "hill"
   },
   {
    "x": 12,
@@ -285,7 +285,7 @@
   {
    "x": 9,
    "y": 7,
-   "terrain": "bocage"
+   "terrain": "hill"
   },
   {
    "x": 15,
@@ -319,7 +319,7 @@
   {
    "x": 10,
    "y": 8,
-   "terrain": "bocage"
+   "terrain": "hill"
   },
   {
    "x": 16,
@@ -498,7 +498,23 @@
   "airPowerDice": {
    "axis": 2,
    "allies": 1
-  }
+  },
+  "roadBreaks": [
+   [
+    8,
+    2,
+    7,
+    3
+   ]
+  ],
+  "roadExits": [
+   [
+    20,
+    8,
+    21,
+    9
+   ]
+  ]
  },
  "briefing": {
   "axis": [

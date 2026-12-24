@@ -106,7 +106,21 @@
    ],
    "medals": 1,
    "startOnly": true
-  }
+  },
+  "roadBreaks": [
+   [
+    8,
+    2,
+    10,
+    2
+   ],
+   [
+    12,
+    2,
+    11,
+    3
+   ]
+  ]
  },
  "briefing": {
   "axis": [

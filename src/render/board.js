@@ -5,7 +5,8 @@ import * as THREE from 'three';
 import { planePos, key } from '../engine/hex.js';
 import { getAsset } from './glb.js';
 import { animatedWater } from './water.js';
-import { lakeGeometry } from './lake.js';
+import { lakeGeometry, coastGeometry, streamGeometry } from './lake.js';
+import { coastField } from './coast.js';
 
 export const hexWorld = (x, y) => {
   const p = planePos(x, y);
@@ -14,7 +15,7 @@ export const hexWorld = (x, y) => {
 
 /** Hauteur du sol où se posent les unités. */
 export function groundY(terrain) {
-  return terrain === 'hill' ? 0.42 : 0;
+  return terrain === 'hill' || terrain === 'dune' ? 0.42 : terrain === 'coast' ? -0.07 : 0; // littoral : les pieds dans l'eau
 }
 
 const hash = (x, y) => (((x * 73856093) ^ (y * 19349663)) >>> 0) % 1000 / 1000;
@@ -38,6 +39,8 @@ const DESERT = {
 };
 // Escarpement rocheux : colline rocailleuse
 const ROCKY = { GRASS: '#a8875a', GRASS_DARK: '#8f714a', HUMUS: '#7d6342', EARTH: '#6f5838', LEAF_A: '#6f5838', LEAF_B: '#7d6342', LEAF_C: '#8f714a' };
+// Dune : colline de sable, plus chaude que le sol du désert
+const DUNE = { GRASS: '#d3a562', GRASS_DARK: '#b98645', HUMUS: '#a87a40', EARTH: '#9b7038' };
 // Montagne : colline grise et rocheuse (sommets ajoutés dans _extras)
 const MOUNTAIN = { GRASS: '#8d8f86', GRASS_DARK: '#77796f', HUMUS: '#6a6a60', EARTH: '#5f5d55', LEAF_A: '#5f6b52', LEAF_B: '#6d785d', LEAF_C: '#80866f' };
 // Jungle : forêt plus sombre et plus dense
@@ -46,8 +49,6 @@ const ORCHARD = { GRASS: '#9dbb5c', GRASS_DARK: '#8aa94e', LEAF_A: '#7fa83a', LE
 const JUNGLE = { GRASS: '#4d7a34', GRASS_DARK: '#3d6a2a', HUMUS: '#3a4f25', LEAF_A: '#1f5a22', LEAF_B: '#2f7a2a', LEAF_C: '#3f8f35' };
 // Marécage : herbe détrempée, vert-bleu
 const MARSH = { GRASS: '#6aa089', GRASS_DARK: '#548a78', HUMUS: '#4c7a68', EARTH: '#5d6b4a', REED: '#7fa05a' };
-// Littoral (Jour J) : sable mouillé, plus sombre que la plage
-const WET_SAND = { SAND: '#c2a878', SAND_DARK: '#a98e62' };
 // Rivière gelée : glace mate, sans animation
 const ICE = { WATER: '#cfe2ec', WATER_DEEP: '#b3cfdf', FOAM: '#f2f7fa', BANK: '#dfe6ea', REED: '#d6dde1', SEAWEED: '#c5d2d8' };
 
@@ -103,8 +104,10 @@ export class BoardView {
       m.receiveShadow = true; m.raycast = () => {};
       g.add(m);
     };
-    if (t === 'rail' || t === 'railRoad') { // voie ferrée : ballast, traverses et deux rails
-      const angs = this._neighborAngles(h.x, h.y, (tt) => tt === 'rail' || tt === 'railRoad');
+    const isRail = (x, y) => { const c = this.game.cell(x, y); return !!c && (c.terrain === 'rail' || c.terrain === 'railRoad' || !!c.rail); };
+    if (isRail(h.x, h.y)) { // voie ferrée : ballast, traverses et deux rails
+      const angs = DIRS.filter(([dx, dy]) => isRail(h.x + dx, h.y + dy)).map((d) => d[2]);
+      if (angs.length === 1) { const out = this._wayOut(h, angs[0]); if (out !== undefined) angs.push(out); }
       for (const a of angs.length ? angs : [90, 270]) {
         flat(0.3, 0.9, '#8c8577', a, 0.43, 0.014);
         for (let i = 0; i < 4; i++) flat(0.36, 0.06, '#5a4630', a, 0.12 + i * 0.22, 0.03);
@@ -120,14 +123,34 @@ export class BoardView {
       const col = this.winter ? '#b9c3c9' : this.desert ? '#a77f4c' : '#9b7d55';
       // seulement vers les hexagones de la même route, ponts compris (voir Game._roadLinked)
       const angs = DIRS.filter(([dx, dy]) => this.game._roadLinked(h, { x: h.x + dx, y: h.y + dy })).map((d) => d[2]);
-      if (angs.length === 1 && this.game.rows > 9) { const out = this._wayOut(h, angs[0]); if (out !== undefined) angs.push(out); }
+      if (angs.length === 1) { // la route quitte le plateau, ou finit dans le village d'en face
+        const on = (angs[0] + 180) % 360, d = DIRS.find((q) => q[2] === on);
+        const out = this._wayOut(h, angs[0]) ?? (['village', 'church'].includes(this.game.cell(h.x + d[0], h.y + d[1])?.terrain) ? on : undefined);
+        if (out !== undefined) angs.push(out);
+      }
+      // `rules.roadExits` : branche d'une fourche qui sort du plateau
+      for (const [x, y, ox, oy] of this.game.scenario.rules?.roadExits ?? []) if (x === h.x && y === h.y) angs.push(DIRS.find(([dx, dy]) => dx === ox - x && dy === oy - y)[2]);
       for (const a of angs.length ? angs : [0, 180]) flat(0.34, 0.9, col, a, 0.43);
       const hub = new THREE.Mesh(new THREE.CylinderGeometry(0.19, 0.19, 0.02, 12), this.mat(col));
       hub.position.y = 0.013; hub.raycast = () => {}; g.add(hub);
     } else if (t === 'airfield') {
       const col = this.desert ? '#b39c74' : '#8d8b82';
-      flat(0.36, 1.6, col, 30); flat(0.36, 1.6, col, 150);
-      for (const a of [30, 210]) flat(0.05, 0.2, '#f1ede1', a, 0.45, 0.024);
+      const strips = cell.runways ?? [0, 60];
+      strips.forEach((a, i) => flat(0.36, 1.72, col, a, 0, 0.012 + i * 0.003));
+      for (const a of [strips[0], strips[0] + 180]) flat(0.05, 0.2, '#f1ede1', a, 0.5, 0.026);
+    } else if (t === 'wadi') { // oued : lit clair entre deux berges rocheuses, ouvert aux deux extrémités
+      const r = rnd(13 + Math.floor(hash(h.x, h.y) * 1e6));
+      const open = (cell.openings ?? []).map(([x, y]) => DIRS.find(([dx, dy]) => dx === x - h.x && dy === y - h.y)?.[2]);
+      for (const a of open) flat(0.72, 0.86, '#ecd9a4', a, 0.42);
+      this._rockGeo ??= new THREE.DodecahedronGeometry(1, 0);
+      for (const [, , a] of DIRS) if (!open.includes(a)) for (let i = -2; i <= 2; i += this.quality === 'high' ? 1 : 2) { // moins de rochers sur le téléphone
+        const rock = new THREE.Mesh(this._rockGeo, this.mat((i + 2) % 4 ? '#7a5b36' : '#96713f'));
+        const d = 0.7 + r() * 0.08, off = i * 0.18;
+        rock.position.set(Math.cos(rad(a)) * d - Math.sin(rad(a)) * off, 0.05, Math.sin(rad(a)) * d + Math.cos(rad(a)) * off);
+        const w = (this.quality === 'high' ? 0.12 : 0.18) + r() * 0.05;
+        rock.scale.set(w, 0.16 + r() * 0.1, w); rock.rotation.y = r() * 3;
+        rock.castShadow = this.quality === 'high'; rock.raycast = () => {}; g.add(rock);
+      }
     } else if (t === 'marsh') {
       // flaques et touffes de roseaux, sur le pourtour (le centre reste libre pour les figurines)
       const r = rnd(9 + Math.floor(hash(h.x, h.y) * 1e6));
@@ -233,10 +256,34 @@ export class BoardView {
     model.traverse((o) => { if (o.isMesh) mats[o.userData.matName] ??= o.material; });
     const near = DIRS.map(([dx, dy]) => this.game.board.get(key(h.x + dx, h.y + dy))?.terrain);
     const shore = near.map((t) => !WATERISH.has(t) && (t !== undefined || !opts.openEdge));
-    const geo = lakeGeometry(shore, { n: this.quality === 'high' ? 14 : 7, ...opts, sea: opts.level ? [] : near.map((t) => t === 'sea') });
+    const geo = opts.stream ? streamGeometry(opts.stream, { n: this.quality === 'high' ? 14 : 7 }) : lakeGeometry(shore, { n: this.quality === 'high' ? 14 : 7, ...opts, sea: opts.level ? [] : near.map((t) => t === 'sea') });
     const g = new THREE.Group();
     for (const [name, matName] of [['bank', opts.bank ?? 'BANK'], ['water', 'WATER'], ['side', opts.side ?? 'EARTH']]) {
       const m = new THREE.Mesh(geo[name], mats[matName]);
+      m.userData.matName = matName;
+      m.receiveShadow = this.quality === 'high';
+      g.add(m);
+    }
+    return { m: g, rot: 0 };
+  }
+
+  /** Terrains des six voisins, dans l'ordre des angles 0°, 60°, … (undefined hors du plateau). */
+  _near(x, y) { return DIRS.map(([dx, dy]) => this.game.board.get(key(x + dx, y + dy))?.terrain); }
+
+  /** Hexagone de littoral ou d'embouchure : le rivage le traverse. Null pour une embouchure en amont, qui ne touche pas la mer. */
+  _coastTile(h, terrain) {
+    const model = getAsset('tile_sea_shore', this.quality);
+    const near = this._near(h.x, h.y);
+    if (!model || (terrain === 'estuary' && !near.includes('sea'))) return null;
+    const mats = {};
+    model.traverse((o) => { if (o.isMesh) mats[o.userData.matName] ??= o.material; });
+    const inland = near.map((t, k) => t === 'estuary' && !this._near(h.x + DIRS[k][0], h.y + DIRS[k][1]).includes('sea'));
+    const river = near.map((t, k) => terrain === 'estuary' && (inland[k] || t === 'river'));
+    const geo = coastGeometry(coastField(terrain, near, inland), river, { n: this.quality === 'high' ? 14 : 7 });
+    const g = new THREE.Group();
+    for (const [name, matName] of [['bank', 'SAND'], ['water', 'WATER'], ['side', 'SAND_DARK'], ['surf', 'SURF']]) {
+      if (!geo[name]) continue;
+      const m = new THREE.Mesh(geo[name], mats[matName] ?? this.mat('#e4f1f5'));
       m.userData.matName = matName;
       m.receiveShadow = this.quality === 'high';
       g.add(m);
@@ -250,15 +297,15 @@ export class BoardView {
     const t = cell.terrain;
     const has = (a, b) => a.includes(b);
     const tile = (name, rotDeg = 0) => { const m = getAsset(name, q); return m ? { m, rot: rotDeg } : null; };
-    if (t === 'road' || t === 'airfield' || t === 'rail' || t === 'railRoad' || t === 'oasis' || t === 'church' || t === 'marsh') return tile(['tile_plain', 'tile_plain_1', 'tile_plain_2'][Math.floor(hash(h.x, h.y) * 3)]);
-    if (t === 'escarpment' || t === 'mountain') return tile('tile_hill', Math.floor(hash(h.x, h.y) * 6) * 60);
+    if (t === 'road' || t === 'airfield' || t === 'rail' || t === 'railRoad' || t === 'oasis' || t === 'church' || t === 'marsh' || t === 'wadi') return tile(['tile_plain', 'tile_plain_1', 'tile_plain_2'][Math.floor(hash(h.x, h.y) * 3)]);
+    if (t === 'escarpment' || t === 'mountain' || t === 'dune') return tile('tile_hill', Math.floor(hash(h.x, h.y) * 6) * 60);
     if (t === 'plain') return tile(['tile_plain', 'tile_plain_1', 'tile_plain_2'][Math.floor(hash(h.x, h.y) * 3)]);
     if (t === 'forest' || t === 'jungle' || t === 'orchard') return tile('tile_forest', Math.floor(hash(h.x, h.y) * 6) * 60);
     if (t === 'bocage') return tile('tile_bocage', Math.floor(hash(h.x, h.y) * 6) * 60);
     if (t === 'village') return tile('tile_village', Math.floor(hash(h.x, h.y) * 6) * 60);
     if (t === 'sea') {
-      // mer en contact avec la plage (au nord) : rivage droit, comme sur le plateau imprimé
-      const north = this._neighborAngles(h.x, h.y, (tt) => tt === 'beach' || tt === 'coast').some((a) => a === 240 || a === 300);
+      // mer en contact avec la plage (au nord) : rivage droit, comme sur le plateau imprimé (un littoral dessine lui-même le sien)
+      const north = this._neighborAngles(h.x, h.y, (tt) => tt === 'beach').some((a) => a === 240 || a === 300);
       // embouchure : le sable s'ouvre devant la rivière
       if (north && this._neighborAngles(h.x, h.y, (tt) => tt === 'river' || tt === 'pond').length) {
         const w = this._waterTile(h, 'tile_sea_shore', { level: -0.18, openEdge: true, bank: 'SAND', side: 'SAND_DARK' });
@@ -269,19 +316,26 @@ export class BoardView {
     }
     if (t === 'pond') return (this._neighborAngles(h.x, h.y, (tt) => WATERISH.has(tt)).length && this._waterTile(h, 'tile_pond')) || tile('tile_pond');
     if (t === 'hill') return tile('tile_hill', Math.floor(hash(h.x, h.y) * 6) * 60); // falaise = colline (seule la règle d'escalade diffère)
-    if (t === 'estuary') return this._waterTile(h, 'tile_sea_shore', { openEdge: true, bank: 'SAND', side: 'SAND_DARK' }) ?? tile('tile_pond');
+    if (t === 'coast' || t === 'estuary') { const c = this._coastTile(h, t); if (c) return c; }
+    // embouchure en amont : la rivière traverse le sable
+    const mouth = this._neighborAngles(h.x, h.y, (tt) => tt === 'river' || tt === 'estuary');
+    if (t === 'estuary') return this._waterTile(h, 'tile_sea_shore', { stream: mouth.length ? mouth : null, openEdge: true, bank: 'SAND', side: 'SAND_DARK' }) ?? tile('tile_pond');
     if (t === 'beach' || t === 'coast') return tile('tile_beach', Math.floor(hash(h.x, h.y) * 6) * 60);
     if (t === 'river' || t === 'frozenRiver') {
-      const a = this._neighborAngles(h.x, h.y, (tt) => WATERISH.has(tt));
+      // `rules.riverBreaks` : hexagones de rivière voisins que le cours d'eau dessiné ne relie pas
+      const cut = (x, y) => this.game.scenario.rules?.riverBreaks?.some(([a, b, c, d]) => (a === h.x && b === h.y && c === x && d === y) || (c === h.x && d === h.y && a === x && b === y));
+      const a = DIRS.filter(([dx, dy]) => WATERISH.has(this.game.board.get(key(h.x + dx, h.y + dy))?.terrain) && !cut(h.x + dx, h.y + dy)).map((d) => d[2]);
+      const pool = () => this._waterTile(h, 'tile_pond', this.game.rows > 9 ? { stream: a } : {}); // grand plateau : filet d'eau, pas de bassin
       if (!a.length) return tile('tile_pond');
       if (a.length === 1) { // la rivière sort du plateau (tout droit de préférence) ; sinon elle finit là, en petit bassin
         const out = this._wayOut(h, a[0]);
         if (out !== undefined) { a.push(out); a.sort((p, q) => p - q); }
-        else { const w = this._waterTile(h, 'tile_pond'); if (w) return w; }
+        else if (t === 'river' && this.game.rows <= 9) a.push((a[0] + 180) % 360); // le cours d'eau s'arrête au pied du relief d'en face
+        else { const w = pool(); if (w) return w; }
       }
       // bassin, confluent, coude serré : aucune tuile de rivière ne relie tous les voisins
       const bend = a.length === 2 && [120, 180, 240].includes(a[1] - a[0]);
-      if (a.length > 1 && !bend) { const w = this._waterTile(h, 'tile_pond'); if (w) return w; }
+      if (a.length > 1 && !bend) { const w = pool(); if (w) return w; }
       for (const v of a) if (has(a, (v + 180) % 360)) return tile('tile_river_straight', -v);
       for (const v of a) if (has(a, (v + 120) % 360)) return tile('tile_river_curve', -v);
       return tile('tile_river_end', -(a[0] - 180));
@@ -329,17 +383,16 @@ export class BoardView {
       }
       // plateau d'hiver et glace : couleurs remplacées (matériaux partagés, un par nom)
       const frozen = cell.terrain === 'frozenRiver';
-      const rocky = cell.terrain === 'escarpment';
+      const rocky = cell.terrain === 'escarpment', dune = cell.terrain === 'dune';
       const jungle = cell.terrain === 'jungle';
       const mount = cell.terrain === 'mountain';
       const orchard = cell.terrain === 'orchard';
-      const coast = cell.terrain === 'coast';
       const marsh = cell.terrain === 'marsh';
-      if (glb && (coast || marsh || this.palette || frozen || rocky || jungle || mount || orchard)) tile.traverse((o) => {
+      if (glb && (marsh || this.palette || frozen || rocky || dune || jungle || mount || orchard)) tile.traverse((o) => {
         if (!o.isMesh) return;
         const n = o.userData.matName;
         // hiver : l'eau des villages (mares, puits) est gelée aussi
-        const c = (frozen && ICE[n]) || (rocky && ROCKY[n]) || (mount && MOUNTAIN[n]) || (jungle && JUNGLE[n]) || (orchard && ORCHARD[n]) || (coast && WET_SAND[n]) || (marsh && !this.winter && MARSH[n]) || this.palette?.[n] || (this.winter && !WATERISH.has(cell.terrain) && ICE[n]);
+        const c = (frozen && ICE[n]) || (rocky && ROCKY[n]) || (dune && DUNE[n]) || (mount && MOUNTAIN[n]) || (jungle && JUNGLE[n]) || (orchard && ORCHARD[n]) || (marsh && !this.winter && MARSH[n]) || this.palette?.[n] || (this.winter && !WATERISH.has(cell.terrain) && ICE[n]);
         if (c) { o.material = this._recolor(o.material, n, c); o.userData.iced = !!ICE[n]; }
       });
       // eau animée (mer, rivière, étang) ; mate sur le grand plateau, où le reflet du soleil l'éblouissait
@@ -461,7 +514,7 @@ export class BoardView {
         const a = R() * 6.28, r = 0.2 + R() * 0.4;
         add(new THREE.Mesh(new THREE.SphereGeometry(0.17, 6, 5), this.mat('#2f6b3a')), Math.cos(a) * r, 0.2, Math.sin(a) * r);
       }
-    } else if (t === 'hill') {
+    } else if (t === 'hill' || t === 'dune') {
       const hill = new THREE.Mesh(new THREE.CylinderGeometry(0.62, 0.95, 0.42, 6), this.mat('#a9b070'));
       add(hill, 0, 0.21, 0);
       if (hi) for (let i = 0; i < 4; i++) {
@@ -500,7 +553,7 @@ export class BoardView {
       this.obstacleSig.set(k, sig);
       while (og.children.length) og.remove(og.children[0]);
       const top = TOP[cell.terrain] ?? 0;
-      const base = cell.terrain === 'hill' ? 0.42 : top;
+      const base = cell.terrain === 'hill' || cell.terrain === 'dune' ? 0.42 : top;
       const add = (mesh, px, py, pz) => { mesh.position.set(px, base + py, pz); mesh.castShadow = hi; og.add(mesh); return mesh; };
       for (const o of cell.obstacles) {
         const NAMES = { bunker: 'ob_bunker', casemate: 'ob_bunker', sandbags: 'ob_sandbags', seawall: 'ob_sandbags', barbed: 'ob_barbed', antitank: 'ob_hedgehog', bridge: 'ob_bridge' };
@@ -570,6 +623,10 @@ export class BoardView {
       const [a, b = [0, 0]] = road;
       return Math.atan2((a[0] - b[0]) * Math.sqrt(3) / 2, (a[1] - b[1]) * 1.5);
     }
+    // pont de plusieurs hexagones, en partie sur la terre (Arnhem) : tous les tronçons dans la même ligne
+    const has = (h) => !!this.game.cell(h[0], h[1])?.obstacles.includes('bridge'), dry = (h) => !WATERISH.has(this.game.cell(h[0], h[1]).terrain);
+    const next = offs.map(([dx, dy]) => [x + dx, y + dy]).filter(has);
+    if (has([x, y]) && next.length && (dry([x, y]) || next.some(dry))) return Math.atan2((next[0][0] - x) * Math.sqrt(3) / 2, (next[0][1] - y) * 1.5);
     const river = offs.filter(([dx, dy]) => this.game.board.get(key(x + dx, y + dy))?.terrain === 'river');
     if (!river.length) return 0;
     const vec = ([dx, dy]) => [dx * Math.sqrt(3) / 2, dy * 1.5];

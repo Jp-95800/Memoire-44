@@ -1,7 +1,7 @@
 {
  "id": "passe-d-halfaya",
  "name": "[Opération Battleaxe] Passe d'Halfaya — 15-17 juin 1941",
- "source": "Mémoire 44 — Théâtre méditerranéen, scénario 01 / 4245 (p. 12-13). Carte relevée sur une grille. Légende : collines ×15, routes 1+12+2, pions Exit ×2 (8,0 et 16,0), champs de mines ×7, sacs de sable ×10, barbelés ×11.",
+ "source": "Mémoire 44 — Théâtre méditerranéen, scénario 01 / 4245 (p. 12-13). Carte relevée sur une grille. Légende : ergs et dunes ×15, routes 1+12+2, pions Exit ×2 (8,0 et 16,0), champs de mines ×7, sacs de sable ×10, barbelés ×11.",
  "board": "desert",
  "sides": {
   "allies": {
@@ -45,17 +45,17 @@
   {
    "x": 17,
    "y": 1,
-   "terrain": "hill"
+   "terrain": "dune"
   },
   {
    "x": 2,
    "y": 2,
-   "terrain": "hill"
+   "terrain": "dune"
   },
   {
    "x": 6,
    "y": 2,
-   "terrain": "hill"
+   "terrain": "dune"
   },
   {
    "x": 8,
@@ -79,7 +79,7 @@
   {
    "x": 14,
    "y": 2,
-   "terrain": "hill",
+   "terrain": "dune",
    "obstacles": [
     "sandbags"
    ]
@@ -87,12 +87,12 @@
   {
    "x": 22,
    "y": 2,
-   "terrain": "hill"
+   "terrain": "dune"
   },
   {
    "x": 5,
    "y": 3,
-   "terrain": "hill",
+   "terrain": "dune",
    "obstacles": [
     "sandbags"
    ]
@@ -126,7 +126,7 @@
   {
    "x": 15,
    "y": 3,
-   "terrain": "hill",
+   "terrain": "dune",
    "obstacles": [
     "sandbags"
    ]
@@ -134,12 +134,12 @@
   {
    "x": 19,
    "y": 3,
-   "terrain": "hill"
+   "terrain": "dune"
   },
   {
    "x": 2,
    "y": 4,
-   "terrain": "hill",
+   "terrain": "dune",
    "obstacles": [
     "sandbags"
    ]
@@ -147,7 +147,7 @@
   {
    "x": 4,
    "y": 4,
-   "terrain": "hill",
+   "terrain": "dune",
    "obstacles": [
     "sandbags"
    ]
@@ -181,7 +181,7 @@
   {
    "x": 18,
    "y": 4,
-   "terrain": "hill",
+   "terrain": "dune",
    "obstacles": [
     "sandbags"
    ]
@@ -189,12 +189,12 @@
   {
    "x": 20,
    "y": 4,
-   "terrain": "hill"
+   "terrain": "dune"
   },
   {
    "x": 22,
    "y": 4,
-   "terrain": "hill",
+   "terrain": "dune",
    "obstacles": [
     "sandbags"
    ]
@@ -280,7 +280,7 @@
   {
    "x": 23,
    "y": 5,
-   "terrain": "hill"
+   "terrain": "dune"
   },
   {
    "x": 12,
@@ -332,7 +332,7 @@
   {
    "x": 23,
    "y": 7,
-   "terrain": "hill"
+   "terrain": "dune"
   },
   {
    "x": 14,
@@ -581,7 +581,15 @@
     ]
    ],
    "medals": 1
-  }
+  },
+  "roadBreaks": [
+   [
+    11,
+    7,
+    13,
+    7
+   ]
+  ]
  },
  "briefing": {
   "allies": [
@@ -599,5 +607,5 @@
   ]
  },
  "victory": "6 médailles. Chaque unité britannique qui quitte le plateau par le bord de l'Axe entre les deux pions Exit rapporte une médaille.",
- "note": "Le livret français dit « Pour le joueur de l'Axe … côté Alliés » ; les pions Exit sont sur le bord de l'Axe : on suit la logique de la carte (sortie britannique). Répartition des jetons de mines supposée (voir questions). Italiens = pions à drapeau italien (8,2) (2,4) (4,4)."
+ "note": "Le livret français dit « Pour le joueur de l'Axe … côté Alliés » ; les pions Exit sont sur le bord de l'Axe : on suit la logique de la carte (sortie britannique). Répartition des jetons de mines supposée (voir questions). Italiens = pions à drapeau italien (8,2) (2,4) (4,4). Ergs et dunes (Théâtre méditerranéen p. 4) : comme des collines, mais on s'arrête en y montant."
 }

@@ -67,6 +67,9 @@ export class Game {
         cell.obstacles.push(o);
       }
       if (h.ford) cell.ford = cell.fordPenalty = true; // gué (Terrain Pack p. 11) : arrêt, -1 dé pour l'unité qui y combat
+      if (h.openings) cell.openings = h.openings; // oued : hexagones voisins par lesquels on y entre et on en sort
+      if (h.rail) cell.rail = true; // gare : la voie ferrée la traverse (dessin seulement)
+      if (h.runways) cell.runways = h.runways; // aérodrome : angles des pistes (dessin seulement)
       if (h.road) cell.road = true; // pont emprunté par une route : compte comme un hexagone de route (Jour J p. 3)
     }
     // Champs de mines (Terrain Pack p. 10) : un jeton tiré au hasard, face cachée, par hexagone miné
@@ -758,6 +761,7 @@ export class Game {
     for (const o of cell.obstacles) if (OBSTACLES[o].infantryOnly && !this._onFoot(u)) return false;
     if (this._bunkerForbidden(cell, u)) return false;
     if (!this._bridgeStepOk(path.length ? path[path.length - 1] : { x: u.x, y: u.y }, to)) return false;
+    if (!this._bankStepOk(path.length ? path[path.length - 1] : { x: u.x, y: u.y }, to)) return false;
     if (!this._mountainStepOk(path.length ? path[path.length - 1] : { x: u.x, y: u.y }, to, this._onFoot(u) ? 'infantry' : 'armor')) return false;
     if (!this._bluffStepOk(path.length ? path[path.length - 1] : { x: u.x, y: u.y }, to, u)) return false;
     if (u.infiltrator) return true; // Infiltration : aucune restriction de mouvement due au terrain
@@ -813,6 +817,12 @@ export class Game {
     if (type !== 'infantry') return false;
     const other = TERRAINS[this.cell(fm ? to.x : from.x, fm ? to.y : from.y).terrain];
     return !!(other.mountain || other.hillAdvantage);
+  }
+
+  /** Oued : on ne franchit pas ses berges, seulement ses extrémités (`openings`), dans un sens comme dans l'autre. */
+  _bankStepOk(from, to) {
+    const open = (a, b) => { const c = this.cell(a.x, a.y); return !TERRAINS[c.terrain].banks || !!c.openings?.some(([x, y]) => x === b.x && y === b.y); };
+    return open(from, to) && open(to, from);
   }
 
   /** Véhicules à roues ou chenilles légères : jamais d'infiltration ni de sacs de sable. */
@@ -1179,6 +1189,7 @@ export class Game {
     if (!this._asPlain(attacker, 'ford')) dice -= Math.max(TERRAINS[own.terrain].fightPenalty ?? 0, own.fordPenalty && !own.obstacles.includes('bridge') ? 1 : 0);
     if (dist === 1 && AB.petard && this._bunkerIn(this.cell(target.x, target.y))) dice += 1; // mortier « pétard »
     if (dist === 1 && this._isJapInf(attacker) && attacker.figs >= attacker.maxFigs) dice += 1; // Seishin Kyoiku
+    dice -= TERRAINS[this.cell(target.x, target.y).terrain].defenseAll ?? 0; // oued : même l'artillerie
     if (this._ignoresTerrain(attacker)) { // l'artillerie (et le mortier) ignore les protections du terrain
       if (attacker.inBarbed) dice -= OBSTACLES.barbed.infantryAttackPenalty; // FAQ : −1 dé dans les barbelés
       return Math.max(0, dice) + (dice > 0 || bonus ? bonus : 0);
@@ -1216,6 +1227,7 @@ export class Game {
       const d = distance(u, e);
       if (d > this.range(u)) continue;
       if (u.extraAttack && BADGES[u.badge]?.overrun && d > 1) continue; // infanterie soutenue : second combat au contact seulement
+      if (d > 1 && u.type !== 'artillery' && [u, e].some((h) => TERRAINS[this.cell(h.x, h.y).terrain].closeOnly)) continue; // oued : au contact seulement
       if (u.banzai && d > 1) continue; // Banzaï : seulement au contact
       if (this._needsLOS(u) && d > 1 && !this.lineOfSight(u, e)) continue;
       if (this.ruleBlocksFire(u, e)) continue;
@@ -1427,6 +1439,7 @@ export class Game {
       if (T.isSea) return false;
       if (this._blocked(cell) || (T.noArtillery && t.type === 'artillery')) return false;
       if (this._bunkerForbidden(cell, t)) return false;
+      if (!this._bankStepOk(from ?? t, { x, y })) return false;
       if (!this._mountainStepOk(from ?? t, { x, y }, this._onFoot(t) ? 'infantry' : 'armor')) return false;
       return !cell.obstacles.some((o) => OBSTACLES[o].infantryOnly && !this._onFoot(t));
     };
@@ -1521,7 +1534,7 @@ export class Game {
     const T = TERRAINS[cell.terrain];
     if (this._blocked(cell) || this.bargeAt(to.x, to.y)) return false;
     if (cell.obstacles.some((o) => OBSTACLES[o].infantryOnly && !this._onFoot(u))) return false;
-    if (this._bunkerForbidden(cell, u)) return false;
+    if (this._bunkerForbidden(cell, u) || !this._bankStepOk(u, to)) return false;
     const bluff = this._bluff(u, to); // falaise : jamais ; escarpement : infanterie seulement
     return !bluff || (bluff === 'beach' && this._onFoot(u));
   }

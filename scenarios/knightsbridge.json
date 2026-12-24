@@ -1,7 +1,7 @@
 {
  "id": "knightsbridge",
  "name": "[Bataille de Gazala] Knightsbridge — 12 juin 1942",
- "source": "Mémoire 44 — Terrain Pack, scénario 34 (p. 16-17). Carte relevée sur une grille. Légende : collines du désert ×2 + ×1, oasis ×2, village nord-africain ×1, forêts ×3.",
+ "source": "Mémoire 44 — Terrain Pack, scénario 34 (p. 16-17). Carte relevée sur une grille. Légende : oued ×2 + ×1 (droits et courbe), oasis ×2, village nord-africain ×1, collines ×3.",
  "board": "desert",
  "sides": {
   "allies": {
@@ -33,32 +33,62 @@
   {
    "x": 13,
    "y": 1,
-   "terrain": "hill"
+   "terrain": "wadi",
+   "openings": [
+    [
+     12,
+     0
+    ],
+    [
+     14,
+     2
+    ]
+   ]
   },
   {
    "x": 0,
    "y": 2,
-   "terrain": "forest"
+   "terrain": "hill"
   },
   {
    "x": 14,
    "y": 2,
-   "terrain": "hill"
+   "terrain": "wadi",
+   "openings": [
+    [
+     13,
+     1
+    ],
+    [
+     13,
+     3
+    ]
+   ]
   },
   {
    "x": 1,
    "y": 3,
-   "terrain": "forest"
+   "terrain": "hill"
   },
   {
    "x": 13,
    "y": 3,
-   "terrain": "hill"
+   "terrain": "wadi",
+   "openings": [
+    [
+     14,
+     2
+    ],
+    [
+     12,
+     4
+    ]
+   ]
   },
   {
    "x": 2,
    "y": 4,
-   "terrain": "forest"
+   "terrain": "hill"
   },
   {
    "x": 10,
@@ -233,5 +263,5 @@
   ]
  },
  "victory": "5 médailles.",
- "note": "Oasis (Terrain Pack p. 3) : arrêt obligatoire, combat permis en entrant, -1 dé pour l'infanterie et les blindés qui l'attaquent, ignore le premier drapeau, bloque la vue."
+ "note": "Oasis (Terrain Pack p. 3) : arrêt obligatoire, combat permis en entrant, -1 dé pour l'infanterie et les blindés qui l'attaquent, ignore le premier drapeau, bloque la vue. Oued (Terrain Pack p. 3) : on n'y entre et n'en sort que par ses extrémités ; combat au contact seulement ; -1 dé, même pour l'artillerie."
 }

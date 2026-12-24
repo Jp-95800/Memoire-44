@@ -11,6 +11,7 @@
   "objectives": [{"id": "nord", "name": "Village du nord", "side": "allies", "x": 18, "y": 0, "medals": 1}, {"id": "sud", "name": "Village du sud", "side": "axis", "x": 6, "y": 8, "medals": 1}],
   "zoneObjectives": [{"id": "falaises", "name": "Les falaises", "side": "allies", "hexes": [{"x": 20, "y": 6}, {"x": 22, "y": 6}], "count": 2, "medals": 1}],
   "hexes": [
+    {"x": 2, "y": 0, "terrain": "dune"},
     {"x": 4, "y": 0, "terrain": "forest"},
     {"x": 10, "y": 0, "terrain": "hill"},
     {"x": 14, "y": 0, "terrain": "road"},
@@ -21,6 +22,7 @@
     {"x": 11, "y": 1, "terrain": "mountain"},
     {"x": 15, "y": 1, "terrain": "road"},
     {"x": 19, "y": 1, "terrain": "bocage"},
+    {"x": 0, "y": 2, "terrain": "wadi", "openings": [[1, 1], [1, 3]]},
     {"x": 2, "y": 2, "terrain": "village"},
     {"x": 8, "y": 2, "terrain": "hill"},
     {"x": 10, "y": 2, "terrain": "mountain"},

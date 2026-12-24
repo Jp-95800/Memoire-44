@@ -122,7 +122,10 @@
   {
    "x": 4,
    "y": 0,
-   "terrain": "airfield"
+   "terrain": "airfield",
+   "runways": [
+    60
+   ]
   },
   {
    "x": 18,
@@ -132,12 +135,19 @@
   {
    "x": 3,
    "y": 1,
-   "terrain": "airfield"
+   "terrain": "airfield",
+   "runways": [
+    0
+   ]
   },
   {
    "x": 5,
    "y": 1,
-   "terrain": "airfield"
+   "terrain": "airfield",
+   "runways": [
+    0,
+    60
+   ]
   },
   {
    "x": 21,

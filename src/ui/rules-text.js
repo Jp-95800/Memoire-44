@@ -137,6 +137,8 @@ function terrainRules(game, cell) {
     if (near.includes('sea') || near.includes('coast')) out.push("Falaise du côté de la mer : l'infanterie seule y monte ou en descend par le littoral, pour 2 hexagones de déplacement ; jamais de prise de terrain par là.");
     if (near.includes('beach')) out.push("Escarpement du côté de la plage : l'infanterie seule y monte ou en descend, pour 2 hexagones de déplacement.");
   }
+  if (T.banks) out.push("Berges infranchissables : on n'y entre et on n'en sort que par ses deux extrémités.");
+  if (T.closeOnly) out.push("L'infanterie et les blindés n'y combattent, et ne l'attaquent, qu'au contact.");
   if (T.enterOnlyFromStart) out.push("On n'y entre que depuis un hexagone voisin, occupé au début du déplacement.");
   if (T.leaveStops) out.push("On n'en sort que d'1 hexagone.");
   if (T.noArtillery) out.push("L'artillerie ne peut pas y entrer.");
@@ -151,6 +153,7 @@ function terrainRules(game, cell) {
   if (cell.cliff) out.push("Falaise : depuis la plage ou la mer, y monter compte pour 2 hexagones ; les blindés ne peuvent pas.");
   if (T.hillAdvantage && r.highHills) out.push("Colline haute : y monter compte pour 2 hexagones, 1 seul de colline à colline.");
   if (T.defense && !blocked) out.push(defenseLine(T.defense));
+  if (T.defenseAll) out.push(`Protection : −${T.defenseAll} dé contre tout attaquant, artillerie comprise.`);
   if (T.hillAdvantage && !blocked) out.push("Protection : −1 dé contre l'infanterie et les blindés qui n'attaquent pas depuis une colline (l'artillerie n'est pas gênée).");
   if (T.armorAttackPenalty) out.push(`Les blindés qui attaquent depuis cet hexagone lancent ${T.armorAttackPenalty} dés de moins.`);
   if (T.ignoreFirstFlag) out.push("L'unité qui l'occupe ignore 1 drapeau.");

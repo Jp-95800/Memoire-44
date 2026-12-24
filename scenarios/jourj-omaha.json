@@ -11,7 +11,7 @@
   "drawPerTurn": {"allies": [2], "axis": [2]},
   "homeEdge": {"allies": "bottom", "axis": "top"},
   "sides": {"allies": {"name": "Américains", "adj": "américaine"}, "axis": {"name": "Allemands", "adj": "allemande"}},
-  "rules": {"bluffs": true, "villageControl": {"steps": [3, 5]}, "beachControl": {}, "barges": {"side": "allies", "hexes": [[4, 20], [6, 20], [9, 21], [11, 21], [14, 22], [18, 22]]}, "airSuperiority": "allies", "offMapArtillery": "allies", "reinforcements": {"allies": {"barges": true, "beach": true}, "axis": {"entry": [[4, 0], [14, 0]]}}, "roadBreaks": [[5, 1, 4, 2], [8, 2, 7, 3], [4, 4, 5, 5], [5, 5, 4, 6], [13, 1, 14, 2], [7, 7, 6, 8], [10, 8, 9, 9]]},
+  "rules": {"bluffs": true, "villageControl": {"steps": [3, 5]}, "beachControl": {}, "barges": {"side": "allies", "hexes": [[4, 20], [6, 20], [9, 21], [11, 21], [14, 22], [18, 22]]}, "airSuperiority": "allies", "offMapArtillery": "allies", "reinforcements": {"allies": {"barges": true, "beach": true}, "axis": {"entry": [[4, 0], [14, 0]]}}, "roadBreaks": [[5, 1, 4, 2], [8, 2, 7, 3], [4, 4, 5, 5], [5, 5, 4, 6], [13, 1, 14, 2], [7, 7, 6, 8], [10, 8, 9, 9]], "riverBreaks": [[14, 10, 15, 11]]},
   "hexes": [
     {"x": 2, "y": 0, "terrain": "river"},
     {"x": 4, "y": 0, "terrain": "road"},

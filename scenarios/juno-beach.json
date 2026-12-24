@@ -75,7 +75,27 @@
   }
  ],
  "rules": {
-  "bunkerSide": "axis"
+  "bunkerSide": "axis",
+  "riverBreaks": [
+   [
+    16,
+    0,
+    18,
+    0
+   ],
+   [
+    12,
+    2,
+    13,
+    3
+   ],
+   [
+    11,
+    3,
+    13,
+    3
+   ]
+  ]
  },
  "briefing": {
   "axis": [
