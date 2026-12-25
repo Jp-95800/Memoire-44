@@ -1,0 +1,617 @@
+{
+ "id": "passage-de-la-roer",
+ "name": "[Opération Grenade] Passage de la Roer — 24 février 1945",
+ "source": "Mémoire 44 — Terrain Pack, scénario 37 (« 98-memoire-44-terrain-pack-regle.pdf », p. 22-23). Carte relevée sur une grille, comptes conformes à la légende.",
+ "board": "campagne",
+ "sides": {
+  "allies": {
+   "name": "Américains",
+   "adj": "américaine"
+  },
+  "axis": {
+   "name": "Allemands",
+   "adj": "allemande"
+  }
+ },
+ "modules": {
+  "required": [],
+  "optional": []
+ },
+ "firstPlayer": "allies",
+ "medalsToWin": 6,
+ "handSize": {
+  "allies": 6,
+  "axis": 4
+ },
+ "homeEdge": {
+  "allies": "bottom",
+  "axis": "top"
+ },
+ "objectives": [
+  {
+   "id": "route",
+   "name": "Route du nord",
+   "side": "allies",
+   "x": 12,
+   "y": 0,
+   "medals": 1,
+   "permanent": false
+  },
+  {
+   "id": "v1",
+   "name": "Village du nord-ouest",
+   "side": "allies",
+   "x": 3,
+   "y": 1,
+   "medals": 1,
+   "permanent": false
+  },
+  {
+   "id": "v2",
+   "name": "Village de l'ouest",
+   "side": "allies",
+   "x": 1,
+   "y": 3,
+   "medals": 1,
+   "permanent": false
+  },
+  {
+   "id": "v3",
+   "name": "Village de l'est",
+   "side": "allies",
+   "x": 23,
+   "y": 3,
+   "medals": 1,
+   "permanent": false
+  }
+ ],
+ "zoneObjectives": [],
+ "rules": {
+  "mines": "axis",
+  "roadBreaks": [
+   [
+    14,
+    4,
+    13,
+    5
+   ]
+  ],
+  "roadExits": [
+   [
+    15,
+    5,
+    16,
+    6
+   ],
+   [
+    17,
+    7,
+    16,
+    6
+   ]
+  ]
+ },
+ "briefing": {
+  "axis": [
+   "Vous tenez la rive droite de la Roer, face à Linnich.",
+   "Vous prenez 4 cartes de Commandement.",
+   "La Roer est infranchissable pour vos unités.",
+   "Vos champs de mines arrêtent vos unités sans exploser ; ils piègent l'adversaire."
+  ],
+  "allies": [
+   "La 84e division traverse la Roer en bateau.",
+   "Vous prenez 6 cartes de Commandement. Vous jouez en premier.",
+   "Votre infanterie peut entrer dans la Roer comme dans un gué : elle s'y arrête et y combat avec 1 dé de moins.",
+   "Les trois villages allemands et le bout de la route, en haut, vous rapportent chacun une médaille tant que vous les occupez.",
+   "Les champs de mines sont à l'adversaire : une unité qui y entre s'arrête et révèle le jeton. Il peut être un leurre."
+  ]
+ },
+ "victory": "6 médailles. Chaque village allemand et l'hexagone de route au bord allemand rapportent une médaille temporaire aux Alliés.",
+ "hexes": [
+  {
+   "x": 12,
+   "y": 0,
+   "terrain": "road"
+  },
+  {
+   "x": 3,
+   "y": 1,
+   "terrain": "village"
+  },
+  {
+   "x": 11,
+   "y": 1,
+   "terrain": "forest"
+  },
+  {
+   "x": 13,
+   "y": 1,
+   "terrain": "road"
+  },
+  {
+   "x": 15,
+   "y": 1,
+   "terrain": "forest"
+  },
+  {
+   "x": 6,
+   "y": 2,
+   "terrain": "forest"
+  },
+  {
+   "x": 8,
+   "y": 2,
+   "terrain": "forest"
+  },
+  {
+   "x": 12,
+   "y": 2,
+   "terrain": "road"
+  },
+  {
+   "x": 1,
+   "y": 3,
+   "terrain": "village",
+   "obstacles": [
+    "sandbags"
+   ]
+  },
+  {
+   "x": 7,
+   "y": 3,
+   "terrain": "pond"
+  },
+  {
+   "x": 9,
+   "y": 3,
+   "terrain": "pond"
+  },
+  {
+   "x": 11,
+   "y": 3,
+   "terrain": "forest"
+  },
+  {
+   "x": 13,
+   "y": 3,
+   "terrain": "road",
+   "obstacles": [
+    "sandbags"
+   ]
+  },
+  {
+   "x": 15,
+   "y": 3,
+   "obstacles": [
+    "sandbags"
+   ]
+  },
+  {
+   "x": 17,
+   "y": 3,
+   "terrain": "pond"
+  },
+  {
+   "x": 19,
+   "y": 3,
+   "terrain": "pond"
+  },
+  {
+   "x": 23,
+   "y": 3,
+   "terrain": "village"
+  },
+  {
+   "x": 0,
+   "y": 4,
+   "terrain": "forest"
+  },
+  {
+   "x": 6,
+   "y": 4,
+   "terrain": "pond"
+  },
+  {
+   "x": 8,
+   "y": 4,
+   "terrain": "pond"
+  },
+  {
+   "x": 10,
+   "y": 4,
+   "obstacles": [
+    "mines"
+   ]
+  },
+  {
+   "x": 12,
+   "y": 4,
+   "obstacles": [
+    "mines"
+   ]
+  },
+  {
+   "x": 14,
+   "y": 4,
+   "terrain": "road",
+   "obstacles": [
+    "mines"
+   ]
+  },
+  {
+   "x": 16,
+   "y": 4,
+   "terrain": "pond"
+  },
+  {
+   "x": 18,
+   "y": 4,
+   "terrain": "pond"
+  },
+  {
+   "x": 20,
+   "y": 4,
+   "obstacles": [
+    "mines"
+   ]
+  },
+  {
+   "x": 22,
+   "y": 4,
+   "obstacles": [
+    "mines"
+   ]
+  },
+  {
+   "x": 24,
+   "y": 4,
+   "obstacles": [
+    "mines"
+   ]
+  },
+  {
+   "x": 1,
+   "y": 5,
+   "terrain": "road"
+  },
+  {
+   "x": 3,
+   "y": 5,
+   "terrain": "road"
+  },
+  {
+   "x": 5,
+   "y": 5,
+   "terrain": "road"
+  },
+  {
+   "x": 7,
+   "y": 5,
+   "terrain": "road"
+  },
+  {
+   "x": 9,
+   "y": 5,
+   "terrain": "road"
+  },
+  {
+   "x": 11,
+   "y": 5,
+   "terrain": "road"
+  },
+  {
+   "x": 13,
+   "y": 5,
+   "terrain": "road"
+  },
+  {
+   "x": 15,
+   "y": 5,
+   "terrain": "road"
+  },
+  {
+   "x": 17,
+   "y": 5,
+   "terrain": "road"
+  },
+  {
+   "x": 19,
+   "y": 5,
+   "terrain": "road"
+  },
+  {
+   "x": 21,
+   "y": 5,
+   "terrain": "road"
+  },
+  {
+   "x": 23,
+   "y": 5,
+   "terrain": "road"
+  },
+  {
+   "x": 0,
+   "y": 6,
+   "terrain": "river",
+   "ford": true,
+   "fordFor": "allies"
+  },
+  {
+   "x": 2,
+   "y": 6,
+   "terrain": "river",
+   "ford": true,
+   "fordFor": "allies"
+  },
+  {
+   "x": 4,
+   "y": 6,
+   "terrain": "river",
+   "ford": true,
+   "fordFor": "allies"
+  },
+  {
+   "x": 6,
+   "y": 6,
+   "terrain": "river",
+   "ford": true,
+   "fordFor": "allies"
+  },
+  {
+   "x": 8,
+   "y": 6,
+   "terrain": "river",
+   "ford": true,
+   "fordFor": "allies"
+  },
+  {
+   "x": 10,
+   "y": 6,
+   "terrain": "river",
+   "ford": true,
+   "fordFor": "allies"
+  },
+  {
+   "x": 12,
+   "y": 6,
+   "terrain": "river",
+   "ford": true,
+   "fordFor": "allies"
+  },
+  {
+   "x": 14,
+   "y": 6,
+   "terrain": "river",
+   "ford": true,
+   "fordFor": "allies"
+  },
+  {
+   "x": 16,
+   "y": 6,
+   "terrain": "river",
+   "ford": true,
+   "fordFor": "allies"
+  },
+  {
+   "x": 18,
+   "y": 6,
+   "terrain": "river",
+   "ford": true,
+   "fordFor": "allies"
+  },
+  {
+   "x": 20,
+   "y": 6,
+   "terrain": "river",
+   "ford": true,
+   "fordFor": "allies"
+  },
+  {
+   "x": 22,
+   "y": 6,
+   "terrain": "river",
+   "ford": true,
+   "fordFor": "allies"
+  },
+  {
+   "x": 24,
+   "y": 6,
+   "terrain": "river",
+   "ford": true,
+   "fordFor": "allies"
+  },
+  {
+   "x": 7,
+   "y": 7,
+   "terrain": "village"
+  },
+  {
+   "x": 15,
+   "y": 7,
+   "terrain": "village"
+  },
+  {
+   "x": 17,
+   "y": 7,
+   "terrain": "road"
+  },
+  {
+   "x": 19,
+   "y": 7,
+   "terrain": "village"
+  },
+  {
+   "x": 14,
+   "y": 8,
+   "terrain": "village"
+  },
+  {
+   "x": 18,
+   "y": 8,
+   "terrain": "road"
+  }
+ ],
+ "units": [
+  {
+   "id": "g1",
+   "side": "axis",
+   "type": "infantry",
+   "x": 12,
+   "y": 0
+  },
+  {
+   "id": "g2",
+   "side": "axis",
+   "type": "infantry",
+   "x": 14,
+   "y": 0
+  },
+  {
+   "id": "g3",
+   "side": "axis",
+   "type": "infantry",
+   "x": 16,
+   "y": 0
+  },
+  {
+   "id": "g4",
+   "side": "axis",
+   "type": "infantry",
+   "x": 3,
+   "y": 1
+  },
+  {
+   "id": "g5",
+   "side": "axis",
+   "type": "infantry",
+   "x": 1,
+   "y": 3
+  },
+  {
+   "id": "g6",
+   "side": "axis",
+   "type": "infantry",
+   "x": 13,
+   "y": 3
+  },
+  {
+   "id": "g7",
+   "side": "axis",
+   "type": "infantry",
+   "x": 15,
+   "y": 3
+  },
+  {
+   "id": "g8",
+   "side": "axis",
+   "type": "armor",
+   "x": 18,
+   "y": 0
+  },
+  {
+   "id": "g9",
+   "side": "axis",
+   "type": "armor",
+   "x": 20,
+   "y": 0
+  },
+  {
+   "id": "g10",
+   "side": "axis",
+   "type": "artillery",
+   "x": 7,
+   "y": 1
+  },
+  {
+   "id": "a1",
+   "side": "allies",
+   "type": "infantry",
+   "x": 6,
+   "y": 6
+  },
+  {
+   "id": "a2",
+   "side": "allies",
+   "type": "infantry",
+   "x": 8,
+   "y": 6
+  },
+  {
+   "id": "a3",
+   "side": "allies",
+   "type": "infantry",
+   "x": 10,
+   "y": 6
+  },
+  {
+   "id": "a4",
+   "side": "allies",
+   "type": "infantry",
+   "x": 5,
+   "y": 7
+  },
+  {
+   "id": "a5",
+   "side": "allies",
+   "type": "infantry",
+   "x": 7,
+   "y": 7
+  },
+  {
+   "id": "a6",
+   "side": "allies",
+   "type": "infantry",
+   "x": 11,
+   "y": 7
+  },
+  {
+   "id": "a7",
+   "side": "allies",
+   "type": "infantry",
+   "x": 15,
+   "y": 7
+  },
+  {
+   "id": "a8",
+   "side": "allies",
+   "type": "infantry",
+   "x": 17,
+   "y": 7
+  },
+  {
+   "id": "a9",
+   "side": "allies",
+   "type": "infantry",
+   "x": 19,
+   "y": 7
+  },
+  {
+   "id": "a10",
+   "side": "allies",
+   "type": "infantry",
+   "x": 6,
+   "y": 8
+  },
+  {
+   "id": "a11",
+   "side": "allies",
+   "type": "artillery",
+   "x": 10,
+   "y": 8
+  },
+  {
+   "id": "a12",
+   "side": "allies",
+   "type": "artillery",
+   "x": 18,
+   "y": 8
+  },
+  {
+   "id": "a13",
+   "side": "allies",
+   "type": "artillery",
+   "x": 20,
+   "y": 8
+  }
+ ]
+}

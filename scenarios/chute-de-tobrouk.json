@@ -1,0 +1,512 @@
+{
+ "id": "chute-de-tobrouk",
+ "name": "La chute de Tobrouk — 20 juin 1942",
+ "source": "Mémoire 44 — livret bonus New Flight Plan (« mm_new flight plan_bonus_fr.pdf »), scénario 7 / 20388 (p. 8). Carte relevée sur une grille, comptes conformes à la légende.",
+ "board": "desert",
+ "sides": {
+  "allies": {
+   "name": "Indiens et Britanniques",
+   "adj": "alliée"
+  },
+  "axis": {
+   "name": "Allemands",
+   "adj": "allemande"
+  }
+ },
+ "modules": {
+  "required": [],
+  "optional": []
+ },
+ "firstPlayer": "axis",
+ "medalsToWin": 7,
+ "handSize": {
+  "allies": 6,
+  "axis": 6
+ },
+ "homeEdge": {
+  "allies": "bottom",
+  "axis": "top"
+ },
+ "objectives": [],
+ "zoneObjectives": [],
+ "rules": {
+  "desert": true,
+  "bcf": "allies",
+  "mines": "allies",
+  "exit": {
+   "side": "axis",
+   "hexes": [
+    [
+     0,
+     8
+    ],
+    [
+     2,
+     8
+    ],
+    [
+     4,
+     8
+    ],
+    [
+     6,
+     8
+    ],
+    [
+     8,
+     8
+    ],
+    [
+     10,
+     8
+    ],
+    [
+     12,
+     8
+    ],
+    [
+     14,
+     8
+    ],
+    [
+     16,
+     8
+    ],
+    [
+     18,
+     8
+    ],
+    [
+     20,
+     8
+    ],
+    [
+     22,
+     8
+    ],
+    [
+     24,
+     8
+    ]
+   ],
+   "medals": 1
+  }
+ },
+ "briefing": {
+  "axis": [
+   "La 21e Panzer force enfin le périmètre de Tobrouk.",
+   "Vous prenez 6 cartes de Commandement. Vous jouez en premier.",
+   "Chaque unité qui quitte le plateau par le bord allié rapporte une médaille.",
+   "Unités du Génie (écusson) : elles déminent au lieu de combattre et ignorent les protections au corps à corps.",
+   "Canon antichar lourd (FLAK 88) : 2 dés jusqu'à 4 hexagones, une étoile touche les blindés.",
+   "Règles du désert : après une prise de terrain, un blindé peut avancer d'un hexagone de plus puis combattre de nouveau.",
+   "Les champs de mines sont à l'adversaire : une unité qui y entre s'arrête et révèle le jeton. Il peut être un leurre."
+  ],
+  "allies": [
+   "Le 2/5 Mahratta tient les fortins derrière les mines.",
+   "Vous prenez 6 cartes de Commandement.",
+   "Mitrailleuses et mortiers : ils se déplacent OU combattent, et tirent à 3 hexagones.",
+   "Flegme britannique : une de vos unités réduite à 1 figurine au corps à corps, sans reculer, riposte aussitôt avec 1 dé.",
+   "Vos champs de mines arrêtent vos unités sans exploser ; ils piègent l'adversaire."
+  ]
+ },
+ "victory": "7 médailles. Chaque unité de l'Axe qui sort par le bord allié rapporte une médaille.",
+ "note": "Cartes Combat aérien (3 pour l'Axe, 2 pour les Alliés) non utilisées : les avions ne sont pas dans le jeu.",
+ "hexes": [
+  {
+   "x": 1,
+   "y": 1,
+   "terrain": "hill"
+  },
+  {
+   "x": 13,
+   "y": 1,
+   "terrain": "hill"
+  },
+  {
+   "x": 8,
+   "y": 2,
+   "terrain": "hill"
+  },
+  {
+   "x": 24,
+   "y": 2,
+   "terrain": "hill"
+  },
+  {
+   "x": 1,
+   "y": 3,
+   "obstacles": [
+    "mines"
+   ]
+  },
+  {
+   "x": 3,
+   "y": 3,
+   "obstacles": [
+    "mines"
+   ]
+  },
+  {
+   "x": 5,
+   "y": 3,
+   "obstacles": [
+    "mines"
+   ]
+  },
+  {
+   "x": 7,
+   "y": 3,
+   "obstacles": [
+    "mines"
+   ]
+  },
+  {
+   "x": 9,
+   "y": 3,
+   "obstacles": [
+    "mines"
+   ]
+  },
+  {
+   "x": 11,
+   "y": 3,
+   "obstacles": [
+    "mines"
+   ]
+  },
+  {
+   "x": 13,
+   "y": 3,
+   "obstacles": [
+    "mines"
+   ]
+  },
+  {
+   "x": 15,
+   "y": 3,
+   "obstacles": [
+    "mines"
+   ]
+  },
+  {
+   "x": 17,
+   "y": 3,
+   "obstacles": [
+    "mines"
+   ]
+  },
+  {
+   "x": 19,
+   "y": 3,
+   "obstacles": [
+    "mines"
+   ]
+  },
+  {
+   "x": 21,
+   "y": 3,
+   "obstacles": [
+    "mines"
+   ]
+  },
+  {
+   "x": 23,
+   "y": 3,
+   "obstacles": [
+    "mines"
+   ]
+  },
+  {
+   "x": 2,
+   "y": 4,
+   "obstacles": [
+    "barbed"
+   ]
+  },
+  {
+   "x": 4,
+   "y": 4,
+   "obstacles": [
+    "barbed"
+   ]
+  },
+  {
+   "x": 8,
+   "y": 4,
+   "obstacles": [
+    "barbed"
+   ]
+  },
+  {
+   "x": 10,
+   "y": 4,
+   "obstacles": [
+    "barbed"
+   ]
+  },
+  {
+   "x": 14,
+   "y": 4,
+   "obstacles": [
+    "barbed"
+   ]
+  },
+  {
+   "x": 16,
+   "y": 4,
+   "obstacles": [
+    "barbed"
+   ]
+  },
+  {
+   "x": 20,
+   "y": 4,
+   "obstacles": [
+    "barbed"
+   ]
+  },
+  {
+   "x": 22,
+   "y": 4,
+   "obstacles": [
+    "barbed"
+   ]
+  },
+  {
+   "x": 3,
+   "y": 5,
+   "obstacles": [
+    "casemate"
+   ]
+  },
+  {
+   "x": 9,
+   "y": 5,
+   "obstacles": [
+    "casemate"
+   ]
+  },
+  {
+   "x": 15,
+   "y": 5,
+   "obstacles": [
+    "casemate"
+   ]
+  },
+  {
+   "x": 21,
+   "y": 5,
+   "obstacles": [
+    "casemate"
+   ]
+  },
+  {
+   "x": 6,
+   "y": 6,
+   "terrain": "hill",
+   "obstacles": [
+    "sandbags"
+   ]
+  },
+  {
+   "x": 18,
+   "y": 6,
+   "obstacles": [
+    "sandbags"
+   ]
+  },
+  {
+   "x": 24,
+   "y": 6,
+   "terrain": "hill",
+   "obstacles": [
+    "sandbags"
+   ]
+  },
+  {
+   "x": 13,
+   "y": 7,
+   "terrain": "hill",
+   "obstacles": [
+    "sandbags"
+   ]
+  }
+ ],
+ "units": [
+  {
+   "id": "g1",
+   "side": "axis",
+   "type": "infantry",
+   "x": 0,
+   "y": 0
+  },
+  {
+   "id": "g2",
+   "side": "axis",
+   "type": "infantry",
+   "x": 4,
+   "y": 0
+  },
+  {
+   "id": "g3",
+   "side": "axis",
+   "type": "infantry",
+   "x": 14,
+   "y": 0
+  },
+  {
+   "id": "g4",
+   "side": "axis",
+   "type": "infantry",
+   "x": 24,
+   "y": 0
+  },
+  {
+   "id": "g5",
+   "side": "axis",
+   "type": "infantry",
+   "x": 7,
+   "y": 1,
+   "badge": "engineer"
+  },
+  {
+   "id": "g6",
+   "side": "axis",
+   "type": "infantry",
+   "x": 13,
+   "y": 1,
+   "badge": "engineer"
+  },
+  {
+   "id": "g7",
+   "side": "axis",
+   "type": "infantry",
+   "x": 21,
+   "y": 1,
+   "badge": "engineer"
+  },
+  {
+   "id": "g8",
+   "side": "axis",
+   "type": "armor",
+   "x": 2,
+   "y": 0
+  },
+  {
+   "id": "g9",
+   "side": "axis",
+   "type": "armor",
+   "x": 8,
+   "y": 0
+  },
+  {
+   "id": "g10",
+   "side": "axis",
+   "type": "armor",
+   "x": 16,
+   "y": 0
+  },
+  {
+   "id": "g11",
+   "side": "axis",
+   "type": "armor",
+   "x": 22,
+   "y": 0
+  },
+  {
+   "id": "g12",
+   "side": "axis",
+   "type": "artillery",
+   "x": 10,
+   "y": 0,
+   "badge": "flak"
+  },
+  {
+   "id": "g13",
+   "side": "axis",
+   "type": "artillery",
+   "x": 20,
+   "y": 0
+  },
+  {
+   "id": "a1",
+   "side": "allies",
+   "type": "infantry",
+   "x": 3,
+   "y": 5,
+   "nation": "gb",
+   "badge": "mg"
+  },
+  {
+   "id": "a2",
+   "side": "allies",
+   "type": "infantry",
+   "x": 9,
+   "y": 5,
+   "nation": "gb",
+   "badge": "mg"
+  },
+  {
+   "id": "a3",
+   "side": "allies",
+   "type": "infantry",
+   "x": 15,
+   "y": 5,
+   "nation": "gb",
+   "badge": "mg"
+  },
+  {
+   "id": "a4",
+   "side": "allies",
+   "type": "infantry",
+   "x": 21,
+   "y": 5,
+   "nation": "gb",
+   "badge": "mg"
+  },
+  {
+   "id": "a5",
+   "side": "allies",
+   "type": "infantry",
+   "x": 6,
+   "y": 6,
+   "nation": "gb",
+   "badge": "mortar"
+  },
+  {
+   "id": "a6",
+   "side": "allies",
+   "type": "infantry",
+   "x": 18,
+   "y": 6,
+   "nation": "gb",
+   "badge": "mortar"
+  },
+  {
+   "id": "a7",
+   "side": "allies",
+   "type": "infantry",
+   "x": 24,
+   "y": 6,
+   "nation": "gb",
+   "badge": "mortar"
+  },
+  {
+   "id": "a8",
+   "side": "allies",
+   "type": "artillery",
+   "x": 13,
+   "y": 7,
+   "nation": "gb"
+  },
+  {
+   "id": "a9",
+   "side": "allies",
+   "type": "armor",
+   "x": 8,
+   "y": 8,
+   "nation": "gb"
+  }
+ ]
+}

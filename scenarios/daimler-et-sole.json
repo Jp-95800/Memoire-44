@@ -1,0 +1,514 @@
+{
+ "id": "daimler-et-sole",
+ "name": "« Daimler » et « Sole » — 6 juin 1944",
+ "source": "Mémoire 44 — livret bonus New Flight Plan (« mm_new flight plan_bonus_fr.pdf »), scénario 2 / 20889 (p. 3). Carte relevée sur une grille, comptes conformes à la légende.",
+ "board": "campagne",
+ "sides": {
+  "allies": {
+   "name": "Britanniques",
+   "adj": "britannique"
+  },
+  "axis": {
+   "name": "Allemands",
+   "adj": "allemande"
+  }
+ },
+ "modules": {
+  "required": [],
+  "optional": []
+ },
+ "firstPlayer": "allies",
+ "medalsToWin": 7,
+ "handSize": {
+  "allies": 6,
+  "axis": 5
+ },
+ "homeEdge": {
+  "allies": "bottom",
+  "axis": "top"
+ },
+ "objectives": [
+  {
+   "id": "batterie",
+   "name": "Bunker de l'artillerie",
+   "side": "allies",
+   "x": 11,
+   "y": 1,
+   "medals": 1,
+   "permanent": false
+  }
+ ],
+ "zoneObjectives": [],
+ "rules": {
+  "bcf": "allies",
+  "mines": "axis"
+ },
+ "briefing": {
+  "axis": [
+   "Une compagnie tient les points d'appui Wn12 (« Daimler ») et Wn14 (« Sole ») près d'Ouistreham.",
+   "Vous prenez 5 cartes de Commandement.",
+   "Mortier : sans bouger, il tire jusqu'à 4 hexagones, sans ligne de mire.",
+   "Mitrailleuse : sans bouger, une étoile touche aussi l'infanterie.",
+   "Arme antichar : sans bouger, une étoile touche aussi les blindés.",
+   "Vos champs de mines arrêtent vos unités sans exploser ; ils piègent l'adversaire."
+  ],
+  "allies": [
+   "Prenez les deux points fortifiés.",
+   "Vous prenez 6 cartes de Commandement. Vous jouez en premier.",
+   "Le bunker de l'artillerie vous rapporte une médaille tant que vous l'occupez.",
+   "Flegme britannique : une de vos unités réduite à 1 figurine au corps à corps, sans reculer, riposte aussitôt avec 1 dé.",
+   "Les champs de mines sont à l'adversaire : une unité qui y entre s'arrête et révèle le jeton. Il peut être un leurre."
+  ]
+ },
+ "victory": "7 médailles. Le bunker de l'artillerie : une médaille temporaire pour les Alliés.",
+ "hexes": [
+  {
+   "x": 4,
+   "y": 0,
+   "obstacles": [
+    "mines"
+   ]
+  },
+  {
+   "x": 8,
+   "y": 0,
+   "terrain": "forest",
+   "obstacles": [
+    "sandbags"
+   ]
+  },
+  {
+   "x": 12,
+   "y": 0,
+   "terrain": "forest",
+   "obstacles": [
+    "sandbags"
+   ]
+  },
+  {
+   "x": 14,
+   "y": 0,
+   "obstacles": [
+    "mines"
+   ]
+  },
+  {
+   "x": 1,
+   "y": 1,
+   "terrain": "forest"
+  },
+  {
+   "x": 3,
+   "y": 1,
+   "obstacles": [
+    "mines"
+   ]
+  },
+  {
+   "x": 5,
+   "y": 1,
+   "obstacles": [
+    "bunker"
+   ]
+  },
+  {
+   "x": 11,
+   "y": 1,
+   "obstacles": [
+    "bunker"
+   ]
+  },
+  {
+   "x": 13,
+   "y": 1,
+   "obstacles": [
+    "mines"
+   ]
+  },
+  {
+   "x": 21,
+   "y": 1,
+   "terrain": "forest",
+   "obstacles": [
+    "sandbags"
+   ]
+  },
+  {
+   "x": 2,
+   "y": 2,
+   "terrain": "forest"
+  },
+  {
+   "x": 4,
+   "y": 2,
+   "obstacles": [
+    "barbed"
+   ]
+  },
+  {
+   "x": 8,
+   "y": 2,
+   "obstacles": [
+    "bunker"
+   ]
+  },
+  {
+   "x": 10,
+   "y": 2,
+   "obstacles": [
+    "barbed"
+   ]
+  },
+  {
+   "x": 12,
+   "y": 2,
+   "obstacles": [
+    "barbed"
+   ]
+  },
+  {
+   "x": 14,
+   "y": 2,
+   "obstacles": [
+    "mines"
+   ]
+  },
+  {
+   "x": 16,
+   "y": 2,
+   "obstacles": [
+    "barbed"
+   ]
+  },
+  {
+   "x": 22,
+   "y": 2,
+   "terrain": "forest"
+  },
+  {
+   "x": 1,
+   "y": 3,
+   "obstacles": [
+    "mines"
+   ]
+  },
+  {
+   "x": 3,
+   "y": 3,
+   "obstacles": [
+    "mines"
+   ]
+  },
+  {
+   "x": 5,
+   "y": 3,
+   "obstacles": [
+    "barbed"
+   ]
+  },
+  {
+   "x": 7,
+   "y": 3,
+   "obstacles": [
+    "barbed"
+   ]
+  },
+  {
+   "x": 9,
+   "y": 3,
+   "obstacles": [
+    "barbed"
+   ]
+  },
+  {
+   "x": 15,
+   "y": 3,
+   "obstacles": [
+    "mines"
+   ]
+  },
+  {
+   "x": 17,
+   "y": 3,
+   "obstacles": [
+    "barbed"
+   ]
+  },
+  {
+   "x": 19,
+   "y": 3,
+   "obstacles": [
+    "casemate"
+   ]
+  },
+  {
+   "x": 23,
+   "y": 3,
+   "obstacles": [
+    "casemate"
+   ]
+  },
+  {
+   "x": 16,
+   "y": 4,
+   "obstacles": [
+    "mines"
+   ]
+  },
+  {
+   "x": 18,
+   "y": 4,
+   "obstacles": [
+    "barbed"
+   ]
+  },
+  {
+   "x": 20,
+   "y": 4,
+   "obstacles": [
+    "barbed"
+   ]
+  },
+  {
+   "x": 22,
+   "y": 4,
+   "obstacles": [
+    "barbed"
+   ]
+  },
+  {
+   "x": 24,
+   "y": 4,
+   "obstacles": [
+    "barbed"
+   ]
+  },
+  {
+   "x": 1,
+   "y": 5,
+   "terrain": "village"
+  },
+  {
+   "x": 21,
+   "y": 5,
+   "terrain": "bocage"
+  },
+  {
+   "x": 4,
+   "y": 6,
+   "terrain": "village"
+  },
+  {
+   "x": 10,
+   "y": 6,
+   "terrain": "bocage"
+  },
+  {
+   "x": 14,
+   "y": 6,
+   "terrain": "forest"
+  },
+  {
+   "x": 16,
+   "y": 6,
+   "terrain": "forest"
+  },
+  {
+   "x": 1,
+   "y": 7,
+   "terrain": "village"
+  },
+  {
+   "x": 15,
+   "y": 7,
+   "terrain": "forest"
+  },
+  {
+   "x": 19,
+   "y": 7,
+   "terrain": "bocage"
+  },
+  {
+   "x": 23,
+   "y": 7,
+   "terrain": "bocage"
+  },
+  {
+   "x": 4,
+   "y": 8,
+   "terrain": "village"
+  },
+  {
+   "x": 8,
+   "y": 8,
+   "terrain": "village"
+  }
+ ],
+ "units": [
+  {
+   "id": "g1",
+   "side": "axis",
+   "type": "infantry",
+   "x": 8,
+   "y": 0,
+   "badge": "mortar1942"
+  },
+  {
+   "id": "g2",
+   "side": "axis",
+   "type": "infantry",
+   "x": 21,
+   "y": 1,
+   "badge": "mortar1942"
+  },
+  {
+   "id": "g3",
+   "side": "axis",
+   "type": "infantry",
+   "x": 8,
+   "y": 2,
+   "badge": "mg1942"
+  },
+  {
+   "id": "g4",
+   "side": "axis",
+   "type": "infantry",
+   "x": 23,
+   "y": 3,
+   "badge": "mg1942"
+  },
+  {
+   "id": "g5",
+   "side": "axis",
+   "type": "infantry",
+   "x": 5,
+   "y": 1,
+   "badge": "at1942"
+  },
+  {
+   "id": "g6",
+   "side": "axis",
+   "type": "infantry",
+   "x": 12,
+   "y": 0
+  },
+  {
+   "id": "g7",
+   "side": "axis",
+   "type": "infantry",
+   "x": 19,
+   "y": 3
+  },
+  {
+   "id": "g8",
+   "side": "axis",
+   "type": "artillery",
+   "x": 11,
+   "y": 1
+  },
+  {
+   "id": "a1",
+   "side": "allies",
+   "type": "infantry",
+   "x": 0,
+   "y": 6,
+   "nation": "gb"
+  },
+  {
+   "id": "a2",
+   "side": "allies",
+   "type": "infantry",
+   "x": 1,
+   "y": 7,
+   "nation": "gb"
+  },
+  {
+   "id": "a3",
+   "side": "allies",
+   "type": "infantry",
+   "x": 4,
+   "y": 8,
+   "nation": "gb"
+  },
+  {
+   "id": "a4",
+   "side": "allies",
+   "type": "infantry",
+   "x": 6,
+   "y": 8,
+   "nation": "gb"
+  },
+  {
+   "id": "a5",
+   "side": "allies",
+   "type": "infantry",
+   "x": 8,
+   "y": 8,
+   "nation": "gb"
+  },
+  {
+   "id": "a6",
+   "side": "allies",
+   "type": "infantry",
+   "x": 14,
+   "y": 8,
+   "nation": "gb"
+  },
+  {
+   "id": "a7",
+   "side": "allies",
+   "type": "infantry",
+   "x": 16,
+   "y": 8,
+   "nation": "gb"
+  },
+  {
+   "id": "a8",
+   "side": "allies",
+   "type": "infantry",
+   "x": 20,
+   "y": 8,
+   "nation": "gb"
+  },
+  {
+   "id": "a9",
+   "side": "allies",
+   "type": "infantry",
+   "x": 22,
+   "y": 8,
+   "nation": "gb"
+  },
+  {
+   "id": "a10",
+   "side": "allies",
+   "type": "infantry",
+   "x": 24,
+   "y": 8,
+   "nation": "gb"
+  },
+  {
+   "id": "a11",
+   "side": "allies",
+   "type": "armor",
+   "x": 2,
+   "y": 8,
+   "nation": "gb"
+  },
+  {
+   "id": "a12",
+   "side": "allies",
+   "type": "armor",
+   "x": 10,
+   "y": 8,
+   "nation": "gb"
+  },
+  {
+   "id": "a13",
+   "side": "allies",
+   "type": "armor",
+   "x": 18,
+   "y": 8,
+   "nation": "gb"
+  }
+ ]
+}

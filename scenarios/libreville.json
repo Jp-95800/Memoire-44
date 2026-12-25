@@ -1,0 +1,443 @@
+{
+ "id": "libreville",
+ "name": "Débarquement à Libreville — 9 novembre 1940",
+ "source": "Mémoire 44 — Remembrance, scénario 1 / 9176, de jdrommel (p. 2). Carte relevée sur une grille, comptes conformes à la légende.",
+ "board": "campagne",
+ "sides": {
+  "allies": {
+   "name": "France libre",
+   "adj": "française libre"
+  },
+  "axis": {
+   "name": "Vichy",
+   "adj": "de Vichy"
+  }
+ },
+ "modules": {
+  "required": [],
+  "optional": []
+ },
+ "firstPlayer": "allies",
+ "medalsToWin": 6,
+ "handSize": {
+  "allies": 5,
+  "axis": 5
+ },
+ "homeEdge": {
+  "allies": "bottom",
+  "axis": "top"
+ },
+ "objectives": [
+  {
+   "id": "aerodrome",
+   "name": "Aérodrome de Libreville",
+   "side": "allies",
+   "x": 14,
+   "y": 4,
+   "medals": 1,
+   "permanent": false
+  }
+ ],
+ "zoneObjectives": [],
+ "rules": {
+  "frenchArmy": "both"
+ },
+ "briefing": {
+  "axis": [
+   "Le Gabon reste fidèle à Vichy : défendez l'aérodrome.",
+   "Vous prenez 5 cartes de Commandement.",
+   "Furia Francese : votre infanterie ordinaire qui gagne un corps à corps peut attaquer une autre unité au contact avec 1 dé, au lieu de prendre le terrain."
+  ],
+  "allies": [
+   "La Légion étrangère a débarqué hier ; une colonne arrive par la jungle.",
+   "Vous prenez 5 cartes de Commandement. Vous jouez en premier.",
+   "L'hexagone principal de l'aérodrome vous rapporte une médaille tant que vous l'occupez.",
+   "Légionnaires (écusson) : forces d'élite, 2 hexagones et combat.",
+   "Furia Francese : votre infanterie ordinaire qui gagne un corps à corps peut attaquer une autre unité au contact avec 1 dé, au lieu de prendre le terrain."
+  ]
+ },
+ "victory": "6 médailles. L'hexagone principal de l'aérodrome : une médaille temporaire pour les Alliés.",
+ "note": "Baraquements = ville et village (Terrain Pack p. 10).",
+ "hexes": [
+  {
+   "x": 8,
+   "y": 0,
+   "terrain": "jungle"
+  },
+  {
+   "x": 3,
+   "y": 1,
+   "terrain": "jungle"
+  },
+  {
+   "x": 7,
+   "y": 1,
+   "terrain": "jungle"
+  },
+  {
+   "x": 11,
+   "y": 1,
+   "terrain": "jungle"
+  },
+  {
+   "x": 15,
+   "y": 1,
+   "terrain": "jungle"
+  },
+  {
+   "x": 19,
+   "y": 1,
+   "terrain": "village"
+  },
+  {
+   "x": 21,
+   "y": 1,
+   "terrain": "village"
+  },
+  {
+   "x": 0,
+   "y": 2,
+   "terrain": "jungle"
+  },
+  {
+   "x": 4,
+   "y": 2,
+   "terrain": "jungle"
+  },
+  {
+   "x": 12,
+   "y": 2,
+   "terrain": "jungle"
+  },
+  {
+   "x": 3,
+   "y": 3,
+   "terrain": "marsh"
+  },
+  {
+   "x": 5,
+   "y": 3,
+   "terrain": "marsh"
+  },
+  {
+   "x": 9,
+   "y": 3,
+   "terrain": "jungle"
+  },
+  {
+   "x": 11,
+   "y": 3,
+   "terrain": "jungle"
+  },
+  {
+   "x": 15,
+   "y": 3,
+   "terrain": "village",
+   "obstacles": [
+    "sandbags"
+   ]
+  },
+  {
+   "x": 21,
+   "y": 3,
+   "obstacles": [
+    "sandbags"
+   ]
+  },
+  {
+   "x": 23,
+   "y": 3,
+   "terrain": "marsh"
+  },
+  {
+   "x": 0,
+   "y": 4,
+   "terrain": "river"
+  },
+  {
+   "x": 2,
+   "y": 4,
+   "terrain": "river"
+  },
+  {
+   "x": 4,
+   "y": 4,
+   "terrain": "river"
+  },
+  {
+   "x": 6,
+   "y": 4,
+   "terrain": "marsh"
+  },
+  {
+   "x": 8,
+   "y": 4,
+   "terrain": "jungle"
+  },
+  {
+   "x": 12,
+   "y": 4,
+   "obstacles": [
+    "sandbags"
+   ]
+  },
+  {
+   "x": 14,
+   "y": 4,
+   "terrain": "airfield",
+   "runways": [
+    60,
+    0
+   ]
+  },
+  {
+   "x": 18,
+   "y": 4,
+   "terrain": "jungle"
+  },
+  {
+   "x": 24,
+   "y": 4,
+   "terrain": "marsh"
+  },
+  {
+   "x": 1,
+   "y": 5,
+   "terrain": "marsh"
+  },
+  {
+   "x": 5,
+   "y": 5,
+   "terrain": "village"
+  },
+  {
+   "x": 7,
+   "y": 5,
+   "terrain": "marsh"
+  },
+  {
+   "x": 15,
+   "y": 5,
+   "terrain": "airfield",
+   "runways": [
+    60
+   ]
+  },
+  {
+   "x": 23,
+   "y": 5,
+   "terrain": "marsh"
+  },
+  {
+   "x": 10,
+   "y": 6,
+   "terrain": "jungle"
+  },
+  {
+   "x": 16,
+   "y": 6,
+   "terrain": "airfield",
+   "runways": [
+    60
+   ]
+  },
+  {
+   "x": 20,
+   "y": 6,
+   "terrain": "jungle"
+  },
+  {
+   "x": 22,
+   "y": 6,
+   "terrain": "marsh"
+  },
+  {
+   "x": 24,
+   "y": 6,
+   "terrain": "marsh"
+  },
+  {
+   "x": 3,
+   "y": 7,
+   "terrain": "jungle"
+  },
+  {
+   "x": 7,
+   "y": 7,
+   "terrain": "jungle"
+  },
+  {
+   "x": 15,
+   "y": 7,
+   "terrain": "jungle"
+  },
+  {
+   "x": 19,
+   "y": 7,
+   "terrain": "jungle"
+  },
+  {
+   "x": 21,
+   "y": 7,
+   "terrain": "jungle"
+  },
+  {
+   "x": 4,
+   "y": 8,
+   "terrain": "jungle"
+  },
+  {
+   "x": 12,
+   "y": 8,
+   "terrain": "jungle"
+  },
+  {
+   "x": 16,
+   "y": 8,
+   "terrain": "jungle"
+  }
+ ],
+ "units": [
+  {
+   "id": "g1",
+   "side": "axis",
+   "type": "infantry",
+   "x": 4,
+   "y": 0,
+   "nation": "vichy"
+  },
+  {
+   "id": "g2",
+   "side": "axis",
+   "type": "infantry",
+   "x": 7,
+   "y": 1,
+   "nation": "vichy"
+  },
+  {
+   "id": "g3",
+   "side": "axis",
+   "type": "infantry",
+   "x": 19,
+   "y": 1,
+   "nation": "vichy"
+  },
+  {
+   "id": "g4",
+   "side": "axis",
+   "type": "infantry",
+   "x": 21,
+   "y": 1,
+   "nation": "vichy"
+  },
+  {
+   "id": "g5",
+   "side": "axis",
+   "type": "infantry",
+   "x": 12,
+   "y": 2,
+   "nation": "vichy"
+  },
+  {
+   "id": "g6",
+   "side": "axis",
+   "type": "infantry",
+   "x": 15,
+   "y": 3,
+   "nation": "vichy"
+  },
+  {
+   "id": "g7",
+   "side": "axis",
+   "type": "infantry",
+   "x": 21,
+   "y": 3,
+   "nation": "vichy"
+  },
+  {
+   "id": "g8",
+   "side": "axis",
+   "type": "infantry",
+   "x": 12,
+   "y": 4,
+   "nation": "vichy"
+  },
+  {
+   "id": "a1",
+   "side": "allies",
+   "type": "infantry",
+   "x": 3,
+   "y": 5,
+   "nation": "fr"
+  },
+  {
+   "id": "a2",
+   "side": "allies",
+   "type": "infantry",
+   "x": 5,
+   "y": 5,
+   "nation": "fr"
+  },
+  {
+   "id": "a3",
+   "side": "allies",
+   "type": "infantry",
+   "x": 4,
+   "y": 6,
+   "nation": "fr"
+  },
+  {
+   "id": "a4",
+   "side": "allies",
+   "type": "armor",
+   "x": 2,
+   "y": 6,
+   "nation": "fr"
+  },
+  {
+   "id": "a5",
+   "side": "allies",
+   "type": "infantry",
+   "x": 23,
+   "y": 7,
+   "nation": "fr",
+   "badge": "elite"
+  },
+  {
+   "id": "a6",
+   "side": "allies",
+   "type": "infantry",
+   "x": 14,
+   "y": 8,
+   "nation": "fr",
+   "badge": "elite"
+  },
+  {
+   "id": "a7",
+   "side": "allies",
+   "type": "infantry",
+   "x": 16,
+   "y": 8,
+   "nation": "fr",
+   "badge": "elite"
+  },
+  {
+   "id": "a8",
+   "side": "allies",
+   "type": "infantry",
+   "x": 20,
+   "y": 8,
+   "nation": "fr",
+   "badge": "elite"
+  },
+  {
+   "id": "a9",
+   "side": "allies",
+   "type": "infantry",
+   "x": 22,
+   "y": 8,
+   "nation": "fr",
+   "badge": "elite"
+  }
+ ]
+}

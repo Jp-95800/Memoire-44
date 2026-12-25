@@ -1,0 +1,508 @@
+{
+ "id": "arundel-2",
+ "name": "Bataille d'Arundel, acte II — 19 septembre 1943",
+ "source": "Mémoire 44 — livret bonus New Flight Plan (« mm_new flight plan_bonus_fr.pdf »), scénario 10 / 20849 (p. 11). Carte relevée sur une grille, comptes conformes à la légende.",
+ "board": "campagne",
+ "sides": {
+  "allies": {
+   "name": "Américains",
+   "adj": "américaine"
+  },
+  "axis": {
+   "name": "Japonais",
+   "adj": "japonaise"
+  }
+ },
+ "modules": {
+  "required": [],
+  "optional": []
+ },
+ "firstPlayer": "allies",
+ "medalsToWin": 6,
+ "handSize": {
+  "allies": 6,
+  "axis": 4
+ },
+ "homeEdge": {
+  "allies": "bottom",
+  "axis": "top"
+ },
+ "objectives": [
+  {
+   "id": "stima",
+   "name": "Village de Stima",
+   "side": "allies",
+   "x": 17,
+   "y": 1,
+   "medals": 1,
+   "permanent": false
+  }
+ ],
+ "zoneObjectives": [],
+ "rules": {
+  "japanese": "axis",
+  "mines": "axis"
+ },
+ "briefing": {
+  "axis": [
+   "Votre arrière-garde couvre l'évacuation de l'île.",
+   "Vous prenez 4 cartes de Commandement.",
+   "Armée impériale : votre infanterie ignore un drapeau, combat avec 1 dé de plus au corps à corps tant qu'elle est complète, et peut avancer de 2 hexagones pour attaquer au corps à corps.",
+   "Mortier : sans bouger, il tire jusqu'à 4 hexagones, sans ligne de mire.",
+   "Mitrailleuse : sans bouger, une étoile touche aussi l'infanterie.",
+   "Arme antichar : sans bouger, une étoile touche aussi les blindés.",
+   "Vos champs de mines arrêtent vos unités sans exploser ; ils piègent l'adversaire."
+  ],
+  "allies": [
+   "Progressez derrière les chars des Marines, à travers la jungle.",
+   "Vous prenez 6 cartes de Commandement. Vous jouez en premier.",
+   "L'hexagone central du village de Stima vous rapporte une médaille tant que vous l'occupez.",
+   "Marécages : on s'y arrête, et l'artillerie n'y entre pas. Les blindés n'y combattent pas en entrant ni en sortant.",
+   "Les champs de mines sont à l'adversaire : une unité qui y entre s'arrête et révèle le jeton. Il peut être un leurre."
+  ]
+ },
+ "victory": "6 médailles. L'hexagone central du village de Stima : une médaille temporaire pour les Alliés.",
+ "hexes": [
+  {
+   "x": 4,
+   "y": 0,
+   "terrain": "jungle"
+  },
+  {
+   "x": 12,
+   "y": 0,
+   "terrain": "beach"
+  },
+  {
+   "x": 14,
+   "y": 0,
+   "terrain": "beach"
+  },
+  {
+   "x": 16,
+   "y": 0,
+   "terrain": "beach"
+  },
+  {
+   "x": 18,
+   "y": 0,
+   "terrain": "beach"
+  },
+  {
+   "x": 20,
+   "y": 0,
+   "terrain": "beach"
+  },
+  {
+   "x": 1,
+   "y": 1,
+   "terrain": "jungle"
+  },
+  {
+   "x": 7,
+   "y": 1,
+   "terrain": "jungle"
+  },
+  {
+   "x": 11,
+   "y": 1,
+   "terrain": "jungle"
+  },
+  {
+   "x": 15,
+   "y": 1,
+   "terrain": "village"
+  },
+  {
+   "x": 17,
+   "y": 1,
+   "terrain": "village"
+  },
+  {
+   "x": 19,
+   "y": 1,
+   "terrain": "village"
+  },
+  {
+   "x": 23,
+   "y": 1,
+   "terrain": "jungle"
+  },
+  {
+   "x": 2,
+   "y": 2,
+   "terrain": "jungle"
+  },
+  {
+   "x": 6,
+   "y": 2,
+   "obstacles": [
+    "casemate"
+   ]
+  },
+  {
+   "x": 12,
+   "y": 2,
+   "obstacles": [
+    "casemate"
+   ]
+  },
+  {
+   "x": 16,
+   "y": 2,
+   "terrain": "jungle"
+  },
+  {
+   "x": 22,
+   "y": 2,
+   "obstacles": [
+    "casemate"
+   ]
+  },
+  {
+   "x": 1,
+   "y": 3,
+   "terrain": "marsh"
+  },
+  {
+   "x": 5,
+   "y": 3,
+   "obstacles": [
+    "barbed"
+   ]
+  },
+  {
+   "x": 7,
+   "y": 3,
+   "obstacles": [
+    "barbed"
+   ]
+  },
+  {
+   "x": 9,
+   "y": 3,
+   "terrain": "marsh"
+  },
+  {
+   "x": 11,
+   "y": 3,
+   "obstacles": [
+    "barbed"
+   ]
+  },
+  {
+   "x": 13,
+   "y": 3,
+   "obstacles": [
+    "mines"
+   ]
+  },
+  {
+   "x": 15,
+   "y": 3,
+   "obstacles": [
+    "mines"
+   ]
+  },
+  {
+   "x": 17,
+   "y": 3,
+   "obstacles": [
+    "mines"
+   ]
+  },
+  {
+   "x": 19,
+   "y": 3,
+   "obstacles": [
+    "mines"
+   ]
+  },
+  {
+   "x": 21,
+   "y": 3,
+   "obstacles": [
+    "mines"
+   ]
+  },
+  {
+   "x": 23,
+   "y": 3,
+   "obstacles": [
+    "barbed"
+   ]
+  },
+  {
+   "x": 2,
+   "y": 4,
+   "terrain": "marsh"
+  },
+  {
+   "x": 4,
+   "y": 4,
+   "terrain": "jungle"
+  },
+  {
+   "x": 10,
+   "y": 4,
+   "terrain": "jungle"
+  },
+  {
+   "x": 18,
+   "y": 4,
+   "terrain": "jungle"
+  },
+  {
+   "x": 24,
+   "y": 4,
+   "terrain": "jungle"
+  },
+  {
+   "x": 1,
+   "y": 5,
+   "terrain": "jungle"
+  },
+  {
+   "x": 5,
+   "y": 5,
+   "terrain": "marsh"
+  },
+  {
+   "x": 9,
+   "y": 5,
+   "terrain": "marsh"
+  },
+  {
+   "x": 13,
+   "y": 5,
+   "terrain": "jungle"
+  },
+  {
+   "x": 15,
+   "y": 5,
+   "terrain": "marsh"
+  },
+  {
+   "x": 21,
+   "y": 5,
+   "terrain": "jungle"
+  },
+  {
+   "x": 23,
+   "y": 5,
+   "terrain": "marsh"
+  },
+  {
+   "x": 4,
+   "y": 6,
+   "terrain": "jungle"
+  },
+  {
+   "x": 8,
+   "y": 6,
+   "terrain": "jungle"
+  },
+  {
+   "x": 18,
+   "y": 6,
+   "terrain": "jungle"
+  },
+  {
+   "x": 7,
+   "y": 7,
+   "terrain": "marsh"
+  },
+  {
+   "x": 11,
+   "y": 7,
+   "terrain": "jungle"
+  },
+  {
+   "x": 15,
+   "y": 7,
+   "terrain": "jungle"
+  },
+  {
+   "x": 19,
+   "y": 7,
+   "terrain": "marsh"
+  },
+  {
+   "x": 23,
+   "y": 7,
+   "terrain": "jungle"
+  },
+  {
+   "x": 2,
+   "y": 8,
+   "terrain": "jungle"
+  },
+  {
+   "x": 20,
+   "y": 8,
+   "terrain": "jungle"
+  }
+ ],
+ "units": [
+  {
+   "id": "g1",
+   "side": "axis",
+   "type": "infantry",
+   "x": 4,
+   "y": 0,
+   "nation": "jp"
+  },
+  {
+   "id": "g2",
+   "side": "axis",
+   "type": "infantry",
+   "x": 1,
+   "y": 1,
+   "nation": "jp"
+  },
+  {
+   "id": "g3",
+   "side": "axis",
+   "type": "infantry",
+   "x": 19,
+   "y": 1,
+   "nation": "jp"
+  },
+  {
+   "id": "g4",
+   "side": "axis",
+   "type": "infantry",
+   "x": 15,
+   "y": 1,
+   "nation": "jp",
+   "badge": "mortar1942"
+  },
+  {
+   "id": "g5",
+   "side": "axis",
+   "type": "infantry",
+   "x": 6,
+   "y": 2,
+   "nation": "jp",
+   "badge": "mg1942"
+  },
+  {
+   "id": "g6",
+   "side": "axis",
+   "type": "infantry",
+   "x": 12,
+   "y": 2,
+   "nation": "jp",
+   "badge": "mg1942"
+  },
+  {
+   "id": "g7",
+   "side": "axis",
+   "type": "infantry",
+   "x": 22,
+   "y": 2,
+   "nation": "jp",
+   "badge": "mg1942"
+  },
+  {
+   "id": "g8",
+   "side": "axis",
+   "type": "infantry",
+   "x": 16,
+   "y": 2,
+   "nation": "jp",
+   "badge": "at1942"
+  },
+  {
+   "id": "a1",
+   "side": "allies",
+   "type": "infantry",
+   "x": 3,
+   "y": 7
+  },
+  {
+   "id": "a2",
+   "side": "allies",
+   "type": "infantry",
+   "x": 11,
+   "y": 7
+  },
+  {
+   "id": "a3",
+   "side": "allies",
+   "type": "infantry",
+   "x": 15,
+   "y": 7
+  },
+  {
+   "id": "a4",
+   "side": "allies",
+   "type": "infantry",
+   "x": 23,
+   "y": 7
+  },
+  {
+   "id": "a5",
+   "side": "allies",
+   "type": "infantry",
+   "x": 0,
+   "y": 8
+  },
+  {
+   "id": "a6",
+   "side": "allies",
+   "type": "infantry",
+   "x": 2,
+   "y": 8
+  },
+  {
+   "id": "a7",
+   "side": "allies",
+   "type": "infantry",
+   "x": 6,
+   "y": 8
+  },
+  {
+   "id": "a8",
+   "side": "allies",
+   "type": "infantry",
+   "x": 8,
+   "y": 8
+  },
+  {
+   "id": "a9",
+   "side": "allies",
+   "type": "infantry",
+   "x": 20,
+   "y": 8
+  },
+  {
+   "id": "a10",
+   "side": "allies",
+   "type": "infantry",
+   "x": 22,
+   "y": 8
+  },
+  {
+   "id": "a11",
+   "side": "allies",
+   "type": "armor",
+   "x": 10,
+   "y": 8
+  },
+  {
+   "id": "a12",
+   "side": "allies",
+   "type": "armor",
+   "x": 14,
+   "y": 8
+  },
+  {
+   "id": "a13",
+   "side": "allies",
+   "type": "armor",
+   "x": 18,
+   "y": 8
+  }
+ ]
+}

@@ -66,6 +66,7 @@ export class Game {
         if (!OBSTACLES[o]) throw new Error(`Obstacle inconnu : ${o}`);
         cell.obstacles.push(o);
       }
+      if (h.fordFor) cell.fordFor = h.fordFor; // gué réservé à l'infanterie d'un camp (la Roer, Terrain Pack p. 23)
       if (h.ford) cell.ford = cell.fordPenalty = true; // gué (Terrain Pack p. 11) : arrêt, -1 dé pour l'unité qui y combat
       if (h.openings) cell.openings = h.openings; // oued : hexagones voisins par lesquels on y entre et on en sort
       if (h.rail) cell.rail = true; // gare : la voie ferrée la traverse (dessin seulement)
@@ -125,10 +126,11 @@ export class Game {
     // médaille « zone » : par défaut, n'importe quel hexagone de la liste ;
     // count = nombre d'hexagones à tenir (Héraklion : 3 villes), majority = majorité absolue des hexagones (Crète),
     // most = plus d'hexagones que l'adversaire (Ponyri),
+    // vacant = plus aucune unité ennemie de cette nation sur la zone (Rethymno, colline A),
     // turnStart = médaille gagnée seulement si la condition est remplie au début du tour du camp, perdue dès qu'elle ne l'est plus
     for (const z of scenario.zoneObjectives ?? []) {
       this.objectives.push({ id: z.id, name: z.name ?? 'Zone', side: z.side, x: z.hexes[0].x, y: z.hexes[0].y, hexes: z.hexes, medals: z.medals ?? 1,
-        permanent: !!z.permanent, claimed: false, count: z.count ?? null, majority: !!z.majority, most: !!z.most, turnStart: !!z.turnStart, armed: !!z.armedAtStart });
+        permanent: !!z.permanent, claimed: false, count: z.count ?? null, majority: !!z.majority, most: !!z.most, vacant: z.vacant ?? null, turnStart: !!z.turnStart, armed: !!z.armedAtStart });
     }
 
     this._initControl(scenario.rules ?? {});
@@ -175,6 +177,7 @@ export class Game {
     this.bargeIcons = (r.barges?.hexes ?? []).map(([x, y]) => ({ x, y }));
     this.barges = this.bargeIcons.map((h, i) => ({ id: `b${i + 1}`, ...h })); // x = null : barge vide qui attend une icône libre
     this.exitsUsed = [];     // sorties à usage unique déjà empruntées
+    this.decoyFound = false;  // leurre révélé (rules.decoyMedal)
     this.bridgeBuilt = false; // médaille du premier pont construit (rules.bridgeMedal)
   }
   bargeAt(x, y) { return this.barges.find((b) => b.x === x && b.y === y); }
@@ -239,7 +242,7 @@ export class Game {
       turnsPlayed: this.turnsPlayed, phase: this.phase, pending: this.pending, orders: this.orders,
       rule: this.rule, playedCard: this.playedCard, lastPlayed: this.lastPlayed, ambushDraw: this.ambushDraw,
       strikeQueue: this.strikeQueue ?? [], commissar: this.commissar, mines: this.mines,
-      villages: this.villages, barges: this.barges, exitsUsed: this.exitsUsed, bridgeBuilt: this.bridgeBuilt, equipQueue: this.equipQueue, marks: this.marks, reinf: this.reinf, reinfDenied: this.reinfDenied, vehicleKills: this.vehicleKills,
+      villages: this.villages, barges: this.barges, exitsUsed: this.exitsUsed, bridgeBuilt: this.bridgeBuilt, decoyFound: this.decoyFound, equipQueue: this.equipQueue, marks: this.marks, reinf: this.reinf, reinfDenied: this.reinfDenied, vehicleKills: this.vehicleKills,
       claimed: this.objectives.map((o) => o.claimed), armed: this.objectives.map((o) => !!o.armed), rng: this.rng.state,
     }));
   }
@@ -257,7 +260,7 @@ export class Game {
     if (st.mines) this.mines = st.mines;
     if (st.villages) this.villages = st.villages;
     if (st.barges) this.barges = st.barges;
-    this.exitsUsed = st.exitsUsed ?? []; this.bridgeBuilt = !!st.bridgeBuilt; this.equipQueue = st.equipQueue ?? [];
+    this.exitsUsed = st.exitsUsed ?? []; this.bridgeBuilt = !!st.bridgeBuilt; this.decoyFound = !!st.decoyFound; this.equipQueue = st.equipQueue ?? [];
     this.marks = st.marks ?? {}; this.reinf = st.reinf ?? null; this.reinfDenied = st.reinfDenied ?? null;
     this.vehicleKills = st.vehicleKills ?? { allies: 0, axis: 0 };
     // sauvegardes d'avant la v0.10 : l'ancienne Contre-attaque « en réaction » n'existe plus
@@ -299,6 +302,7 @@ export class Game {
   _objOccupied(o, side) {
     if (o.control) return this._controlHeld(o);
     const hexes = o.hexes ?? [o];
+    if (o.vacant) return !hexes.some((h) => { const u = this.unitAt(h.x, h.y); return !!u && u.side !== side && u.nation === o.vacant; });
     const need = o.majority ? Math.floor(hexes.length / 2) + 1 : (o.count ?? 1);
     const held = (s) => hexes.filter((h) => this.unitAt(h.x, h.y)?.side === s).length;
     return o.most ? held(side) > held(side === 'allies' ? 'axis' : 'allies') : held(side) >= need;
@@ -365,6 +369,14 @@ export class Game {
       delete this.mines[key(u.x, u.y)];
       this._emit({ type: 'mine', unitId: u.id, x: u.x, y: u.y, value: 0, faces: [], hits: 0 });
       this._emit({ type: 'obstacleRemoved', obstacle: 'mines', x: u.x, y: u.y, reason: 'decoy' });
+      // Le Chaudron (Méditerranée p. 25) : le premier leurre révélé ouvre une voie de ravitaillement, médaille définitive
+      const d = this.scenario.rules?.decoyMedal;
+      if (d && d.side === u.side && !this.decoyFound) {
+        this.decoyFound = true;
+        this.medals[u.side] += d.medals ?? 1;
+        this._emit({ type: 'bridgeMedal', decoy: true, side: u.side, medals: d.medals ?? 1, x: u.x, y: u.y });
+        this._checkVictory();
+      }
       return;
     }
     const faces = this.rollDice(m.v);
@@ -757,7 +769,7 @@ export class Game {
     if (this.isNaval(u)) return this._navalStepOk(cell);
     if (this.isAboard(u)) return this._bargeStepOk(cell);
     if (this.bargeAt(to.x, to.y)) return false;
-    if (this._blocked(cell) || (T.noArtillery && u.type === 'artillery')) return false;
+    if (this._blocked(cell, u) || (T.noArtillery && u.type === 'artillery')) return false;
     for (const o of cell.obstacles) if (OBSTACLES[o].infantryOnly && !this._onFoot(u)) return false;
     if (this._bunkerForbidden(cell, u)) return false;
     if (!this._bridgeStepOk(path.length ? path[path.length - 1] : { x: u.x, y: u.y }, to)) return false;
@@ -862,8 +874,10 @@ export class Game {
   }
 
   /** Hexagone infranchissable (rivière sans pont ni gué, colline marquée infranchissable…). */
-  _blocked(cell) {
+  _blocked(cell, u = null) {
     const T = TERRAINS[cell.terrain];
+    if (u && ((T.noArmor && u.type === 'armor') || (T.infantryOnly && !this._onFoot(u)))) return true;
+    if (u && cell.fordFor && !cell.obstacles.includes('bridge') && (u.side !== cell.fordFor || !this._onFoot(u))) return true;
     return !!cell.impassable || (!!T.impassableUnless && !cell.obstacles.includes(T.impassableUnless) && !cell.ford);
   }
 
@@ -1051,7 +1065,8 @@ export class Game {
     if (scores && e.once) this.exitsUsed.push(key(u.x, u.y));
     this._leaveHex(u);
     this.units.splice(this.units.indexOf(u), 1);
-    if (scores) this.medals[u.side] += e.medals ?? 1;
+    // fullStrengthMedals : médailles d'une unité sortie à plein effectif (Petite Saturne)
+    if (scores) this.medals[u.side] += (e.fullStrengthMedals && u.figs >= u.maxFigs ? e.fullStrengthMedals : e.medals) ?? 1;
     this._emit({ type: 'unitExited', unitId: u.id, side: u.side, x: u.x, y: u.y, medal: scores });
     this._updateObjectives();
   }
@@ -1318,7 +1333,7 @@ export class Game {
   _isBcf(u) { const r = this.scenario.rules; return r?.bcf === u.side && (!r.bcfNation || u.nation === r.bcfNation); }
 
   /** Armée française (Nations 7) : infanterie standard française. */
-  _isFrenchInf(u) { return !!u && this.scenario.rules?.frenchArmy === u.side && u.nation === 'fr' && u.type === 'infantry' && !u.badge; }
+  _isFrenchInf(u) { const camp = this.scenario.rules?.frenchArmy; return !!u && (camp === u.side || camp === 'both') && ['fr', 'vichy'].includes(u.nation) && u.type === 'infantry' && !u.badge; }
 
   /**
    * Riposte du « Flegme britannique » (Théâtre méditerranéen p. 7) : 1 dé, protections du terrain ignorées.
@@ -1437,7 +1452,7 @@ export class Game {
       if (this.isNaval(t)) return this._navalStepOk(cell);
       if (aboard) return !!T.isSea && !this.bargeAt(x, y); // la barge recule en mer avec son passager
       if (T.isSea) return false;
-      if (this._blocked(cell) || (T.noArtillery && t.type === 'artillery')) return false;
+      if (this._blocked(cell, t) || (T.noArtillery && t.type === 'artillery')) return false;
       if (this._bunkerForbidden(cell, t)) return false;
       if (!this._bankStepOk(from ?? t, { x, y })) return false;
       if (!this._mountainStepOk(from ?? t, { x, y }, this._onFoot(t) ? 'infantry' : 'armor')) return false;
@@ -1532,7 +1547,7 @@ export class Game {
     if (BADGES[u.badge]?.noTakeGround) return false; // une unité avec du matériel ne fait jamais de prise de terrain
     const cell = this.cell(to.x, to.y);
     const T = TERRAINS[cell.terrain];
-    if (this._blocked(cell) || this.bargeAt(to.x, to.y)) return false;
+    if (this._blocked(cell, u) || this.bargeAt(to.x, to.y)) return false;
     if (cell.obstacles.some((o) => OBSTACLES[o].infantryOnly && !this._onFoot(u))) return false;
     if (this._bunkerForbidden(cell, u) || !this._bankStepOk(u, to)) return false;
     const bluff = this._bluff(u, to); // falaise : jamais ; escarpement : infanterie seulement
@@ -1973,6 +1988,7 @@ export class Game {
       if (conf.barges && !o.place && !this.unitAt(c.x, c.y) && this.bargeAt(c.x, c.y)) return true;
       if (this.unitAt(c.x, c.y) || this._seaOrImpassable(c.x, c.y) || this._bunkerForbidden(c, ghost)) return false;
       if (o.type === 'artillery' && TERRAINS[c.terrain].noArtillery) return false;
+      if (this._blocked(c, ghost)) return false;
       if (!this._onFoot(ghost) && (TERRAINS[c.terrain].mountain || c.obstacles.some((x) => OBSTACLES[x].infantryOnly))) return false;
       if (anyNear && friend(c)) return true;
       if (o.place === 'forest') return c.terrain === 'forest' && friend(c);
@@ -2045,11 +2061,16 @@ export class Game {
     this._updateObjectives();
   }
 
+  /** Médaille obligatoire (`mustHold` {side, id}, défense des Pas) : sans elle, ce camp ne peut pas gagner. */
+  _mustHoldOk(side) {
+    const m = this.scenario.rules?.mustHold;
+    return !m || m.side !== side || this.objectivesHeld(side).some((o) => o.id === m.id);
+  }
   _checkVictory() {
     this._trackVillages();
     for (const o of this.objectives) if (o.turnStart && o.armed && !this._objOccupied(o, o.side)) o.armed = false;
     for (const side of ['allies', 'axis']) {
-      if (this.medalCount(side) >= this.medalsToWin && !this.winner) {
+      if (this.medalCount(side) >= this.medalsToWin && this._mustHoldOk(side) && !this.winner) {
         this.winner = side;
         this.phase = 'over';
         this._emit({ type: 'victory', side });

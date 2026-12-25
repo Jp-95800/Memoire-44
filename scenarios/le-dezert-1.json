@@ -1,0 +1,525 @@
+{
+ "id": "le-dezert-1",
+ "name": "Le Dézert, acte I — 8-9 juillet 1944",
+ "source": "Mémoire 44 — livret bonus New Flight Plan (« mm_new flight plan_bonus_fr.pdf »), scénario 5 / 20641 (p. 6). Carte relevée sur une grille, comptes conformes à la légende.",
+ "board": "campagne",
+ "sides": {
+  "allies": {
+   "name": "Américains",
+   "adj": "américaine"
+  },
+  "axis": {
+   "name": "Allemands",
+   "adj": "allemande"
+  }
+ },
+ "modules": {
+  "required": [],
+  "optional": []
+ },
+ "firstPlayer": "allies",
+ "medalsToWin": 6,
+ "handSize": {
+  "allies": 6,
+  "axis": 5
+ },
+ "homeEdge": {
+  "allies": "bottom",
+  "axis": "top"
+ },
+ "objectives": [
+  {
+   "id": "eglise",
+   "name": "Église du Dézert",
+   "side": "allies",
+   "x": 15,
+   "y": 3,
+   "medals": 1,
+   "permanent": false
+  }
+ ],
+ "zoneObjectives": [],
+ "rules": {
+  "roadBreaks": [
+   [
+    14,
+    4,
+    13,
+    3
+   ],
+   [
+    15,
+    1,
+    16,
+    2
+   ],
+   [
+    10,
+    4,
+    11,
+    5
+   ]
+  ]
+ },
+ "briefing": {
+  "axis": [
+   "La division « Das Reich » défend le village du Dézert.",
+   "Vous prenez 5 cartes de Commandement.",
+   "Toute votre infanterie sans matériel est d'élite : 2 hexagones et combat.",
+   "Mortier : sans bouger, il tire jusqu'à 4 hexagones, sans ligne de mire.",
+   "Arme antichar : sans bouger, une étoile touche aussi les blindés."
+  ],
+  "allies": [
+   "Le 120e régiment avance le long de la route départementale 8.",
+   "Vous prenez 6 cartes de Commandement. Vous jouez en premier.",
+   "L'église vous rapporte une médaille tant que vous l'occupez.",
+   "Artillerie mobile : elle se déplace de 1 hexagone et tire, ou de 2 sans tirer."
+  ]
+ },
+ "victory": "6 médailles. L'église : une médaille temporaire pour les Alliés.",
+ "hexes": [
+  {
+   "x": 10,
+   "y": 0,
+   "terrain": "bocage"
+  },
+  {
+   "x": 16,
+   "y": 0,
+   "terrain": "road"
+  },
+  {
+   "x": 20,
+   "y": 0,
+   "terrain": "bocage"
+  },
+  {
+   "x": 1,
+   "y": 1,
+   "terrain": "forest"
+  },
+  {
+   "x": 3,
+   "y": 1,
+   "terrain": "bocage"
+  },
+  {
+   "x": 5,
+   "y": 1,
+   "terrain": "bocage"
+  },
+  {
+   "x": 9,
+   "y": 1,
+   "terrain": "bocage"
+  },
+  {
+   "x": 13,
+   "y": 1,
+   "terrain": "village"
+  },
+  {
+   "x": 15,
+   "y": 1,
+   "terrain": "road"
+  },
+  {
+   "x": 17,
+   "y": 1,
+   "terrain": "village"
+  },
+  {
+   "x": 21,
+   "y": 1,
+   "terrain": "bocage"
+  },
+  {
+   "x": 23,
+   "y": 1,
+   "terrain": "forest"
+  },
+  {
+   "x": 6,
+   "y": 2,
+   "terrain": "bocage"
+  },
+  {
+   "x": 8,
+   "y": 2,
+   "terrain": "bocage"
+  },
+  {
+   "x": 14,
+   "y": 2,
+   "terrain": "road"
+  },
+  {
+   "x": 16,
+   "y": 2,
+   "terrain": "road"
+  },
+  {
+   "x": 18,
+   "y": 2,
+   "terrain": "road"
+  },
+  {
+   "x": 20,
+   "y": 2,
+   "terrain": "road"
+  },
+  {
+   "x": 22,
+   "y": 2,
+   "terrain": "road"
+  },
+  {
+   "x": 24,
+   "y": 2,
+   "terrain": "road"
+  },
+  {
+   "x": 1,
+   "y": 3,
+   "terrain": "village"
+  },
+  {
+   "x": 11,
+   "y": 3,
+   "terrain": "village"
+  },
+  {
+   "x": 13,
+   "y": 3,
+   "terrain": "road"
+  },
+  {
+   "x": 15,
+   "y": 3,
+   "terrain": "church"
+  },
+  {
+   "x": 21,
+   "y": 3,
+   "terrain": "forest"
+  },
+  {
+   "x": 0,
+   "y": 4,
+   "terrain": "road"
+  },
+  {
+   "x": 2,
+   "y": 4,
+   "terrain": "road"
+  },
+  {
+   "x": 4,
+   "y": 4,
+   "terrain": "road"
+  },
+  {
+   "x": 6,
+   "y": 4,
+   "terrain": "road"
+  },
+  {
+   "x": 8,
+   "y": 4,
+   "terrain": "road"
+  },
+  {
+   "x": 10,
+   "y": 4,
+   "terrain": "road"
+  },
+  {
+   "x": 12,
+   "y": 4,
+   "terrain": "road"
+  },
+  {
+   "x": 14,
+   "y": 4,
+   "terrain": "road"
+  },
+  {
+   "x": 9,
+   "y": 5,
+   "terrain": "village"
+  },
+  {
+   "x": 11,
+   "y": 5,
+   "terrain": "road"
+  },
+  {
+   "x": 13,
+   "y": 5,
+   "terrain": "village"
+  },
+  {
+   "x": 15,
+   "y": 5,
+   "terrain": "road"
+  },
+  {
+   "x": 21,
+   "y": 5,
+   "terrain": "bocage"
+  },
+  {
+   "x": 23,
+   "y": 5,
+   "terrain": "bocage"
+  },
+  {
+   "x": 0,
+   "y": 6,
+   "terrain": "bocage"
+  },
+  {
+   "x": 2,
+   "y": 6,
+   "terrain": "forest"
+  },
+  {
+   "x": 4,
+   "y": 6,
+   "terrain": "forest"
+  },
+  {
+   "x": 10,
+   "y": 6,
+   "terrain": "road"
+  },
+  {
+   "x": 16,
+   "y": 6,
+   "terrain": "road"
+  },
+  {
+   "x": 18,
+   "y": 6,
+   "terrain": "bocage"
+  },
+  {
+   "x": 20,
+   "y": 6,
+   "terrain": "village"
+  },
+  {
+   "x": 3,
+   "y": 7,
+   "terrain": "forest"
+  },
+  {
+   "x": 5,
+   "y": 7,
+   "terrain": "forest"
+  },
+  {
+   "x": 9,
+   "y": 7,
+   "terrain": "road"
+  },
+  {
+   "x": 17,
+   "y": 7,
+   "terrain": "road"
+  },
+  {
+   "x": 23,
+   "y": 7,
+   "terrain": "forest"
+  },
+  {
+   "x": 6,
+   "y": 8,
+   "terrain": "road"
+  },
+  {
+   "x": 8,
+   "y": 8,
+   "terrain": "road"
+  },
+  {
+   "x": 12,
+   "y": 8,
+   "terrain": "forest"
+  },
+  {
+   "x": 14,
+   "y": 8,
+   "terrain": "forest"
+  },
+  {
+   "x": 18,
+   "y": 8,
+   "terrain": "road"
+  },
+  {
+   "x": 20,
+   "y": 8,
+   "terrain": "forest"
+  }
+ ],
+ "units": [
+  {
+   "id": "g1",
+   "side": "axis",
+   "type": "infantry",
+   "x": 4,
+   "y": 0,
+   "badge": "elite"
+  },
+  {
+   "id": "g2",
+   "side": "axis",
+   "type": "infantry",
+   "x": 22,
+   "y": 0,
+   "badge": "elite"
+  },
+  {
+   "id": "g3",
+   "side": "axis",
+   "type": "infantry",
+   "x": 13,
+   "y": 1,
+   "badge": "elite"
+  },
+  {
+   "id": "g4",
+   "side": "axis",
+   "type": "infantry",
+   "x": 1,
+   "y": 3,
+   "badge": "elite"
+  },
+  {
+   "id": "g5",
+   "side": "axis",
+   "type": "infantry",
+   "x": 15,
+   "y": 3,
+   "badge": "elite"
+  },
+  {
+   "id": "g6",
+   "side": "axis",
+   "type": "infantry",
+   "x": 21,
+   "y": 3,
+   "badge": "elite"
+  },
+  {
+   "id": "g7",
+   "side": "axis",
+   "type": "armor",
+   "x": 6,
+   "y": 0
+  },
+  {
+   "id": "g8",
+   "side": "axis",
+   "type": "armor",
+   "x": 16,
+   "y": 0
+  },
+  {
+   "id": "g9",
+   "side": "axis",
+   "type": "infantry",
+   "x": 17,
+   "y": 1,
+   "badge": "mortar1942"
+  },
+  {
+   "id": "g10",
+   "side": "axis",
+   "type": "infantry",
+   "x": 11,
+   "y": 3,
+   "badge": "at1942"
+  },
+  {
+   "id": "a1",
+   "side": "allies",
+   "type": "infantry",
+   "x": 1,
+   "y": 7
+  },
+  {
+   "id": "a2",
+   "side": "allies",
+   "type": "infantry",
+   "x": 3,
+   "y": 7
+  },
+  {
+   "id": "a3",
+   "side": "allies",
+   "type": "infantry",
+   "x": 10,
+   "y": 8
+  },
+  {
+   "id": "a4",
+   "side": "allies",
+   "type": "infantry",
+   "x": 12,
+   "y": 8
+  },
+  {
+   "id": "a5",
+   "side": "allies",
+   "type": "infantry",
+   "x": 14,
+   "y": 8
+  },
+  {
+   "id": "a6",
+   "side": "allies",
+   "type": "infantry",
+   "x": 20,
+   "y": 8
+  },
+  {
+   "id": "a7",
+   "side": "allies",
+   "type": "infantry",
+   "x": 22,
+   "y": 8
+  },
+  {
+   "id": "a8",
+   "side": "allies",
+   "type": "artillery",
+   "x": 4,
+   "y": 8,
+   "badge": "mobile"
+  },
+  {
+   "id": "a9",
+   "side": "allies",
+   "type": "armor",
+   "x": 6,
+   "y": 8
+  },
+  {
+   "id": "a10",
+   "side": "allies",
+   "type": "armor",
+   "x": 8,
+   "y": 8
+  },
+  {
+   "id": "a11",
+   "side": "allies",
+   "type": "armor",
+   "x": 18,
+   "y": 8
+  }
+ ]
+}

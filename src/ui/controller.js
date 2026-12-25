@@ -14,6 +14,7 @@ const BADGE_FR = {
   kommando: 'Kommandos', resistance: 'Résistance', ski: 'à skis',
   mortar: 'avec mortier', mg: 'avec mitrailleuse', at1941: 'avec arme antichar', at: 'avec arme antichar',
   airborne: 'parachutistes', at1942: 'avec arme antichar', mortar1942: 'avec mortier', mg1942: 'avec mitrailleuse', engineer: 'du Génie', airborneMortar: 'parachutistes avec mortier', airborneMg: 'parachutistes avec mitrailleuse',
+  eliteMortar: "d'élite avec mortier", eliteMg: "d'élite avec mitrailleuse",
   commandoAt: 'Commandos avec arme antichar', commandoMortar: 'Commandos avec mortier', commandoMg: 'Commandos avec mitrailleuse',
   supInf: 'soutenue', supArm: 'soutenus', flame: 'lance-flammes', heavyArt: 'lourde', mobile: 'mobile',
 };
@@ -432,7 +433,7 @@ export class Controller {
         case 'commissar': L(e.initial ? `${this.camp[e.side]} : carte préparée sous le commissaire politique` : `${this.camp[e.side]} : nouvelle carte sous le commissaire politique`); break;
         case 'ambush': L(`${this.camp[e.side]} jouent « Embuscade »`); break;
         case 'obstacleAdded': L(e.obstacle === 'bridge' ? 'Pont posé sur la rivière' : 'Sacs de sable posés'); break;
-        case 'bridgeMedal': L(`★ Premier pont construit : ${e.medals} médailles pour les ${this.camp[e.side]}`); break;
+        case 'bridgeMedal': L(e.decoy ? `★ Voie de ravitaillement ouverte dans les mines : 1 médaille pour les ${this.camp[e.side]}` : `★ Premier pont construit : ${e.medals} médailles pour les ${this.camp[e.side]}`); break;
         case 'bargeReturn': L('   Une barge vide repart au large'); break;
         case 'bargeLost': L('   La barge est perdue avec son unité'); break;
         case 'bunkerAttack': L(`${this.label(e.unitId)} → bunker vide : ${e.faces.map((f) => FACE[f]).join(' ')}${e.hit ? '' : ' (il résiste)'}`); this.ui.showDice(e.faces, e.hit ? 1 : 0, 0, FACE, FACE_FR, this.view.rollDice?.(e.faces)); this.focus = [{ id: e.unitId, kind: 'selected' }, { x: e.x, y: e.y, kind: 'target' }]; break;

@@ -16,6 +16,8 @@
     {"x": 10, "y": 0, "terrain": "hill"},
     {"x": 14, "y": 0, "terrain": "road"},
     {"x": 18, "y": 0, "terrain": "village"},
+    {"x": 20, "y": 0, "terrain": "cemetery"},
+    {"x": 22, "y": 0, "terrain": "ruins"},
     {"x": 24, "y": 0, "terrain": "airfield"},
     {"x": 3, "y": 1, "terrain": "jungle"},
     {"x": 9, "y": 1, "terrain": "hill", "obstacles": ["sandbags"]},
@@ -45,6 +47,7 @@
     {"x": 6, "y": 4, "terrain": "river", "ford": true},
     {"x": 8, "y": 4, "terrain": "pond"},
     {"x": 12, "y": 4, "terrain": "road"},
+    {"x": 16, "y": 4, "terrain": "saltLake"},
     {"x": 18, "y": 4, "terrain": "frozenRiver"},
     {"x": 20, "y": 4, "terrain": "frozenRiver"},
     {"x": 22, "y": 4, "terrain": "frozenRiver"},
@@ -58,6 +61,7 @@
     {"x": 17, "y": 5, "obstacles": ["mines"]},
     {"x": 19, "y": 5, "terrain": "forest"},
     {"x": 21, "y": 5, "obstacles": ["bunker"]},
+    {"x": 0, "y": 6, "terrain": "ditch"},
     {"x": 4, "y": 6, "terrain": "orchard"},
     {"x": 10, "y": 6, "terrain": "road"},
     {"x": 12, "y": 6, "obstacles": ["sandbags"]},
@@ -80,7 +84,7 @@
     {"x": 18, "y": 8, "terrain": "sea"},
     {"x": 20, "y": 8, "terrain": "sea"},
     {"x": 22, "y": 8, "terrain": "sea"},
-    {"x": 24, "y": 8, "terrain": "sea"}
+    {"x": 24, "y": 8, "terrain": "shore"}
   ],
   "units": [
     {"id": "a1", "side": "allies", "type": "infantry", "x": 8, "y": 8},
@@ -110,13 +114,15 @@
     {"id": "x7", "side": "axis", "type": "infantry", "x": 18, "y": 2, "badge": "elite"},
     {"id": "x8", "side": "axis", "type": "infantry", "x": 17, "y": 1, "badge": "kommando"},
     {"id": "x9", "side": "axis", "type": "infantry", "x": 16, "y": 2, "badge": "at1941"},
-    {"id": "x10", "side": "axis", "type": "infantry", "x": 23, "y": 3, "nation": "fi", "badge": "ski"},
-    {"id": "x11", "side": "axis", "type": "infantry", "x": 24, "y": 2, "nation": "fi"},
-    {"id": "x12", "side": "axis", "type": "infantry", "x": 7, "y": 1, "nation": "it"},
-    {"id": "x13", "side": "axis", "type": "artillery", "x": 6, "y": 0, "nation": "it"},
-    {"id": "x14", "side": "axis", "type": "armor", "x": 8, "y": 0, "nation": "it"},
-    {"id": "x15", "side": "axis", "type": "infantry", "x": 5, "y": 3, "nation": "jp"},
-    {"id": "x16", "side": "axis", "type": "infantry", "x": 3, "y": 1, "nation": "jp"}
+    {"id": "x10", "side": "axis", "type": "infantry", "x": 6, "y": 2, "badge": "eliteMortar"},
+    {"id": "x11", "side": "axis", "type": "infantry", "x": 20, "y": 2, "badge": "eliteMg"},
+    {"id": "x12", "side": "axis", "type": "infantry", "x": 23, "y": 3, "nation": "fi", "badge": "ski"},
+    {"id": "x13", "side": "axis", "type": "infantry", "x": 24, "y": 2, "nation": "fi"},
+    {"id": "x14", "side": "axis", "type": "infantry", "x": 7, "y": 1, "nation": "it"},
+    {"id": "x15", "side": "axis", "type": "artillery", "x": 6, "y": 0, "nation": "it"},
+    {"id": "x16", "side": "axis", "type": "armor", "x": 8, "y": 0, "nation": "it"},
+    {"id": "x17", "side": "axis", "type": "infantry", "x": 5, "y": 3, "nation": "jp"},
+    {"id": "x18", "side": "axis", "type": "infantry", "x": 3, "y": 1, "nation": "jp"}
   ],
   "briefing": {"allies": ["Plateau d'essai : un exemplaire de chaque terrain, de chaque obstacle et de chaque écusson.", "À droite, débarquement : mer, plage, digue, obstacle antichar et falaises. À gauche : rivière avec un pont et un gué.", "Infanterie britannique : flegme britannique. Infanterie française : Furia Francese."], "axis": ["Plateau d'essai : un exemplaire de chaque terrain, de chaque obstacle et de chaque écusson.", "Au centre : montagnes, voie ferrée, casemate et champs de mines. Sortie possible en bas à gauche du plateau.", "Les unités italiennes et japonaises suivent leurs règles de nation."]},
   "victory": "8 médailles"

@@ -1,0 +1,435 @@
+{
+ "id": "mont-austen",
+ "name": "[Guadalcanal] Pentes du mont Austen — 10-22 janvier 1943",
+ "source": "Mémoire 44 — Guerre du Pacifique, scénario 51 (« mm_pacific_fr.pdf », p. 16-17). Carte relevée sur une grille, comptes conformes à la légende.",
+ "board": "campagne",
+ "sides": {
+  "allies": {
+   "name": "Américains",
+   "adj": "américaine"
+  },
+  "axis": {
+   "name": "Japonais",
+   "adj": "japonaise"
+  }
+ },
+ "modules": {
+  "required": [],
+  "optional": []
+ },
+ "firstPlayer": "allies",
+ "medalsToWin": 5,
+ "handSize": {
+  "allies": 5,
+  "axis": 5
+ },
+ "homeEdge": {
+  "allies": "bottom",
+  "axis": "top"
+ },
+ "objectives": [],
+ "zoneObjectives": [],
+ "rules": {
+  "japanese": "axis"
+ },
+ "briefing": {
+  "axis": [
+   "Vos points d'appui de Gifu, Sea Horse et Galloping Horse dominent l'aérodrome d'Henderson.",
+   "Vous prenez 5 cartes de Commandement.",
+   "Armée impériale : votre infanterie ignore un drapeau, combat avec 1 dé de plus au corps à corps tant qu'elle est complète, et peut avancer de 2 hexagones pour attaquer au corps à corps."
+  ],
+  "allies": [
+   "Prenez le mont Austen pour mettre l'aérodrome d'Henderson à l'abri.",
+   "Vous prenez 5 cartes de Commandement. Vous jouez en premier.",
+   "Unités du Génie (écusson) : elles ignorent les protections au corps à corps.",
+   "Jungle : on ne combat en y entrant que si l'on vient d'un hexagone voisin."
+  ]
+ },
+ "victory": "5 médailles.",
+ "hexes": [
+  {
+   "x": 8,
+   "y": 0,
+   "terrain": "jungle"
+  },
+  {
+   "x": 16,
+   "y": 0,
+   "terrain": "jungle"
+  },
+  {
+   "x": 1,
+   "y": 1,
+   "terrain": "jungle"
+  },
+  {
+   "x": 9,
+   "y": 1,
+   "terrain": "jungle"
+  },
+  {
+   "x": 11,
+   "y": 1,
+   "terrain": "hill"
+  },
+  {
+   "x": 21,
+   "y": 1,
+   "terrain": "jungle"
+  },
+  {
+   "x": 2,
+   "y": 2,
+   "terrain": "jungle"
+  },
+  {
+   "x": 6,
+   "y": 2,
+   "terrain": "hill"
+  },
+  {
+   "x": 12,
+   "y": 2,
+   "terrain": "hill"
+  },
+  {
+   "x": 16,
+   "y": 2,
+   "terrain": "jungle"
+  },
+  {
+   "x": 20,
+   "y": 2,
+   "terrain": "hill",
+   "obstacles": [
+    "sandbags"
+   ]
+  },
+  {
+   "x": 22,
+   "y": 2,
+   "terrain": "hill"
+  },
+  {
+   "x": 5,
+   "y": 3,
+   "terrain": "hill"
+  },
+  {
+   "x": 7,
+   "y": 3,
+   "terrain": "hill",
+   "obstacles": [
+    "casemate"
+   ]
+  },
+  {
+   "x": 11,
+   "y": 3,
+   "terrain": "hill",
+   "obstacles": [
+    "sandbags"
+   ]
+  },
+  {
+   "x": 13,
+   "y": 3,
+   "terrain": "hill",
+   "obstacles": [
+    "sandbags"
+   ]
+  },
+  {
+   "x": 17,
+   "y": 3,
+   "terrain": "jungle"
+  },
+  {
+   "x": 21,
+   "y": 3,
+   "terrain": "hill",
+   "obstacles": [
+    "sandbags"
+   ]
+  },
+  {
+   "x": 23,
+   "y": 3,
+   "terrain": "hill",
+   "obstacles": [
+    "sandbags"
+   ]
+  },
+  {
+   "x": 2,
+   "y": 4,
+   "terrain": "jungle"
+  },
+  {
+   "x": 4,
+   "y": 4,
+   "terrain": "hill",
+   "obstacles": [
+    "casemate"
+   ]
+  },
+  {
+   "x": 6,
+   "y": 4,
+   "terrain": "hill",
+   "obstacles": [
+    "sandbags"
+   ]
+  },
+  {
+   "x": 8,
+   "y": 4,
+   "terrain": "jungle"
+  },
+  {
+   "x": 16,
+   "y": 4,
+   "terrain": "jungle"
+  },
+  {
+   "x": 9,
+   "y": 5,
+   "terrain": "jungle"
+  },
+  {
+   "x": 13,
+   "y": 5,
+   "terrain": "jungle"
+  },
+  {
+   "x": 19,
+   "y": 5,
+   "terrain": "jungle"
+  },
+  {
+   "x": 23,
+   "y": 5,
+   "terrain": "jungle"
+  },
+  {
+   "x": 2,
+   "y": 6,
+   "terrain": "jungle"
+  },
+  {
+   "x": 4,
+   "y": 6,
+   "terrain": "jungle"
+  },
+  {
+   "x": 6,
+   "y": 6,
+   "terrain": "jungle"
+  },
+  {
+   "x": 12,
+   "y": 6,
+   "terrain": "jungle"
+  },
+  {
+   "x": 16,
+   "y": 6,
+   "terrain": "jungle"
+  },
+  {
+   "x": 24,
+   "y": 6,
+   "terrain": "jungle"
+  }
+ ],
+ "units": [
+  {
+   "id": "g1",
+   "side": "axis",
+   "type": "infantry",
+   "x": 11,
+   "y": 1,
+   "nation": "jp"
+  },
+  {
+   "id": "g2",
+   "side": "axis",
+   "type": "infantry",
+   "x": 6,
+   "y": 2,
+   "nation": "jp"
+  },
+  {
+   "id": "g3",
+   "side": "axis",
+   "type": "infantry",
+   "x": 20,
+   "y": 2,
+   "nation": "jp"
+  },
+  {
+   "id": "g4",
+   "side": "axis",
+   "type": "infantry",
+   "x": 11,
+   "y": 3,
+   "nation": "jp"
+  },
+  {
+   "id": "g5",
+   "side": "axis",
+   "type": "infantry",
+   "x": 13,
+   "y": 3,
+   "nation": "jp"
+  },
+  {
+   "id": "g6",
+   "side": "axis",
+   "type": "infantry",
+   "x": 21,
+   "y": 3,
+   "nation": "jp"
+  },
+  {
+   "id": "g7",
+   "side": "axis",
+   "type": "infantry",
+   "x": 23,
+   "y": 3,
+   "nation": "jp"
+  },
+  {
+   "id": "g8",
+   "side": "axis",
+   "type": "infantry",
+   "x": 4,
+   "y": 4,
+   "nation": "jp"
+  },
+  {
+   "id": "g9",
+   "side": "axis",
+   "type": "infantry",
+   "x": 6,
+   "y": 4,
+   "nation": "jp"
+  },
+  {
+   "id": "g10",
+   "side": "axis",
+   "type": "artillery",
+   "x": 7,
+   "y": 3,
+   "nation": "jp"
+  },
+  {
+   "id": "a1",
+   "side": "allies",
+   "type": "infantry",
+   "x": 20,
+   "y": 6
+  },
+  {
+   "id": "a2",
+   "side": "allies",
+   "type": "infantry",
+   "x": 24,
+   "y": 6
+  },
+  {
+   "id": "a3",
+   "side": "allies",
+   "type": "infantry",
+   "x": 1,
+   "y": 7
+  },
+  {
+   "id": "a4",
+   "side": "allies",
+   "type": "infantry",
+   "x": 5,
+   "y": 7
+  },
+  {
+   "id": "a5",
+   "side": "allies",
+   "type": "infantry",
+   "x": 9,
+   "y": 7
+  },
+  {
+   "id": "a6",
+   "side": "allies",
+   "type": "infantry",
+   "x": 13,
+   "y": 7
+  },
+  {
+   "id": "a7",
+   "side": "allies",
+   "type": "infantry",
+   "x": 17,
+   "y": 7
+  },
+  {
+   "id": "a8",
+   "side": "allies",
+   "type": "infantry",
+   "x": 22,
+   "y": 6,
+   "badge": "engineer"
+  },
+  {
+   "id": "a9",
+   "side": "allies",
+   "type": "infantry",
+   "x": 3,
+   "y": 7,
+   "badge": "engineer"
+  },
+  {
+   "id": "a10",
+   "side": "allies",
+   "type": "infantry",
+   "x": 11,
+   "y": 7,
+   "badge": "engineer"
+  },
+  {
+   "id": "a11",
+   "side": "allies",
+   "type": "artillery",
+   "x": 21,
+   "y": 7
+  },
+  {
+   "id": "a12",
+   "side": "allies",
+   "type": "artillery",
+   "x": 6,
+   "y": 8
+  },
+  {
+   "id": "a13",
+   "side": "allies",
+   "type": "artillery",
+   "x": 12,
+   "y": 8
+  },
+  {
+   "id": "a14",
+   "side": "allies",
+   "type": "armor",
+   "x": 2,
+   "y": 8
+  },
+  {
+   "id": "a15",
+   "side": "allies",
+   "type": "armor",
+   "x": 4,
+   "y": 8
+  }
+ ]
+}

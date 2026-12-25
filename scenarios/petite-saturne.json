@@ -1,0 +1,485 @@
+{
+ "id": "petite-saturne",
+ "name": "Opération Petite Saturne — 16 décembre 1942",
+ "source": "Mémoire 44 — livret bonus Equipment Pack (« mm_equipement pack_bonus.pdf »), scénario 6 / 10913 (p. 7). Carte relevée sur une grille, comptes conformes à la légende.",
+ "board": "hiver",
+ "sides": {
+  "allies": {
+   "name": "Soviétiques",
+   "adj": "soviétique"
+  },
+  "axis": {
+   "name": "Italiens",
+   "adj": "italienne"
+  }
+ },
+ "modules": {
+  "required": [],
+  "optional": []
+ },
+ "firstPlayer": "allies",
+ "medalsToWin": 7,
+ "handSize": {
+  "allies": 5,
+  "axis": 6
+ },
+ "homeEdge": {
+  "allies": "bottom",
+  "axis": "top"
+ },
+ "objectives": [],
+ "zoneObjectives": [],
+ "rules": {
+  "commissar": "allies",
+  "italianArmy": "axis",
+  "armorMove": {
+   "allies": 2
+  },
+  "exit": {
+   "side": "allies",
+   "hexes": [
+    [
+     0,
+     0
+    ],
+    [
+     2,
+     0
+    ],
+    [
+     4,
+     0
+    ],
+    [
+     6,
+     0
+    ],
+    [
+     8,
+     0
+    ],
+    [
+     10,
+     0
+    ],
+    [
+     12,
+     0
+    ],
+    [
+     14,
+     0
+    ],
+    [
+     16,
+     0
+    ],
+    [
+     18,
+     0
+    ],
+    [
+     20,
+     0
+    ],
+    [
+     22,
+     0
+    ],
+    [
+     24,
+     0
+    ]
+   ],
+   "medals": 1,
+   "fullStrengthMedals": 2
+  }
+ },
+ "briefing": {
+  "axis": [
+   "Peu nombreux, vous tenez le front du Don depuis trois jours.",
+   "Vous prenez 6 cartes de Commandement.",
+   "Armée italienne : par drapeau, vous choisissez de reculer de 1, 2 ou 3 hexagones ; votre artillerie ignore un drapeau.",
+   "Mitrailleuses : elles se déplacent OU combattent, tirent à 3 hexagones, et une étoile touche l'infanterie."
+  ],
+  "allies": [
+   "Percez le front tenu par les Italiens.",
+   "Vous prenez 5 cartes de Commandement. Vous jouez en premier.",
+   "Chaque unité qui quitte le plateau par le bord de l'Axe rapporte une médaille, ou 2 si son effectif est complet.",
+   "Commissaire politique : la carte jouée est d'abord posée sous le commissaire et ne s'applique qu'au tour suivant (Reconnaissance et Contre-attaque peuvent être jouées directement).",
+   "Vos blindés ne se déplacent que de 1 ou 2 hexagones (et combattent).",
+   "Unités du Génie (écusson) : elles ignorent les protections au corps à corps."
+  ]
+ },
+ "victory": "7 médailles. Chaque unité alliée qui sort par le bord de l'Axe rapporte une médaille, ou 2 si son effectif est complet.",
+ "hexes": [
+  {
+   "x": 5,
+   "y": 1,
+   "terrain": "hill"
+  },
+  {
+   "x": 7,
+   "y": 1,
+   "terrain": "hill"
+  },
+  {
+   "x": 13,
+   "y": 1,
+   "terrain": "forest"
+  },
+  {
+   "x": 19,
+   "y": 1,
+   "terrain": "ruins"
+  },
+  {
+   "x": 2,
+   "y": 2,
+   "terrain": "forest"
+  },
+  {
+   "x": 3,
+   "y": 3,
+   "terrain": "ruins"
+  },
+  {
+   "x": 7,
+   "y": 3,
+   "terrain": "forest",
+   "obstacles": [
+    "sandbags"
+   ]
+  },
+  {
+   "x": 11,
+   "y": 3,
+   "terrain": "hill",
+   "obstacles": [
+    "sandbags"
+   ]
+  },
+  {
+   "x": 17,
+   "y": 3,
+   "terrain": "hill"
+  },
+  {
+   "x": 19,
+   "y": 3,
+   "terrain": "hill"
+  },
+  {
+   "x": 21,
+   "y": 3,
+   "terrain": "forest"
+  },
+  {
+   "x": 14,
+   "y": 4,
+   "terrain": "forest",
+   "obstacles": [
+    "sandbags"
+   ]
+  },
+  {
+   "x": 20,
+   "y": 4,
+   "terrain": "hill",
+   "obstacles": [
+    "sandbags"
+   ]
+  },
+  {
+   "x": 22,
+   "y": 4,
+   "terrain": "forest"
+  },
+  {
+   "x": 3,
+   "y": 5,
+   "terrain": "hill"
+  },
+  {
+   "x": 5,
+   "y": 5,
+   "terrain": "hill"
+  },
+  {
+   "x": 9,
+   "y": 5,
+   "terrain": "forest"
+  },
+  {
+   "x": 17,
+   "y": 5,
+   "terrain": "hill",
+   "obstacles": [
+    "sandbags"
+   ]
+  },
+  {
+   "x": 4,
+   "y": 6,
+   "terrain": "forest"
+  },
+  {
+   "x": 8,
+   "y": 6,
+   "terrain": "forest"
+  },
+  {
+   "x": 18,
+   "y": 6,
+   "terrain": "forest"
+  },
+  {
+   "x": 9,
+   "y": 7,
+   "terrain": "hill"
+  },
+  {
+   "x": 17,
+   "y": 7,
+   "terrain": "hill"
+  }
+ ],
+ "units": [
+  {
+   "id": "g1",
+   "side": "axis",
+   "type": "armor",
+   "x": 10,
+   "y": 0,
+   "nation": "it"
+  },
+  {
+   "id": "g2",
+   "side": "axis",
+   "type": "armor",
+   "x": 16,
+   "y": 2,
+   "nation": "it"
+  },
+  {
+   "id": "g3",
+   "side": "axis",
+   "type": "armor",
+   "x": 18,
+   "y": 2,
+   "nation": "it"
+  },
+  {
+   "id": "g4",
+   "side": "axis",
+   "type": "infantry",
+   "x": 5,
+   "y": 1,
+   "nation": "it"
+  },
+  {
+   "id": "g5",
+   "side": "axis",
+   "type": "infantry",
+   "x": 7,
+   "y": 1,
+   "nation": "it"
+  },
+  {
+   "id": "g6",
+   "side": "axis",
+   "type": "infantry",
+   "x": 19,
+   "y": 1,
+   "nation": "it"
+  },
+  {
+   "id": "g7",
+   "side": "axis",
+   "type": "infantry",
+   "x": 3,
+   "y": 3,
+   "nation": "it"
+  },
+  {
+   "id": "g8",
+   "side": "axis",
+   "type": "infantry",
+   "x": 14,
+   "y": 4,
+   "nation": "it"
+  },
+  {
+   "id": "g9",
+   "side": "axis",
+   "type": "infantry",
+   "x": 20,
+   "y": 4,
+   "nation": "it"
+  },
+  {
+   "id": "g10",
+   "side": "axis",
+   "type": "infantry",
+   "x": 7,
+   "y": 3,
+   "nation": "it",
+   "badge": "mg"
+  },
+  {
+   "id": "g11",
+   "side": "axis",
+   "type": "infantry",
+   "x": 17,
+   "y": 5,
+   "nation": "it",
+   "badge": "mg"
+  },
+  {
+   "id": "g12",
+   "side": "axis",
+   "type": "artillery",
+   "x": 17,
+   "y": 1,
+   "nation": "it"
+  },
+  {
+   "id": "g13",
+   "side": "axis",
+   "type": "artillery",
+   "x": 11,
+   "y": 3,
+   "nation": "it"
+  },
+  {
+   "id": "a1",
+   "side": "allies",
+   "type": "infantry",
+   "x": 0,
+   "y": 6,
+   "nation": "ru"
+  },
+  {
+   "id": "a2",
+   "side": "allies",
+   "type": "infantry",
+   "x": 2,
+   "y": 6,
+   "nation": "ru"
+  },
+  {
+   "id": "a3",
+   "side": "allies",
+   "type": "infantry",
+   "x": 4,
+   "y": 6,
+   "nation": "ru"
+  },
+  {
+   "id": "a4",
+   "side": "allies",
+   "type": "infantry",
+   "x": 9,
+   "y": 7,
+   "nation": "ru"
+  },
+  {
+   "id": "a5",
+   "side": "allies",
+   "type": "infantry",
+   "x": 15,
+   "y": 7,
+   "nation": "ru"
+  },
+  {
+   "id": "a6",
+   "side": "allies",
+   "type": "infantry",
+   "x": 17,
+   "y": 7,
+   "nation": "ru"
+  },
+  {
+   "id": "a7",
+   "side": "allies",
+   "type": "infantry",
+   "x": 19,
+   "y": 7,
+   "nation": "ru"
+  },
+  {
+   "id": "a8",
+   "side": "allies",
+   "type": "infantry",
+   "x": 21,
+   "y": 7,
+   "nation": "ru"
+  },
+  {
+   "id": "a9",
+   "side": "allies",
+   "type": "infantry",
+   "x": 7,
+   "y": 7,
+   "nation": "ru",
+   "badge": "engineer"
+  },
+  {
+   "id": "a10",
+   "side": "allies",
+   "type": "infantry",
+   "x": 20,
+   "y": 8,
+   "nation": "ru",
+   "badge": "engineer"
+  },
+  {
+   "id": "a11",
+   "side": "allies",
+   "type": "armor",
+   "x": 3,
+   "y": 7,
+   "nation": "ru"
+  },
+  {
+   "id": "a12",
+   "side": "allies",
+   "type": "armor",
+   "x": 11,
+   "y": 7,
+   "nation": "ru"
+  },
+  {
+   "id": "a13",
+   "side": "allies",
+   "type": "armor",
+   "x": 12,
+   "y": 8,
+   "nation": "ru"
+  },
+  {
+   "id": "a14",
+   "side": "allies",
+   "type": "armor",
+   "x": 16,
+   "y": 8,
+   "nation": "ru"
+  },
+  {
+   "id": "a15",
+   "side": "allies",
+   "type": "armor",
+   "x": 18,
+   "y": 8,
+   "nation": "ru"
+  },
+  {
+   "id": "a16",
+   "side": "allies",
+   "type": "artillery",
+   "x": 10,
+   "y": 8,
+   "nation": "ru"
+  }
+ ]
+}

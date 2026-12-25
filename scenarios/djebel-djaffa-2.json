@@ -1,0 +1,504 @@
+{
+ "id": "djebel-djaffa-2",
+ "name": "Le djébel Djaffa, acte II — 21 avril 1943",
+ "source": "Mémoire 44 — livret bonus New Flight Plan (« mm_new flight plan_bonus_fr.pdf »), scénario 8 / 15541 (p. 9). Carte relevée sur une grille, comptes conformes à la légende.",
+ "board": "campagne",
+ "sides": {
+  "allies": {
+   "name": "Britanniques",
+   "adj": "britannique"
+  },
+  "axis": {
+   "name": "Allemands",
+   "adj": "allemande"
+  }
+ },
+ "modules": {
+  "required": [],
+  "optional": []
+ },
+ "firstPlayer": "allies",
+ "medalsToWin": 6,
+ "handSize": {
+  "allies": 5,
+  "axis": 5
+ },
+ "homeEdge": {
+  "allies": "bottom",
+  "axis": "top"
+ },
+ "objectives": [
+  {
+   "id": "djaffa",
+   "name": "Djébel Djaffa",
+   "side": "allies",
+   "x": 8,
+   "y": 2,
+   "medals": 1,
+   "permanent": false
+  },
+  {
+   "id": "mehirigar",
+   "name": "Djébel el Mehirigar",
+   "side": "allies",
+   "x": 18,
+   "y": 2,
+   "medals": 1,
+   "permanent": false
+  }
+ ],
+ "zoneObjectives": [],
+ "rules": {
+  "bcf": "allies"
+ },
+ "briefing": {
+  "axis": [
+   "Vos parachutistes tiennent les hauteurs avec deux Tigres.",
+   "Vous prenez 5 cartes de Commandement.",
+   "Un Tigre a 1 seule figurine : une touche ne suffit pas, il faut encore obtenir une grenade.",
+   "Toute votre infanterie est d'élite : 2 hexagones et combat.",
+   "Mitrailleuse : sans bouger, une étoile touche aussi l'infanterie."
+  ],
+  "allies": [
+   "Contre-attaquez avec les Churchill du 48th Royal Tank Regiment.",
+   "Vous prenez 5 cartes de Commandement. Vous jouez en premier.",
+   "Les deux sommets marqués (djébel Djaffa et djébel el Mehirigar) vous rapportent chacun une médaille tant que vous les occupez.",
+   "Un Tigre touché n'est éliminé que si un second jet donne une grenade.",
+   "Flegme britannique : une de vos unités réduite à 1 figurine au corps à corps, sans reculer, riposte aussitôt avec 1 dé."
+  ]
+ },
+ "victory": "6 médailles. Chacun des deux djébels : une médaille temporaire pour les Alliés.",
+ "note": "Palmeraies = forêts (Méditerranée p. 5).",
+ "hexes": [
+  {
+   "x": 2,
+   "y": 0,
+   "terrain": "road"
+  },
+  {
+   "x": 1,
+   "y": 1,
+   "terrain": "forest",
+   "obstacles": [
+    "sandbags"
+   ]
+  },
+  {
+   "x": 3,
+   "y": 1,
+   "terrain": "road"
+  },
+  {
+   "x": 7,
+   "y": 1,
+   "terrain": "forest"
+  },
+  {
+   "x": 13,
+   "y": 1,
+   "terrain": "forest"
+  },
+  {
+   "x": 17,
+   "y": 1,
+   "terrain": "forest"
+  },
+  {
+   "x": 23,
+   "y": 1,
+   "terrain": "forest"
+  },
+  {
+   "x": 4,
+   "y": 2,
+   "terrain": "road"
+  },
+  {
+   "x": 6,
+   "y": 2,
+   "terrain": "hill"
+  },
+  {
+   "x": 8,
+   "y": 2,
+   "terrain": "hill"
+  },
+  {
+   "x": 10,
+   "y": 2,
+   "terrain": "hill",
+   "obstacles": [
+    "sandbags"
+   ]
+  },
+  {
+   "x": 16,
+   "y": 2,
+   "terrain": "hill"
+  },
+  {
+   "x": 18,
+   "y": 2,
+   "terrain": "hill"
+  },
+  {
+   "x": 20,
+   "y": 2,
+   "terrain": "hill",
+   "obstacles": [
+    "sandbags"
+   ]
+  },
+  {
+   "x": 3,
+   "y": 3,
+   "terrain": "forest"
+  },
+  {
+   "x": 5,
+   "y": 3,
+   "terrain": "road"
+  },
+  {
+   "x": 7,
+   "y": 3,
+   "terrain": "hill",
+   "obstacles": [
+    "sandbags"
+   ]
+  },
+  {
+   "x": 9,
+   "y": 3,
+   "terrain": "hill"
+  },
+  {
+   "x": 15,
+   "y": 3,
+   "terrain": "hill"
+  },
+  {
+   "x": 17,
+   "y": 3,
+   "terrain": "hill",
+   "obstacles": [
+    "sandbags"
+   ]
+  },
+  {
+   "x": 19,
+   "y": 3,
+   "terrain": "hill"
+  },
+  {
+   "x": 4,
+   "y": 4,
+   "terrain": "road"
+  },
+  {
+   "x": 12,
+   "y": 4,
+   "terrain": "forest"
+  },
+  {
+   "x": 24,
+   "y": 4,
+   "terrain": "forest"
+  },
+  {
+   "x": 1,
+   "y": 5,
+   "terrain": "forest"
+  },
+  {
+   "x": 5,
+   "y": 5,
+   "terrain": "road"
+  },
+  {
+   "x": 7,
+   "y": 5,
+   "terrain": "hill"
+  },
+  {
+   "x": 11,
+   "y": 5,
+   "terrain": "wadi",
+   "openings": [
+    [
+     10,
+     4
+    ],
+    [
+     10,
+     6
+    ]
+   ]
+  },
+  {
+   "x": 15,
+   "y": 5,
+   "terrain": "wadi",
+   "openings": [
+    [
+     16,
+     4
+    ],
+    [
+     16,
+     6
+    ]
+   ]
+  },
+  {
+   "x": 21,
+   "y": 5,
+   "terrain": "wadi",
+   "openings": [
+    [
+     20,
+     4
+    ],
+    [
+     22,
+     6
+    ]
+   ]
+  },
+  {
+   "x": 6,
+   "y": 6,
+   "terrain": "road"
+  },
+  {
+   "x": 10,
+   "y": 6,
+   "terrain": "wadi",
+   "openings": [
+    [
+     11,
+     5
+    ],
+    [
+     9,
+     7
+    ]
+   ]
+  },
+  {
+   "x": 16,
+   "y": 6,
+   "terrain": "wadi",
+   "openings": [
+    [
+     15,
+     5
+    ],
+    [
+     17,
+     7
+    ]
+   ]
+  },
+  {
+   "x": 22,
+   "y": 6,
+   "terrain": "wadi",
+   "openings": [
+    [
+     21,
+     5
+    ],
+    [
+     23,
+     7
+    ]
+   ]
+  },
+  {
+   "x": 1,
+   "y": 7,
+   "terrain": "hill"
+  },
+  {
+   "x": 3,
+   "y": 7,
+   "terrain": "hill"
+  },
+  {
+   "x": 7,
+   "y": 7,
+   "terrain": "road"
+  },
+  {
+   "x": 13,
+   "y": 7,
+   "terrain": "forest"
+  },
+  {
+   "x": 21,
+   "y": 7,
+   "terrain": "forest"
+  },
+  {
+   "x": 6,
+   "y": 8,
+   "terrain": "forest"
+  },
+  {
+   "x": 8,
+   "y": 8,
+   "terrain": "road"
+  },
+  {
+   "x": 18,
+   "y": 8,
+   "terrain": "forest"
+  }
+ ],
+ "units": [
+  {
+   "id": "g1",
+   "side": "axis",
+   "type": "infantry",
+   "x": 1,
+   "y": 1,
+   "badge": "elite"
+  },
+  {
+   "id": "g2",
+   "side": "axis",
+   "type": "infantry",
+   "x": 10,
+   "y": 2,
+   "badge": "elite"
+  },
+  {
+   "id": "g3",
+   "side": "axis",
+   "type": "infantry",
+   "x": 20,
+   "y": 2,
+   "badge": "elite"
+  },
+  {
+   "id": "g4",
+   "side": "axis",
+   "type": "infantry",
+   "x": 7,
+   "y": 3,
+   "badge": "eliteMg"
+  },
+  {
+   "id": "g5",
+   "side": "axis",
+   "type": "infantry",
+   "x": 17,
+   "y": 3,
+   "badge": "eliteMg"
+  },
+  {
+   "id": "g6",
+   "side": "axis",
+   "type": "armor",
+   "x": 7,
+   "y": 1,
+   "badge": "tiger"
+  },
+  {
+   "id": "g7",
+   "side": "axis",
+   "type": "armor",
+   "x": 19,
+   "y": 1,
+   "badge": "tiger"
+  },
+  {
+   "id": "g8",
+   "side": "axis",
+   "type": "armor",
+   "x": 13,
+   "y": 1
+  },
+  {
+   "id": "a1",
+   "side": "allies",
+   "type": "infantry",
+   "x": 1,
+   "y": 7,
+   "nation": "gb"
+  },
+  {
+   "id": "a2",
+   "side": "allies",
+   "type": "infantry",
+   "x": 9,
+   "y": 7,
+   "nation": "gb"
+  },
+  {
+   "id": "a3",
+   "side": "allies",
+   "type": "infantry",
+   "x": 13,
+   "y": 7,
+   "nation": "gb"
+  },
+  {
+   "id": "a4",
+   "side": "allies",
+   "type": "infantry",
+   "x": 21,
+   "y": 7,
+   "nation": "gb"
+  },
+  {
+   "id": "a5",
+   "side": "allies",
+   "type": "infantry",
+   "x": 6,
+   "y": 8,
+   "nation": "gb"
+  },
+  {
+   "id": "a6",
+   "side": "allies",
+   "type": "infantry",
+   "x": 18,
+   "y": 8,
+   "nation": "gb"
+  },
+  {
+   "id": "a7",
+   "side": "allies",
+   "type": "armor",
+   "x": 7,
+   "y": 7,
+   "nation": "gb"
+  },
+  {
+   "id": "a8",
+   "side": "allies",
+   "type": "armor",
+   "x": 23,
+   "y": 7,
+   "nation": "gb"
+  },
+  {
+   "id": "a9",
+   "side": "allies",
+   "type": "armor",
+   "x": 2,
+   "y": 8,
+   "nation": "gb"
+  },
+  {
+   "id": "a10",
+   "side": "allies",
+   "type": "armor",
+   "x": 14,
+   "y": 8,
+   "nation": "gb"
+  }
+ ]
+}

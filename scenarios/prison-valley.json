@@ -1,0 +1,557 @@
+{
+ "id": "prison-valley",
+ "name": "[Unternehmen Merkur] Prison Valley — 20-21 mai 1941",
+ "source": "Mémoire 44 — Invasion of Crete (« mm_crete.pdf », en anglais), scénario 4 / 7618 (p. 5). Sacs de sable : 7 sur la carte, 6 dans la légende (la carte est suivie). Carte relevée sur une grille, comptes conformes à la légende.",
+ "board": "campagne",
+ "sides": {
+  "allies": {
+   "name": "Britanniques",
+   "adj": "britannique"
+  },
+  "axis": {
+   "name": "Allemands",
+   "adj": "allemande"
+  }
+ },
+ "modules": {
+  "required": [],
+  "optional": []
+ },
+ "firstPlayer": "axis",
+ "medalsToWin": 6,
+ "handSize": {
+  "allies": 5,
+  "axis": 5
+ },
+ "homeEdge": {
+  "allies": "bottom",
+  "axis": "top"
+ },
+ "objectives": [],
+ "zoneObjectives": [
+  {
+   "id": "hania",
+   "name": "Hania",
+   "side": "axis",
+   "hexes": [
+    {
+     "x": 4,
+     "y": 8
+    }
+   ],
+   "medals": 1,
+   "turnStart": true
+  },
+  {
+   "id": "galatos",
+   "name": "Galatos",
+   "side": "axis",
+   "hexes": [
+    {
+     "x": 14,
+     "y": 6
+    }
+   ],
+   "medals": 1,
+   "turnStart": true
+  },
+  {
+   "id": "stalos",
+   "name": "Stalos",
+   "side": "axis",
+   "hexes": [
+    {
+     "x": 19,
+     "y": 7
+    }
+   ],
+   "medals": 1,
+   "turnStart": true
+  },
+  {
+   "id": "platanias",
+   "name": "Platanias",
+   "side": "axis",
+   "hexes": [
+    {
+     "x": 24,
+     "y": 8
+    }
+   ],
+   "medals": 1,
+   "turnStart": true
+  },
+  {
+   "id": "radio",
+   "name": "Station de radio",
+   "side": "axis",
+   "hexes": [
+    {
+     "x": 0,
+     "y": 6
+    }
+   ],
+   "medals": 1,
+   "turnStart": true,
+   "permanent": true
+  },
+  {
+   "id": "collines-axis",
+   "name": "Collines de Galatos",
+   "side": "axis",
+   "hexes": [
+    {
+     "x": 16,
+     "y": 4
+    },
+    {
+     "x": 18,
+     "y": 6
+    },
+    {
+     "x": 15,
+     "y": 7
+    },
+    {
+     "x": 11,
+     "y": 3
+    },
+    {
+     "x": 12,
+     "y": 4
+    }
+   ],
+   "medals": 1,
+   "majority": true,
+   "turnStart": true
+  },
+  {
+   "id": "collines-allies",
+   "name": "Collines de Galatos",
+   "side": "allies",
+   "hexes": [
+    {
+     "x": 16,
+     "y": 4
+    },
+    {
+     "x": 18,
+     "y": 6
+    },
+    {
+     "x": 15,
+     "y": 7
+    },
+    {
+     "x": 11,
+     "y": 3
+    },
+    {
+     "x": 12,
+     "y": 4
+    }
+   ],
+   "medals": 1,
+   "majority": true,
+   "turnStart": true
+  }
+ ],
+ "rules": {
+  "bcf": "allies",
+  "airPowerDice": {
+   "axis": 2,
+   "allies": 1
+  },
+  "armorMove": {
+   "allies": 2
+  }
+ },
+ "briefing": {
+  "axis": [
+   "Le 3e régiment de parachutistes doit prendre Galatos et les hauteurs qui l'entourent.",
+   "Vous prenez 5 cartes de Commandement. Vous jouez en premier.",
+   "Toute votre infanterie est parachutiste (2 hexagones et combat), sauf l'unité du Génie.",
+   "Hania, Galatos, Stalos et Platanias vous rapportent chacune une médaille si vous les occupez au début de votre tour, tant que vous y restez.",
+   "Station de radio (forêt au bord gauche) : occupée au début de votre tour, elle rapporte une médaille définitive.",
+   "Éliminer l'artillerie alliée rapporte 2 médailles.",
+   "Collines Pink, Ruin, Wheat et Cemetery : une médaille au camp qui tient 3 de ces 5 hexagones au début de son tour.",
+   "Supériorité aérienne : Attaque aérienne = 2 dés par hexagone pour vous."
+  ],
+  "allies": [
+   "Vous défendez Hania et les collines de Galatos.",
+   "Vous prenez 5 cartes de Commandement.",
+   "Flegme britannique : une de vos unités réduite à 1 figurine au corps à corps, sans reculer, riposte aussitôt avec 1 dé.",
+   "Votre char n'a que 2 figurines et ne se déplace que de 2 hexagones.",
+   "Votre artillerie vaut 2 médailles pour les Allemands : protégez-la.",
+   "Collines Pink, Ruin, Wheat et Cemetery : une médaille au camp qui tient 3 de ces 5 hexagones au début de son tour.",
+   "Attaque aérienne : 1 dé par hexagone pour vous."
+  ]
+ },
+ "victory": "6 médailles. Pour l'Axe : 4 villes (au début de son tour, temporaires), station de radio (définitive), artillerie alliée éliminée (+1). Une médaille au camp qui tient la majorité des 5 collines au début de son tour.",
+ "hexes": [
+  {
+   "x": 4,
+   "y": 0,
+   "terrain": "village"
+  },
+  {
+   "x": 8,
+   "y": 0,
+   "terrain": "village"
+  },
+  {
+   "x": 14,
+   "y": 0,
+   "terrain": "hill"
+  },
+  {
+   "x": 22,
+   "y": 0,
+   "terrain": "forest",
+   "obstacles": [
+    "sandbags"
+   ]
+  },
+  {
+   "x": 7,
+   "y": 1,
+   "terrain": "forest"
+  },
+  {
+   "x": 13,
+   "y": 1,
+   "terrain": "hill"
+  },
+  {
+   "x": 17,
+   "y": 1,
+   "terrain": "forest"
+  },
+  {
+   "x": 21,
+   "y": 1,
+   "terrain": "village"
+  },
+  {
+   "x": 12,
+   "y": 2,
+   "terrain": "forest"
+  },
+  {
+   "x": 20,
+   "y": 2,
+   "terrain": "pond"
+  },
+  {
+   "x": 11,
+   "y": 3,
+   "terrain": "hill"
+  },
+  {
+   "x": 17,
+   "y": 3,
+   "terrain": "forest"
+  },
+  {
+   "x": 0,
+   "y": 4,
+   "terrain": "forest"
+  },
+  {
+   "x": 8,
+   "y": 4,
+   "terrain": "forest"
+  },
+  {
+   "x": 12,
+   "y": 4,
+   "terrain": "hill",
+   "obstacles": [
+    "sandbags"
+   ]
+  },
+  {
+   "x": 16,
+   "y": 4,
+   "terrain": "hill"
+  },
+  {
+   "x": 24,
+   "y": 4,
+   "terrain": "village"
+  },
+  {
+   "x": 7,
+   "y": 5,
+   "terrain": "forest"
+  },
+  {
+   "x": 21,
+   "y": 5,
+   "terrain": "forest"
+  },
+  {
+   "x": 23,
+   "y": 5,
+   "terrain": "hill"
+  },
+  {
+   "x": 0,
+   "y": 6,
+   "terrain": "forest"
+  },
+  {
+   "x": 6,
+   "y": 6,
+   "obstacles": [
+    "sandbags"
+   ]
+  },
+  {
+   "x": 14,
+   "y": 6,
+   "terrain": "village"
+  },
+  {
+   "x": 18,
+   "y": 6,
+   "terrain": "hill"
+  },
+  {
+   "x": 22,
+   "y": 6,
+   "terrain": "hill"
+  },
+  {
+   "x": 1,
+   "y": 7,
+   "obstacles": [
+    "sandbags"
+   ]
+  },
+  {
+   "x": 9,
+   "y": 7,
+   "terrain": "forest"
+  },
+  {
+   "x": 15,
+   "y": 7,
+   "terrain": "hill",
+   "obstacles": [
+    "sandbags"
+   ]
+  },
+  {
+   "x": 19,
+   "y": 7,
+   "terrain": "village"
+  },
+  {
+   "x": 0,
+   "y": 8,
+   "terrain": "river"
+  },
+  {
+   "x": 2,
+   "y": 8,
+   "terrain": "river"
+  },
+  {
+   "x": 4,
+   "y": 8,
+   "terrain": "village",
+   "obstacles": [
+    "sandbags"
+   ]
+  },
+  {
+   "x": 24,
+   "y": 8,
+   "terrain": "village",
+   "obstacles": [
+    "sandbags"
+   ]
+  }
+ ],
+ "units": [
+  {
+   "id": "g1",
+   "side": "axis",
+   "type": "infantry",
+   "x": 16,
+   "y": 0,
+   "badge": "elite"
+  },
+  {
+   "id": "g2",
+   "side": "axis",
+   "type": "infantry",
+   "x": 6,
+   "y": 2,
+   "badge": "elite"
+  },
+  {
+   "id": "g3",
+   "side": "axis",
+   "type": "infantry",
+   "x": 14,
+   "y": 2,
+   "badge": "elite"
+  },
+  {
+   "id": "g4",
+   "side": "axis",
+   "type": "infantry",
+   "x": 16,
+   "y": 2,
+   "badge": "elite"
+  },
+  {
+   "id": "g5",
+   "side": "axis",
+   "type": "infantry",
+   "x": 1,
+   "y": 3,
+   "badge": "elite"
+  },
+  {
+   "id": "g6",
+   "side": "axis",
+   "type": "infantry",
+   "x": 3,
+   "y": 3,
+   "badge": "elite"
+  },
+  {
+   "id": "g7",
+   "side": "axis",
+   "type": "infantry",
+   "x": 7,
+   "y": 3,
+   "badge": "elite"
+  },
+  {
+   "id": "g8",
+   "side": "axis",
+   "type": "infantry",
+   "x": 19,
+   "y": 3,
+   "badge": "elite"
+  },
+  {
+   "id": "g9",
+   "side": "axis",
+   "type": "infantry",
+   "x": 18,
+   "y": 4,
+   "badge": "elite"
+  },
+  {
+   "id": "g10",
+   "side": "axis",
+   "type": "infantry",
+   "x": 22,
+   "y": 2,
+   "badge": "engineer"
+  },
+  {
+   "id": "a1",
+   "side": "allies",
+   "type": "infantry",
+   "x": 22,
+   "y": 0,
+   "nation": "gb"
+  },
+  {
+   "id": "a2",
+   "side": "allies",
+   "type": "infantry",
+   "x": 12,
+   "y": 4,
+   "nation": "gb"
+  },
+  {
+   "id": "a3",
+   "side": "allies",
+   "type": "infantry",
+   "x": 23,
+   "y": 5,
+   "nation": "gb"
+  },
+  {
+   "id": "a4",
+   "side": "allies",
+   "type": "infantry",
+   "x": 10,
+   "y": 6,
+   "nation": "gb"
+  },
+  {
+   "id": "a5",
+   "side": "allies",
+   "type": "infantry",
+   "x": 1,
+   "y": 7,
+   "nation": "gb"
+  },
+  {
+   "id": "a6",
+   "side": "allies",
+   "type": "infantry",
+   "x": 7,
+   "y": 7,
+   "nation": "gb"
+  },
+  {
+   "id": "a7",
+   "side": "allies",
+   "type": "infantry",
+   "x": 15,
+   "y": 7,
+   "nation": "gb"
+  },
+  {
+   "id": "a8",
+   "side": "allies",
+   "type": "infantry",
+   "x": 4,
+   "y": 8,
+   "nation": "gb"
+  },
+  {
+   "id": "a9",
+   "side": "allies",
+   "type": "infantry",
+   "x": 12,
+   "y": 8,
+   "nation": "gb"
+  },
+  {
+   "id": "a10",
+   "side": "allies",
+   "type": "infantry",
+   "x": 24,
+   "y": 8,
+   "nation": "gb"
+  },
+  {
+   "id": "a11",
+   "side": "allies",
+   "type": "artillery",
+   "x": 6,
+   "y": 6,
+   "nation": "gb",
+   "medalValue": 2
+  },
+  {
+   "id": "a12",
+   "side": "allies",
+   "type": "armor",
+   "x": 8,
+   "y": 8,
+   "nation": "gb",
+   "figs": 2
+  }
+ ]
+}

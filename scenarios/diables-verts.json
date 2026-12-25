@@ -1,0 +1,463 @@
+{
+ "id": "diables-verts",
+ "name": "Les Diables Verts à Vierville — 7 juin 1944",
+ "source": "Mémoire 44 — livret bonus New Flight Plan (« mm_new flight plan_bonus_fr.pdf »), scénario 4 / 20923 (p. 5). Carte relevée sur une grille, comptes conformes à la légende.",
+ "board": "campagne",
+ "sides": {
+  "allies": {
+   "name": "Américains",
+   "adj": "américaine"
+  },
+  "axis": {
+   "name": "Allemands",
+   "adj": "allemande"
+  }
+ },
+ "modules": {
+  "required": [],
+  "optional": []
+ },
+ "firstPlayer": "axis",
+ "medalsToWin": 6,
+ "handSize": {
+  "allies": 5,
+  "axis": 5
+ },
+ "homeEdge": {
+  "allies": "bottom",
+  "axis": "top"
+ },
+ "objectives": [
+  {
+   "id": "chateau",
+   "name": "Château de Vierville",
+   "side": "axis",
+   "x": 8,
+   "y": 6,
+   "medals": 1,
+   "permanent": false
+  }
+ ],
+ "zoneObjectives": [],
+ "rules": {
+  "fordableRivers": true
+ },
+ "briefing": {
+  "axis": [
+   "Vos parachutistes sortent des marais pour reprendre Vierville.",
+   "Vous prenez 5 cartes de Commandement. Vous jouez en premier.",
+   "Le château vous rapporte une médaille tant que vous l'occupez.",
+   "Toute votre infanterie est d'élite : 2 hexagones et combat.",
+   "Mortier : sans bouger, il tire jusqu'à 4 hexagones, sans ligne de mire.",
+   "Les ruisseaux sont franchissables : l'unité qui y entre s'arrête."
+  ],
+  "allies": [
+   "Le 501e régiment parachutiste est retranché dans le village et le château.",
+   "Vous prenez 5 cartes de Commandement.",
+   "Toute votre infanterie est d'élite : 2 hexagones et combat.",
+   "Mortier : sans bouger, il tire jusqu'à 4 hexagones, sans ligne de mire.",
+   "Mitrailleuse : sans bouger, une étoile touche aussi l'infanterie.",
+   "Les ruisseaux sont franchissables : l'unité qui y entre s'arrête."
+  ]
+ },
+ "victory": "6 médailles. Le château de Vierville : une médaille temporaire pour l'Axe.",
+ "note": "Le livret dit « toutes » les unités d'infanterie : celles qui ont un mortier ou une mitrailleuse sont donc aussi d'élite. Château = tuile Église.",
+ "hexes": [
+  {
+   "x": 2,
+   "y": 0,
+   "terrain": "marsh"
+  },
+  {
+   "x": 6,
+   "y": 0,
+   "terrain": "marsh"
+  },
+  {
+   "x": 8,
+   "y": 0,
+   "terrain": "river"
+  },
+  {
+   "x": 20,
+   "y": 0,
+   "terrain": "road"
+  },
+  {
+   "x": 1,
+   "y": 1,
+   "terrain": "marsh"
+  },
+  {
+   "x": 5,
+   "y": 1,
+   "terrain": "marsh"
+  },
+  {
+   "x": 7,
+   "y": 1,
+   "terrain": "river"
+  },
+  {
+   "x": 9,
+   "y": 1,
+   "terrain": "marsh"
+  },
+  {
+   "x": 19,
+   "y": 1,
+   "terrain": "road"
+  },
+  {
+   "x": 0,
+   "y": 2,
+   "terrain": "river"
+  },
+  {
+   "x": 2,
+   "y": 2,
+   "terrain": "river"
+  },
+  {
+   "x": 4,
+   "y": 2,
+   "terrain": "river"
+  },
+  {
+   "x": 6,
+   "y": 2,
+   "terrain": "river"
+  },
+  {
+   "x": 10,
+   "y": 2,
+   "terrain": "marsh"
+  },
+  {
+   "x": 12,
+   "y": 2,
+   "terrain": "bocage"
+  },
+  {
+   "x": 14,
+   "y": 2,
+   "terrain": "bocage"
+  },
+  {
+   "x": 16,
+   "y": 2,
+   "terrain": "village"
+  },
+  {
+   "x": 18,
+   "y": 2,
+   "terrain": "road"
+  },
+  {
+   "x": 24,
+   "y": 2,
+   "terrain": "river"
+  },
+  {
+   "x": 1,
+   "y": 3,
+   "terrain": "marsh"
+  },
+  {
+   "x": 5,
+   "y": 3,
+   "terrain": "marsh"
+  },
+  {
+   "x": 7,
+   "y": 3,
+   "terrain": "marsh"
+  },
+  {
+   "x": 11,
+   "y": 3,
+   "terrain": "bocage"
+  },
+  {
+   "x": 17,
+   "y": 3,
+   "terrain": "road"
+  },
+  {
+   "x": 23,
+   "y": 3,
+   "terrain": "river"
+  },
+  {
+   "x": 2,
+   "y": 4,
+   "terrain": "marsh"
+  },
+  {
+   "x": 10,
+   "y": 4,
+   "terrain": "bocage"
+  },
+  {
+   "x": 16,
+   "y": 4,
+   "terrain": "road"
+  },
+  {
+   "x": 18,
+   "y": 4,
+   "terrain": "bocage"
+  },
+  {
+   "x": 22,
+   "y": 4,
+   "terrain": "river"
+  },
+  {
+   "x": 15,
+   "y": 5,
+   "terrain": "road"
+  },
+  {
+   "x": 19,
+   "y": 5,
+   "terrain": "bocage"
+  },
+  {
+   "x": 23,
+   "y": 5,
+   "terrain": "river"
+  },
+  {
+   "x": 0,
+   "y": 6,
+   "terrain": "bocage"
+  },
+  {
+   "x": 2,
+   "y": 6,
+   "terrain": "bocage"
+  },
+  {
+   "x": 6,
+   "y": 6,
+   "terrain": "forest"
+  },
+  {
+   "x": 8,
+   "y": 6,
+   "terrain": "church"
+  },
+  {
+   "x": 14,
+   "y": 6,
+   "terrain": "road"
+  },
+  {
+   "x": 16,
+   "y": 6,
+   "terrain": "village"
+  },
+  {
+   "x": 18,
+   "y": 6,
+   "terrain": "bocage"
+  },
+  {
+   "x": 24,
+   "y": 6,
+   "terrain": "river"
+  },
+  {
+   "x": 11,
+   "y": 7,
+   "terrain": "village"
+  },
+  {
+   "x": 13,
+   "y": 7,
+   "terrain": "road"
+  },
+  {
+   "x": 21,
+   "y": 7,
+   "terrain": "bocage"
+  },
+  {
+   "x": 23,
+   "y": 7,
+   "terrain": "bocage"
+  },
+  {
+   "x": 2,
+   "y": 8,
+   "terrain": "village"
+  },
+  {
+   "x": 6,
+   "y": 8,
+   "terrain": "forest"
+  },
+  {
+   "x": 12,
+   "y": 8,
+   "terrain": "road"
+  },
+  {
+   "x": 14,
+   "y": 8,
+   "terrain": "village"
+  },
+  {
+   "x": 18,
+   "y": 8,
+   "terrain": "forest"
+  }
+ ],
+ "units": [
+  {
+   "id": "g1",
+   "side": "axis",
+   "type": "infantry",
+   "x": 0,
+   "y": 0,
+   "badge": "eliteMortar"
+  },
+  {
+   "id": "g2",
+   "side": "axis",
+   "type": "infantry",
+   "x": 2,
+   "y": 0,
+   "badge": "elite"
+  },
+  {
+   "id": "g3",
+   "side": "axis",
+   "type": "infantry",
+   "x": 4,
+   "y": 0,
+   "badge": "elite"
+  },
+  {
+   "id": "g4",
+   "side": "axis",
+   "type": "infantry",
+   "x": 6,
+   "y": 0,
+   "badge": "elite"
+  },
+  {
+   "id": "g5",
+   "side": "axis",
+   "type": "infantry",
+   "x": 10,
+   "y": 0,
+   "badge": "elite"
+  },
+  {
+   "id": "g6",
+   "side": "axis",
+   "type": "infantry",
+   "x": 14,
+   "y": 0,
+   "badge": "elite"
+  },
+  {
+   "id": "g7",
+   "side": "axis",
+   "type": "infantry",
+   "x": 16,
+   "y": 0,
+   "badge": "elite"
+  },
+  {
+   "id": "g8",
+   "side": "axis",
+   "type": "infantry",
+   "x": 20,
+   "y": 0,
+   "badge": "elite"
+  },
+  {
+   "id": "g9",
+   "side": "axis",
+   "type": "infantry",
+   "x": 22,
+   "y": 0,
+   "badge": "elite"
+  },
+  {
+   "id": "a1",
+   "side": "allies",
+   "type": "infantry",
+   "x": 8,
+   "y": 6,
+   "badge": "airborneMg"
+  },
+  {
+   "id": "a2",
+   "side": "allies",
+   "type": "infantry",
+   "x": 14,
+   "y": 8,
+   "badge": "airborneMortar"
+  },
+  {
+   "id": "a3",
+   "side": "allies",
+   "type": "infantry",
+   "x": 16,
+   "y": 6,
+   "badge": "airborne"
+  },
+  {
+   "id": "a4",
+   "side": "allies",
+   "type": "infantry",
+   "x": 1,
+   "y": 7,
+   "badge": "airborne"
+  },
+  {
+   "id": "a5",
+   "side": "allies",
+   "type": "infantry",
+   "x": 11,
+   "y": 7,
+   "badge": "airborne"
+  },
+  {
+   "id": "a6",
+   "side": "allies",
+   "type": "infantry",
+   "x": 2,
+   "y": 8,
+   "badge": "airborne"
+  },
+  {
+   "id": "a7",
+   "side": "allies",
+   "type": "infantry",
+   "x": 6,
+   "y": 8,
+   "badge": "airborne"
+  },
+  {
+   "id": "a8",
+   "side": "allies",
+   "type": "infantry",
+   "x": 18,
+   "y": 8,
+   "badge": "airborne"
+  },
+  {
+   "id": "a9",
+   "side": "allies",
+   "type": "infantry",
+   "x": 22,
+   "y": 8,
+   "badge": "airborne"
+  }
+ ]
+}

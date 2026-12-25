@@ -1,0 +1,431 @@
+{
+ "id": "bataille-pour-oran",
+ "name": "Bataille pour Oran — 9 novembre 1942",
+ "source": "Mémoire 44 — Remembrance, scénario 25 / 13177, de jdrommel. Carte relevée sur une grille, comptes conformes à la légende.",
+ "board": "campagne",
+ "sides": {
+  "allies": {
+   "name": "Américains",
+   "adj": "américaine"
+  },
+  "axis": {
+   "name": "Vichy",
+   "adj": "de Vichy"
+  }
+ },
+ "modules": {
+  "required": [],
+  "optional": []
+ },
+ "firstPlayer": "allies",
+ "medalsToWin": 6,
+ "handSize": {
+  "allies": 6,
+  "axis": 5
+ },
+ "homeEdge": {
+  "allies": "bottom",
+  "axis": "top"
+ },
+ "objectives": [],
+ "zoneObjectives": [],
+ "rules": {
+  "frenchArmy": "axis"
+ },
+ "briefing": {
+  "axis": [
+   "Vos troupes défendent Oran ; les vieux R-35 contre-attaquent.",
+   "Vous prenez 5 cartes de Commandement.",
+   "Furia Francese : votre infanterie ordinaire qui gagne un corps à corps peut attaquer une autre unité au contact avec 1 dé, au lieu de prendre le terrain.",
+   "Armes antichars : l'unité se déplace OU combat, tire à 3 hexagones, et une étoile touche les blindés.",
+   "Le lac de sel est infranchissable pour les blindés."
+  ],
+  "allies": [
+   "La Center Task Force marche sur Oran.",
+   "Vous prenez 6 cartes de Commandement. Vous jouez en premier.",
+   "Chasseurs de chars (écusson) : 2 hexagones de déplacement, 2 dés jusqu'à 4 hexagones, une étoile touche les blindés.",
+   "Le lac de sel est infranchissable pour les blindés."
+  ]
+ },
+ "victory": "6 médailles.",
+ "note": "Le livret attribue les chasseurs de chars à l'Axe, mais la carte et le récit les donnent aux Américains : la carte est suivie.",
+ "hexes": [
+  {
+   "x": 0,
+   "y": 0,
+   "terrain": "shore"
+  },
+  {
+   "x": 2,
+   "y": 0,
+   "terrain": "shore"
+  },
+  {
+   "x": 4,
+   "y": 0,
+   "terrain": "village"
+  },
+  {
+   "x": 10,
+   "y": 0,
+   "terrain": "village"
+  },
+  {
+   "x": 12,
+   "y": 0,
+   "terrain": "village"
+  },
+  {
+   "x": 14,
+   "y": 0,
+   "terrain": "village"
+  },
+  {
+   "x": 16,
+   "y": 0,
+   "terrain": "village"
+  },
+  {
+   "x": 18,
+   "y": 0,
+   "terrain": "village"
+  },
+  {
+   "x": 23,
+   "y": 1,
+   "terrain": "forest"
+  },
+  {
+   "x": 2,
+   "y": 2,
+   "terrain": "forest",
+   "obstacles": [
+    "sandbags"
+   ]
+  },
+  {
+   "x": 14,
+   "y": 2,
+   "terrain": "airfield",
+   "obstacles": [
+    "sandbags"
+   ],
+   "runways": [
+    120,
+    0
+   ]
+  },
+  {
+   "x": 13,
+   "y": 3,
+   "terrain": "airfield",
+   "runways": [
+    120
+   ]
+  },
+  {
+   "x": 17,
+   "y": 3,
+   "terrain": "village",
+   "obstacles": [
+    "sandbags"
+   ]
+  },
+  {
+   "x": 21,
+   "y": 3,
+   "terrain": "forest"
+  },
+  {
+   "x": 4,
+   "y": 4,
+   "terrain": "escarpment"
+  },
+  {
+   "x": 6,
+   "y": 4,
+   "terrain": "escarpment"
+  },
+  {
+   "x": 8,
+   "y": 4,
+   "terrain": "village",
+   "obstacles": [
+    "sandbags"
+   ]
+  },
+  {
+   "x": 12,
+   "y": 4,
+   "terrain": "saltLake"
+  },
+  {
+   "x": 14,
+   "y": 4,
+   "terrain": "saltLake"
+  },
+  {
+   "x": 5,
+   "y": 5,
+   "terrain": "escarpment"
+  },
+  {
+   "x": 7,
+   "y": 5,
+   "terrain": "escarpment"
+  },
+  {
+   "x": 13,
+   "y": 5,
+   "terrain": "saltLake"
+  },
+  {
+   "x": 15,
+   "y": 5,
+   "terrain": "saltLake"
+  },
+  {
+   "x": 17,
+   "y": 5,
+   "terrain": "airfield",
+   "runways": [
+    120
+   ]
+  },
+  {
+   "x": 0,
+   "y": 6,
+   "terrain": "forest"
+  },
+  {
+   "x": 4,
+   "y": 6,
+   "terrain": "escarpment"
+  },
+  {
+   "x": 6,
+   "y": 6,
+   "terrain": "escarpment"
+  },
+  {
+   "x": 12,
+   "y": 6,
+   "terrain": "saltLake"
+  },
+  {
+   "x": 14,
+   "y": 6,
+   "terrain": "saltLake"
+  },
+  {
+   "x": 20,
+   "y": 6,
+   "terrain": "village"
+  },
+  {
+   "x": 3,
+   "y": 7,
+   "terrain": "escarpment"
+  },
+  {
+   "x": 5,
+   "y": 7,
+   "terrain": "escarpment"
+  },
+  {
+   "x": 9,
+   "y": 7,
+   "terrain": "forest"
+  },
+  {
+   "x": 13,
+   "y": 7,
+   "terrain": "saltLake"
+  },
+  {
+   "x": 15,
+   "y": 7,
+   "terrain": "saltLake"
+  },
+  {
+   "x": 17,
+   "y": 7,
+   "terrain": "forest"
+  },
+  {
+   "x": 23,
+   "y": 7,
+   "terrain": "forest"
+  }
+ ],
+ "units": [
+  {
+   "id": "g1",
+   "side": "axis",
+   "type": "infantry",
+   "x": 4,
+   "y": 0,
+   "nation": "vichy"
+  },
+  {
+   "id": "g2",
+   "side": "axis",
+   "type": "infantry",
+   "x": 10,
+   "y": 0,
+   "nation": "vichy"
+  },
+  {
+   "id": "g3",
+   "side": "axis",
+   "type": "infantry",
+   "x": 16,
+   "y": 0,
+   "nation": "vichy"
+  },
+  {
+   "id": "g4",
+   "side": "axis",
+   "type": "infantry",
+   "x": 14,
+   "y": 2,
+   "nation": "vichy"
+  },
+  {
+   "id": "g5",
+   "side": "axis",
+   "type": "infantry",
+   "x": 21,
+   "y": 3,
+   "nation": "vichy"
+  },
+  {
+   "id": "g6",
+   "side": "axis",
+   "type": "infantry",
+   "x": 2,
+   "y": 2,
+   "nation": "vichy",
+   "badge": "at1941"
+  },
+  {
+   "id": "g7",
+   "side": "axis",
+   "type": "infantry",
+   "x": 17,
+   "y": 3,
+   "nation": "vichy",
+   "badge": "at1941"
+  },
+  {
+   "id": "g8",
+   "side": "axis",
+   "type": "infantry",
+   "x": 8,
+   "y": 4,
+   "nation": "vichy",
+   "badge": "at1941"
+  },
+  {
+   "id": "g9",
+   "side": "axis",
+   "type": "armor",
+   "x": 19,
+   "y": 1,
+   "nation": "vichy"
+  },
+  {
+   "id": "g10",
+   "side": "axis",
+   "type": "armor",
+   "x": 23,
+   "y": 1,
+   "nation": "vichy"
+  },
+  {
+   "id": "a1",
+   "side": "allies",
+   "type": "infantry",
+   "x": 0,
+   "y": 6
+  },
+  {
+   "id": "a2",
+   "side": "allies",
+   "type": "infantry",
+   "x": 20,
+   "y": 6
+  },
+  {
+   "id": "a3",
+   "side": "allies",
+   "type": "infantry",
+   "x": 9,
+   "y": 7
+  },
+  {
+   "id": "a4",
+   "side": "allies",
+   "type": "infantry",
+   "x": 13,
+   "y": 7
+  },
+  {
+   "id": "a5",
+   "side": "allies",
+   "type": "infantry",
+   "x": 17,
+   "y": 7
+  },
+  {
+   "id": "a6",
+   "side": "allies",
+   "type": "infantry",
+   "x": 2,
+   "y": 8
+  },
+  {
+   "id": "a7",
+   "side": "allies",
+   "type": "infantry",
+   "x": 12,
+   "y": 8
+  },
+  {
+   "id": "a8",
+   "side": "allies",
+   "type": "infantry",
+   "x": 22,
+   "y": 8
+  },
+  {
+   "id": "a9",
+   "side": "allies",
+   "type": "armor",
+   "x": 1,
+   "y": 7
+  },
+  {
+   "id": "a10",
+   "side": "allies",
+   "type": "armor",
+   "x": 6,
+   "y": 8
+  },
+  {
+   "id": "a11",
+   "side": "allies",
+   "type": "armor",
+   "x": 16,
+   "y": 8
+  },
+  {
+   "id": "a12",
+   "side": "allies",
+   "type": "armor",
+   "x": 23,
+   "y": 7,
+   "badge": "hunter"
+  }
+ ]
+}

@@ -27,6 +27,19 @@ export const TERRAINS = {
     defense: { infantry: 1, armor: 2 },
     blocksLOS: true,
   },
+  cemetery: { name: 'Cimetière', ignoreFirstFlag: true }, // Terrain Pack p. 10 : seul effet, le premier drapeau ignoré
+  ruins: { // Compendium, Terrain 45
+    name: 'Ruines urbaines',
+    stopOnEnter: true,
+    noCombatOnEnter: true,
+    infantryOnly: true,
+    ignoreFirstFlag: true,
+    blocksLOS: true,
+  },
+  // noArmor : infranchissable pour les blindés seulement (règles de scénario : Vinovka, Oran)
+  ditch: { name: 'Fossé antichar (Tranchée des Tartares)', noArmor: true },
+  saltLake: { name: 'Lac de sel', noArmor: true },
+  shore: { name: 'Littoral (désert)', isSea: true, shore: true }, // Méditerranée p. 4 : 1 hexagone par tour, ni combat ni retraite
   oasis: { // Terrain Pack p. 3 : arrêt, combat permis en entrant, -1 dé (infanterie, blindés), ignore le 1er drapeau, bloque la vue
     name: 'Oasis',
     stopOnEnter: true,

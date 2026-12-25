@@ -1,0 +1,673 @@
+{
+ "id": "alpha-yellow",
+ "name": "[Opération Dragoon] Alpha Yellow — 15 août 1944",
+ "source": "Mémoire 44 — livret Audie Murphy (« mm_audie_murphy_fr.pdf »), p. 9. Carte relevée sur une grille, comptes conformes à la légende.",
+ "board": "plage",
+ "sides": {
+  "allies": {
+   "name": "Américains",
+   "adj": "américaine"
+  },
+  "axis": {
+   "name": "Allemands",
+   "adj": "allemande"
+  }
+ },
+ "modules": {
+  "required": [],
+  "optional": []
+ },
+ "firstPlayer": "allies",
+ "medalsToWin": 5,
+ "handSize": {
+  "allies": 5,
+  "axis": 4
+ },
+ "homeEdge": {
+  "allies": "bottom",
+  "axis": "top"
+ },
+ "objectives": [
+  {
+   "id": "pampelonne",
+   "name": "Pampelonne",
+   "side": "allies",
+   "x": 11,
+   "y": 3,
+   "medals": 1,
+   "permanent": false
+  },
+  {
+   "id": "bunker",
+   "name": "Bunker de l'artillerie",
+   "side": "allies",
+   "x": 12,
+   "y": 0,
+   "medals": 1,
+   "permanent": false
+  }
+ ],
+ "zoneObjectives": [],
+ "rules": {
+  "mines": "axis"
+ },
+ "briefing": {
+  "axis": [
+   "Peu nombreux, vous défendez la plage de Pampelonne derrière les mines et les barbelés.",
+   "Vous prenez 4 cartes de Commandement.",
+   "Vos champs de mines arrêtent vos unités sans exploser ; ils piègent l'adversaire."
+  ],
+  "allies": [
+   "La 3e division débarque sur Yellow Beach.",
+   "Vous prenez 5 cartes de Commandement. Vous jouez en premier.",
+   "Pampelonne et le bunker de l'artillerie vous rapportent chacun une médaille tant que vous les occupez.",
+   "Unités du Génie (écusson) : elles déminent au lieu de combattre et ignorent les protections au corps à corps.",
+   "Les champs de mines sont à l'adversaire : une unité qui y entre s'arrête et révèle le jeton. Il peut être un leurre."
+  ]
+ },
+ "victory": "5 médailles. Pampelonne et le bunker de l'artillerie : une médaille temporaire chacun pour les Alliés.",
+ "hexes": [
+  {
+   "x": 6,
+   "y": 0,
+   "terrain": "forest"
+  },
+  {
+   "x": 8,
+   "y": 0,
+   "terrain": "hill"
+  },
+  {
+   "x": 10,
+   "y": 0,
+   "terrain": "hill"
+  },
+  {
+   "x": 12,
+   "y": 0,
+   "terrain": "hill",
+   "obstacles": [
+    "bunker"
+   ]
+  },
+  {
+   "x": 14,
+   "y": 0,
+   "terrain": "hill"
+  },
+  {
+   "x": 16,
+   "y": 0,
+   "terrain": "hill"
+  },
+  {
+   "x": 9,
+   "y": 1,
+   "terrain": "hill",
+   "obstacles": [
+    "sandbags"
+   ]
+  },
+  {
+   "x": 11,
+   "y": 1,
+   "terrain": "hill"
+  },
+  {
+   "x": 13,
+   "y": 1,
+   "terrain": "hill"
+  },
+  {
+   "x": 15,
+   "y": 1,
+   "terrain": "hill",
+   "obstacles": [
+    "sandbags"
+   ]
+  },
+  {
+   "x": 19,
+   "y": 1,
+   "terrain": "forest"
+  },
+  {
+   "x": 2,
+   "y": 2,
+   "terrain": "village",
+   "obstacles": [
+    "sandbags"
+   ]
+  },
+  {
+   "x": 6,
+   "y": 2,
+   "terrain": "forest"
+  },
+  {
+   "x": 11,
+   "y": 3,
+   "terrain": "village",
+   "obstacles": [
+    "sandbags"
+   ]
+  },
+  {
+   "x": 21,
+   "y": 3,
+   "obstacles": [
+    "bunker"
+   ]
+  },
+  {
+   "x": 0,
+   "y": 4,
+   "terrain": "beach",
+   "obstacles": [
+    "barbed"
+   ]
+  },
+  {
+   "x": 2,
+   "y": 4,
+   "terrain": "beach",
+   "obstacles": [
+    "barbed"
+   ]
+  },
+  {
+   "x": 4,
+   "y": 4,
+   "terrain": "beach",
+   "obstacles": [
+    "barbed"
+   ]
+  },
+  {
+   "x": 6,
+   "y": 4,
+   "terrain": "beach",
+   "obstacles": [
+    "barbed"
+   ]
+  },
+  {
+   "x": 8,
+   "y": 4,
+   "terrain": "beach",
+   "obstacles": [
+    "barbed"
+   ]
+  },
+  {
+   "x": 10,
+   "y": 4,
+   "terrain": "beach",
+   "obstacles": [
+    "barbed"
+   ]
+  },
+  {
+   "x": 12,
+   "y": 4,
+   "terrain": "beach",
+   "obstacles": [
+    "barbed"
+   ]
+  },
+  {
+   "x": 14,
+   "y": 4,
+   "terrain": "beach",
+   "obstacles": [
+    "barbed"
+   ]
+  },
+  {
+   "x": 16,
+   "y": 4,
+   "terrain": "beach",
+   "obstacles": [
+    "barbed"
+   ]
+  },
+  {
+   "x": 18,
+   "y": 4,
+   "terrain": "beach",
+   "obstacles": [
+    "barbed"
+   ]
+  },
+  {
+   "x": 20,
+   "y": 4,
+   "terrain": "beach",
+   "obstacles": [
+    "barbed"
+   ]
+  },
+  {
+   "x": 22,
+   "y": 4,
+   "terrain": "beach",
+   "obstacles": [
+    "barbed"
+   ]
+  },
+  {
+   "x": 24,
+   "y": 4,
+   "terrain": "beach"
+  },
+  {
+   "x": 1,
+   "y": 5,
+   "terrain": "beach",
+   "obstacles": [
+    "mines"
+   ]
+  },
+  {
+   "x": 3,
+   "y": 5,
+   "terrain": "beach",
+   "obstacles": [
+    "mines"
+   ]
+  },
+  {
+   "x": 5,
+   "y": 5,
+   "terrain": "beach",
+   "obstacles": [
+    "mines"
+   ]
+  },
+  {
+   "x": 7,
+   "y": 5,
+   "terrain": "beach",
+   "obstacles": [
+    "mines"
+   ]
+  },
+  {
+   "x": 9,
+   "y": 5,
+   "terrain": "beach",
+   "obstacles": [
+    "mines"
+   ]
+  },
+  {
+   "x": 11,
+   "y": 5,
+   "terrain": "beach",
+   "obstacles": [
+    "mines"
+   ]
+  },
+  {
+   "x": 13,
+   "y": 5,
+   "terrain": "beach",
+   "obstacles": [
+    "mines"
+   ]
+  },
+  {
+   "x": 15,
+   "y": 5,
+   "terrain": "beach",
+   "obstacles": [
+    "mines"
+   ]
+  },
+  {
+   "x": 17,
+   "y": 5,
+   "terrain": "beach",
+   "obstacles": [
+    "mines"
+   ]
+  },
+  {
+   "x": 19,
+   "y": 5,
+   "terrain": "beach",
+   "obstacles": [
+    "mines"
+   ]
+  },
+  {
+   "x": 21,
+   "y": 5,
+   "terrain": "beach",
+   "obstacles": [
+    "mines"
+   ]
+  },
+  {
+   "x": 23,
+   "y": 5,
+   "terrain": "beach",
+   "obstacles": [
+    "mines"
+   ]
+  },
+  {
+   "x": 0,
+   "y": 6,
+   "terrain": "beach"
+  },
+  {
+   "x": 2,
+   "y": 6,
+   "terrain": "beach"
+  },
+  {
+   "x": 4,
+   "y": 6,
+   "terrain": "beach"
+  },
+  {
+   "x": 6,
+   "y": 6,
+   "terrain": "beach"
+  },
+  {
+   "x": 8,
+   "y": 6,
+   "terrain": "beach"
+  },
+  {
+   "x": 10,
+   "y": 6,
+   "terrain": "beach"
+  },
+  {
+   "x": 12,
+   "y": 6,
+   "terrain": "beach"
+  },
+  {
+   "x": 14,
+   "y": 6,
+   "terrain": "beach"
+  },
+  {
+   "x": 16,
+   "y": 6,
+   "terrain": "beach"
+  },
+  {
+   "x": 18,
+   "y": 6,
+   "terrain": "beach"
+  },
+  {
+   "x": 20,
+   "y": 6,
+   "terrain": "beach"
+  },
+  {
+   "x": 22,
+   "y": 6,
+   "terrain": "beach"
+  },
+  {
+   "x": 24,
+   "y": 6,
+   "terrain": "beach"
+  },
+  {
+   "x": 1,
+   "y": 7,
+   "terrain": "sea"
+  },
+  {
+   "x": 3,
+   "y": 7,
+   "terrain": "sea"
+  },
+  {
+   "x": 5,
+   "y": 7,
+   "terrain": "sea"
+  },
+  {
+   "x": 7,
+   "y": 7,
+   "terrain": "sea"
+  },
+  {
+   "x": 9,
+   "y": 7,
+   "terrain": "sea"
+  },
+  {
+   "x": 11,
+   "y": 7,
+   "terrain": "sea"
+  },
+  {
+   "x": 13,
+   "y": 7,
+   "terrain": "sea"
+  },
+  {
+   "x": 15,
+   "y": 7,
+   "terrain": "sea"
+  },
+  {
+   "x": 17,
+   "y": 7,
+   "terrain": "sea"
+  },
+  {
+   "x": 19,
+   "y": 7,
+   "terrain": "sea"
+  },
+  {
+   "x": 21,
+   "y": 7,
+   "terrain": "sea"
+  },
+  {
+   "x": 23,
+   "y": 7,
+   "terrain": "sea"
+  },
+  {
+   "x": 0,
+   "y": 8,
+   "terrain": "sea"
+  },
+  {
+   "x": 2,
+   "y": 8,
+   "terrain": "sea"
+  },
+  {
+   "x": 4,
+   "y": 8,
+   "terrain": "sea"
+  },
+  {
+   "x": 6,
+   "y": 8,
+   "terrain": "sea"
+  },
+  {
+   "x": 8,
+   "y": 8,
+   "terrain": "sea"
+  },
+  {
+   "x": 10,
+   "y": 8,
+   "terrain": "sea"
+  },
+  {
+   "x": 12,
+   "y": 8,
+   "terrain": "sea"
+  },
+  {
+   "x": 14,
+   "y": 8,
+   "terrain": "sea"
+  },
+  {
+   "x": 16,
+   "y": 8,
+   "terrain": "sea"
+  },
+  {
+   "x": 18,
+   "y": 8,
+   "terrain": "sea"
+  },
+  {
+   "x": 20,
+   "y": 8,
+   "terrain": "sea"
+  },
+  {
+   "x": 22,
+   "y": 8,
+   "terrain": "sea"
+  },
+  {
+   "x": 24,
+   "y": 8,
+   "terrain": "sea"
+  }
+ ],
+ "units": [
+  {
+   "id": "g1",
+   "side": "axis",
+   "type": "artillery",
+   "x": 12,
+   "y": 0
+  },
+  {
+   "id": "g2",
+   "side": "axis",
+   "type": "infantry",
+   "x": 9,
+   "y": 1
+  },
+  {
+   "id": "g3",
+   "side": "axis",
+   "type": "infantry",
+   "x": 15,
+   "y": 1
+  },
+  {
+   "id": "g4",
+   "side": "axis",
+   "type": "infantry",
+   "x": 2,
+   "y": 2
+  },
+  {
+   "id": "g5",
+   "side": "axis",
+   "type": "infantry",
+   "x": 11,
+   "y": 3
+  },
+  {
+   "id": "g6",
+   "side": "axis",
+   "type": "infantry",
+   "x": 21,
+   "y": 3
+  },
+  {
+   "id": "a1",
+   "side": "allies",
+   "type": "infantry",
+   "x": 3,
+   "y": 7
+  },
+  {
+   "id": "a2",
+   "side": "allies",
+   "type": "infantry",
+   "x": 7,
+   "y": 7
+  },
+  {
+   "id": "a3",
+   "side": "allies",
+   "type": "infantry",
+   "x": 11,
+   "y": 7
+  },
+  {
+   "id": "a4",
+   "side": "allies",
+   "type": "infantry",
+   "x": 13,
+   "y": 7
+  },
+  {
+   "id": "a5",
+   "side": "allies",
+   "type": "infantry",
+   "x": 19,
+   "y": 7
+  },
+  {
+   "id": "a6",
+   "side": "allies",
+   "type": "infantry",
+   "x": 23,
+   "y": 7
+  },
+  {
+   "id": "a7",
+   "side": "allies",
+   "type": "infantry",
+   "x": 16,
+   "y": 8
+  },
+  {
+   "id": "a8",
+   "side": "allies",
+   "type": "infantry",
+   "x": 5,
+   "y": 7,
+   "badge": "engineer"
+  },
+  {
+   "id": "a9",
+   "side": "allies",
+   "type": "infantry",
+   "x": 17,
+   "y": 7,
+   "badge": "engineer"
+  },
+  {
+   "id": "a10",
+   "side": "allies",
+   "type": "armor",
+   "x": 8,
+   "y": 8
+  },
+  {
+   "id": "a11",
+   "side": "allies",
+   "type": "armor",
+   "x": 22,
+   "y": 8
+  }
+ ]
+}

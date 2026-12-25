@@ -659,6 +659,358 @@
    },
    "description": "Jour J : la 4e division américaine débarque à Utah Beach pendant que les Rangers escaladent la Pointe-du-Hoc. Barges et destroyer. Partie longue. Victoire à 12 médailles.",
    "collection": "jour-j"
+  },
+  {
+   "id": "le-chaudron",
+   "name": "Le Chaudron — 5 juin 1942",
+   "tag": "5 juin 1942",
+   "playableSides": [
+    "allies",
+    "axis"
+   ],
+   "optionalModules": [],
+   "sides": {
+    "allies": "Britanniques",
+    "axis": "Allemands"
+   },
+   "description": "Rommel, encerclé entre Bir Hakeim et Tobrouk, tient ses dunes et cherche un passage dans les mines. Victoire à 6 médailles.",
+   "collection": "mediterranee"
+  },
+  {
+   "id": "retraite-britannique",
+   "name": "Retraite britannique — 14 juin 1942",
+   "tag": "14 juin 1942",
+   "playableSides": [
+    "allies",
+    "axis"
+   ],
+   "optionalModules": [],
+   "sides": {
+    "allies": "Britanniques",
+    "axis": "Allemands et Italiens"
+   },
+   "description": "Les Britanniques, isolés sur la ligne de Gazala, tentent de s'échapper par la route côtière. Victoire à 6 médailles.",
+   "collection": "mediterranee"
+  },
+  {
+   "id": "passage-de-la-roer",
+   "name": "Passage de la Roer",
+   "tag": "24 février 1945",
+   "playableSides": [
+    "allies",
+    "axis"
+   ],
+   "optionalModules": [],
+   "sides": {
+    "allies": "Américains",
+    "axis": "Allemands"
+   },
+   "description": "La 9e armée franchit la Roer en crue à Linnich ; seule l'infanterie américaine peut traverser. Victoire à 6 médailles.",
+   "collection": "terrain-pack"
+  },
+  {
+   "id": "mont-austen",
+   "name": "Pentes du mont Austen",
+   "tag": "10-22 janvier 1943",
+   "playableSides": [
+    "allies",
+    "axis"
+   ],
+   "optionalModules": [],
+   "sides": {
+    "allies": "Américains",
+    "axis": "Japonais"
+   },
+   "description": "L'armée américaine attaque les casemates japonaises des hauteurs de Guadalcanal, à travers la jungle. Victoire à 5 médailles.",
+   "collection": "pacifique"
+  },
+  {
+   "id": "airdrop-rethymno",
+   "name": "Parachutage sur Rethymno",
+   "tag": "20 mai 1941",
+   "playableSides": [
+    "allies",
+    "axis"
+   ],
+   "optionalModules": [],
+   "sides": {
+    "allies": "Britanniques et Grecs",
+    "axis": "Allemands"
+   },
+   "description": "Les parachutistes allemands, dispersés autour de Rethymno, attaquent l'aérodrome et ses collines. Victoire à 6 médailles.",
+   "collection": "crete"
+  },
+  {
+   "id": "prison-valley",
+   "name": "Prison Valley",
+   "tag": "20-21 mai 1941",
+   "playableSides": [
+    "allies",
+    "axis"
+   ],
+   "optionalModules": [],
+   "sides": {
+    "allies": "Britanniques",
+    "axis": "Allemands"
+   },
+   "description": "Planeurs et parachutistes attaquent Galatos, la station de radio et les collines de la vallée de la prison. Victoire à 6 médailles.",
+   "collection": "crete"
+  },
+  {
+   "id": "alpha-yellow",
+   "name": "Alpha Yellow (Pampelonne)",
+   "tag": "15 août 1944",
+   "playableSides": [
+    "allies",
+    "axis"
+   ],
+   "optionalModules": [],
+   "sides": {
+    "allies": "Américains",
+    "axis": "Allemands"
+   },
+   "description": "Débarquement de Provence : la 3e division américaine traverse les mines de la plage de Pampelonne. Victoire à 5 médailles.",
+   "collection": "audie-murphy"
+  },
+  {
+   "id": "prise-de-biesheim",
+   "name": "La prise de Biesheim — 3-4 février 1945",
+   "tag": "3-4 février 1945",
+   "playableSides": [
+    "allies",
+    "axis"
+   ],
+   "optionalModules": [],
+   "sides": {
+    "allies": "Américains",
+    "axis": "Allemands"
+   },
+   "description": "Derniers combats en Alsace : les Américains attaquent l'arrière-garde allemande retranchée à Biesheim. Victoire à 6 médailles.",
+   "collection": "audie-murphy"
+  },
+  {
+   "id": "defense-des-pas",
+   "name": "La défense des Pas — 21-23 juillet 1944",
+   "tag": "21-23 juillet 1944",
+   "playableSides": [
+    "allies",
+    "axis"
+   ],
+   "optionalModules": [],
+   "sides": {
+    "allies": "Résistance",
+    "axis": "Allemands"
+   },
+   "description": "Les maquisards du Vercors gardent les Pas ; les Allemands doivent atteindre la Grande Cabane. Victoire à 5 médailles.",
+   "collection": "vercors"
+  },
+  {
+   "id": "omaha-d1",
+   "name": "Omaha Beach, sortie D1",
+   "tag": "6 juin 1944",
+   "playableSides": [
+    "allies",
+    "axis"
+   ],
+   "optionalModules": [],
+   "sides": {
+    "allies": "Américains",
+    "axis": "Allemands"
+   },
+   "description": "Dog Green, 6 h 30 : Américains et Rangers doivent forcer la sortie D1 sous le feu des bunkers. Victoire à 6 médailles.",
+   "collection": "anniversaire"
+  },
+  {
+   "id": "daimler-et-sole",
+   "name": "« Daimler » et « Sole »",
+   "tag": "6 juin 1944",
+   "playableSides": [
+    "allies",
+    "axis"
+   ],
+   "optionalModules": [],
+   "sides": {
+    "allies": "Britanniques",
+    "axis": "Allemands"
+   },
+   "description": "Les Britanniques attaquent deux points fortifiés derrière Sword Beach, entre mines et barbelés. Victoire à 7 médailles.",
+   "collection": "flight-plan"
+  },
+  {
+   "id": "diables-verts",
+   "name": "Les Diables Verts à Vierville",
+   "tag": "7 juin 1944",
+   "playableSides": [
+    "allies",
+    "axis"
+   ],
+   "optionalModules": [],
+   "sides": {
+    "allies": "Américains",
+    "axis": "Allemands"
+   },
+   "description": "Parachutistes contre parachutistes dans les haies et les marais, autour du château de Vierville. Victoire à 6 médailles.",
+   "collection": "flight-plan"
+  },
+  {
+   "id": "le-dezert-1",
+   "name": "Le Dézert, acte I",
+   "tag": "8-9 juillet 1944",
+   "playableSides": [
+    "allies",
+    "axis"
+   ],
+   "optionalModules": [],
+   "sides": {
+    "allies": "Américains",
+    "axis": "Allemands"
+   },
+   "description": "Bocage normand : les Américains attaquent le village du Dézert, tenu par l'élite allemande. Victoire à 6 médailles.",
+   "collection": "flight-plan"
+  },
+  {
+   "id": "chute-de-tobrouk",
+   "name": "La chute de Tobrouk — 20 juin 1942",
+   "tag": "20 juin 1942",
+   "playableSides": [
+    "allies",
+    "axis"
+   ],
+   "optionalModules": [],
+   "sides": {
+    "allies": "Indiens et Britanniques",
+    "axis": "Allemands"
+   },
+   "description": "Rommel attaque Tobrouk : le Génie ouvre les mines, les Panzers doivent percer jusqu'au bord opposé. Victoire à 7 médailles.",
+   "collection": "flight-plan"
+  },
+  {
+   "id": "djebel-djaffa-2",
+   "name": "Le djébel Djaffa, acte II",
+   "tag": "21 avril 1943",
+   "playableSides": [
+    "allies",
+    "axis"
+   ],
+   "optionalModules": [],
+   "sides": {
+    "allies": "Britanniques",
+    "axis": "Allemands"
+   },
+   "description": "Tunisie : les Britanniques veulent reprendre deux djébels défendus par des parachutistes et deux Tigres. Victoire à 6 médailles.",
+   "collection": "flight-plan"
+  },
+  {
+   "id": "arundel-2",
+   "name": "Bataille d'Arundel, acte II",
+   "tag": "19 septembre 1943",
+   "playableSides": [
+    "allies",
+    "axis"
+   ],
+   "optionalModules": [],
+   "sides": {
+    "allies": "Américains",
+    "axis": "Japonais"
+   },
+   "description": "Îles Salomon : les Américains attaquent l'arrière-garde japonaise retranchée devant le village de Stima. Victoire à 6 médailles.",
+   "collection": "flight-plan"
+  },
+  {
+   "id": "diversion-gazala",
+   "name": "Diversion italienne à Gazala — 26 mai 1942",
+   "tag": "26 mai 1942",
+   "playableSides": [
+    "allies",
+    "axis"
+   ],
+   "optionalModules": [],
+   "sides": {
+    "allies": "Britanniques",
+    "axis": "Italiens"
+   },
+   "description": "Les Italiens attaquent de front la ligne de Gazala pour couvrir la manœuvre de Rommel. Victoire à 6 médailles.",
+   "collection": "equipement"
+  },
+  {
+   "id": "petite-saturne",
+   "name": "Opération Petite Saturne — 16 décembre 1942",
+   "tag": "16 décembre 1942",
+   "playableSides": [
+    "allies",
+    "axis"
+   ],
+   "optionalModules": [],
+   "sides": {
+    "allies": "Soviétiques",
+    "axis": "Italiens"
+   },
+   "description": "Hiver 1942 : l'Armée rouge veut percer le front italien sur le Don et sortir par le bord opposé. Victoire à 7 médailles.",
+   "collection": "equipement"
+  },
+  {
+   "id": "libreville",
+   "name": "Débarquement à Libreville — 9 novembre 1940",
+   "tag": "9 novembre 1940",
+   "playableSides": [
+    "allies",
+    "axis"
+   ],
+   "optionalModules": [],
+   "sides": {
+    "allies": "France libre",
+    "axis": "Vichy"
+   },
+   "description": "Français contre Français au Gabon : la France libre veut prendre Libreville et son aérodrome. Victoire à 6 médailles.",
+   "collection": "remembrance"
+  },
+  {
+   "id": "point-175",
+   "name": "Du soutien pour Tobrouk (point 175)",
+   "tag": "23 novembre 1941",
+   "playableSides": [
+    "allies",
+    "axis"
+   ],
+   "optionalModules": [],
+   "sides": {
+    "allies": "Néo-Zélandais et Britanniques",
+    "axis": "Allemands"
+   },
+   "description": "Opération Crusader : la 6e brigade néo-zélandaise attaque le Point 175, sur la route de Tobrouk. Victoire à 6 médailles.",
+   "collection": "remembrance"
+  },
+  {
+   "id": "herisson-de-vinovka",
+   "name": "Le hérisson de Vinovka — 23-30 août 1942",
+   "tag": "23-30 août 1942",
+   "playableSides": [
+    "allies",
+    "axis"
+   ],
+   "optionalModules": [],
+   "sides": {
+    "allies": "Soviétiques",
+    "axis": "Allemands"
+   },
+   "description": "Au nord de Stalingrad, une Panzerdivision encerclée se défend au bord de la Volga. Victoire à 6 médailles.",
+   "collection": "remembrance"
+  },
+  {
+   "id": "bataille-pour-oran",
+   "name": "Bataille pour Oran — 9 novembre 1942",
+   "tag": "9 novembre 1942",
+   "playableSides": [
+    "allies",
+    "axis"
+   ],
+   "optionalModules": [],
+   "sides": {
+    "allies": "Américains",
+    "axis": "Vichy"
+   },
+   "description": "Opération Torch : les Américains avancent vers Oran, défendue par l'armée de Vichy. Victoire à 6 médailles.",
+   "collection": "remembrance"
   }
  ],
  "collections": [

@@ -1,0 +1,484 @@
+{
+ "id": "point-175",
+ "name": "Du soutien pour Tobrouk (point 175) — 23 novembre 1941",
+ "source": "Mémoire 44 — Remembrance, scénario 13 / 23748, de Richard Borg. Carte relevée sur une grille, comptes conformes à la légende.",
+ "board": "desert",
+ "sides": {
+  "allies": {
+   "name": "Néo-Zélandais et Britanniques",
+   "adj": "alliée"
+  },
+  "axis": {
+   "name": "Allemands",
+   "adj": "allemande"
+  }
+ },
+ "modules": {
+  "required": [],
+  "optional": []
+ },
+ "firstPlayer": "allies",
+ "medalsToWin": 6,
+ "handSize": {
+  "allies": 5,
+  "axis": 5
+ },
+ "homeEdge": {
+  "allies": "bottom",
+  "axis": "top"
+ },
+ "objectives": [],
+ "zoneObjectives": [],
+ "rules": {
+  "desert": true,
+  "bcf": "allies",
+  "airPowerDice": {
+   "axis": 1,
+   "allies": 1
+  },
+  "exit": {
+   "side": "allies",
+   "hexes": [
+    [
+     8,
+     0
+    ]
+   ],
+   "medals": 1,
+   "startOnly": true
+  }
+ },
+ "briefing": {
+  "axis": [
+   "Vous tenez le Point 175 et les chars de Rommel arrivent.",
+   "Vous prenez 5 cartes de Commandement.",
+   "Matériel (mitrailleuse, mortier, antichar) : l'unité se déplace OU combat, et tire à 3 hexagones.",
+   "Attaque aérienne : 1 dé par hexagone pour les deux camps.",
+   "Règles du désert : après une prise de terrain, un blindé peut avancer d'un hexagone de plus puis combattre de nouveau."
+  ],
+  "allies": [
+   "Ouvrez la route de Tobrouk.",
+   "Vous prenez 5 cartes de Commandement. Vous jouez en premier.",
+   "Une unité qui commence son tour sur l'hexagone de route au bord de l'Axe, puis sort du plateau, rapporte une médaille.",
+   "Matériel (mitrailleuse, antichar) : l'unité se déplace OU combat, et tire à 3 hexagones.",
+   "Flegme britannique : une de vos unités réduite à 1 figurine au corps à corps, sans reculer, riposte aussitôt avec 1 dé.",
+   "Attaque aérienne : 1 dé par hexagone pour les deux camps.",
+   "Règles du désert : après une prise de terrain, un blindé peut avancer d'un hexagone de plus puis combattre de nouveau."
+  ]
+ },
+ "victory": "6 médailles. Une unité alliée qui commence son tour sur l'hexagone de route au bord de l'Axe puis sort rapporte une médaille.",
+ "hexes": [
+  {
+   "x": 8,
+   "y": 0,
+   "terrain": "road"
+  },
+  {
+   "x": 12,
+   "y": 0,
+   "terrain": "escarpment"
+  },
+  {
+   "x": 14,
+   "y": 0,
+   "terrain": "escarpment"
+  },
+  {
+   "x": 16,
+   "y": 0,
+   "terrain": "escarpment"
+  },
+  {
+   "x": 3,
+   "y": 1,
+   "terrain": "escarpment"
+  },
+  {
+   "x": 9,
+   "y": 1,
+   "terrain": "road"
+  },
+  {
+   "x": 11,
+   "y": 1,
+   "terrain": "dune"
+  },
+  {
+   "x": 13,
+   "y": 1,
+   "terrain": "dune",
+   "obstacles": [
+    "sandbags"
+   ]
+  },
+  {
+   "x": 15,
+   "y": 1,
+   "terrain": "dune"
+  },
+  {
+   "x": 2,
+   "y": 2,
+   "terrain": "dune"
+  },
+  {
+   "x": 4,
+   "y": 2,
+   "terrain": "dune"
+  },
+  {
+   "x": 6,
+   "y": 2,
+   "terrain": "dune"
+  },
+  {
+   "x": 8,
+   "y": 2,
+   "terrain": "dune",
+   "obstacles": [
+    "sandbags"
+   ]
+  },
+  {
+   "x": 10,
+   "y": 2,
+   "terrain": "road"
+  },
+  {
+   "x": 12,
+   "y": 2,
+   "terrain": "dune"
+  },
+  {
+   "x": 11,
+   "y": 3,
+   "terrain": "road"
+  },
+  {
+   "x": 17,
+   "y": 3,
+   "obstacles": [
+    "sandbags"
+   ]
+  },
+  {
+   "x": 21,
+   "y": 3,
+   "terrain": "escarpment"
+  },
+  {
+   "x": 6,
+   "y": 4,
+   "terrain": "wadi",
+   "openings": [
+    [
+     5,
+     5
+    ],
+    [
+     7,
+     3
+    ]
+   ]
+  },
+  {
+   "x": 12,
+   "y": 4,
+   "terrain": "road"
+  },
+  {
+   "x": 14,
+   "y": 4,
+   "terrain": "dune",
+   "obstacles": [
+    "sandbags"
+   ]
+  },
+  {
+   "x": 16,
+   "y": 4,
+   "terrain": "dune"
+  },
+  {
+   "x": 18,
+   "y": 4,
+   "terrain": "dune",
+   "obstacles": [
+    "sandbags"
+   ]
+  },
+  {
+   "x": 20,
+   "y": 4,
+   "terrain": "dune"
+  },
+  {
+   "x": 22,
+   "y": 4,
+   "terrain": "dune"
+  },
+  {
+   "x": 3,
+   "y": 5,
+   "terrain": "wadi",
+   "openings": [
+    [
+     2,
+     4
+    ],
+    [
+     5,
+     5
+    ]
+   ]
+  },
+  {
+   "x": 5,
+   "y": 5,
+   "terrain": "wadi",
+   "openings": [
+    [
+     3,
+     5
+    ],
+    [
+     6,
+     4
+    ]
+   ]
+  },
+  {
+   "x": 9,
+   "y": 5,
+   "terrain": "dune"
+  },
+  {
+   "x": 11,
+   "y": 5,
+   "terrain": "dune"
+  },
+  {
+   "x": 13,
+   "y": 5,
+   "terrain": "road"
+  },
+  {
+   "x": 14,
+   "y": 6,
+   "terrain": "road"
+  },
+  {
+   "x": 13,
+   "y": 7,
+   "terrain": "road"
+  },
+  {
+   "x": 12,
+   "y": 8,
+   "terrain": "road"
+  }
+ ],
+ "units": [
+  {
+   "id": "g1",
+   "side": "axis",
+   "type": "armor",
+   "x": 6,
+   "y": 0
+  },
+  {
+   "id": "g2",
+   "side": "axis",
+   "type": "armor",
+   "x": 8,
+   "y": 0
+  },
+  {
+   "id": "g3",
+   "side": "axis",
+   "type": "armor",
+   "x": 10,
+   "y": 0
+  },
+  {
+   "id": "g4",
+   "side": "axis",
+   "type": "infantry",
+   "x": 11,
+   "y": 1
+  },
+  {
+   "id": "g5",
+   "side": "axis",
+   "type": "infantry",
+   "x": 4,
+   "y": 2
+  },
+  {
+   "id": "g6",
+   "side": "axis",
+   "type": "infantry",
+   "x": 18,
+   "y": 4
+  },
+  {
+   "id": "g7",
+   "side": "axis",
+   "type": "infantry",
+   "x": 6,
+   "y": 4
+  },
+  {
+   "id": "g8",
+   "side": "axis",
+   "type": "infantry",
+   "x": 3,
+   "y": 5
+  },
+  {
+   "id": "g9",
+   "side": "axis",
+   "type": "artillery",
+   "x": 13,
+   "y": 1
+  },
+  {
+   "id": "g10",
+   "side": "axis",
+   "type": "infantry",
+   "x": 8,
+   "y": 2,
+   "badge": "at1941"
+  },
+  {
+   "id": "g11",
+   "side": "axis",
+   "type": "infantry",
+   "x": 17,
+   "y": 3,
+   "badge": "mortar"
+  },
+  {
+   "id": "g12",
+   "side": "axis",
+   "type": "infantry",
+   "x": 14,
+   "y": 4,
+   "badge": "mg"
+  },
+  {
+   "id": "a1",
+   "side": "allies",
+   "type": "infantry",
+   "x": 9,
+   "y": 7,
+   "nation": "gb",
+   "badge": "mg"
+  },
+  {
+   "id": "a2",
+   "side": "allies",
+   "type": "infantry",
+   "x": 11,
+   "y": 7,
+   "nation": "gb"
+  },
+  {
+   "id": "a3",
+   "side": "allies",
+   "type": "infantry",
+   "x": 13,
+   "y": 7,
+   "nation": "gb"
+  },
+  {
+   "id": "a4",
+   "side": "allies",
+   "type": "infantry",
+   "x": 15,
+   "y": 7,
+   "nation": "gb"
+  },
+  {
+   "id": "a5",
+   "side": "allies",
+   "type": "infantry",
+   "x": 17,
+   "y": 7,
+   "nation": "gb"
+  },
+  {
+   "id": "a6",
+   "side": "allies",
+   "type": "infantry",
+   "x": 19,
+   "y": 7,
+   "nation": "gb"
+  },
+  {
+   "id": "a7",
+   "side": "allies",
+   "type": "infantry",
+   "x": 8,
+   "y": 8,
+   "nation": "gb"
+  },
+  {
+   "id": "a8",
+   "side": "allies",
+   "type": "infantry",
+   "x": 10,
+   "y": 8,
+   "nation": "gb"
+  },
+  {
+   "id": "a9",
+   "side": "allies",
+   "type": "infantry",
+   "x": 14,
+   "y": 8,
+   "nation": "gb",
+   "badge": "at1941"
+  },
+  {
+   "id": "a10",
+   "side": "allies",
+   "type": "armor",
+   "x": 4,
+   "y": 8,
+   "nation": "gb"
+  },
+  {
+   "id": "a11",
+   "side": "allies",
+   "type": "armor",
+   "x": 6,
+   "y": 8,
+   "nation": "gb"
+  },
+  {
+   "id": "a12",
+   "side": "allies",
+   "type": "armor",
+   "x": 18,
+   "y": 8,
+   "nation": "gb"
+  },
+  {
+   "id": "a13",
+   "side": "allies",
+   "type": "armor",
+   "x": 20,
+   "y": 8,
+   "nation": "gb"
+  },
+  {
+   "id": "a14",
+   "side": "allies",
+   "type": "artillery",
+   "x": 12,
+   "y": 8,
+   "nation": "gb"
+  }
+ ]
+}

@@ -122,7 +122,8 @@ function terrainRules(game, cell) {
   const blocked = game._blocked(cell);
   if (blocked) out.push(T.impassableUnless === 'bridge' && !cell.impassable ? 'Infranchissable, sauf par un pont.' : 'Infranchissable.');
   else if (cell.ford) out.push('Franchissable à gué : on doit s\'arrêter en y entrant.' + (cell.fordPenalty ? ' L\'unité qui y combat lance 1 dé de moins.' : ''));
-  else if (T.impassableUnless === 'bridge') out.push('Franchissable ici grâce au pont.');
+  if (!blocked && cell.fordFor && !cell.obstacles.includes('bridge')) out.push(`Règle du scénario : seule l'infanterie des ${CAMP[cell.fordFor]} peut y entrer.`);
+  if (!blocked && !cell.ford && T.impassableUnless === 'bridge') out.push('Franchissable ici grâce au pont.');
   if (T.isSea) out.push(`On s'y déplace d'1 hexagone par tour${r.barges ? ' (2 à bord d\'une barge)' : ''}.`, 'Une unité en mer ne peut pas combattre.', 'On ne peut pas battre en retraite vers la mer.');
   if (T.isBeach) out.push('2 hexagones de déplacement au maximum.');
   if (T.stopOnEnter) out.push("L'unité qui y entre doit s'arrêter.");
@@ -141,6 +142,8 @@ function terrainRules(game, cell) {
   if (T.closeOnly) out.push("L'infanterie et les blindés n'y combattent, et ne l'attaquent, qu'au contact.");
   if (T.enterOnlyFromStart) out.push("On n'y entre que depuis un hexagone voisin, occupé au début du déplacement.");
   if (T.leaveStops) out.push("On n'en sort que d'1 hexagone.");
+  if (T.noArmor) out.push('Infranchissable pour les blindés ; sans effet sur les autres unités.');
+  if (T.infantryOnly) out.push("Seule l'infanterie peut y entrer.");
   if (T.noArtillery) out.push("L'artillerie ne peut pas y entrer.");
   if (T.armorNoCombat) out.push('Les blindés ne combattent pas le tour où ils y entrent ou en sortent.');
   if (T.mountain) {
@@ -209,6 +212,7 @@ export function objectiveText(o, camp = CAMP) {
     return `${o.name} : ${n} pour les ${camp[o.side]} (${how})`;
   }
   const nh = o.hexes?.length ?? 1;
+  if (o.vacant) return `${o.name} : ${n} pour les ${camp[o.side]} (si aucune unité ${{ gb: 'britannique' }[o.vacant] ?? 'ennemie'} ne s'y trouve au début de votre tour ; perdue dès qu'une y revient)`;
   const cond = o.majority ? `la majorité des ${nh} hexagones` : (o.count > 1 ? `${o.count} des ${nh} hexagones` : (nh > 1 ? 'un des hexagones' : "l'hexagone"));
   const kind = (o.permanent ? 'définitive' : (o.most ? `tant que ce camp tient plus de ces ${nh} hexagones que l'adversaire` : `tant que ${cond} ${o.majority || o.count > 1 ? 'sont tenus' : 'est tenu'}`)) + (o.turnStart ? ', gagnée au début de votre tour' : '');
   return `${o.name} : ${n} pour les ${camp[o.side]} (${kind})`;
@@ -231,8 +235,12 @@ function scenarioLines(game, x, y, camp) {
   if (r.exit?.once && game.exitUsed(x, y) && game.isExitHex(x, y, r.exit.side)) out.push('Sortie déjà empruntée : elle ne rapporte plus de médaille.');
   else if (r.exit && game.isExitHex(x, y, r.exit.side)) {
     out.push(`Sortie : une unité des ${camp[r.exit.side]} peut quitter le plateau par ici et rapporte ${r.exit.medals > 1 ? `${r.exit.medals} médailles` : '1 médaille'}`
-      + (r.exit.fullStrengthOnly ? ', si son effectif est complet' : '') + (r.exit.once ? ' (une seule fois)' : '') + (r.exit.startOnly ? '. Elle doit commencer son tour sur cet hexagone.' : '.'));
+      + (r.exit.fullStrengthOnly ? ', si son effectif est complet' : '') + (r.exit.fullStrengthMedals ? ` (${r.exit.fullStrengthMedals} si son effectif est complet)` : '') + (r.exit.once ? ' (une seule fois)' : '') + (r.exit.startOnly ? '. Elle doit commencer son tour sur cet hexagone.' : '.'));
   }
+  const dm = r.decoyMedal;
+  if (dm && !game.decoyFound && game.hasObstacle(x, y, 'mines')) out.push(`Voie de ravitaillement : le premier leurre (0) révélé par les ${camp[dm.side]} leur rapporte ${dm.medals ?? 1} médaille définitive.`);
+  const mh = r.mustHold, mo = mh && game.objectives.find((o) => o.id === mh.id);
+  if (mo && (mo.hexes ?? [mo]).some((h) => h.x === x && h.y === y)) out.push(`Médaille obligatoire : les ${camp[mh.side]} ne peuvent pas gagner sans elle.`);
   const w = r.instantWin;
   if (w?.hexes.some(([a, b]) => a === x && b === y)) out.push(`Les ${camp[w.side]} gagnent aussitôt s'ils tiennent ${w.count} des ${w.hexes.length} hexagones désignés par le scénario à la fin de leur tour.`);
   const ra = r.reconAirstrike;
