@@ -327,7 +327,7 @@ const methods = {
   /** L'unité peut-elle être posée sur cet hexagone libre ? */
   _canStand(ghost, h) {
     const c = this.cell(h.x, h.y);
-    if (!c || this.unitAt(h.x, h.y) || this._seaOrImpassable(h.x, h.y) || this._blocked(c, ghost) || this._bunkerForbidden(c, ghost)) return false;
+    if (!c || this.unitAt(h.x, h.y) || this.planeAt(h.x, h.y) || this._seaOrImpassable(h.x, h.y) || this._blocked(c, ghost) || this._bunkerForbidden(c, ghost)) return false;
     if (ghost.type === 'artillery' && TERRAINS[c.terrain].noArtillery) return false;
     return this._onFoot(ghost) || !(TERRAINS[c.terrain].mountain || c.obstacles.some((o) => OBSTACLES[o].infantryOnly));
   },
@@ -432,7 +432,7 @@ const methods = {
       for (const nb of retreatNeighbors(pos.x, pos.y, edge, this.rows)) {
         if (!pass(pos, nb)) continue;
         const np = [...path, { x: nb.x, y: nb.y }], k = key(nb.x, nb.y);
-        if (!this.unitAt(nb.x, nb.y) && !(found.get(k)?.path.length <= np.length)) found.set(k, { x: nb.x, y: nb.y, path: np });
+        if (!this.unitAt(nb.x, nb.y) && !this.planeAt(nb.x, nb.y) && !(found.get(k)?.path.length <= np.length)) found.set(k, { x: nb.x, y: nb.y, path: np });
         dfs(nb, np);
       }
     };
@@ -451,7 +451,7 @@ const methods = {
   _hiddenHexes(side) {
     if (this.units.some((u) => u.side !== side && u.fought)) return []; // « juste après la phase de mouvement »
     const moved = this.units.filter((u) => u.side !== side && u.activated && u.moved > 0 && !u.deployed && !u.carded);
-    return this.hexes.filter((h) => TERRAINS[this.cell(h.x, h.y).terrain].jungle && !this.unitAt(h.x, h.y))
+    return this.hexes.filter((h) => TERRAINS[this.cell(h.x, h.y).terrain].jungle && !this.unitAt(h.x, h.y) && !this.planeAt(h.x, h.y))
       .map((h) => ({ x: h.x, y: h.y, targetIds: moved.filter((u) => distance(u, h) === 1).map((u) => u.id) })).filter((h) => h.targetIds.length);
   },
 

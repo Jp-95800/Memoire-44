@@ -2,7 +2,7 @@
  "id": "le-dezert-1",
  "name": "Le Dézert, acte I — 8-9 juillet 1944",
  "source": "Mémoire 44 — livret bonus New Flight Plan (« mm_new flight plan_bonus_fr.pdf »), scénario 5 / 20641 (p. 6). Carte relevée sur une grille, comptes conformes à la légende.",
- "board": "campagne",
+ "front": "ouest", "year": 1944, "board": "campagne",
  "sides": {
   "allies": {
    "name": "Américains",

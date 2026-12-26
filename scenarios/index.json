@@ -10,7 +10,8 @@
    ],
    "optionalModules": [],
    "description": "Les planeurs de la 6e Division aéroportée britannique atterrissent près des ponts du canal de Caen et de l'Orne. Les Alliés doivent s'en emparer ; les Allemands, surpris, n'ont d'abord que 2 cartes. Victoire à 4 médailles (les ponts comptent tant qu'ils sont tenus).",
-   "collection": "base"
+   "collection": "base",
+   "format": "classique"
   },
   {
    "id": "sainte-mere-eglise",
@@ -22,7 +23,8 @@
    ],
    "optionalModules": [],
    "description": "La 505e d'infanterie parachutiste américaine tient la ville face aux Allemands qui tentent de l'encercler. Parachutage supplémentaire au hasard pour les Alliés, un char allemand. Victoire à 4 médailles.",
-   "collection": "base"
+   "collection": "base",
+   "format": "classique"
   },
   {
    "id": "sword-beach",
@@ -34,7 +36,8 @@
    ],
    "optionalModules": [],
    "description": "Débarquement britannique sur la plage de Sword : chars amphibies et commandos contre les bunkers et les barbelés. Il faut s'emparer des 3 villes côtières. Victoire à 5 médailles.",
-   "collection": "base"
+   "collection": "base",
+   "format": "classique"
   },
   {
    "id": "pointe-du-hoc",
@@ -46,7 +49,8 @@
    ],
    "optionalModules": [],
    "description": "Les Rangers escaladent les falaises sous le feu allemand pour atteindre le plateau. Chaque forêt prise au bord allemand donne une médaille définitive. Victoire à 4 médailles.",
-   "collection": "base"
+   "collection": "base",
+   "format": "classique"
   },
   {
    "id": "essai-01",
@@ -58,7 +62,8 @@
    ],
    "optionalModules": [],
    "description": "Plateau inventé pour tester le jeu : tous les terrains, tous les obstacles, tous les écussons et toutes les nations réunis. Victoire à 8 médailles.",
-   "collection": "essai"
+   "collection": "essai",
+   "format": "classique"
   },
   {
    "id": "essai-02",
@@ -70,7 +75,8 @@
    ],
    "optionalModules": [],
    "description": "Plateau inventé pour essayer les règles de l'extension Jour J : jet de renforts, contrôle des villages, des plages et du pont, et les 17 nouvelles unités (Tigre, FLAK 88, infanterie soutenue, camions…). Victoire à 9 médailles.",
-   "collection": "essai"
+   "collection": "essai",
+   "format": "breakthrough"
   },
   {
    "id": "essai-03",
@@ -82,7 +88,8 @@
    ],
    "optionalModules": [],
    "description": "Plateau inventé pour essayer les nouveautés des livrets : attaque de nuit, cavernes, tranchées, hôpital, quartiers généraux, sabotages, ponts à faire sauter, cavalerie, tireur d'élite et jeep. Victoire à 8 médailles.",
-   "collection": "essai"
+   "collection": "essai",
+   "format": "classique"
   },
   {
    "id": "omaha-beach",
@@ -94,7 +101,8 @@
    ],
    "optionalModules": [],
    "description": "Première vague d'assaut américaine sur la plage : chars amphibies et infanterie face aux bunkers, barbelés et obstacles antichars. Les Allemands jouent en premier ; chaque ville tenue vaut une médaille supplémentaire aux Alliés. Victoire à 6 médailles.",
-   "collection": "base"
+   "collection": "base",
+   "format": "classique"
   },
   {
    "id": "mont-mouchet",
@@ -106,7 +114,8 @@
    ],
    "optionalModules": [],
    "description": "Les Résistants français, à 3 figurines, défendent un terrain boisé et vallonné contre les Allemands et leurs deux chars d'élite. Victoire à 4 médailles.",
-   "collection": "base"
+   "collection": "base",
+   "format": "classique"
   },
   {
    "id": "vassieux-vercors",
@@ -118,7 +127,8 @@
    ],
    "optionalModules": [],
    "description": "Les Résistants du Vercors tentent de reprendre Vassieux aux Allemands tombés par planeurs. Victoire à 4 médailles.",
-   "collection": "base"
+   "collection": "base",
+   "format": "classique"
   },
   {
    "id": "operation-cobra",
@@ -130,7 +140,8 @@
    ],
    "optionalModules": [],
    "description": "Après le bombardement, les Américains attaquent à travers le bocage normand vers Saint-Gilles et Marigny. Une unité alliée tenant l'une de ces villes gagne une médaille supplémentaire. Victoire à 5 médailles.",
-   "collection": "base"
+   "collection": "base",
+   "format": "classique"
   },
   {
    "id": "operation-luttich",
@@ -142,7 +153,8 @@
    ],
    "optionalModules": [],
    "description": "Contre-attaque allemande sur Mortain, avec des Panzergrenadiers et des blindés d'élite. Les Alliés tiennent la colline 317 et un pont. Victoire à 4 médailles.",
-   "collection": "base"
+   "collection": "base",
+   "format": "classique"
   },
   {
    "id": "toulon",
@@ -154,7 +166,8 @@
    ],
    "optionalModules": [],
    "description": "Les Américains débarqués attaquent sur deux axes, avec commando et Rangers, vers Hyères et Toulon. Victoire à 6 médailles.",
-   "collection": "base"
+   "collection": "base",
+   "format": "classique"
   },
   {
    "id": "liberation-de-paris",
@@ -166,7 +179,8 @@
    ],
    "optionalModules": [],
    "description": "Les blindés de la 2e DB attaquent les faubourgs de Paris tenus par les Allemands retranchés. Chaque faubourg atteint vaut une médaille conservée. Victoire à 5 médailles.",
-   "collection": "base"
+   "collection": "base",
+   "format": "classique"
   },
   {
    "id": "montelimar",
@@ -178,7 +192,8 @@
    ],
    "optionalModules": [],
    "description": "Les Allemands tentent d'isoler les Américains sur les collines le long de la Nationale 7. Victoire à 6 médailles.",
-   "collection": "base"
+   "collection": "base",
+   "format": "classique"
   },
   {
    "id": "arnhem-bridge",
@@ -190,7 +205,8 @@
    ],
    "optionalModules": [],
    "description": "Les parachutistes britanniques tiennent les maisons d'Arnhem près du pont du Rhin face aux blindés d'élite allemands. Victoire à 5 médailles.",
-   "collection": "base"
+   "collection": "base",
+   "format": "classique"
   },
   {
    "id": "arracourt",
@@ -202,7 +218,8 @@
    ],
    "optionalModules": [],
    "description": "Bataille de blindés en Lorraine : la 113e Panzerbrigade contre la 4e division blindée américaine. Victoire à 6 médailles.",
-   "collection": "base"
+   "collection": "base",
+   "format": "classique"
   },
   {
    "id": "st-vith",
@@ -214,7 +231,8 @@
    ],
    "optionalModules": [],
    "description": "Offensive des Ardennes : Volksgrenadiers et 4 Tigres d'élite attaquent la crête du Prumeberg devant St Vith. Victoire à 6 médailles.",
-   "collection": "base"
+   "collection": "base",
+   "format": "classique"
   },
   {
    "id": "saverne",
@@ -226,7 +244,8 @@
    ],
    "optionalModules": [],
    "description": "La 2e DB et le XVe Corps prennent le col de Saverne en tenaille. Victoire à 5 médailles.",
-   "collection": "base"
+   "collection": "base",
+   "format": "classique"
   },
   {
    "id": "mignano-monte-lungo",
@@ -238,7 +257,8 @@
    ],
    "optionalModules": [],
    "description": "Italie : la 3e DI US attaque les Panzergrenadiers retranchés sur le Monte Lungo et le Monte Rotondo. Victoire à 6 médailles.",
-   "collection": "audie-murphy"
+   "collection": "audie-murphy",
+   "format": "classique"
   },
   {
    "id": "suomussalmi",
@@ -254,7 +274,8 @@
     "axis": "Finlandais"
    },
    "description": "Guerre d'Hiver : les troupes à skis finlandaises encerclent la 44e Division soviétique dans deux villages, au milieu des lacs gelés. Victoire à 6 médailles ou 3 villages sur 4.",
-   "collection": "front-est"
+   "collection": "front-est",
+   "format": "classique"
   },
   {
    "id": "sidi-rezegh",
@@ -270,7 +291,8 @@
     "axis": "Allemands"
    },
    "description": "Opération Crusader : les chars britanniques contre-attaquent pour reprendre l'aérodrome tenu par la 15e Panzer. Combat de blindés dans le désert, victoire à 5 médailles.",
-   "collection": "mediterranee"
+   "collection": "mediterranee",
+   "format": "classique"
   },
   {
    "id": "ile-de-wake",
@@ -286,7 +308,8 @@
     "axis": "Japonais"
    },
    "description": "Les Japonais débarquent sur l'atoll défendu par une poignée de Marines retranchés dans leurs casemates. Victoire à 6 médailles.",
-   "collection": "pacifique"
+   "collection": "pacifique",
+   "format": "classique"
   },
   {
    "id": "gare-de-saint-roche",
@@ -302,7 +325,8 @@
     "axis": "Allemands"
    },
    "description": "Mai 1940 : une poignée de Britanniques armés de mitrailleuses et de fusils antichars retarde la 7e Panzerdivision autour de la gare. Victoire à 5 médailles.",
-   "collection": "equipement"
+   "collection": "equipement",
+   "format": "classique"
   },
   {
    "id": "riviere-matanikau",
@@ -318,7 +342,8 @@
     "axis": "Japonais"
    },
    "description": "Les Japonais franchissent la Matanikau et tentent de percer la ligne des Marines dans la jungle. Chaque unité qui sort par le bord américain rapporte une médaille. Victoire à 5.",
-   "collection": "pacifique"
+   "collection": "pacifique",
+   "format": "classique"
   },
   {
    "id": "passe-d-halfaya",
@@ -334,7 +359,8 @@
     "axis": "Allemands et Italiens"
    },
    "description": "Les Matildas britanniques attaquent la passe tenue par l'Afrika Korps et les Italiens, derrière mines et barbelés. Chaque unité de l'Axe qui s'échappe par le haut rapporte une médaille. Victoire à 6.",
-   "collection": "mediterranee"
+   "collection": "mediterranee",
+   "format": "classique"
   },
   {
    "id": "portes-de-moscou",
@@ -350,7 +376,8 @@
     "axis": "Allemands"
    },
    "description": "Octobre 1941 : les Panzers attaquent la dernière ligne de défense soviétique devant Moscou. Blitz et commissaire politique. Le pont et Mozhaisk valent une médaille. Victoire à 7.",
-   "collection": "front-est"
+   "collection": "front-est",
+   "format": "classique"
   },
   {
    "id": "knightsbridge",
@@ -366,7 +393,8 @@
     "axis": "Allemands"
    },
    "description": "Grande bataille de chars dans le désert libyen : les Panzers de Rommel face aux brigades blindées britanniques. Victoire à 5.",
-   "collection": "terrain-pack"
+   "collection": "terrain-pack",
+   "format": "classique"
   },
   {
    "id": "defense-d-arras",
@@ -382,7 +410,8 @@
     "axis": "Allemands"
    },
    "description": "Mai 1940 : la 3e DLM tient près d'Arras face aux Panzers de Rommel en attendant des renforts britanniques tirés aux dés. Furia Francese, Blitz, sortie allemande par le bord allié. Victoire à 6.",
-   "collection": "equipement"
+   "collection": "equipement",
+   "format": "classique"
   },
   {
    "id": "defense-de-spycker",
@@ -398,7 +427,8 @@
     "axis": "Allemands"
    },
    "description": "Dunkerque, fin mai 1940 : un bataillon français retranché dans Spycker et la ferme Lelieur retient les Allemands, avec une arme antichar et un mortier. Victoire à 6 médailles.",
-   "collection": "flight-plan"
+   "collection": "flight-plan",
+   "format": "classique"
   },
   {
    "id": "maquis-de-malleval",
@@ -410,11 +440,80 @@
    ],
    "optionalModules": [],
    "sides": {
-    "allies": "Résistance",
+    "allies": "Résistants",
     "axis": "Allemands"
    },
    "description": "Prélude à la bataille du Vercors : un bataillon allemand encercle le maquis de Malleval, adossé aux montagnes. Victoire à 5 médailles.",
-   "collection": "vercors"
+   "collection": "vercors",
+   "format": "classique"
+  },
+  {
+   "id": "saint-nizier",
+   "name": "Bataille de Saint-Nizier — 13-15 juin 1944",
+   "tag": "13-15 juin 1944",
+   "playableSides": [
+    "allies",
+    "axis"
+   ],
+   "optionalModules": [],
+   "sides": {
+    "allies": "Résistants",
+    "axis": "Allemands"
+   },
+   "description": "Un bataillon allemand attaque la trouée de Saint-Nizier, porte nord du Vercors, défendue par les maquisards. Victoire à 6 médailles.",
+   "collection": "vercors",
+   "format": "classique"
+  },
+  {
+   "id": "assaut-vassieux",
+   "name": "Assaut sur Vassieux-en-Vercors — 21 juillet 1944",
+   "tag": "21 juillet 1944",
+   "playableSides": [
+    "allies",
+    "axis"
+   ],
+   "optionalModules": [],
+   "sides": {
+    "allies": "Résistants",
+    "axis": "Allemands"
+   },
+   "description": "Une vingtaine de planeurs déposent les Allemands au cœur du Vercors, sur la piste préparée pour les Alliés. Victoire à 5 médailles.",
+   "collection": "vercors",
+   "format": "classique"
+  },
+  {
+   "id": "valchevriere",
+   "name": "Sacrifice à Valchevrière — 22-23 juillet 1944",
+   "tag": "22-23 juillet 1944",
+   "playableSides": [
+    "allies",
+    "axis"
+   ],
+   "optionalModules": [],
+   "sides": {
+    "allies": "Résistants",
+    "axis": "Allemands"
+   },
+   "description": "Les hommes du lieutenant Chabal tiennent Valchevrière et le Belvédère face à la 157e division. Victoire à 7 médailles pour l'Axe, 6 pour les Alliés.",
+   "collection": "vercors",
+   "format": "classique"
+  },
+  {
+   "id": "defense-des-pas",
+   "name": "La défense des Pas — 21-23 juillet 1944",
+   "tag": "21-23 juillet 1944",
+   "playableSides": [
+    "allies",
+    "axis"
+   ],
+   "optionalModules": [],
+   "sides": {
+    "allies": "Résistants",
+    "axis": "Allemands"
+   },
+   "description": "Les maquisards du Vercors gardent les Pas ; les Allemands doivent atteindre la Grande Cabane. Victoire à 5 médailles.",
+   "collection": "vercors",
+   "format": "classique"
   },
   {
    "id": "airdrop-heraklion",
@@ -430,7 +529,8 @@
     "axis": "Allemands"
    },
    "description": "Invasion de la Crète : les parachutistes allemands visent l'aérodrome et les faubourgs d'Héraklion, les Britanniques contre-attaquent avec l'aide des partisans crétois. Victoire à 6 médailles.",
-   "collection": "crete"
+   "collection": "crete",
+   "format": "classique"
   },
   {
    "id": "juno-beach",
@@ -446,7 +546,8 @@
     "axis": "Allemands"
    },
    "description": "Les Canadiens débarquent de part et d'autre de la Seulles et doivent prendre Courseulles, Graye, Vaux et les deux ponts, avec quatre barges. Victoire à 6 médailles.",
-   "collection": "anniversaire"
+   "collection": "anniversaire",
+   "format": "classique"
   },
   {
    "id": "contre-attaque-karatin",
@@ -462,7 +563,8 @@
     "axis": "Allemands"
    },
    "description": "Barbarossa : un groupe mobile soviétique contre-attaque la 9e Panzerdivision retranchée dans Karatin. Les Allemands peuvent aussi percer par le bord soviétique. Victoire à 6 médailles.",
-   "collection": "remembrance"
+   "collection": "remembrance",
+   "format": "classique"
   },
   {
    "id": "pruzana",
@@ -478,7 +580,8 @@
     "axis": "Allemands"
    },
    "description": "Barbarossa : la 3e Panzerdivision se heurte à une ligne soviétique retranchée dans les bois devant Pruzana, appuyée par quelques chars dont un T-34. Victoire à 5 médailles.",
-   "collection": "campaign-book"
+   "collection": "campaign-book",
+   "format": "classique"
   },
   {
    "id": "securing-the-flank",
@@ -494,7 +597,8 @@
     "axis": "Allemands"
    },
    "description": "Opération Epsom : la 49e division britannique attaque Fontenay-le-Pesnel et Raury, tenus par des SS et la Panzer Lehr. Victoire à 5 médailles.",
-   "collection": "campaign-book"
+   "collection": "campaign-book",
+   "format": "classique"
   },
   {
    "id": "sidi-omar",
@@ -510,7 +614,8 @@
     "axis": "Allemands"
    },
    "description": "Opération Crusader : l'Afrika Korps veut franchir la ligne tenue par la 7e brigade indienne retranchée et les blindés d'élite britanniques. Sortie par le bord, victoire à 6 médailles.",
-   "collection": "mediterranee"
+   "collection": "mediterranee",
+   "format": "classique"
   },
   {
    "id": "gazala-engagement-blinde",
@@ -526,7 +631,8 @@
     "axis": "Allemands"
    },
    "description": "La 22e brigade blindée britannique, en colonne sur la route, tombe sur les Panzers. Chaque bout de route est un objectif. Victoire à 5 médailles.",
-   "collection": "mediterranee"
+   "collection": "mediterranee",
+   "format": "classique"
   },
   {
    "id": "ponyri",
@@ -542,7 +648,8 @@
     "axis": "Allemands"
    },
    "description": "Koursk : les Allemands attaquent le village de Ponyri, défendu par des champs de mines et une longue ligne retranchée. Le village vaut 2 médailles. Victoire à 7 médailles.",
-   "collection": "front-est"
+   "collection": "front-est",
+   "format": "classique"
   },
   {
    "id": "vetko",
@@ -558,7 +665,8 @@
     "axis": "Finlandais"
    },
    "description": "Guerre d'Hiver : uniquement des troupes à skis, dans la neige et la forêt. Les Finlandais peuvent sortir par les routes. Victoire à 5 médailles.",
-   "collection": "equipement"
+   "collection": "equipement",
+   "format": "classique"
   },
   {
    "id": "defense-de-sasselie",
@@ -574,7 +682,8 @@
     "axis": "Allemands"
    },
    "description": "Barbarossa : les Soviétiques doivent percer le village tenu par un groupe de reconnaissance allemand et sortir du plateau. Victoire à 6 médailles.",
-   "collection": "remembrance"
+   "collection": "remembrance",
+   "format": "classique"
   },
   {
    "id": "american-airborne",
@@ -590,7 +699,8 @@
     "axis": "Allemands"
    },
    "description": "Jour J, sur un plateau de 13 × 23 hexagones avec les cartes Breakthrough : les parachutistes américains dispersés dans le Cotentin prennent villages et ponts. Partie longue. Victoire à 9 médailles.",
-   "collection": "jour-j"
+   "collection": "jour-j",
+   "format": "breakthrough"
   },
   {
    "id": "jourj-sword",
@@ -606,7 +716,8 @@
     "axis": "Allemands"
    },
    "description": "Jour J, à l'est du Débarquement : barges, destroyer et char spécial « Funnies » sur la plage, commandos britanniques déjà posés près des ponts de l'Orne. Partie longue. Victoire à 16 médailles.",
-   "collection": "jour-j"
+   "collection": "jour-j",
+   "format": "breakthrough"
   },
   {
    "id": "jourj-juno",
@@ -622,7 +733,8 @@
     "axis": "Allemands"
    },
    "description": "Jour J : les Canadiens débarquent à Juno Beach avec barges, destroyer et deux chars spéciaux « Funnies », vers l'aérodrome de Carpiquet. Partie longue. Victoire à 13 médailles.",
-   "collection": "jour-j"
+   "collection": "jour-j",
+   "format": "breakthrough"
   },
   {
    "id": "jourj-gold",
@@ -638,7 +750,8 @@
     "axis": "Allemands"
    },
    "description": "Jour J : la 50e division britannique débarque à Gold Beach avec barges et deux chars spéciaux « Funnies », et doit rejoindre Omaha par l'ouest. Partie longue. Victoire à 12 médailles.",
-   "collection": "jour-j"
+   "collection": "jour-j",
+   "format": "breakthrough"
   },
   {
    "id": "jourj-omaha",
@@ -654,7 +767,8 @@
     "axis": "Allemands"
    },
    "description": "Jour J : la plage la mieux défendue. Les Américains débarquent sous le feu des escarpements, avec barges et destroyer. Partie longue. Victoire à 16 médailles.",
-   "collection": "jour-j"
+   "collection": "jour-j",
+   "format": "breakthrough"
   },
   {
    "id": "jourj-utah",
@@ -670,7 +784,8 @@
     "axis": "Allemands"
    },
    "description": "Jour J : la 4e division américaine débarque à Utah Beach pendant que les Rangers escaladent la Pointe-du-Hoc. Barges et destroyer. Partie longue. Victoire à 12 médailles.",
-   "collection": "jour-j"
+   "collection": "jour-j",
+   "format": "breakthrough"
   },
   {
    "id": "le-chaudron",
@@ -686,7 +801,8 @@
     "axis": "Allemands"
    },
    "description": "Rommel, encerclé entre Bir Hakeim et Tobrouk, tient ses dunes et cherche un passage dans les mines. Victoire à 6 médailles.",
-   "collection": "mediterranee"
+   "collection": "mediterranee",
+   "format": "classique"
   },
   {
    "id": "retraite-britannique",
@@ -702,7 +818,8 @@
     "axis": "Allemands et Italiens"
    },
    "description": "Les Britanniques, isolés sur la ligne de Gazala, tentent de s'échapper par la route côtière. Victoire à 6 médailles.",
-   "collection": "mediterranee"
+   "collection": "mediterranee",
+   "format": "classique"
   },
   {
    "id": "passage-de-la-roer",
@@ -718,7 +835,8 @@
     "axis": "Allemands"
    },
    "description": "La 9e armée franchit la Roer en crue à Linnich ; seule l'infanterie américaine peut traverser. Victoire à 6 médailles.",
-   "collection": "terrain-pack"
+   "collection": "terrain-pack",
+   "format": "classique"
   },
   {
    "id": "mont-austen",
@@ -734,7 +852,8 @@
     "axis": "Japonais"
    },
    "description": "L'armée américaine attaque les casemates japonaises des hauteurs de Guadalcanal, à travers la jungle. Victoire à 5 médailles.",
-   "collection": "pacifique"
+   "collection": "pacifique",
+   "format": "classique"
   },
   {
    "id": "airdrop-rethymno",
@@ -750,7 +869,8 @@
     "axis": "Allemands"
    },
    "description": "Les parachutistes allemands, dispersés autour de Rethymno, attaquent l'aérodrome et ses collines. Victoire à 6 médailles.",
-   "collection": "crete"
+   "collection": "crete",
+   "format": "classique"
   },
   {
    "id": "prison-valley",
@@ -766,7 +886,8 @@
     "axis": "Allemands"
    },
    "description": "Planeurs et parachutistes attaquent Galatos, la station de radio et les collines de la vallée de la prison. Victoire à 6 médailles.",
-   "collection": "crete"
+   "collection": "crete",
+   "format": "classique"
   },
   {
    "id": "alpha-yellow",
@@ -782,7 +903,8 @@
     "axis": "Allemands"
    },
    "description": "Débarquement de Provence : la 3e division américaine traverse les mines de la plage de Pampelonne. Victoire à 5 médailles.",
-   "collection": "audie-murphy"
+   "collection": "audie-murphy",
+   "format": "classique"
   },
   {
    "id": "prise-de-biesheim",
@@ -798,23 +920,8 @@
     "axis": "Allemands"
    },
    "description": "Derniers combats en Alsace : les Américains attaquent l'arrière-garde allemande retranchée à Biesheim. Victoire à 6 médailles.",
-   "collection": "audie-murphy"
-  },
-  {
-   "id": "defense-des-pas",
-   "name": "La défense des Pas — 21-23 juillet 1944",
-   "tag": "21-23 juillet 1944",
-   "playableSides": [
-    "allies",
-    "axis"
-   ],
-   "optionalModules": [],
-   "sides": {
-    "allies": "Résistance",
-    "axis": "Allemands"
-   },
-   "description": "Les maquisards du Vercors gardent les Pas ; les Allemands doivent atteindre la Grande Cabane. Victoire à 5 médailles.",
-   "collection": "vercors"
+   "collection": "audie-murphy",
+   "format": "classique"
   },
   {
    "id": "omaha-d1",
@@ -830,7 +937,8 @@
     "axis": "Allemands"
    },
    "description": "Dog Green, 6 h 30 : Américains et Rangers doivent forcer la sortie D1 sous le feu des bunkers. Victoire à 6 médailles.",
-   "collection": "anniversaire"
+   "collection": "anniversaire",
+   "format": "classique"
   },
   {
    "id": "daimler-et-sole",
@@ -846,7 +954,8 @@
     "axis": "Allemands"
    },
    "description": "Les Britanniques attaquent deux points fortifiés derrière Sword Beach, entre mines et barbelés. Victoire à 7 médailles.",
-   "collection": "flight-plan"
+   "collection": "flight-plan",
+   "format": "classique"
   },
   {
    "id": "diables-verts",
@@ -862,7 +971,8 @@
     "axis": "Allemands"
    },
    "description": "Parachutistes contre parachutistes dans les haies et les marais, autour du château de Vierville. Victoire à 6 médailles.",
-   "collection": "flight-plan"
+   "collection": "flight-plan",
+   "format": "classique"
   },
   {
    "id": "le-dezert-1",
@@ -878,7 +988,8 @@
     "axis": "Allemands"
    },
    "description": "Bocage normand : les Américains attaquent le village du Dézert, tenu par l'élite allemande. Victoire à 6 médailles.",
-   "collection": "flight-plan"
+   "collection": "flight-plan",
+   "format": "classique"
   },
   {
    "id": "chute-de-tobrouk",
@@ -894,7 +1005,8 @@
     "axis": "Allemands"
    },
    "description": "Rommel attaque Tobrouk : le Génie ouvre les mines, les Panzers doivent percer jusqu'au bord opposé. Victoire à 7 médailles.",
-   "collection": "flight-plan"
+   "collection": "flight-plan",
+   "format": "classique"
   },
   {
    "id": "djebel-djaffa-2",
@@ -910,7 +1022,8 @@
     "axis": "Allemands"
    },
    "description": "Tunisie : les Britanniques veulent reprendre deux djébels défendus par des parachutistes et deux Tigres. Victoire à 6 médailles.",
-   "collection": "flight-plan"
+   "collection": "flight-plan",
+   "format": "classique"
   },
   {
    "id": "arundel-2",
@@ -926,7 +1039,8 @@
     "axis": "Japonais"
    },
    "description": "Îles Salomon : les Américains attaquent l'arrière-garde japonaise retranchée devant le village de Stima. Victoire à 6 médailles.",
-   "collection": "flight-plan"
+   "collection": "flight-plan",
+   "format": "classique"
   },
   {
    "id": "diversion-gazala",
@@ -942,7 +1056,8 @@
     "axis": "Italiens"
    },
    "description": "Les Italiens attaquent de front la ligne de Gazala pour couvrir la manœuvre de Rommel. Victoire à 6 médailles.",
-   "collection": "equipement"
+   "collection": "equipement",
+   "format": "classique"
   },
   {
    "id": "petite-saturne",
@@ -958,7 +1073,8 @@
     "axis": "Italiens"
    },
    "description": "Hiver 1942 : l'Armée rouge veut percer le front italien sur le Don et sortir par le bord opposé. Victoire à 7 médailles.",
-   "collection": "equipement"
+   "collection": "equipement",
+   "format": "classique"
   },
   {
    "id": "libreville",
@@ -974,7 +1090,8 @@
     "axis": "Vichy"
    },
    "description": "Français contre Français au Gabon : la France libre veut prendre Libreville et son aérodrome. Victoire à 6 médailles.",
-   "collection": "remembrance"
+   "collection": "remembrance",
+   "format": "classique"
   },
   {
    "id": "point-175",
@@ -990,7 +1107,8 @@
     "axis": "Allemands"
    },
    "description": "Opération Crusader : la 6e brigade néo-zélandaise attaque le Point 175, sur la route de Tobrouk. Victoire à 6 médailles.",
-   "collection": "remembrance"
+   "collection": "remembrance",
+   "format": "classique"
   },
   {
    "id": "herisson-de-vinovka",
@@ -1006,7 +1124,8 @@
     "axis": "Allemands"
    },
    "description": "Au nord de Stalingrad, une Panzerdivision encerclée se défend au bord de la Volga. Victoire à 6 médailles.",
-   "collection": "remembrance"
+   "collection": "remembrance",
+   "format": "classique"
   },
   {
    "id": "bataille-pour-oran",
@@ -1022,7 +1141,8 @@
     "axis": "Vichy"
    },
    "description": "Opération Torch : les Américains avancent vers Oran, défendue par l'armée de Vichy. Victoire à 6 médailles.",
-   "collection": "remembrance"
+   "collection": "remembrance",
+   "format": "classique"
   }
  ],
  "collections": [

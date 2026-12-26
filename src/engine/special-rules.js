@@ -15,7 +15,8 @@
 
 import { distance, sectionsFor } from './hex.js';
 import { TERRAINS } from './data/terrains.js';
-import { BADGES } from './data/badges.js';
+import { BADGES, DEFAULT_FIGURES } from './data/badges.js';
+import { MINE_TOKENS } from './game.js';
 
 const other = (s) => (s === 'allies' ? 'axis' : 'allies');
 const key = (x, y) => `${x},${y}`;
@@ -39,6 +40,46 @@ const methods = {
     cell.wasTerrain ??= cell.terrain;
     cell.terrain = terrain;
     this.special.razed[key(cell.x, cell.y)] = terrain;
+  },
+
+  // ---------------------------------------------------------------- placements avant la bataille (campagne)
+  /** `scenario.setup` [{side, kind: 'mines' | 'barbed' | 'unit', n, unit}] : placés un par un par ce camp, avant le premier tour. */
+  _initSetup() {
+    const list = this.scenario.setup ?? [];
+    if (!list.length || this.phase !== 'play') return;
+    this.phase = 'setupPlace';
+    this.pending = { type: 'setupPlace', side: list[0].side, i: 0, left: list[0].n };
+    if (!this.setupHexes().length) this._nextSetup();
+  },
+  /** Hexagones libres : ni unité, ni obstacle, ni eau ou terrain infranchissable ; ligne de départ pour une unité. */
+  setupHexes() {
+    const p = this.pending, it = p?.type === 'setupPlace' && this.scenario.setup[p.i];
+    if (!it) return [];
+    const home = this.homeEdge[it.side] === 'bottom' ? this.rows - 1 : 0;
+    return this.hexes.filter((h) => { const c = this.cell(h.x, h.y); return !this.unitAt(h.x, h.y) && !this._seaOrImpassable(h.x, h.y) && !TERRAINS[c.terrain].mountain && (it.kind === 'unit' ? h.y === home && !this._blocked(c, it.unit) : !c.obstacles.length); });
+  },
+  placeSetup(x, y) {
+    this._assert(this.setupHexes().some((h) => h.x === x && h.y === y), 'Choisissez un hexagone libre (bleu)');
+    const p = this.pending, it = this.scenario.setup[p.i], c = this.cell(x, y);
+    if (it.kind === 'unit') {
+      const u = { id: `r${p.i}${p.left}${it.side[0]}`, side: it.side, badge: null, nation: null, medalValue: 1, x, y, ...it.unit };
+      const f = BADGES[u.badge]?.figures ?? DEFAULT_FIGURES[u.type];
+      this.units.push({ ...u, figs: f, maxFigs: f, ...this._freshFlags() });
+      this._emit({ type: 'reinforcement', side: it.side, unitId: u.id, unitType: u.type, x, y, name: 'avantage de campagne' });
+    } else {
+      c.obstacles.push(it.kind);
+      if (it.kind === 'mines') {
+        const pool = [...MINE_TOKENS]; for (const m of Object.values(this.mines)) pool.splice(pool.indexOf(m.v), 1);
+        this.mines[key(x, y)] = { v: pool[this.rng.int(pool.length)], shown: false };
+      }
+      this._emit({ type: 'obstacleAdded', obstacle: it.kind, x, y });
+    }
+    if (--p.left <= 0 || !this.setupHexes().length) this._nextSetup();
+  },
+  _nextSetup() {
+    const next = this.scenario.setup[this.pending.i + 1];
+    this.pending = next ? { type: 'setupPlace', side: next.side, i: this.pending.i + 1, left: next.n } : null;
+    if (!next) this.phase = 'play';
   },
 
   // ---------------------------------------------------------------- attaque de nuit

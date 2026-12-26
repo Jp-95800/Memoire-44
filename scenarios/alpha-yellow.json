@@ -2,7 +2,7 @@
  "id": "alpha-yellow",
  "name": "[Opération Dragoon] Alpha Yellow — 15 août 1944",
  "source": "Mémoire 44 — livret Audie Murphy (« mm_audie_murphy_fr.pdf »), p. 9. Carte relevée sur une grille, comptes conformes à la légende.",
- "board": "plage",
+ "front": "ouest", "year": 1944, "board": "plage",
  "sides": {
   "allies": {
    "name": "Américains",

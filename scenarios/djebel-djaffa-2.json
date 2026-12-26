@@ -2,7 +2,7 @@
  "id": "djebel-djaffa-2",
  "name": "Le djébel Djaffa, acte II — 21 avril 1943",
  "source": "Mémoire 44 — livret bonus New Flight Plan (« mm_new flight plan_bonus_fr.pdf »), scénario 8 / 15541 (p. 9). Carte relevée sur une grille, comptes conformes à la légende.",
- "board": "campagne",
+ "front": "mediterranee", "year": 1943, "board": "campagne",
  "sides": {
   "allies": {
    "name": "Britanniques",

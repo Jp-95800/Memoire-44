@@ -2,7 +2,7 @@
   "id": "essai-02",
   "name": "Scénario d'essai — règles du Jour J",
   "note": "Plateau inventé pour tester le jeu, sans équivalent dans les livrets. Produit par outils/essai/generer_jourj.py.",
-  "board": "campagne",
+  "front": "ouest", "year": 1944, "board": "campagne",
   "rows": 11,
   "firstPlayer": "allies",
   "medalsToWin": 9,

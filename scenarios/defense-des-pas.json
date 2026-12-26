@@ -2,10 +2,10 @@
  "id": "defense-des-pas",
  "name": "La défense des Pas — 21-23 juillet 1944",
  "source": "Mémoire 44 — Carnet de campagne du Vercors, scénario 5 / 6088 (« mm_cb1_vercors_fr.pdf », p. 10). Carte relevée sur une grille, comptes conformes à la légende.",
- "board": "campagne",
+ "noAir": true, "front": "ouest", "year": 1944, "board": "campagne",
  "sides": {
   "allies": {
-   "name": "Résistance",
+   "name": "Résistants",
    "adj": "résistante"
   },
   "axis": {

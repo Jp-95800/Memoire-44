@@ -2,7 +2,7 @@
  "id": "liberation-de-paris",
  "name": "Libération de Paris — 24 août 1944",
  "source": "Mémoire 44, livret de scénarios de base, scénario 11 (p.29). Coordonnées doublées. Légende : 6 villes, 15 forêts, 5 barbelés (rouleaux bleus), 6 sacs de sable (murets en V), 3 médailles de Victoire (sur les 3 « Faubourgs de Paris » de la rangée du haut ; les 3 villes occupées par les canons/infanterie allemands n'en portent pas). Les 3 sections (lignes pointillées) ne servent qu'aux cartes de section.",
- "board": "campagne",
+ "front": "ouest", "year": 1944, "board": "campagne",
  "modules": {
   "required": [],
   "optional": []

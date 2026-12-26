@@ -14,6 +14,7 @@ import { TERRAINS, OBSTACLES } from '../engine/data/terrains.js';
 import { BADGES } from '../engine/data/badges.js';
 import { MINE_TOKENS } from '../engine/game.js';
 import { installCombatAi } from './combat-cards-ai.js';
+import { installAirAi } from './air-ai.js';
 
 const TYPE_VALUE = { infantry: 1, armor: 1.3, artillery: 1.1 };
 const other = (s) => (s === 'allies' ? 'axis' : 'allies');
@@ -61,13 +62,22 @@ export class Ai {
     const g = this.g;
     if (!this.isMyMove()) return false;
     if (g.combat && ['activate', 'move', 'combat', 'takeGround'].includes(g.phase) && this.tryCombatCard()) return true;
+    if (g.air && this.tryAir()) return true;
     switch (g.phase) {
       case 'play': return this.playCard();
       case 'equip': { const u = this.bestForEquip(); g.equipUnit(u.id, this.bestAccessory()); return true; }
+      case 'setupPlace': { // campagne : obstacles devant ses troupes, renfort près de l'ennemi
+        const kind = g.scenario.setup[g.pending.i].kind, foes = g.units.filter((u) => u.side !== this.side), mine = g.units.filter((u) => u.side === this.side);
+        const near = (h, list) => Math.min(...list.map((u) => distance(h, u)));
+        const val = (h) => (kind === 'unit' ? -near(h, foes) : -Math.abs(near(h, mine) - 1) * 2 - Math.abs(near(h, foes) - 2)) + this.rand() * 0.5;
+        const h = g.setupHexes().map((q) => ({ q, v: val(q) })).sort((a, b) => b.v - a.v)[0].q;
+        g.placeSetup(h.x, h.y); return true;
+      }
       case 'commissar': g.placeCommissar(this.bestForCommissar().id); return true;
       case 'drawChoice': return this.chooseDraw();
       case 'sectionChoice': return this.chooseSection();
       case 'combatOffer': return this.doCombatOffer();
+      case 'airOffer': return this.doAirOffer();
       case 'combatPlace': return this.doCombatPlace();
       case 'ambushOffer': g.respondAmbush(this.wantsAmbush()); return true;
       case 'strike': return this.doStrike();
@@ -526,6 +536,7 @@ export class Ai {
     const g = this.g;
     if (g.pending?.type === 'breakthrough') {
       const u = g.unit(g.pending.unitId);
+      if (g.air && !g.legalTargets(u.id).length && g.planeTarget(u.id)) { g.attackPlane(u.id); return true; }
       if (g.pending.extraMove) { // désert : avancer d'un hexagone de plus si une meilleure attaque s'offre
         const bestHere = (sim) => Math.max(0, ...sim.legalTargets(u.id).map((t) => this.attackValue(sim, sim.unit(u.id), sim.unit(t.targetId), t.dice)));
         let pick = null;
@@ -620,3 +631,4 @@ export class Ai {
 }
 
 installCombatAi(Ai);
+installAirAi(Ai);

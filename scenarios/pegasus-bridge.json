@@ -2,7 +2,7 @@
  "id": "pegasus-bridge",
  "name": "Pegasus Bridge — 6 juin 1944",
  "source": "Mémoire 44, livret de scénarios de base, scénario 1 (p.19). Coordonnées doublées : x = 2*colonne + (rangée impaire ? 1 : 0), y = rangée (0 en haut côté Allemands).",
- "board": "campagne",
+ "front": "ouest", "year": 1944, "board": "campagne",
  "modules": {
   "required": [],
   "optional": []

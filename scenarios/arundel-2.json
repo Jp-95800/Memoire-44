@@ -2,7 +2,7 @@
  "id": "arundel-2",
  "name": "Bataille d'Arundel, acte II — 19 septembre 1943",
  "source": "Mémoire 44 — livret bonus New Flight Plan (« mm_new flight plan_bonus_fr.pdf »), scénario 10 / 20849 (p. 11). Carte relevée sur une grille, comptes conformes à la légende.",
- "board": "campagne",
+ "front": "pacifique", "year": 1943, "board": "campagne",
  "sides": {
   "allies": {
    "name": "Américains",

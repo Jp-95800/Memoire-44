@@ -2,7 +2,7 @@
  "id": "point-175",
  "name": "Du soutien pour Tobrouk (point 175) — 23 novembre 1941",
  "source": "Mémoire 44 — Remembrance, scénario 13 / 23748, de Richard Borg. Carte relevée sur une grille, comptes conformes à la légende.",
- "board": "desert",
+ "front": "mediterranee", "year": 1941, "board": "desert",
  "sides": {
   "allies": {
    "name": "Néo-Zélandais et Britanniques",

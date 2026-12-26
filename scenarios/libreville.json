@@ -2,7 +2,7 @@
  "id": "libreville",
  "name": "Débarquement à Libreville — 9 novembre 1940",
  "source": "Mémoire 44 — Remembrance, scénario 1 / 9176, de jdrommel (p. 2). Carte relevée sur une grille, comptes conformes à la légende.",
- "board": "campagne",
+ "front": "mediterranee", "year": 1940, "board": "campagne",
  "sides": {
   "allies": {
    "name": "France libre",

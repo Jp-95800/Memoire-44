@@ -16,7 +16,7 @@
   "required": [],
   "optional": []
  },
- "firstPlayer": "allies",
+ "front": "pacifique", "year": 1941, "firstPlayer": "allies",
  "medalsToWin": 6,
  "handSize": {
   "allies": 5,

@@ -2,7 +2,7 @@
  "id": "herisson-de-vinovka",
  "name": "Le hérisson de Vinovka — 23-30 août 1942",
  "source": "Mémoire 44 — Remembrance, scénario 22 / 24282, de jdrommel. Carte relevée sur une grille, comptes conformes à la légende.",
- "board": "campagne",
+ "front": "est", "year": 1942, "board": "campagne",
  "sides": {
   "allies": {
    "name": "Soviétiques",

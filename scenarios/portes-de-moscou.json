@@ -2,7 +2,7 @@
  "id": "portes-de-moscou",
  "name": "[Typhon] Aux portes de Moscou — 18 octobre 1941",
  "source": "Mémoire 44 — Front de l'Est, scénario 39 (p. 10-11). Carte relevée sur une grille. Légende : villages russes ×4, forêts enneigées ×15, collines ×9, rivière 6 droites + 2 courbes, villages ×2, pont ×1 (un 2e pont est dessiné sur la carte en 9,7 sous la médaille : gardé), médailles ×2, sacs de sable ×5.",
- "board": "hiver",
+ "front": "est", "year": 1941, "board": "hiver",
  "sides": {
   "allies": {
    "name": "Soviétiques",

@@ -11,7 +11,7 @@
  "id": "ponyri",
  "name": "[Koursk] Ponyri — 5-9 juillet 1943",
  "source": "Mémoire 44 — Front de l'Est, scénario 42 (p. 16-17). Légende : villages ×5, forêts ×8, collines ×3, champs de mines ×5, sacs de sable ×11. « Joueur finlandais » = coquille du livret (Allemands).",
- "board": "campagne",
+ "front": "est", "year": 1943, "board": "campagne",
  "sides": {
   "allies": {
    "name": "Soviétiques",

@@ -2,7 +2,7 @@
  "id": "omaha-d1",
  "name": "[Opération Neptune] Omaha Beach, sortie D1 — 6 juin 1944",
  "source": "Mémoire 44 — scénarios du 80e anniversaire (2024), scénario 3, de jdrommel (« 73-M44_Anniversary_Senario_20240603-1_compressed.pdf », p. 3). Carte relevée sur une grille, comptes conformes à la légende.",
- "board": "plage",
+ "front": "ouest", "year": 1944, "board": "plage",
  "sides": {
   "allies": {
    "name": "Américains",

@@ -2,7 +2,7 @@
   "id": "essai-01",
   "name": "Scénario d'essai — tous les terrains et toutes les unités",
   "note": "Plateau inventé pour tester le jeu, sans équivalent dans les livrets. Produit par outils/essai/generer.py.",
-  "board": "campagne",
+  "front": "ouest", "year": 1944, "board": "campagne",
   "firstPlayer": "allies",
   "medalsToWin": 8,
   "handSize": {"allies": 5, "axis": 5},

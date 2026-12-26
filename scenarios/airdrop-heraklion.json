@@ -2,7 +2,7 @@
  "id": "airdrop-heraklion",
  "name": "[Unternehmen Merkur] Parachutage sur Héraklion — 20 mai 1941",
  "source": "Mémoire 44 — Invasion of Crete (livret anglais « mm_crete.pdf »), scénario 2 / 7616 (p. 3). Carte relevée sur une grille. Légende : aérodrome ×1, villes ×7, côte (rivière) 2 courbes + 6 droites, collines ×7, forêts ×3, sacs de sable ×1, médaille allemande ×1. Partisans crétois = 3 figurines, joués comme la Résistance française ; blindé britannique à 2 figurines.",
- "board": "campagne",
+ "front": "mediterranee", "year": 1941, "board": "campagne",
  "sides": {
   "allies": {
    "name": "Britanniques et Grecs",

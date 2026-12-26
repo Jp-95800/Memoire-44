@@ -2,7 +2,7 @@
  "id": "prise-de-biesheim",
  "name": "La prise de Biesheim — 3-4 février 1945",
  "source": "Mémoire 44 — livret Audie Murphy (« mm_audie_murphy_fr.pdf »), p. 12. Carte relevée sur une grille, comptes conformes à la légende.",
- "board": "campagne",
+ "front": "ouest", "year": 1945, "board": "campagne",
  "sides": {
   "allies": {
    "name": "Américains",

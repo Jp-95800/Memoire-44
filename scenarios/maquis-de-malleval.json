@@ -2,10 +2,10 @@
  "id": "maquis-de-malleval",
  "name": "[Campagne du Vercors] Maquis de Malleval — 29 janvier 1944",
  "source": "Mémoire 44 — Carnet de campagne n° 1 : le Vercors, scénario 1 / 5683 (« mm_cb1_vercors_fr.pdf », p. 6). Carte relevée sur une grille. Légende : église ×1, collines ×19, forêts ×15, montagnes ×14, villes ×5. Chiffre 3 = Résistants à 3 figurines ; badge mortier sur une infanterie allemande.",
- "board": "campagne",
+ "noAir": true, "front": "ouest", "year": 1944, "board": "campagne",
  "sides": {
   "allies": {
-   "name": "Résistance française",
+   "name": "Résistants",
    "adj": "résistante"
   },
   "axis": {

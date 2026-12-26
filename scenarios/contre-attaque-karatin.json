@@ -2,7 +2,7 @@
  "id": "contre-attaque-karatin",
  "name": "[Barbarossa] Contre-attaque à Karatin — 15 juillet 1941",
  "source": "Mémoire 44 — série Remembrance, scénario 9 / 20533, de Richard Borg (« 73-M44-RemembranceScenarios-13072021-9.pdf »). Carte relevée sur une grille. Légende : routes 1 fourche + 1 embranchement + 6 virages + 15 droites, villes ×7, forêts ×12, collines ×7, médailles alliées ×2 (Karatin), pions Exit ×2 (toute la ligne de base alliée). Badges violets = infanterie d'élite allemande ×3.",
- "board": "campagne",
+ "front": "est", "year": 1941, "board": "campagne",
  "sides": {
   "allies": {
    "name": "Soviétiques",

@@ -2,7 +2,7 @@
  "id": "passe-d-halfaya",
  "name": "[Opération Battleaxe] Passe d'Halfaya — 15-17 juin 1941",
  "source": "Mémoire 44 — Théâtre méditerranéen, scénario 01 / 4245 (p. 12-13). Carte relevée sur une grille. Légende : ergs et dunes ×15, routes 1+12+2, pions Exit ×2 (8,0 et 16,0), champs de mines ×7, sacs de sable ×10, barbelés ×11.",
- "board": "desert",
+ "front": "mediterranee", "year": 1941, "board": "desert",
  "sides": {
   "allies": {
    "name": "Britanniques",

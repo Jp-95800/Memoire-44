@@ -2,7 +2,7 @@
  "id": "defense-de-spycker",
  "name": "La défense de Spycker — 30 mai - 2 juin 1940",
  "source": "Mémoire 44 — livret bonus New Flight Plan, scénario 1 / 20628 (« mm_new flight plan_bonus_fr.pdf », p. 2). Carte relevée sur une grille. Légende : église ×1 (Spycker), routes 16 droites + 1 fourche + 1 virage, villes ×7 (dont le château d'Afgand et la ferme Lelieur), canal 4 droits + 1 courbe, forêts ×4, sacs de sable ×8, médaille allemande ×1.",
- "board": "campagne",
+ "front": "ouest", "year": 1940, "board": "campagne",
  "sides": {
   "allies": {
    "name": "Français",

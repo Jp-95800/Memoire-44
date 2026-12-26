@@ -11,7 +11,7 @@
  "id": "vetko",
  "name": "[Guerre d'Hiver] Encerclement à Vetko — 12 janvier 1940",
  "source": "Mémoire 44 — Equipment Pack, scénario bonus 3 / 10923 (« mm_equipement pack_bonus.pdf », p. 4). Légende : routes 1 embranchement + 3 virages + 13 droites, collines ×6, villages ×2, forêts ×14, pions Exit ×2.",
- "board": "hiver",
+ "front": "est", "year": 1940, "board": "hiver",
  "sides": {
   "allies": {
    "name": "Soviétiques",

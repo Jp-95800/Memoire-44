@@ -2,7 +2,7 @@
  "id": "suomussalmi",
  "name": "Suomussalmi — 8-16 décembre 1939",
  "source": "Mémoire 44 — Front de l'Est, scénario 38 (p. 8-9). Carte relevée sur une grille (image unique). Légende : rivière/lac gelé ×17 (7 courbes + 10 droites), forêts enneigées ×16, collines ×7, villages ×4 (2 + 2), bunker ×1, sacs de sable ×7. Les Finlandais jouent du côté « Axe » (haut du plateau), les Soviétiques du côté « Alliés » (bas).",
- "board": "hiver",
+ "front": "est", "year": 1939, "board": "hiver",
  "sides": {
   "allies": {
    "name": "Soviétiques",

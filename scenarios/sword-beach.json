@@ -2,7 +2,7 @@
  "id": "sword-beach",
  "name": "Sword Beach — 6 juin 1944",
  "source": "Mémoire 44, livret de scénarios de base, scénario 3 (p.21). Coordonnées doublées : x = 2*colonne + (rangée impaire ? 1 : 0), y = rangée (0 en haut côté Allemands). Plateau « plage » : rangées 4 à 6 = sable, 7 et 8 = mer. Pictogrammes : disques gris (bleus sur la carte) = barbelés ×10, poutres croisées = obstacles antichars ×7.",
- "board": "plage",
+ "front": "ouest", "year": 1944, "board": "plage",
  "modules": {
   "required": [],
   "optional": []

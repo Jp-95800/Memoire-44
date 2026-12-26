@@ -2,7 +2,7 @@
  "id": "chute-de-tobrouk",
  "name": "La chute de Tobrouk — 20 juin 1942",
  "source": "Mémoire 44 — livret bonus New Flight Plan (« mm_new flight plan_bonus_fr.pdf »), scénario 7 / 20388 (p. 8). Carte relevée sur une grille, comptes conformes à la légende.",
- "board": "desert",
+ "front": "mediterranee", "year": 1942, "board": "desert",
  "sides": {
   "allies": {
    "name": "Indiens et Britanniques",

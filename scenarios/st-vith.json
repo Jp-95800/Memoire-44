@@ -2,7 +2,7 @@
  "id": "st-vith",
  "name": "St. Vith, Ardennes — 20-22 décembre 1944",
  "source": "Mémoire 44, livret de scénarios de base, scénario 15 (p.33). Coordonnées doublées. Légende : collines ×20, forêts ×16, villages ×5 (St Vith), sacs de sable ×6 (sous les unités alliées de la crête du Prumeberg). Les 6 collines de la rangée 6 (flèches « Collines infranchissables ») portent impassable:true, champ ignoré par le moteur actuel.",
- "board": "campagne",
+ "front": "ouest", "year": 1944, "board": "campagne",
  "modules": {
   "required": [],
   "optional": []

@@ -5,6 +5,7 @@
 import { neighbors } from '../engine/hex.js';
 import { TERRAINS, OBSTACLES } from '../engine/data/terrains.js';
 import { BADGES, DEFAULT_FIGURES } from '../engine/data/badges.js';
+import { PLANES, AIR_MOVE } from '../engine/data/air-deck.js';
 
 const TYPE_FR = { infantry: 'Infanterie', armor: 'Blindés', artillery: 'Artillerie' };
 const AGAINST = { infantry: "l'infanterie", armor: 'les blindés', artillery: "l'artillerie" };
@@ -166,7 +167,8 @@ function terrainRules(game, cell) {
   if (T.iceDice) out.push(`En y entrant (ou en y reculant), on lance ${T.iceDice} dés : une figurine perdue par étoile.`);
   if (T.road || cell.road) out.push('Une unité qui part d\'une route et reste dessus avance d\'1 hexagone de plus.');
   if (cell.cliff) out.push("Falaise : depuis la plage ou la mer, y monter compte pour 2 hexagones ; les blindés ne peuvent pas.");
-  if (T.hillAdvantage && r.highHills) out.push("Colline haute : y monter compte pour 2 hexagones, 1 seul de colline à colline.");
+  if (T.hillAdvantage && r.highHills) out.push(r.plateau ? "Colline escarpée : y monter depuis l'extérieur compte pour 2 hexagones ; 1 seul depuis une autre colline ou depuis le plateau." : "Colline haute : y monter compte pour 2 hexagones, 1 seul de colline à colline.");
+  if (r.plateau?.some(([a, b]) => a === cell.x && b === cell.y)) out.push("Plateau : à la hauteur des collines qui l'entourent. L'infanterie et les blindés qui attaquent d'en bas lancent 1 dé de moins.");
   if (T.defense && !blocked) out.push(defenseLine(T.defense));
   if (T.defenseAll) out.push(`Protection : −${T.defenseAll} dé contre tout attaquant, artillerie comprise.`);
   if (T.hillAdvantage && !blocked) out.push("Protection : −1 dé contre l'infanterie et les blindés qui n'attaquent pas depuis une colline (l'artillerie n'est pas gênée).");
@@ -271,6 +273,18 @@ function scenarioLines(game, x, y, camp) {
   return out;
 }
 
+/** Un avion et ses effets au sol (New Flight Plan p. 3-7). */
+function planeRules(p) {
+  const P = PLANES[p.type], ammo = [p.mg && `${p.mg} jeton${s(p.mg)} mitrailleuse`, p.bomb && `${p.bomb} bombe${s(p.bomb)}`].filter(Boolean).join(' et ') || 'aucune : il quitte le plateau au prochain tour de son camp';
+  return [
+    `Munitions restantes : ${ammo}.`,
+    p.landed ? "Posé sur un aérodrome : il est ravitaillé au début de son tour. On l'attaque comme une unité au sol ; un seul coup au but le détruit." : `En vol : ${AIR_MOVE} hexagones par activation, au-dessus de tout. Il pose ses jetons sur les ennemis survolés : 1 dé par jeton.`,
+    `Duel contre un avion ennemi : ${P.duel} dé${s(P.duel)}.`,
+    p.landed ? "L'abattre rapporte 1 médaille." : "Une unité ennemie voisine (l'artillerie : à 2 hexagones) peut lui tirer dessus. Une grenade touche ; on relance ce dé : grenade, l'avion est abattu (1 médaille) ; drapeau, il quitte le plateau.",
+    "Une unité ennemie voisine doit combattre au contact, et aucune ne peut entrer sur son hexagone.",
+  ];
+}
+
 /** Fiche complète d'un hexagone : terrain, particularités, objectifs, unité. */
 export function hexSheet(game, x, y, camp = CAMP) {
   const cell = game.cell(x, y);
@@ -283,6 +297,8 @@ export function hexSheet(game, x, y, camp = CAMP) {
   if (covers > 1) sections.at(-1).lines.push("Les protections du terrain et de l'obstacle ne s'additionnent pas : la meilleure compte.");
   const sc = scenarioLines(game, x, y, camp);
   if (sc.length) sections.push({ kind: 'scenario', title: 'Objectif du scénario', lines: sc });
+  const pl = game.planeAt?.(x, y);
+  if (pl) sections.push({ kind: 'plane', title: `Avion (${camp[pl.side]}) : ${PLANES[pl.type].name}`, lines: planeRules(pl) });
   const u = game.unitAt(x, y);
   if (u) {
     const state = [`${u.figs} figurine${s(u.figs)} sur ${u.maxFigs}.`];

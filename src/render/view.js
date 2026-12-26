@@ -6,6 +6,7 @@ import { makeUnitModel, makeBarge, modelSig, makeBadge, badgeModel, faceBadge, s
 import { OrbitControls } from './controls.js';
 import { Fx } from './fx.js';
 import { Dice3D } from './dice.js';
+import { installPlanes } from './planes.js';
 import { waterTime } from './water.js';
 import { Weather, weatherPref, resolveWeather } from './weather.js';
 
@@ -55,6 +56,7 @@ export class View {
     this.bargeGroups = new Map();
     this.bargeLayer = new THREE.Group();
     this.scene.add(this.bargeLayer);
+    this._initPlanes();
     this.fx = new Fx(this.scene, quality);
     this.dice = new Dice3D(quality);
     this._impactAt = 0;          // instant (horloge des effets) où le dernier coup arrive
@@ -110,6 +112,7 @@ export class View {
       this._dying.push(g);
     }
     this._syncBarges(instant);
+    this._syncPlanes(instant);
     this.board.refreshObstacles();
     this.board.setObjectives(this.game.objectives);
     this.board.setControl(this.game);
@@ -193,12 +196,13 @@ export class View {
     const r = this.canvas.getBoundingClientRect();
     const ndc = new THREE.Vector2(((clientX - r.left) / r.width) * 2 - 1, -((clientY - r.top) / r.height) * 2 + 1);
     this.raycaster.setFromCamera(ndc, this.camera);
-    const hits = this.raycaster.intersectObjects([this.unitLayer, this.board.group], true);
+    const hits = this.raycaster.intersectObjects([this.unitLayer, this.planeLayer, this.board.group], true);
     let hexHit = null;
     for (const h of hits) {
       let o = h.object;
       while (o) {
         if (o.userData?.unitId) return { unitId: o.userData.unitId };
+        if (o.parent === this.planeLayer) { if (o.visible) return { ...o.userData.hex, plane: true }; break; }
         if (!hexHit && o.userData?.hex) hexHit = o.userData.hex;
         o = o.parent;
       }
@@ -218,7 +222,8 @@ export class View {
     const to = e.to ? this._world(e.to) : tg?.position.clone();
     if (!to) return;
     let travel;
-    if (e.strike) {
+    if (e.air) travel = this.airStrafe(e, to);
+    else if (e.strike) {
       const side = this.game.turn;
       const dir = (this.game.homeEdge?.[side] ?? (side === 'allies' ? 'bottom' : 'top')) === 'bottom' ? 1 : -1;
       travel = this.fx.strike(to, e.strike, e.hits, dir);
@@ -260,6 +265,7 @@ export class View {
       f.scale.setScalar(0.85 + 0.15 * Math.sin(t * 1.3 + ph));
     }
     this.dice.update(dt);
+    this._animatePlanes(dt, t);
     for (const g of this.unitGroups.values()) {
       faceBadge(g, this.controls.azimuth);
       const moving = g.userData.target && g.position.distanceTo(g.userData.target) > 0.03;
@@ -326,3 +332,5 @@ export class View {
     requestAnimationFrame(this._loop);
   }
 }
+
+installPlanes(View);

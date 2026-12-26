@@ -2,7 +2,7 @@
  "id": "arracourt",
  "name": "Arracourt — 19 septembre 1944",
  "source": "Mémoire 44, livret de scénarios de base, scénario 14 (p.32). Coordonnées doublées. Légende : villages ×6, rivière droite ×3 + courbe ×1 (canal Marne-Rhin), forêts ×12, collines ×9, pont ×1 (sur la rivière en (20,0)), sacs de sable ×1 (devant le canon en (9,7)). Unités allemandes en bleu (haut), américaines en vert (bas).",
- "board": "campagne",
+ "front": "ouest", "year": 1944, "board": "campagne",
  "modules": {
   "required": [],
   "optional": []

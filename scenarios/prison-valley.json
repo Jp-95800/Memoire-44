@@ -2,7 +2,7 @@
  "id": "prison-valley",
  "name": "[Unternehmen Merkur] Prison Valley — 20-21 mai 1941",
  "source": "Mémoire 44 — Invasion of Crete (« mm_crete.pdf », en anglais), scénario 4 / 7618 (p. 5). Sacs de sable : 7 sur la carte, 6 dans la légende (la carte est suivie). Carte relevée sur une grille, comptes conformes à la légende.",
- "board": "campagne",
+ "front": "mediterranee", "year": 1941, "board": "campagne",
  "sides": {
   "allies": {
    "name": "Britanniques",

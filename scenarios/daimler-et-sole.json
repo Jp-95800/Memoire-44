@@ -2,7 +2,7 @@
  "id": "daimler-et-sole",
  "name": "« Daimler » et « Sole » — 6 juin 1944",
  "source": "Mémoire 44 — livret bonus New Flight Plan (« mm_new flight plan_bonus_fr.pdf »), scénario 2 / 20889 (p. 3). Carte relevée sur une grille, comptes conformes à la légende.",
- "board": "campagne",
+ "front": "ouest", "year": 1944, "board": "campagne",
  "sides": {
   "allies": {
    "name": "Britanniques",

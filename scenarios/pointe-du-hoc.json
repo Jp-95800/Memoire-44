@@ -2,7 +2,7 @@
  "id": "pointe-du-hoc",
  "name": "Pointe-du-Hoc — 6 juin 1944",
  "source": "Mémoire 44, livret de scénarios de base, scénario 4 (p.22). Coordonnées doublées. Plateau « plage » : rangées 5 et 6 = sable, 7 et 8 = mer ; rangée 4 et trois hexagones en avancée = falaise (cliff:true). Pictogrammes : disques gris (bleus sur la carte) = barbelés ×7, mur bas = sacs de sable ×2.",
- "board": "plage",
+ "front": "ouest", "year": 1944, "board": "plage",
  "modules": {
   "required": [],
   "optional": []

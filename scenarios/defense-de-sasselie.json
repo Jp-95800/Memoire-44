@@ -11,7 +11,7 @@
  "id": "defense-de-sasselie",
  "name": "[Barbarossa] La défense de Sasselié — 15 août 1941",
  "source": "Mémoire 44 — série Remembrance, scénario 10 / 23425, de jdrommel (« 73-M44-RemembranceScenarios-27072021-10.pdf »). Légende : lacs ×4, église ×1, gare ×1, voies ferrées ×6, villes ×6, forêts ×9, sacs de sable ×7, pions Exit ×2 (toute la ligne de base de l'Axe).",
- "board": "campagne",
+ "front": "est", "year": 1941, "board": "campagne",
  "sides": {
   "allies": {
    "name": "Soviétiques",

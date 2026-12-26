@@ -2,7 +2,7 @@
  "id": "retraite-britannique",
  "name": "Retraite britannique — 14 juin 1942",
  "source": "Mémoire 44 — Théâtre méditerranéen, scénario 8 / 4241 (« 96-memoire-44-mediterranean-theater-regle.pdf », p. 26-27). Carte relevée sur une grille, comptes conformes à la légende.",
- "board": "desert",
+ "front": "mediterranee", "year": 1942, "board": "desert",
  "sides": {
   "allies": {
    "name": "Britanniques",

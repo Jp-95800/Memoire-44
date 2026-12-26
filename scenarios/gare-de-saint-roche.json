@@ -16,7 +16,7 @@
   "required": [],
   "optional": []
  },
- "firstPlayer": "axis",
+ "front": "ouest", "year": 1940, "firstPlayer": "axis",
  "medalsToWin": 5,
  "handSize": {
   "allies": 5,

@@ -2,7 +2,7 @@
  "id": "mont-austen",
  "name": "[Guadalcanal] Pentes du mont Austen — 10-22 janvier 1943",
  "source": "Mémoire 44 — Guerre du Pacifique, scénario 51 (« mm_pacific_fr.pdf », p. 16-17). Carte relevée sur une grille, comptes conformes à la légende.",
- "board": "campagne",
+ "front": "pacifique", "year": 1943, "board": "campagne",
  "sides": {
   "allies": {
    "name": "Américains",

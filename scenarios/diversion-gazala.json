@@ -2,7 +2,7 @@
  "id": "diversion-gazala",
  "name": "Diversion italienne à Gazala — 26 mai 1942",
  "source": "Mémoire 44 — livret bonus Equipment Pack (« mm_equipement pack_bonus.pdf »), scénario 8 / 4229 (p. 10). Carte relevée sur une grille, comptes conformes à la légende.",
- "board": "desert",
+ "front": "mediterranee", "year": 1942, "board": "desert",
  "sides": {
   "allies": {
    "name": "Britanniques",

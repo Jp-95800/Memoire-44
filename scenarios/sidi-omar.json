@@ -11,7 +11,7 @@
  "id": "sidi-omar",
  "name": "[Opération Crusader] Retranchés à Sidi Omar — 25 novembre 1941",
  "source": "Mémoire 44 — Théâtre méditerranéen, scénario 03 / 1324 (p. 16-17). Légende : collines ×10, pions Exit ×2, sacs de sable ×7.",
- "board": "desert",
+ "front": "mediterranee", "year": 1941, "board": "desert",
  "sides": {
   "allies": {
    "name": "Britanniques",

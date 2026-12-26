@@ -1,0 +1,360 @@
+{
+ "id": "assaut-vassieux",
+ "name": "Assaut sur Vassieux-en-Vercors — 21 juillet 1944",
+ "source": "Mémoire 44 — Carnet de campagne du Vercors, scénario 3 / 5933 (« mm_cb1_vercors_fr.pdf », p. 8). Carte relevée sur une grille, comptes conformes à la légende.",
+ "noAir": true, "front": "ouest", "year": 1944, "board": "campagne",
+ "sides": {
+  "allies": {
+   "name": "Résistants",
+   "adj": "résistante"
+  },
+  "axis": {
+   "name": "Allemands",
+   "adj": "allemande"
+  }
+ },
+ "modules": {
+  "required": [],
+  "optional": []
+ },
+ "firstPlayer": "axis",
+ "medalsToWin": 5,
+ "handSize": {
+  "allies": 5,
+  "axis": 5
+ },
+ "homeEdge": {
+  "allies": "bottom",
+  "axis": "top"
+ },
+ "objectives": [],
+ "zoneObjectives": [],
+ "rules": {
+  "removeCards": [
+   "barrage"
+  ],
+  "redrawCards": {
+   "side": "allies",
+   "effects": [
+    "airstrike"
+   ]
+  }
+ },
+ "briefing": {
+  "axis": [
+   "Vos planeurs se sont posés autour de Vassieux : écrasez la Résistance.",
+   "Vous prenez 5 cartes de Commandement. Vous jouez en premier.",
+   "La piste d'atterrissage n'a aucun effet."
+  ],
+  "allies": [
+   "L'ennemi est au milieu de vous : encerclez-le avant l'arrivée de ses renforts.",
+   "Vous prenez 5 cartes de Commandement.",
+   "Résistance (3 figurines) : vos unités entrent sur un terrain et combattent dans le même tour, et reculent de 1 à 3 hexagones.",
+   "Attaque aérienne vous est interdite : si vous la piochez, elle est défaussée et remplacée.",
+   "La piste d'atterrissage n'a aucun effet."
+  ]
+ },
+ "victory": "5 médailles.",
+ "note": "Carte Tir de barrage retirée du paquet.",
+ "hexes": [
+  {
+   "x": 0,
+   "y": 0,
+   "terrain": "hill"
+  },
+  {
+   "x": 14,
+   "y": 0,
+   "terrain": "forest"
+  },
+  {
+   "x": 20,
+   "y": 0,
+   "terrain": "forest"
+  },
+  {
+   "x": 1,
+   "y": 1,
+   "terrain": "hill"
+  },
+  {
+   "x": 7,
+   "y": 1,
+   "terrain": "forest"
+  },
+  {
+   "x": 11,
+   "y": 1,
+   "terrain": "airfield"
+  },
+  {
+   "x": 23,
+   "y": 1,
+   "terrain": "forest"
+  },
+  {
+   "x": 0,
+   "y": 2,
+   "terrain": "hill"
+  },
+  {
+   "x": 10,
+   "y": 2,
+   "terrain": "airfield"
+  },
+  {
+   "x": 14,
+   "y": 2,
+   "terrain": "village"
+  },
+  {
+   "x": 16,
+   "y": 2,
+   "terrain": "village"
+  },
+  {
+   "x": 5,
+   "y": 3,
+   "terrain": "hill"
+  },
+  {
+   "x": 7,
+   "y": 3,
+   "terrain": "hill"
+  },
+  {
+   "x": 19,
+   "y": 3,
+   "terrain": "forest"
+  },
+  {
+   "x": 6,
+   "y": 4,
+   "terrain": "hill"
+  },
+  {
+   "x": 8,
+   "y": 4,
+   "terrain": "forest"
+  },
+  {
+   "x": 24,
+   "y": 4,
+   "terrain": "forest"
+  },
+  {
+   "x": 3,
+   "y": 5,
+   "terrain": "village"
+  },
+  {
+   "x": 11,
+   "y": 5,
+   "terrain": "forest"
+  },
+  {
+   "x": 17,
+   "y": 5,
+   "terrain": "forest"
+  },
+  {
+   "x": 16,
+   "y": 6,
+   "terrain": "forest"
+  },
+  {
+   "x": 22,
+   "y": 6,
+   "terrain": "village"
+  },
+  {
+   "x": 24,
+   "y": 6,
+   "terrain": "hill"
+  },
+  {
+   "x": 3,
+   "y": 7,
+   "terrain": "forest"
+  },
+  {
+   "x": 7,
+   "y": 7,
+   "terrain": "forest"
+  },
+  {
+   "x": 23,
+   "y": 7,
+   "terrain": "hill"
+  },
+  {
+   "x": 2,
+   "y": 8,
+   "terrain": "forest"
+  },
+  {
+   "x": 10,
+   "y": 8,
+   "terrain": "forest"
+  },
+  {
+   "x": 12,
+   "y": 8,
+   "terrain": "village"
+  },
+  {
+   "x": 18,
+   "y": 8,
+   "terrain": "forest"
+  },
+  {
+   "x": 22,
+   "y": 8,
+   "terrain": "hill"
+  },
+  {
+   "x": 24,
+   "y": 8,
+   "terrain": "hill"
+  }
+ ],
+ "units": [
+  {
+   "id": "g1",
+   "side": "axis",
+   "type": "infantry",
+   "x": 14,
+   "y": 0
+  },
+  {
+   "id": "g2",
+   "side": "axis",
+   "type": "infantry",
+   "x": 18,
+   "y": 0
+  },
+  {
+   "id": "g3",
+   "side": "axis",
+   "type": "infantry",
+   "x": 3,
+   "y": 1
+  },
+  {
+   "id": "g4",
+   "side": "axis",
+   "type": "infantry",
+   "x": 11,
+   "y": 1
+  },
+  {
+   "id": "g5",
+   "side": "axis",
+   "type": "infantry",
+   "x": 2,
+   "y": 2
+  },
+  {
+   "id": "g6",
+   "side": "axis",
+   "type": "infantry",
+   "x": 10,
+   "y": 2
+  },
+  {
+   "id": "g7",
+   "side": "axis",
+   "type": "infantry",
+   "x": 23,
+   "y": 3
+  },
+  {
+   "id": "g8",
+   "side": "axis",
+   "type": "infantry",
+   "x": 15,
+   "y": 5
+  },
+  {
+   "id": "a1",
+   "side": "allies",
+   "type": "infantry",
+   "x": 7,
+   "y": 1,
+   "nation": "fr",
+   "badge": "resistance"
+  },
+  {
+   "id": "a2",
+   "side": "allies",
+   "type": "infantry",
+   "x": 14,
+   "y": 2,
+   "nation": "fr",
+   "badge": "resistance"
+  },
+  {
+   "id": "a3",
+   "side": "allies",
+   "type": "infantry",
+   "x": 16,
+   "y": 2,
+   "nation": "fr",
+   "badge": "resistance"
+  },
+  {
+   "id": "a4",
+   "side": "allies",
+   "type": "infantry",
+   "x": 3,
+   "y": 5,
+   "nation": "fr",
+   "badge": "resistance"
+  },
+  {
+   "id": "a5",
+   "side": "allies",
+   "type": "infantry",
+   "x": 22,
+   "y": 6,
+   "nation": "fr",
+   "badge": "resistance"
+  },
+  {
+   "id": "a6",
+   "side": "allies",
+   "type": "infantry",
+   "x": 7,
+   "y": 7,
+   "nation": "fr",
+   "badge": "resistance"
+  },
+  {
+   "id": "a7",
+   "side": "allies",
+   "type": "infantry",
+   "x": 2,
+   "y": 8,
+   "nation": "fr",
+   "badge": "resistance"
+  },
+  {
+   "id": "a8",
+   "side": "allies",
+   "type": "infantry",
+   "x": 12,
+   "y": 8,
+   "nation": "fr",
+   "badge": "resistance"
+  },
+  {
+   "id": "a9",
+   "side": "allies",
+   "type": "infantry",
+   "x": 18,
+   "y": 8,
+   "nation": "fr",
+   "badge": "resistance"
+  }
+ ]
+}

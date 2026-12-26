@@ -197,7 +197,8 @@ export class Hud {
 
   /** Recharge la page puis reprend automatiquement la partie enregistrée. */
   reloadKeepingGame() {
-    try { sessionStorage.setItem('m44resume', '1'); } catch { /* sans effet */ }
+    this.saveNow?.();
+    try { sessionStorage.setItem('m44resume', this.saveId ?? '1'); } catch { /* sans effet */ }
     location.reload();
   }
 
@@ -327,7 +328,7 @@ export class Hud {
     turnEl.append(no, camp ?? '');
     $('turn').dataset.side = d.turnSide ?? d.side;
     // médailles : pastille verte = Alliés, pastille bleue = Allemands
-    $('score').innerHTML = `<span>🏅&nbsp;<i class="dot a"></i>${Number(d.medals.allies)} – ${Number(d.medals.axis)}<i class="dot x"></i><small>/&nbsp;${Number(d.medalsToWin)}</small></span>`;
+    $('score').innerHTML = `<span>🏅&nbsp;<i class="dot a"></i>${Number(d.medals.allies)} – ${Number(d.medals.axis)}<i class="dot x"></i><small>/&nbsp;${String(d.medalsToWin).replace(/[^\d –]/g, '')}</small></span>`;
     this._nightGauge(d.night);
     $('medals').title = `Médailles : ${d.camp?.allies ?? 'Alliés'} ${d.medals.allies}, ${d.camp?.axis ?? 'Allemands'} ${d.medals.axis} (objectif ${d.medalsToWin})`;
 
@@ -369,7 +370,7 @@ export class Hud {
       const el = document.createElement('button');
       el.className = 'card' + (c.combat ? ' combat' : '') + (c.id === d.selectedCard ? ' sel' : '');
       el.title = c.text ?? '';
-      el.innerHTML = `<b>${c.combat ? '⚡ Combat' : c.kind === 'tactic' ? 'Tactique' : 'Section'}</b><span></span>`;
+      el.innerHTML = `<b>${c.air ? '✈ Aérien' : c.combat ? '⚡ Combat' : c.kind === 'tactic' ? 'Tactique' : 'Section'}</b><span></span>`;
       el.querySelector('span').textContent = c.name;
       el.onclick = choosing ? () => this.ctl.playCard(c.id) : c.combat ? () => this.toast(c.text, 7000) : () => { this.peek = false; this.update(d); };
       hand.appendChild(el);

@@ -2,7 +2,7 @@
  "id": "bataille-pour-oran",
  "name": "Bataille pour Oran — 9 novembre 1942",
  "source": "Mémoire 44 — Remembrance, scénario 25 / 13177, de jdrommel. Carte relevée sur une grille, comptes conformes à la légende.",
- "board": "campagne",
+ "front": "mediterranee", "year": 1942, "board": "campagne",
  "sides": {
   "allies": {
    "name": "Américains",

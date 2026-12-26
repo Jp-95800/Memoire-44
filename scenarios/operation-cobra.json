@@ -2,7 +2,7 @@
  "id": "operation-cobra",
  "name": "Opération Cobra — 25-26 juillet 1944",
  "source": "Mémoire 44, livret de scénarios de base, scénario 8 (p.26). Coordonnées doublées. Légende : bocage ×12, villes ×5, forêts ×9, rivière ×5 + 1 courbe, médailles ×2 (Saint-Gilles, Marigny). Pont sur la rivière de Vire en (1,7) ; les 6 tuiles de rivière : (0,6),(1,7),(2,8) et (24,4),(23,5),(24,6).",
- "board": "campagne",
+ "front": "ouest", "year": 1944, "board": "campagne",
  "modules": {
   "required": [],
   "optional": []

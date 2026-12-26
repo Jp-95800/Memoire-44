@@ -2,7 +2,7 @@
  "id": "diables-verts",
  "name": "Les Diables Verts à Vierville — 7 juin 1944",
  "source": "Mémoire 44 — livret bonus New Flight Plan (« mm_new flight plan_bonus_fr.pdf »), scénario 4 / 20923 (p. 5). Carte relevée sur une grille, comptes conformes à la légende.",
- "board": "campagne",
+ "front": "ouest", "year": 1944, "board": "campagne",
  "sides": {
   "allies": {
    "name": "Américains",

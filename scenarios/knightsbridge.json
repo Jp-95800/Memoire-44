@@ -2,7 +2,7 @@
  "id": "knightsbridge",
  "name": "[Bataille de Gazala] Knightsbridge — 12 juin 1942",
  "source": "Mémoire 44 — Terrain Pack, scénario 34 (p. 16-17). Carte relevée sur une grille. Légende : oued ×2 + ×1 (droits et courbe), oasis ×2, village nord-africain ×1, collines ×3.",
- "board": "desert",
+ "front": "mediterranee", "year": 1942, "board": "desert",
  "sides": {
   "allies": {
    "name": "Britanniques",

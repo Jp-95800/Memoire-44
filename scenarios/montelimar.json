@@ -2,7 +2,7 @@
  "id": "montelimar",
  "name": "Montélimar — Campagne de Provence, 25 août 1944",
  "source": "Mémoire 44, livret de scénarios de base, scénario 12 (p.30). Coordonnées doublées. Légende : 5 villes, 3 rivières droites + 2 courbes (rangée du haut, hexagones x=12..20 y=0, orientation non représentée), 16 collines, 9 forêts, 1 médaille alliée (Rhône), 2 médailles allemandes (Bonlieu, Grane). Collines de la rangée de droite = « infranchissables » (champ impassable:true, voir note).",
- "board": "campagne",
+ "front": "ouest", "year": 1944, "board": "campagne",
  "modules": {
   "required": [],
   "optional": []

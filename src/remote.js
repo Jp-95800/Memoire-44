@@ -14,6 +14,7 @@ export const ACTIONS = [
   'placeReinforcement', 'callReinforcement', 'flagMove', 'resupply', 'equipUnit', 'layBridge', 'attackBunker',
   'playCombat', 'respondCombat', 'placeCombat', 'skipCombatPlace', 'demine',
   'heal', 'demolish', 'playBridgeCard',
+  'placeSetup', 'airWithdraw', 'airDeploy', 'airActivate', 'airCancel', 'airMoveOrder', 'airPlay', 'airCardEffect', 'airMove', 'airRespond', 'airAttack', 'airDuel', 'attackPlane',
 ];
 
 /**
@@ -77,7 +78,7 @@ export async function decodePayload(str) {
 
 /** Contenu du lien envoyé à l'adversaire. */
 export function payloadOf(rec) {
-  return { v: 1, id: rec.id, sc: rec.scenarioId, seed: rec.seed, from: rec.mySide, app: self.APP_VERSION ?? null, log: rec.log, ...(rec.combatCards ? { cc: rec.combatCards } : {}) };
+  return { v: 1, id: rec.id, sc: rec.scenarioId, seed: rec.seed, from: rec.mySide, app: self.APP_VERSION ?? null, log: rec.log, ...(rec.combatCards ? { cc: rec.combatCards } : {}), ...(rec.air ? { air: 1 } : {}) };
 }
 
 /** Adresse complète du jeu avec la partie : https://…/Memoire-44/#p=… */
@@ -121,10 +122,10 @@ export function deleteRemote(id) {
 }
 
 /** Nouvelle partie à distance créée sur ce téléphone. */
-export function newRemote({ scenarioId, scenarioName, mySide, phone = '', combatCards = null }) {
+export function newRemote({ scenarioId, scenarioName, mySide, phone = '', combatCards = null, air = false }) {
   const rnd = new Uint32Array(2);
   crypto.getRandomValues(rnd);
-  return { id: rnd[0].toString(36) + Date.now().toString(36), scenarioId, scenarioName, seed: rnd[1], mySide, phone: normPhone(phone), log: [], sentLen: 0, ...(combatCards ? { combatCards } : {}) };
+  return { id: rnd[0].toString(36) + Date.now().toString(36), scenarioId, scenarioName, seed: rnd[1], mySide, phone: normPhone(phone), log: [], sentLen: 0, ...(combatCards ? { combatCards } : {}), ...(air ? { air: true } : {}) };
 }
 
 /**
@@ -134,7 +135,7 @@ export function newRemote({ scenarioId, scenarioName, mySide, phone = '', combat
  */
 export function mergeIncoming(p, known) {
   if (!known) {
-    const rec = { id: p.id, scenarioId: p.sc, scenarioName: null, seed: p.seed, mySide: other(p.from), phone: '', log: [], sentLen: p.log.length, ...(p.cc ? { combatCards: p.cc } : {}) };
+    const rec = { id: p.id, scenarioId: p.sc, scenarioName: null, seed: p.seed, mySide: other(p.from), phone: '', log: [], sentLen: p.log.length, ...(p.cc ? { combatCards: p.cc } : {}), ...(p.air ? { air: true } : {}) };
     return { rec, fresh: p.log, status: 'new' };
   }
   const same = (a, b) => JSON.stringify(a) === JSON.stringify(b);

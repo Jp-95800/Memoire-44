@@ -2,7 +2,7 @@
  "id": "juno-beach",
  "name": "[Opération Neptune] Juno Beach — 6 juin 1944",
  "source": "Mémoire 44 — scénarios du 80e anniversaire (2024), scénario 2, de Richard Borg (« 73-M44_Anniversary_Senario_20240603-1_compressed.pdf », p. 2 ; publié à l'origine dans l'Air Pack). Carte relevée sur une grille. Légende : rivière 7 courbes + 6 droites + 1 fourche, villes ×6, colline ×1, bunkers ×2, ponts ×2, péniches ×4, hérissons ×9, barbelés ×8, sacs de sable ×2, médailles alliées ×5.",
- "board": "plage",
+ "front": "ouest", "year": 1944, "board": "plage",
  "sides": {
   "allies": {
    "name": "Canadiens",

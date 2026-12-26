@@ -30,7 +30,7 @@
  "id": "gazala-engagement-blinde",
  "name": "[Gazala] Engagement blindé — 27 mai 1942",
  "source": "Mémoire 44 — Théâtre méditerranéen, scénario 06 / 4232 (p. 22-23). Légende : routes 10 droites + 2 virages, collines ×11, médailles 1 alliée + 1 allemande.",
- "board": "desert",
+ "front": "mediterranee", "year": 1942, "board": "desert",
  "sides": {
   "allies": {
    "name": "Britanniques",

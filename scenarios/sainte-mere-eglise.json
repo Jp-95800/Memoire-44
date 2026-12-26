@@ -2,7 +2,7 @@
  "id": "sainte-mere-eglise",
  "name": "Sainte Mère-Église — 6 juin 1944",
  "source": "Mémoire 44, livret de scénarios de base, scénario 2 (p.20). Coordonnées doublées. Terrain transcrit depuis la carte ; la haie verte de l'unité alliée à gauche est bien des sacs de sable sur une colline (confirmé).",
- "board": "campagne",
+ "front": "ouest", "year": 1944, "board": "campagne",
  "modules": {
   "required": [],
   "optional": []

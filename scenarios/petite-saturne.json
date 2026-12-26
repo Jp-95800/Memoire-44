@@ -2,7 +2,7 @@
  "id": "petite-saturne",
  "name": "Opération Petite Saturne — 16 décembre 1942",
  "source": "Mémoire 44 — livret bonus Equipment Pack (« mm_equipement pack_bonus.pdf »), scénario 6 / 10913 (p. 7). Carte relevée sur une grille, comptes conformes à la légende.",
- "board": "hiver",
+ "front": "est", "year": 1942, "board": "hiver",
  "sides": {
   "allies": {
    "name": "Soviétiques",

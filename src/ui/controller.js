@@ -7,6 +7,7 @@ import { sfx } from '../audio/sound.js';
 import { hexSheet, badgeSheet } from './rules-text.js';
 import { installCombatUi } from './combat-cards-ui.js';
 import { installSpecialUi } from './special-rules-ui.js';
+import { installAirUi } from './air-ui.js';
 import { BADGES } from '../engine/data/badges.js';
 
 const other = (s) => (s === 'allies' ? 'axis' : 'allies');
@@ -36,7 +37,7 @@ export function aiSpeedFactor() {
 }
 
 export class Controller {
-  constructor(game, view, ui, { hotseat = true, humanSide = null, aiSide = null, onChange = null, remote = null, onSend = null, log = null, endStatus = null } = {}) {
+  constructor(game, view, ui, { hotseat = true, humanSide = null, aiSide = null, onChange = null, remote = null, onSend = null, log = null, endStatus = null, campaignEnd = null } = {}) {
     this.game = game; this.view = view; this.ui = ui;
     this.hotseat = hotseat;
     this.humanSide = humanSide;
@@ -65,6 +66,7 @@ export class Controller {
     this.remote = remote;          // RemotePlayer (ou null)
     this.onSend = onSend;          // envoi du lien à l'adversaire (WhatsApp)
     this.endStatus = endStatus;    // fin de partie à distance : 'toSend' | 'sent' | null
+    this.campaignEnd = campaignEnd; // fin d'une bataille de campagne : texte et bouton de l'écran de fin
     this.log = log;                // journal des actions (pour annuler un déplacement)
     this.ai = remote ?? (aiSide ? new Ai(game, aiSide) : null);
     view.controls.onTap = (x, y) => this.tap(view.pick(x, y));
@@ -88,8 +90,12 @@ export class Controller {
     const g = this.game;
     const unitAtHit = hit.unitId ? g.unit(hit.unitId) : g.unitAt(hit.x, hit.y);
     if (this.combatSel) return this._tapCombatSel(unitAtHit);
+    if (this._tapAir(hit)) return undefined;
     try {
       switch (g.phase) {
+        case 'setupPlace':
+          if (!hit.unitId && g.setupHexes().some((h) => h.x === hit.x && h.y === hit.y)) { g.placeSetup(hit.x, hit.y); return this.after(); }
+          this.ui.toast('Choisissez un hexagone libre (bleu)'); return undefined;
         case 'combatPlace': return this._tapCombatPlace(hit);
         case 'play': return this._tapBridge(hit);
         case 'activate': return this._tapActivate(unitAtHit);
@@ -146,7 +152,7 @@ export class Controller {
   /** Aucune unité choisie alors que la carte permet d'en activer au moins une : on ne peut pas continuer. */
   mustChooseUnit() {
     const g = this.game;
-    return g.phase === 'activate' && this.chosen.size === 0 && g.autoActivation().length > 0;
+    return g.phase === 'activate' && this.chosen.size === 0 && !g.air?.act && g.autoActivation().length > 0;
   }
 
   _tapActivate(u) {
@@ -289,7 +295,7 @@ export class Controller {
     if (name === 'sendRemote') { this.onSend?.(); return; }
     if (name === 'endInspect') { this.stopInspect(); return; }
     if (this.aiBusy() && name !== 'ready') return;
-    if (this._actCombat(name)) return;
+    if (this._actCombat(name) || this._actAir(name)) return;
     if (name.startsWith('equip:')) { // accessoire choisi pour les Funnies
       const id = this._equipping();
       this.selected = null;
@@ -326,7 +332,7 @@ export class Controller {
         case 'exitBoard': { const id = this.selected; this.selected = null; g.exitBoard(id); break; }
         case 'undoMove': {
           const u = this.moveUndo.pop();
-          if (u) { g.restore(u.snap); if (this.log && u.mark != null) this.log.length = u.mark; this.selected = null; this.view.sync({ instant: true }); this.ui.log('   Déplacement annulé'); }
+          if (u) { this.flight = null; g.restore(u.snap); if (this.log && u.mark != null) this.log.length = u.mark; this.selected = null; this.view.sync({ instant: true }); this.ui.log('   Déplacement annulé'); }
           break;
         }
         case 'endMove': g.endMovePhase(); this.selected = null; this.calling = null; break;
@@ -416,13 +422,14 @@ export class Controller {
       this._sound(e);
       this._combatEvent(e, L, FACE, FACE_FR);
       this._specialEvent(e, L, FACE, FACE_FR);
+      this._airEvent(e, L, FACE, FACE_FR);
       switch (e.type) {
         case 'cardPlayed': L(`${this.camp[e.side]} jouent « ${e.card.name} »`); break;
         case 'activated': L(`${e.unitIds.length} unité(s) activée(s)`); break;
         case 'move': L(`${this.label(e.unitId)} se déplace`); this.focus = [{ id: e.unitId, kind: 'selected' }, { x: e.from.x, y: e.from.y, kind: 'activated' }]; break;
         case 'attack': {
           const faces = e.faces.map((f) => FACE[f]).join(' ') || '—';
-          const who = e.strike ? (e.strike === 'airstrike' ? 'Attaque aérienne' : 'Tir de barrage') : this.label(e.attackerId);
+          const who = e.air ? `✈ ${e.air === 'bomb' ? 'Bombe' : 'Mitrailleuse'}` : e.strike ? (e.strike === 'airstrike' ? 'Attaque aérienne' : 'Tir de barrage') : this.label(e.attackerId);
           L(`${who} → ${this.label(e.targetId)} : ${faces}${e.reroll ? ` — relance : ${e.reroll.map((f) => FACE[f]).join(' ')}` : ''}${e.ambush ? ' (embuscade)' : ''}${e.riposte ? (e.riposte === 'combat' ? ' (riposte)' : ' (riposte : flegme britannique)') : ''}`);
           this.ui.showDice(e.faces, e.hits, e.flags, FACE, FACE_FR, this.view.rollDice?.(e.faces));
           this.focus = [...(e.attackerId ? [{ id: e.attackerId, kind: 'selected' }] : []), { id: e.targetId, kind: 'target' }]; // Attaque aérienne / barrage : pas d'attaquant
@@ -442,7 +449,7 @@ export class Controller {
         case 'ice': this.moveUndo = []; L(`Rivière gelée : ${this.label(e.unitId)} ${e.faces.map((f) => FACE[f]).join(' ')}${e.hits ? ` — la glace cède (−${e.hits})` : ''}`); this.ui.showDice(e.faces, e.hits, 0, FACE, FACE_FR, this.view.rollDice?.(e.faces)); break;
         case 'commissar': L(e.initial ? `${this.camp[e.side]} : carte préparée sous le commissaire politique` : `${this.camp[e.side]} : nouvelle carte sous le commissaire politique`); break;
         case 'ambush': L(`${this.camp[e.side]} jouent « Embuscade »`); break;
-        case 'obstacleAdded': L(e.obstacle === 'bridge' ? 'Pont posé sur la rivière' : 'Sacs de sable posés'); break;
+        case 'obstacleAdded': L({ bridge: 'Pont posé sur la rivière', mines: 'Champ de mines posé', barbed: 'Barbelés posés' }[e.obstacle] ?? 'Sacs de sable posés'); break;
         case 'bridgeMedal': L(e.decoy ? `★ Voie de ravitaillement ouverte dans les mines : 1 médaille pour les ${this.camp[e.side]}` : `★ Premier pont construit : ${e.medals} médailles pour les ${this.camp[e.side]}`); break;
         case 'bargeReturn': L('   Une barge vide repart au large'); break;
         case 'bargeLost': L('   La barge est perdue avec son unité'); break;
@@ -534,8 +541,10 @@ export class Controller {
     if (g.phase !== 'move') this.calling = null;
     if (this.calling) { hl.length = 0; for (const h of g.reinforcementOptions().find((o) => o.id === this.calling)?.hexes ?? []) hl.push({ x: h.x, y: h.y, kind: 'move' }); }
     if (g.phase === 'reinforce') for (const h of g.reinforceHexes()) hl.push({ x: h.x, y: h.y, kind: 'move' });
+    if (g.phase === 'setupPlace') for (const h of g.setupHexes()) hl.push({ x: h.x, y: h.y, kind: 'move' });
     this._combatHighlights(hl);
     this._specialHighlights(hl);
+    this._airHighlights(hl);
     if (this.aiBusy()) { // montre où l'IA vient d'agir
       for (const f of this.focus ?? []) {
         const u = f.id ? g.unit(f.id) : f;
@@ -575,12 +584,17 @@ export class Controller {
 
   /** Décrit l'état pour l'interface : texte de consigne, boutons, main de cartes. */
   describe() {
+    const d = this._describe();
+    this._airNotes(d);
+    return d;
+  }
+  _describe() {
     const g = this.game;
     const acting = this.actingSide();
     const d = {
       aiThinking: false,
-      turnText: ['commissar', 'equip'].includes(g.phase) ? `Avant la bataille — ${this.camp[acting]}` : `Tour ${g.turnCount} — ${this.camp[g.turn]}`, side: acting,
-      medals: { allies: g.medalCount('allies'), axis: g.medalCount('axis') }, medalsToWin: g.medalsToWin, camp: this.camp,
+      turnText: ['commissar', 'equip', 'setupPlace'].includes(g.phase) ? `Avant la bataille — ${this.camp[acting]}` : `Tour ${g.turnCount} — ${this.camp[g.turn]}`, side: acting,
+      medals: { allies: g.medalCount('allies'), axis: g.medalCount('axis') }, medalsToWin: g.medalsNeeded('allies') === g.medalsNeeded('axis') ? g.medalsNeeded('axis') : `${g.medalsNeeded('allies')} – ${g.medalsNeeded('axis')}`, camp: this.camp,
       night: g.scenario.rules?.night ? g.special?.visibility ?? 6 : null,
       phase: g.phase, covered: this.covered, hand: [], buttons: [], message: '', winner: g.winner, selectedCard: null,
     };
@@ -594,7 +608,7 @@ export class Controller {
     d.badges = this.selectedBadges();
     // main consultable (bouton 🂠) quand on n'a pas de carte à choisir
     const mySide = this.humanSide ?? acting;
-    d.peekHand = this.covered ? [] : [...(g.combat?.hands[mySide] ?? []).map((c) => ({ ...c, combat: true })), ...(g.hands[mySide] ?? [])];
+    d.peekHand = this.covered ? [] : [...(g.combat?.hands[mySide] ?? []).map((c) => ({ ...c, combat: true })), ...(g.air?.hands[mySide] ?? []).map((c) => ({ ...c, combat: true, air: true })), ...(g.hands[mySide] ?? [])];
     if (this.remote && g.phase !== 'over' && this.aiBusy()) {
       if (!this.remote.idle()) {
         d.message = `Les ${this.camp[this.aiSide]} ont joué : leurs actions se rejouent…` + (this.recent.length ? `\n${this.recent.slice(-2).join('\n')}` : '');
@@ -611,7 +625,7 @@ export class Controller {
       return d;
     }
 
-    if (this._describeCombat(d)) return d;
+    if (this._describeCombat(d) || this._describeAir(d)) return d;
     if (['play', 'activate', 'move', 'combat', 'takeGround'].includes(g.phase) && !this.calling) this._combatButton(d);
     switch (g.phase) {
       case 'equip': {
@@ -624,6 +638,11 @@ export class Controller {
         }
         const what = { airborneMortar: 'le mortier (tire jusqu\'à 4 hexagones)', airborneMg: 'la mitrailleuse (une étoile touche aussi l\'infanterie)', commandoAt: 'l\'arme antichar (une étoile touche aussi les blindés)', commandoMortar: 'le mortier (tire jusqu\'à 4 hexagones)', commandoMg: 'la mitrailleuse (une étoile touche aussi l\'infanterie)' }[g.pending.left[0]] ?? BADGES[g.pending.left[0]].name;
         d.message = `Avant la bataille : touchez l'unité cerclée qui reçoit ${what}. Elle s'en sert quand elle ne se déplace pas.`;
+        break;
+      }
+      case 'setupPlace': {
+        const it = g.scenario.setup[g.pending.i], n = g.pending.left;
+        d.message = `Avantage de campagne : touchez un hexagone libre (bleu)${it.kind === 'unit' ? ' de votre ligne de départ' : ''} pour y placer ${{ mines: 'un champ de mines', barbed: 'des barbelés', unit: `votre renfort (${BADGES[it.unit?.badge]?.name ?? TYPE_FR[it.unit?.type]})` }[it.kind]}${n > 1 ? ` (encore ${n})` : ''}.`;
         break;
       }
       case 'commissar': {
@@ -807,6 +826,7 @@ export class Controller {
       }
       case 'over':
         d.message = `Victoire des ${this.camp[g.winner]} !`;
+        if (this.campaignEnd) d.end = this.campaignEnd(d.message);
         if (this.remote) { // l'écran de fin couvre le plateau : il porte lui-même le bouton d'envoi
           const foe = this.camp[this.aiSide], st = this.endStatus?.();
           d.end = {
@@ -827,3 +847,4 @@ export class Controller {
 
 installCombatUi(Controller);
 installSpecialUi(Controller);
+installAirUi(Controller);

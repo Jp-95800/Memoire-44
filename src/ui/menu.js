@@ -4,9 +4,11 @@
 //   3. Partie : mode (IA / 2 joueurs), camp, briefing, puis « Lancer la partie »
 // Aucune partie ne démarre tant que le joueur n'a pas appuyé sur « Lancer la partie ».
 
-import { loadSave, clearSave } from '../save.js';
+import { listSaves, clearSave } from '../save.js';
 import { loadRemotes, deleteRemote, endStatus } from '../remote.js';
 import { COMBAT_SPECIALS } from '../engine/data/combat-decks.js';
+import { airSuperiority, airAllowed } from '../engine/data/air-deck.js';
+import { CAMPAIGNS, renderCampaign } from './campaign.js';
 
 const $ = (id) => document.getElementById(id);
 const el = (tag, cls, text) => { const e = document.createElement(tag); if (cls) e.className = cls; if (text != null) e.textContent = text; return e; };
@@ -19,7 +21,14 @@ const store = {
   get(k) { try { return localStorage.getItem(k); } catch { return null; } },
   set(k, v) { try { localStorage.setItem(k, v); } catch { /* stockage indisponible */ } },
 };
-const K = { scn: 'm44lastScenario', side: 'm44side', mode: 'm44mode' };
+const K = { scn: 'm44lastScenario', side: 'm44side', mode: 'm44mode', format: 'm44format' };
+const SAVES_SHOWN = 3; // parties en cours affichées avant « Voir toutes les parties »
+const FORMATS = [
+  { id: 'classique', name: 'Classique', hint: 'Un plateau de 13 × 9 hexagones, deux joueurs.' },
+  { id: 'overlord', name: 'Overlord', hint: 'Deux plateaux côte à côte (26 × 9 hexagones), en équipes. Aucun scénario de ce format n\'est encore dans le jeu.' },
+  { id: 'breakthrough', name: 'Breakthrough', hint: 'Le grand plateau en profondeur et son paquet de 80 cartes.' },
+  { id: 'serie', name: 'Série', hint: 'Une campagne : plusieurs scénarios à la suite, chaque victoire compte pour la bataille suivante.' },
+];
 
 /** Fichier complet d'un scénario (conditions, briefing) : lu à la demande, mis en cache. */
 const cache = new Map();
@@ -65,19 +74,34 @@ export async function showMenu({ onPlay, onResume, onSettings, onRemote }) {
   }
   renderRemotes();
 
-  // --- partie enregistrée : reprise ou suppression ---
-  const save = loadSave();
-  const box = $('menu-resume');
-  box.hidden = !save;
-  if (save) {
-    const when = new Date(save.savedAt).toLocaleString('fr-FR', { dateStyle: 'short', timeStyle: 'short' });
-    const mode = save.aiSide ? `contre l'IA (vous : ${SIDE_FR[save.humanSide]})` : '2 joueurs';
-    $('menu-resume-text').textContent = `${save.scenarioName ?? save.scenarioId} — tour ${save.turnCount}, ${mode} — enregistrée le ${when}`;
-    $('menu-resume-go').onclick = () => { menu.hidden = true; onResume(save); };
-    $('menu-resume-del').onclick = () => {
-      if (confirm('Supprimer la partie enregistrée ?')) { clearSave(); box.hidden = true; }
-    };
+  // --- parties enregistrées sur cet appareil : reprise ou suppression (la plus récente d'abord) ---
+  const resume = (save) => { menu.hidden = true; onResume(save); };
+  let allSaves = false;
+  function renderSaves() {
+    const list = listSaves(), box = $('menu-resume-list'), shown = allSaves ? list : list.slice(0, SAVES_SHOWN);
+    $('menu-resume').hidden = !list.length;
+    $('menu-resume-title').textContent = list.length > 1 ? `Parties en cours (${list.length})` : 'Partie en cours';
+    box.textContent = '';
+    for (const s of shown) {
+      const row = el('div', 'remote-item'), camp = s.campaign && CAMPAIGNS.find((c) => c.id === s.campaign.id);
+      const when = new Date(s.savedAt).toLocaleString('fr-FR', { dateStyle: 'short', timeStyle: 'short' });
+      const go = el('button', 'go', s.scenarioName ?? s.scenarioId);
+      go.append(el('small', null, [`tour ${s.turnCount}`, s.medals && `médailles ${s.medals.allies} – ${s.medals.axis}`, s.aiSide ? `contre l'IA (vous : ${SIDE_FR[s.humanSide]})` : '2 joueurs'].filter(Boolean).join(' — ')));
+      go.append(el('small', null, `${camp ? `campagne ${camp.name}, bataille ${s.campaign.results.length + 1} — ` : ''}${when}`));
+      go.onclick = () => resume(s);
+      const del = el('button', null, '🗑');
+      del.title = 'Supprimer cette partie';
+      del.onclick = () => { if (confirm(`Supprimer cette partie (${s.scenarioName ?? s.scenarioId}, tour ${s.turnCount}) ?`)) { clearSave(s.id); renderSaves(); } };
+      row.append(go, del);
+      box.append(row);
+    }
+    if (list.length > shown.length) {
+      const more = el('button', null, `Voir toutes les parties (${list.length})`);
+      more.onclick = () => { allSaves = true; renderSaves(); };
+      box.append(more);
+    }
   }
+  renderSaves();
 
   // --- liste des scénarios et des collections ---
   let index;
@@ -91,7 +115,10 @@ export async function showMenu({ onPlay, onResume, onSettings, onRemote }) {
   }
   const scenarios = index.scenarios ?? [];
   const collections = index.collections ?? [{ id: 'base', name: 'Scénarios' }];
-  const inColl = (c) => scenarios.filter((s) => (s.collection ?? 'base') === c.id);
+  const formatOf = (s) => s.format ?? 'classique';
+  let format = FORMATS.some((f) => f.id === store.get(K.format)) ? store.get(K.format) : 'classique';
+  let campaign = null; // campagne en cours (format « Série »)
+  const inColl = (c) => scenarios.filter((s) => (s.collection ?? 'base') === c.id && formatOf(s) === format);
 
   let coll = null, selected = null;
   let side = store.get(K.side) === 'axis' ? 'axis' : 'allies';
@@ -112,9 +139,36 @@ export async function showMenu({ onPlay, onResume, onSettings, onRemote }) {
 
   // ================================================================ étape 1
   const collBox = $('menu-collections');
+  function renderFormat() {
+    const box = $('menu-format');
+    box.textContent = '';
+    for (const f of FORMATS) {
+      const n = f.id === 'serie' ? CAMPAIGNS.length : scenarios.filter((s) => formatOf(s) === f.id).length;
+      const b = el('button', f.id === format ? 'on' : '', `${f.name} (${n})`);
+      b.onclick = () => { format = f.id; store.set(K.format, f.id); renderFormat(); };
+      box.append(b);
+    }
+    $('menu-format-hint').textContent = FORMATS.find((f) => f.id === format).hint;
+    $('menu-collections-title').hidden = format === 'overlord';
+    $('menu-collections-title').textContent = format === 'serie' ? 'Choisissez une campagne' : 'Choisissez une collection';
+    renderCollections();
+  }
+  function openCampaign(c) {
+    campaign = null;
+    renderCampaign(c, scenarios, { onResume: resume, onChange: renderSaves, onPlay: (s, state) => { choose(s); campaign = state; if (mode === 'remote') mode = 'ai'; renderMode(); renderSides(); renderBrief(); renderAir(); } });
+    go(2);
+  }
+  function renderCollections() {
   collBox.textContent = '';
-  for (const c of collections) {
+  if (format === 'serie') for (const c of CAMPAIGNS) {
+    const b = el('button', 'coll');
+    b.append(el('b', null, c.name), el('small', null, c.tag), el('span', 'count', `${c.steps.length} batailles`));
+    b.onclick = () => openCampaign(c);
+    collBox.append(b);
+  } else for (const c of collections) {
     const n = inColl(c).length;
+    if (!n && format !== 'classique') continue;
+    if (!n && scenarios.some((s) => (s.collection ?? 'base') === c.id)) continue; // collection rangée dans un autre format
     const b = el('button', 'coll');
     b.append(el('b', null, c.name));
     if (c.note) b.append(el('small', null, c.note));
@@ -127,6 +181,8 @@ export async function showMenu({ onPlay, onResume, onSettings, onRemote }) {
     b.onclick = () => openCollection(c);
     collBox.append(b);
   }
+  }
+  renderFormat();
   // raccourci : rejouer le dernier scénario
   const last = scenarios.find((s) => s.id === store.get(K.scn));
   const lastBtn = $('menu-last');
@@ -134,6 +190,7 @@ export async function showMenu({ onPlay, onResume, onSettings, onRemote }) {
   if (last) {
     lastBtn.textContent = `↻ Dernier scénario joué : ${last.name}`;
     lastBtn.onclick = () => {
+      format = formatOf(last); store.set(K.format, format); renderFormat();
       openCollection(collections.find((c) => c.id === (last.collection ?? 'base')) ?? collections[0]);
       choose(last);
     };
@@ -205,18 +262,21 @@ export async function showMenu({ onPlay, onResume, onSettings, onRemote }) {
     selected = s;
     store.set(K.scn, s.id);
     $('menu-scn-name').textContent = s.name;
+    campaign = null;
+    air = false;
     combat = ''; // choix à refaire pour chaque partie
-    renderMode(); renderSides(); renderBrief(); renderModules(); renderCombat();
+    renderMode(); renderSides(); renderBrief(); renderModules(); renderCombat(); renderAir();
     go(3);
   }
   function renderMode() {
     for (const k of ['ai', 'hot', 'remote']) $(`menu-mode-${k}`).classList.toggle('on', mode === k);
     $('menu-side-section').hidden = !sideChoice();
+    $('menu-mode-remote').hidden = !!campaign; // une campagne se joue sur un seul appareil
     $('menu-relay-label').hidden = mode !== 'hot';
     $('menu-remote-box').hidden = mode !== 'remote';
     $('menu-play').textContent = mode === 'remote' ? '▶ Créer la partie à distance' : '▶ Lancer la partie';
   }
-  for (const k of ['ai', 'hot', 'remote']) $(`menu-mode-${k}`).onclick = () => { mode = k; store.set(K.mode, k); renderMode(); renderBrief(); renderCombat(); };
+  for (const k of ['ai', 'hot', 'remote']) $(`menu-mode-${k}`).onclick = () => { mode = k; store.set(K.mode, k); renderMode(); renderBrief(); renderCombat(); renderAir(); };
 
   function renderSides() {
     const sides = selected.playableSides ?? ['allies', 'axis'];
@@ -254,6 +314,23 @@ export async function showMenu({ onPlay, onResume, onSettings, onRemote }) {
       : `2 cartes par joueur au départ, jouées en plus des cartes de Commandement, à son tour ou en réaction à l'adversaire. Certaines peuvent se jouer en « ${sp.name} » : ${sp.text.toLowerCase()}`
         + (mode === 'remote' ? ' À distance, chaque réaction possible demande un aller-retour de liens en plus.' : '');
   }
+  // avions (New Flight Plan) : dans tous les scénarios, sauf ceux dont le livret interdit les règles aériennes
+  let air = false;
+  async function renderAir() {
+    const s = selected, sc = await loadScenario(s.id);
+    if (s !== selected) return;
+    const ok = !!sc && airAllowed(sc);
+    if (!ok) air = false;
+    for (const b of $('menu-air').children) {
+      b.classList.toggle('on', !!b.dataset.k === air);
+      b.disabled = !ok && !!b.dataset.k;
+      b.onclick = () => { air = !!b.dataset.k; renderAir(); };
+    }
+    const sup = sc && airSuperiority(sc);
+    $('menu-air-hint').textContent = !ok ? 'Le livret de ce scénario interdit les règles aériennes.'
+      : !air ? 'Extension New Flight Plan : chasseurs, bombardiers et 30 cartes Combat aérien.'
+        : `2 cartes Combat aérien par joueur${sup ? `, 1 de plus pour les ${campOf(s, sup)} (supériorité aérienne)` : ''}. Pour déployer un avion : une carte Section et une carte aérienne. La carte Attaque aérienne est retirée du paquet.${mode === 'remote' ? ' À distance, chaque réaction possible demande un aller-retour de liens en plus.' : ''}`;
+  }
   function renderModules() {
     modBox.textContent = '';
     const mods = selected.optionalModules ?? [];
@@ -270,13 +347,17 @@ export async function showMenu({ onPlay, onResume, onSettings, onRemote }) {
   $('menu-play').onclick = () => {
     menu.hidden = true;
     const modules = [...modBox.querySelectorAll('input:checked')].map((i) => i.value);
-    if (mode === 'remote') { onPlay({ scenarioId: selected.id, remote: { side, phone: $('menu-remote-phone').value }, combatCards: combat || null }); return; }
+    if (mode === 'remote') { onPlay({ scenarioId: selected.id, remote: { side, phone: $('menu-remote-phone').value }, combatCards: combat || null, air }); return; }
     const ai = mode === 'ai';
     onPlay({
       scenarioId: selected.id, hotseat: !ai && $('menu-relay').checked,
-      humanSide: ai ? side : null, aiSide: ai ? other(side) : null, modules, combatCards: combat || null,
+      humanSide: ai ? side : null, aiSide: ai ? other(side) : null, modules, combatCards: combat || null, air, campaign,
     });
   };
 
   go(1);
+  let wanted = null; // retour d'une bataille de campagne
+  try { wanted = sessionStorage.getItem('m44campaign'); sessionStorage.removeItem('m44campaign'); } catch { /* sans effet */ }
+  const back = CAMPAIGNS.find((c) => c.id === wanted);
+  if (back) { format = 'serie'; renderFormat(); openCampaign(back); }
 }

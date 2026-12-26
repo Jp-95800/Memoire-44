@@ -2,7 +2,7 @@
  "id": "mignano-monte-lungo",
  "name": "Mignano Monte Lungo — 5-13 novembre 1943",
  "source": "Livret « Audie Murphy » (jdrommel), scénario 3 (p. 7). Carte lue image par image dans le PDF (positions exactes). Légende : collines ×18, forêts ×14, villages ×3, sacs de sable ×7 (sous les unités allemandes), barbelés ×6, médailles ×2.",
- "board": "campagne",
+ "front": "mediterranee", "year": 1943, "board": "campagne",
  "modules": {
   "required": [],
   "optional": []

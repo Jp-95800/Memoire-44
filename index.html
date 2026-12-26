@@ -124,6 +124,11 @@
     .coll small { font-size: 12px; opacity: .75; line-height: 1.3; }
     .coll .count { font-size: 12px; font-weight: 700; color: var(--accent); }
     .coll.off { opacity: .45; }
+    #menu #menu-format { display: grid; grid-template-columns: 1fr 1fr; }
+    #menu-scenarios .camp-step { display: flex; flex-direction: column; align-items: flex-start; gap: 3px; cursor: default; opacity: .6; border: 1px solid transparent; border-radius: 10px; padding: 8px 10px; }
+    #menu-scenarios .camp-step.done, #menu-scenarios .camp-step.now { opacity: 1; }
+    #menu-scenarios .camp-step.now { border-color: var(--accent); }
+    .camp-score { margin: 10px 0; font-weight: 700; }
     .coll.off .count { color: inherit; font-weight: 400; }
     .last { text-align: left; font-size: 14px; border-color: var(--accent); }
     #menu-scenarios { display: flex; flex-direction: column; gap: 8px; }
@@ -191,9 +196,8 @@
       <!-- Étape 1 : collection (jeu de base, extensions…) -->
       <div id="step1" class="step">
         <section id="menu-resume" hidden>
-          <h2>Partie en cours</h2>
-          <p id="menu-resume-text" class="hint"></p>
-          <div class="seg"><button id="menu-resume-go" class="primary">Reprendre</button><button id="menu-resume-del">Supprimer</button></div>
+          <h2 id="menu-resume-title">Parties en cours</h2>
+          <div id="menu-resume-list" class="remotes"></div>
         </section>
         <section id="menu-remotes" hidden>
           <h2>Parties à distance</h2>
@@ -201,7 +205,12 @@
         </section>
         <button id="menu-last" class="last" hidden></button>
         <section>
-          <h2>Choisissez une collection</h2>
+          <h2>Format de la partie</h2>
+          <div class="seg" id="menu-format"></div>
+          <p class="hint" id="menu-format-hint"></p>
+        </section>
+        <section>
+          <h2 id="menu-collections-title">Choisissez une collection</h2>
           <div id="menu-collections" class="colls"></div>
         </section>
         <button id="menu-settings">⚙ Réglages</button>
@@ -234,6 +243,11 @@
           <h2>Cartes Combat (facultatif)</h2>
           <div class="seg" id="menu-combat"><button data-k="">Sans</button><button data-k="winter">Hiver</button><button data-k="desert">Désert</button><button data-k="jungle">Jungle</button></div>
           <p class="hint" id="menu-combat-hint"></p>
+        </section>
+        <section id="menu-air-section">
+          <h2>Avions (facultatif)</h2>
+          <div class="seg" id="menu-air"><button data-k="">Sans</button><button data-k="1">Avec les avions</button></div>
+          <p class="hint" id="menu-air-hint"></p>
         </section>
         <section id="menu-modules-section">
           <h2>Extensions optionnelles</h2>

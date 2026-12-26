@@ -2,7 +2,7 @@
  "id": "passage-de-la-roer",
  "name": "[Opération Grenade] Passage de la Roer — 24 février 1945",
  "source": "Mémoire 44 — Terrain Pack, scénario 37 (« 98-memoire-44-terrain-pack-regle.pdf », p. 22-23). Carte relevée sur une grille, comptes conformes à la légende.",
- "board": "campagne",
+ "front": "ouest", "year": 1945, "board": "campagne",
  "sides": {
   "allies": {
    "name": "Américains",

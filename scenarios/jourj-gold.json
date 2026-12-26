@@ -2,7 +2,7 @@
   "id": "jourj-gold",
   "name": "[Jour J] Gold Beach — 6 juin 1944",
   "source": "Mémoire 44 — Jour J (D-Day Landings), p. 16. Produit par outils/jourj/generer_plages.py.",
-  "board": "campagne",
+  "front": "ouest", "year": 1944, "board": "campagne",
   "rows": 23,
   "deck": "breakthrough",
   "firstPlayer": "allies",
