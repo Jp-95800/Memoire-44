@@ -1,6 +1,7 @@
 import { makeDeck } from '../src/engine/cards.js';
 // Règles de scénario ajoutées avec les scénarios 5–16 (falaise, colline haute, pont, Rhin, pioche, victoire immédiate…).
 import test from 'node:test';
+import { readFileSync } from 'node:fs';
 import assert from 'node:assert/strict';
 import { Game } from '../src/engine/game.js';
 import { makeRng } from '../src/engine/rng.js';
@@ -206,4 +207,27 @@ test('airstrikeAsBarrage : l\'Attaque aérienne se joue en Tir de barrage (Vetko
   const card = g.deck.find((c) => c.name.startsWith('Attaque aérienne'));
   g.hands.axis.push(card); g.playCard('axis', card.id);
   assert.equal(g.pending.kind, 'barrage');
+});
+
+test('pont d\'Arnhem : une unité en retraite ne quitte le pont que par ses extrémités', () => {
+  const sc = JSON.parse(readFileSync(new URL('../scenarios/arnhem-bridge.json', import.meta.url), 'utf8'));
+  const at = (x, y, side) => { const g = new Game({ ...sc, units: [inf('a', side, x, y), inf('e', side === 'axis' ? 'allies' : 'axis', 24, 8)] }, { rng: makeRng(1) }); return (n) => g._retreatOptions(g.unit('a'), n); };
+  const keys = (o) => o.dests.map((d) => `${d.x},${d.y}`).sort();
+  assert.deepEqual(keys(at(14, 4, 'allies')(1)), ['13,5'], 'milieu : seulement le long du pont');
+  assert.deepEqual(keys(at(13, 5, 'allies')(1)), ['12,6'], 'extrémité sud');
+  assert.deepEqual(keys(at(15, 3, 'axis')(1)), ['16,2'], 'extrémité nord');
+});
+
+test('réponses du 26/12/2026 : Halfaya, haies, barges de Juno, pont de la Seulles, Toulon', () => {
+  const load = (id) => JSON.parse(readFileSync(new URL(`../scenarios/${id}.json`, import.meta.url), 'utf8'));
+  assert.equal(load('passe-d-halfaya').rules.exit.side, 'axis');
+  assert.deepEqual(load('securing-the-flank').hexes.filter((h) => h.terrain === 'bocage').map((h) => [h.x, h.y]), [[21, 1], [22, 2]]);
+  assert.ok(load('toulon').units.every((u) => (u.nation === 'us') === (u.side === 'allies')));
+  const j = new Game(load('juno-beach'), { rng: makeRng(1) });
+  assert.equal(j.barges.length, 4); assert.ok(j.barges.every((b) => j.isAboard(j.unitAt(b.x, b.y))));
+  for (const [id, x, y] of [['jourj-juno', 15, 11], ['jourj-gold', 21, 5]]) {
+    const s = load(id); assert.deepEqual(s.rules.bridgeMedal.hexes, [[x, y]]);
+    const h = s.hexes.find((q) => q.x === x && q.y === y);
+    assert.equal(h.terrain, 'river'); assert.ok(h.ford && !h.obstacles?.length); assert.ok(!s.units.some((u) => u.x === x && u.y === y), 'rien sur l\'hexagone');
+  }
 });

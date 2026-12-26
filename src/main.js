@@ -38,22 +38,22 @@ const hud = new Hud();
 hud.defaultQuality = lowEnd ? 'low' : 'high';
 
 /** Lance une partie neuve, ou reprend la partie enregistrée (`resume`). */
-async function startGame({ scenarioId, hotseat, humanSide = null, aiSide = null, modules = [], resume = null, remote = null }) {
+async function startGame({ scenarioId, hotseat, humanSide = null, aiSide = null, modules = [], combatCards = null, resume = null, remote = null }) {
   if (remote) { // nouvelle partie à distance créée depuis le menu
     const sc = await (await fetch(`./scenarios/${scenarioId}.json`)).json();
-    return startRemote(newRemote({ scenarioId, scenarioName: sc.name, mySide: remote.side, phone: remote.phone }), []);
+    return startRemote(newRemote({ scenarioId, scenarioName: sc.name, mySide: remote.side, phone: remote.phone, combatCards }), []);
   }
   let quality = hud.currentQuality();
   if (params.get('q')) quality = params.get('q');
   const scenario = await (await fetch(`./scenarios/${scenarioId}.json`)).json();
   const seed = params.get('seed') ? Number(params.get('seed')) : undefined;
-  const game = new Game(scenario, { rng: makeRng(seed), deck: deckFor(scenario), modules, humanSide });
+  const game = new Game(scenario, { rng: makeRng(seed), deck: deckFor(scenario), modules, humanSide, combatCards });
   if (resume) game.restore(resume.state);
   await loadAssets(quality);
   const view = new View(document.getElementById('c'), game, quality);
   hud.view = view;
   // sauvegarde automatique après chaque action ; effacée quand la partie est terminée
-  const meta = { scenarioId, scenarioName: scenario.name, hotseat, humanSide, aiSide, modules };
+  const meta = { scenarioId, scenarioName: scenario.name, hotseat, humanSide, aiSide, modules, combatCards };
   const onChange = (g) => {
     if (g.winner) clearSave();
     else writeSave({ ...meta, turnCount: g.turnCount, turn: g.turn, state: g.serialize() });
@@ -76,7 +76,7 @@ async function startRemote(rec, fresh) {
   if (params.get('q')) quality = params.get('q');
   const scenario = await (await fetch(`./scenarios/${rec.scenarioId}.json`)).json();
   rec.scenarioName ??= scenario.name;
-  const game = new Game(scenario, { rng: makeRng(rec.seed), deck: deckFor(scenario) });
+  const game = new Game(scenario, { rng: makeRng(rec.seed), deck: deckFor(scenario), combatCards: rec.combatCards ?? null });
   // au-delà de 40 actions reçues (nouveau téléphone…), les plus anciennes sont rejouées sans animation
   const shown = fresh.slice(-40);
   const silent = [...rec.log, ...fresh.slice(0, fresh.length - shown.length)];
@@ -142,7 +142,7 @@ window.addEventListener('hashchange', () => { if (location.hash.startsWith('#p='
 
 const resumeOpts = (save) => ({
   scenarioId: save.scenarioId, hotseat: save.hotseat, humanSide: save.humanSide,
-  aiSide: save.aiSide ?? null, modules: save.modules ?? [], resume: save,
+  aiSide: save.aiSide ?? null, modules: save.modules ?? [], combatCards: save.combatCards ?? null, resume: save,
 });
 
 let autoResume = false;
@@ -156,7 +156,7 @@ if (location.hash.startsWith('#p=') && await openIncoming(location.hash.slice(3)
   const aiSide = params.get('ai');
   await startGame({
     scenarioId: params.get('s') ?? 'pegasus-bridge', hotseat: params.get('hotseat') !== '0' && !aiSide,
-    humanSide: aiSide ? (aiSide === 'axis' ? 'allies' : 'axis') : null, aiSide: aiSide || null,
+    humanSide: aiSide ? (aiSide === 'axis' ? 'allies' : 'axis') : null, aiSide: aiSide || null, combatCards: params.get('combat') || null,
   });
 } else if (autoResume && loadSave()) {
   document.getElementById('menu').hidden = true;

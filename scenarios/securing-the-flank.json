@@ -1,7 +1,7 @@
 {
  "id": "securing-the-flank",
  "name": "[Epsom] Securing the Flank — 25 juin 1944",
- "source": "Memoir '44 — Campaign Book vol. 1 (anglais), scénario 1 / 4187, campagne « Flanking Caen » (« memoir-44-campaign-book-vol-1-pdf-free.pdf », p. 20 du livret = page 21 du PDF). Carte relevée sur une grille. Légende : collines ×18, vergers ×2, villes ×6, forêts ×10, médailles ×2, sacs de sable ×2 (3 dessinés sur la carte : les 3 sont posés). Vergers joués comme des forêts (choix de l'utilisateur, 17/12/2026).",
+ "source": "Memoir '44 — Campaign Book vol. 1 (anglais), scénario 1 / 4187, campagne « Flanking Caen » (« memoir-44-campaign-book-vol-1-pdf-free.pdf », p. 20 du livret = page 21 du PDF). Carte relevée sur une grille. Légende : collines ×18, haies ×2, villes ×6, forêts ×10, médailles ×2, sacs de sable ×2 (3 dessinés sur la carte : les 3 sont posés). Haies : corrigé par l'utilisateur le 26/12/2026 (d'abord prises pour des vergers).",
  "board": "campagne",
  "sides": {
   "allies": {
@@ -73,11 +73,11 @@
    "Vous prenez 4 cartes de Commandement. Vous jouez en premier.",
    "Fontenay-le-Pesnel (3 hexagones) : une médaille tant que vous en tenez la majorité.",
    "Raury : une médaille tant qu'une de vos unités l'occupe.",
-   "Les vergers se jouent comme des forêts."
+   "Les deux haies suivent les règles du bocage normand."
   ]
  },
  "victory": "5 médailles.",
- "note": "Règles aériennes facultatives non appliquées. Joué seul, hors campagne. Vergers = forêts (règle absente des PDF fournis).",
+ "note": "Règles aériennes facultatives non appliquées. Joué seul, hors campagne.",
  "hexes": [
   {
    "x": 2,
@@ -132,7 +132,7 @@
   {
    "x": 21,
    "y": 1,
-   "terrain": "orchard"
+   "terrain": "bocage"
   },
   {
    "x": 4,
@@ -170,7 +170,7 @@
   {
    "x": 22,
    "y": 2,
-   "terrain": "orchard"
+   "terrain": "bocage"
   },
   {
    "x": 11,

@@ -76,6 +76,15 @@
  ],
  "rules": {
   "bunkerSide": "axis",
+  "barges": {
+   "side": "allies",
+   "hexes": [
+    [2, 8],
+    [12, 8],
+    [16, 8],
+    [18, 8]
+   ]
+  },
   "riverBreaks": [
    [
     16,
@@ -106,11 +115,12 @@
   "allies": [
    "7e et 8e brigades canadiennes, chars Sherman DD en soutien, sur Mike Red et Nan Green.",
    "Vous prenez 6 cartes de Commandement. Vous jouez en premier.",
+   "Quatre unités sont dans des barges : 2 hexagones en mer, arrêt à la côte, pas de combat le tour où elles débarquent.",
    "Courseulles-sur-Mer, Graye-sur-Mer, Vaux et les deux ponts vous rapportent chacun une médaille tant que vous les occupez."
   ]
  },
  "victory": "6 médailles. Courseulles-sur-Mer, Graye-sur-Mer, Vaux et les deux ponts rapportent chacun une médaille-objectif temporaire au joueur des Alliés.",
- "note": "Les 4 péniches (rangée du bas) sont un simple décor : aucune règle particulière dans le scénario, les unités y sont en mer. Le symbole « AIR » (Air Pack) ne s'applique pas sans avions.",
+ "note": "Les 4 péniches (rangée du bas) sont de vraies barges (choix de l'utilisateur, 26/12/2026) : règles de l'Equipment Pack p. 15. Le symbole « AIR » (Air Pack) ne s'applique pas sans avions.",
  "hexes": [
   {
    "x": 14,

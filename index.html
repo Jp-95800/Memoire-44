@@ -26,6 +26,9 @@
     #top { align-items: flex-start; }
     #medals { padding: 6px 12px; font-size: 12.5px; line-height: 1.25; flex: 1; min-width: 0; min-height: 44px; display: flex; align-items: center; gap: 12px; }
     #score { flex: 0 0 auto; }
+    #night { flex: 0 0 auto; display: flex; align-items: center; gap: 2px; }
+    #night b { width: 15px; height: 18px; line-height: 18px; text-align: center; font-size: 11px; border-radius: 3px; background: rgba(255,255,255,.12); color: rgba(242,240,228,.6); }
+    #night b.on { background: var(--accent); color: #231c07; }
     .iconbtn { width: 44px; height: 44px; font-size: 20px; padding: 0; }
     .dot { display: inline-block; width: 11px; height: 11px; border-radius: 50%; margin: 0 5px; vertical-align: -1px; }
     .dot.a { background: var(--allies); } .dot.x { background: var(--axis); }
@@ -40,9 +43,11 @@
     button:active { filter: brightness(1.2); }
     /* consigne de l'action en cours : dans la barre du haut, à côté des médailles */
     #message { white-space: pre-line; flex: 1; min-width: 0; padding-left: 12px; border-left: 1px solid rgba(255,255,255,.18); font-size: 13.5px; line-height: 1.3; max-height: 4.1em; overflow-y: auto; }
+    #message.tall { max-height: 34vh; }
     @media (max-width: 700px) { /* écran étroit : le cadre score + consigne passe sur une 2e ligne, toute la largeur */
       #top { flex-wrap: wrap; row-gap: 6px; } #turn { flex: 1; min-width: 0; overflow: hidden; text-overflow: ellipsis; }
-      #medals { order: 3; flex-basis: 100%; } #message { font-size: 13px; } }
+      #medals { order: 3; flex-basis: 100%; } #message { font-size: 13px; }
+      #night:not([hidden]) ~ #message { flex-basis: 100%; padding-left: 0; border-left: 0; } #medals:has(#night:not([hidden])) { flex-wrap: wrap; row-gap: 4px; } }
     body.nohand #actions { bottom: calc(max(8px, env(safe-area-inset-bottom)) + 64px); }
     #hand.peek .card { opacity: .92; cursor: default; }
     #hand-toggle.on { background: var(--accent); color: #231c07; }
@@ -50,6 +55,7 @@
     #actions button { pointer-events: auto; box-shadow: 0 2px 8px rgba(0,0,0,.4); font-size: 13px; padding: 6px 10px; min-height: 36px; }
     #hand { position: fixed; left: 0; right: 0; bottom: max(8px, env(safe-area-inset-bottom)); display: flex; gap: 8px; padding: 6px 8px; overflow-x: auto; }
     .card { flex: 0 0 auto; width: 132px; min-height: 84px; background: #e9e0c4; color: #2b2410; text-align: left; display: flex; flex-direction: column; gap: 6px; border: 2px solid #7b6a34; }
+    .card.combat { background: #d9c9a0; border-color: #9c4a1e; } .card.combat b { color: #9c4a1e; }
     .card.sel { outline: 3px solid var(--accent); transform: translateY(-6px); }
     button:disabled { opacity: .5; }
     .card b { font-size: 11px; text-transform: uppercase; letter-spacing: .05em; color: #6c5a22; }
@@ -95,6 +101,7 @@
     #brief ul { margin: 0; padding-left: 20px; display: flex; flex-direction: column; gap: 4px; }
     #brief .choice { display: flex; align-items: center; gap: 10px; width: 100%; text-align: left; min-height: 44px; margin-top: 6px; }
     #brief .choice span { flex: 1; } #brief .choice small { white-space: nowrap; }
+    #brief .choice.long { flex-direction: column; align-items: stretch; gap: 3px; padding: 8px 12px; } #brief .choice.long span { font-weight: 700; } #brief .choice.long small { white-space: normal; font-weight: 400; line-height: 1.35; opacity: .85; }
     #brief .held { color: var(--accent); font-weight: 700; }
     #menu { position: fixed; inset: 0; z-index: 10; background: var(--bg); display: flex; flex-direction: column; align-items: center;
       padding: max(16px, env(safe-area-inset-top)) 16px max(12px, env(safe-area-inset-bottom)); overflow-y: auto; }
@@ -159,7 +166,7 @@
 
   <div id="top">
     <div id="turn" class="panel">Chargement…</div>
-    <div id="medals" class="panel"><span id="score"></span><div id="message"></div></div>
+    <div id="medals" class="panel"><span id="score"></span><span id="night" role="img" hidden></span><div id="message"></div></div>
     <div id="side-buttons">
       <button id="install" class="iconbtn panel" title="Installer l'application" hidden>⬇</button>
       <button id="hand-toggle" class="iconbtn panel" title="Voir mes cartes" hidden>🂠</button>
@@ -223,6 +230,11 @@
           <div id="menu-sides" class="seg"></div>
         </section>
         <div id="menu-brief"></div>
+        <section id="menu-combat-section">
+          <h2>Cartes Combat (facultatif)</h2>
+          <div class="seg" id="menu-combat"><button data-k="">Sans</button><button data-k="winter">Hiver</button><button data-k="desert">Désert</button><button data-k="jungle">Jungle</button></div>
+          <p class="hint" id="menu-combat-hint"></p>
+        </section>
         <section id="menu-modules-section">
           <h2>Extensions optionnelles</h2>
           <div id="menu-modules"></div>

@@ -11,6 +11,9 @@
 //   infantryOnly     : seules les unités d'infanterie peuvent y entrer
 //   impassableUnless : infranchissable sauf si l'hexagone porte cet obstacle (pont)
 
+/** Effets communs aux villes, villages et bâtiments du même genre. */
+const TOWN = { stopOnEnter: true, noCombatOnEnter: true, defense: { infantry: 1, armor: 2 }, armorAttackPenalty: 2, blocksLOS: true };
+
 export const TERRAINS = {
   plain: { name: 'Plaine' },
   forest: {
@@ -172,9 +175,42 @@ export const TERRAINS = {
     fightPenalty: 1,
     noBridgeAccess: true,
   },
+  // ---- Terrains du Terrain Pack, du Front de l'Est et de la Guerre du Pacifique (règles recopiées dans docs/MOTEUR_ET_SCENARIOS.md) ----
+  ...Object.fromEntries(Object.entries({ barracks: 'Baraquements', industrial: 'Complexe industriel', lighthouse: 'Phare', station: 'Gare', laborCamp: 'Camp de travail',
+    powerPlant: 'Centrale électrique', chateau: 'Château' }).map(([k, name]) => [k, { name, ...TOWN }])), // mêmes effets que Ville & village
+  prisonCamp: { name: 'Camp de prisonniers', ...TOWN, ignoreFirstFlag: true }, // Compendium, Terrain 35
+  palmGrove: { name: 'Palmeraie', stopOnEnter: true, noCombatOnEnter: true, defense: { infantry: 1, armor: 2 }, blocksLOS: true }, // = forêt
+  radar: { name: 'Station radar', stopOnEnter: true, defense: { infantry: 1, armor: 1 }, ignoreFirstFlag: true, blocksLOS: true }, // Terrain Pack p. 11
+  dam: { name: 'Barrage', infantryOnly: true, ignoreFirstFlag: true, blocksLOS: true }, // Terrain Pack p. 9
+  fortress: { name: 'Forteresse', infantryOnly: true, defense: { infantry: 1, armor: 2 }, ignoreAllFlags: true, blocksLOS: true }, // Terrain Pack p. 10
+  depot: { name: 'Dépôt de ravitaillement', blocksLOS: true },
+  hospital: { name: 'Hôpital', blocksLOS: true }, // soins : rules.healing
+  hq: { name: 'Quartier général de campagne', blocksLOS: true }, // capture : rules.hq
+  quay: { name: 'Quai', noSeaAccess: true }, // Pacifique p. 6 : on n'y entre jamais depuis la mer
+  levee: { name: 'Digue & hauteur' }, // Terrain Pack p. 4 : au sec, aucun effet
+  flooded: { name: 'Champ inondé', stopOnEnter: true, enterOnlyFromStart: true, leaveStops: true, armorNoCombat: true }, // Terrain Pack p. 4
+  ravine: { name: 'Ravin', infantryOnly: true, ignoreFirstFlag: true }, // Front de l'Est p. 3
+  trench: { name: 'Tranchées', stopOnEnter: true, noArtillery: true, armorNoFight: true, defense: { infantry: 1, armor: 1 }, ignoreFlagInf: true }, // Front de l'Est p. 2
+  ricePaddy: { name: 'Rizière', stopOnEnter: true, leaveStops: true, noArtillery: true, armorNoCombat: true }, // Pacifique p. 6 : comme un marais
+  waterHole: { name: "Trou d'eau", stopOnEnter: true, leaveStops: true, noArtillery: true, armorNoCombat: true, noCombatOnEnter: true }, // personne ne combat en y entrant
+  stream: { name: 'Ruisseau', stopOnEnter: true }, // Pacifique p. 6
+  balka: { name: 'Balka', stopOnEnter: true, leaveStops: true, fightPenalty: 1, defenseAll: 1 }, // Compendium, Terrain 65
+  // cave : terrain qui reste quand la caverne est comblée (voir special-rules.js)
+  hillCave: { name: 'Caverne de colline', cave: 'hill', infantryOnly: true, hillAdvantage: true, blocksLOS: 'unlessViewerOnHill' },
+  mountainCave: { name: 'Caverne de montagne', cave: 'mountain', infantryOnly: true, mountain: true, defense: { infantry: 2, armor: 2 }, blocksLOS: 'unlessSameMassif' },
 };
 
 export const OBSTACLES = {
+  roadblock: { // Terrain Pack p. 12
+    name: 'Obstacle routier',
+    fixed: true,
+    infantryOnly: true,
+    stopOnEnter: true,
+    defense: { infantry: 1, armor: 1 },
+    ignoreFirstFlag: true,
+  },
+  dragonTeeth: { name: 'Dents de dragon', fixed: true, infantryOnly: true, stopOnEnter: true }, // Front de l'Est p. 5
+  abatis: { name: 'Abattis', removable: true, infantryOnly: true, stopOnEnter: true, infantryAttackPenalty: 1 }, // Compendium, Terrain 66
   bunker: {
     name: 'Bunker',
     fixed: true,

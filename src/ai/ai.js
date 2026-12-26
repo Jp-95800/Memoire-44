@@ -12,6 +12,8 @@
 import { distance, sectionsFor } from '../engine/hex.js';
 import { TERRAINS, OBSTACLES } from '../engine/data/terrains.js';
 import { BADGES } from '../engine/data/badges.js';
+import { MINE_TOKENS } from '../engine/game.js';
+import { installCombatAi } from './combat-cards-ai.js';
 
 const TYPE_VALUE = { infantry: 1, armor: 1.3, artillery: 1.1 };
 const other = (s) => (s === 'allies' ? 'axis' : 'allies');
@@ -58,12 +60,15 @@ export class Ai {
   step() {
     const g = this.g;
     if (!this.isMyMove()) return false;
+    if (g.combat && ['activate', 'move', 'combat', 'takeGround'].includes(g.phase) && this.tryCombatCard()) return true;
     switch (g.phase) {
       case 'play': return this.playCard();
       case 'equip': { const u = this.bestForEquip(); g.equipUnit(u.id, this.bestAccessory()); return true; }
       case 'commissar': g.placeCommissar(this.bestForCommissar().id); return true;
       case 'drawChoice': return this.chooseDraw();
       case 'sectionChoice': return this.chooseSection();
+      case 'combatOffer': return this.doCombatOffer();
+      case 'combatPlace': return this.doCombatPlace();
       case 'ambushOffer': g.respondAmbush(this.wantsAmbush()); return true;
       case 'strike': return this.doStrike();
       case 'medics': return this.doMedics();
@@ -103,7 +108,7 @@ export class Ai {
     for (const e of g.units) {
       if (e.side === u.side) continue;
       const d = distance(u, e);
-      if (d > g.range(u)) continue;
+      if (d > g.range(u) || (d > 1 && e.camo)) continue;
       if (g._needsLOS(u) && d > 1 && !g.lineOfSight(u, e)) continue;
       best = Math.max(best, this.attackValue(g, u, e, g.diceCount(u, e)));
     }
@@ -111,7 +116,30 @@ export class Ai {
   }
 
   /** Objectifs que mon camp doit prendre / tenir. */
-  myObjectives(g) { return [...g.objectives.filter((o) => o.side === this.side && !o.control), ...g.controlGoals(this.side)]; }
+  myObjectives(g) { return [...g.objectives.filter((o) => o.side === this.side && !o.control), ...g.controlGoals(this.side), ...this.specialGoals(g)]; }
+
+  /** Hexagones utiles des règles facultatives : sabotage, barrages, poste d'observation, quartiers généraux. */
+  specialGoals(g) {
+    const r = g.scenario.rules ?? {}, me = this.side, out = [];
+    if (!g.special && !r.spotting) return out;
+    for (const s of r.sabotage ?? []) if (s.side === me && !g.special.razed[`${s.x},${s.y}`]) out.push({ x: s.x, y: s.y });
+    if (r.damSabotage?.side === me && g.special.dam < (r.damSabotage.stars ?? 4)) for (const [x, y] of r.damSabotage.hexes) out.push({ x, y });
+    if (r.spotting?.side === me) out.push({ x: r.spotting.x, y: r.spotting.y });
+    if (r.hq?.[other(me)] && !g.special.hqLost[other(me)]) out.push({ x: r.hq[other(me)][0], y: r.hq[other(me)][1] });
+    if (r.hq?.[me] && g.special.hqLost[me]) out.push({ x: r.hq[me][0], y: r.hq[me][1] });
+    return out;
+  }
+
+  /** Pont à faire sauter : l'ennemi est dessus ou arrive, et aucune de mes unités n'en a besoin. */
+  tryBlowBridge() {
+    const g = this.g;
+    if (g.scenario.rules?.blowBridges?.side !== this.side) return false;
+    for (const c of g.hands[this.side]) for (const h of g.bridgeCardHexes(c, this.side).blow) {
+      const near = (s, n) => g.units.some((u) => (u.side === this.side) === s && distance(u, h) <= n);
+      if (near(false, 2) && !near(true, 1) && this.scoreCard(c) < 2.5) { g.playBridgeCard(this.side, c.id, 'blow', h.x, h.y); return true; }
+    }
+    return false;
+  }
 
   /** Objectifs de l'adversaire (que je dois empêcher de tenir). */
   foeObjectives(g) { return [...g.objectives.filter((o) => o.side !== this.side && !o.control), ...g.controlGoals(other(this.side))]; }
@@ -217,6 +245,7 @@ export class Ai {
   playCard() {
     const g = this.g;
     if (!g.canPlayAny()) { g.passTurn(); return true; }
+    if (this.tryBlowBridge()) return true;
     const playable = g.hands[this.side].filter((c) => g.canPlayCard(c, this.side));
     if (g.canPlayCommissar(this.side)) { // carte préparée, sauf si une Reconnaissance / Contre-attaque fait mieux
       const next = this.bestForCommissar();
@@ -387,6 +416,7 @@ export class Ai {
   evalPosition(base, u, dest) {
     const sim = new base.constructor(base.scenario, {});
     sim.restore(base.state);
+    sim.quiet = true;
     const su = sim.unit(u.id);
     const from = { x: su.x, y: su.y };
     if (dest) sim.move(u.id, dest.x, dest.y);
@@ -394,7 +424,21 @@ export class Ai {
     if (!sim.unit(u.id) && sim.medalCount(this.side) > base.medalsBefore) return 9; // sortie par le bord : une médaille
     if (sim.phase === 'move') sim.endMovePhase();
     const att = sim.legalTargets(u.id).reduce((m, t) => Math.max(m, this.attackValue(sim, su, sim.unit(t.targetId), t.dice)), 0);
-    return att * 1.2 + this.hexValue(sim, su, from) + this.rand() * 0.05;
+    return att * 1.2 + this.hexValue(sim, su, from) - (dest ? this.mineRisk(sim, su) : 0) + this.rand() * 0.05;
+  }
+
+  /** Champ de mines encore caché : risque moyen sur les 48 jetons de la boîte (l'IA ne regarde pas la valeur du jeton). */
+  mineRisk(sim, u) {
+    const m = sim.mines[`${u.x},${u.y}`], r = sim.scenario.rules ?? {};
+    if (!m || m.shown || r.mines === u.side || !sim.hasObstacle(u.x, u.y, 'mines')) return 0;
+    const p = hitProb(u.type) / (BADGES[u.badge]?.tough ? 6 : 1);
+    let risk = 0;
+    for (const v of MINE_TOKENS) {
+      for (let k = 1; k <= Math.min(v, u.figs); k++) risk += probAtLeast(v, p, k) * TYPE_VALUE[u.type];
+      risk += probAtLeast(v, p, u.figs) * 3;
+    }
+    if (r.decoyMedal?.side === u.side && !sim.decoyFound) risk -= MINE_TOKENS.filter((v) => !v).length * 3; // un leurre vaut une médaille
+    return risk / MINE_TOKENS.length;
   }
 
   /** Renfort du Jour J : l'unité la plus forte que les dés permettent, sur son meilleur hexagone. */
@@ -446,6 +490,7 @@ export class Ai {
     if (this._stay?.key !== key) this._stay = { key, ids: new Set() };
     const base = { constructor: g.constructor, scenario: g.scenario, state: g.serialize(), medalsBefore: g.medalCount(this.side) };
     // unité déjà sur un hexagone de sortie : elle quitte le plateau (médaille)
+    for (const u of g.units) if (g.canHeal(u.id) && u.maxFigs - u.figs >= 2 && !g.legalTargets(u.id).length) { g.heal(u.id); return true; } // hôpital, oasis
     const out = g.units.find((u) => u.side === this.side && g.canExit(u) && g.exitScores(u));
     if (out) { g.exitBoard(out.id); return true; }
     for (const u of g.units) { // pont des Funnies : sur la rivière à médaille, sinon là où l'unité ne peut pas passer autrement
@@ -512,7 +557,10 @@ export class Ai {
         if (!best || v > best.v) best = { u, t, v };
       }
     }
+    for (const u of g.units) if (g.demolishTarget(u.id)) { g.demolish(u.id); return true; } // objectif de sabotage, caverne
     if (best) { g.attack(best.u.id, best.t.targetId); return true; }
+    for (const u of g.units) if (g.canDemine(u.id) && g.scenario.rules?.mines !== this.side) { g.demine(u.id); return true; }
+    if (this.tryMoveAgain()) return true;
     for (const u of g.units) { const [h] = g.emptyBunkers(u.id); if (h) { g.attackBunker(u.id, h.x, h.y); return true; } } // mortier « pétard »
     // barbelés : l'unité qui n'a pas d'attaque les retire
     for (const u of g.units) {
@@ -570,3 +618,5 @@ export class Ai {
     return there >= here - 0.3 && u.figs >= 2;
   }
 }
+
+installCombatAi(Ai);

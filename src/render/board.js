@@ -7,6 +7,7 @@ import { getAsset } from './glb.js';
 import { animatedWater } from './water.js';
 import { lakeGeometry, coastGeometry, streamGeometry } from './lake.js';
 import { coastField } from './coast.js';
+import { BASE, drawTerrain, drawObstacle } from './terrain-extras.js';
 
 export const hexWorld = (x, y) => {
   const p = planePos(x, y);
@@ -14,8 +15,9 @@ export const hexWorld = (x, y) => {
 };
 
 /** Hauteur du sol où se posent les unités. */
+const RAISED = new Set(['hill', 'dune', 'hillCave', 'mountain', 'mountainCave', 'escarpment']); // reliefs dessinés sur la tuile de colline
 export function groundY(terrain) {
-  return terrain === 'hill' || terrain === 'dune' ? 0.42 : terrain === 'coast' ? -0.07 : 0; // littoral : les pieds dans l'eau
+  return RAISED.has(terrain) ? 0.42 : terrain === 'coast' ? -0.07 : 0; // littoral : les pieds dans l'eau
 }
 
 const hash = (x, y) => (((x * 73856093) ^ (y * 19349663)) >>> 0) % 1000 / 1000;
@@ -318,7 +320,7 @@ export class BoardView {
   /** Choisit le modèle .glb et la rotation (autour de y) d'une tuile ; null si indisponible. */
   _tileAsset(cell, h) {
     const q = this.quality;
-    const t = cell.terrain;
+    const t = BASE[cell.terrain] ?? cell.terrain;
     const has = (a, b) => a.includes(b);
     const tile = (name, rotDeg = 0) => { const m = getAsset(name, q); return m ? { m, rot: rotDeg } : null; };
     if (t === 'road' || t === 'airfield' || t === 'rail' || t === 'railRoad' || t === 'oasis' || t === 'church' || t === 'cemetery' || t === 'ruins' || t === 'marsh' || t === 'wadi') return tile(['tile_plain', 'tile_plain_1', 'tile_plain_2'][Math.floor(hash(h.x, h.y) * 3)]);
@@ -415,7 +417,7 @@ export class BoardView {
       const frozen = cell.terrain === 'frozenRiver', ditch = cell.terrain === 'ditch', salt = cell.terrain === 'saltLake';
       const rocky = cell.terrain === 'escarpment', dune = cell.terrain === 'dune';
       const jungle = cell.terrain === 'jungle';
-      const mount = cell.terrain === 'mountain';
+      const mount = cell.terrain === 'mountain' || cell.terrain === 'mountainCave';
       const orchard = cell.terrain === 'orchard';
       const marsh = cell.terrain === 'marsh';
       if (glb && (marsh || this.palette || frozen || rocky || dune || jungle || mount || orchard || ditch || salt)) tile.traverse((o) => {
@@ -441,6 +443,8 @@ export class BoardView {
 
       if (!glb) this._decorate(g, cell, h);
       this._extras(g, cell, h);
+      const special = drawTerrain(this, g, cell, h);
+      if (special) (this.specials ??= new Map()).set(key(h.x, h.y), [special, cell.terrain]);
       const og = new THREE.Group();
       g.add(og);
       this.obstacleGroups.set(key(h.x, h.y), og);
@@ -460,7 +464,7 @@ export class BoardView {
     const foam = new Set(this.foam);
     this.group.updateMatrixWorld(true);
     this.group.traverse((o) => {
-      if (!o.isMesh || o.isInstancedMesh || foam.has(o) || Array.isArray(o.material)) return;
+      if (!o.isMesh || o.isInstancedMesh || foam.has(o) || o.userData.special || Array.isArray(o.material)) return;
       const a = o.geometry.attributes, names = Object.keys(a).sort();
       if (names.some((n) => a[n].isInterleavedBufferAttribute)) return;
       const band = Math.floor(o.getWorldPosition(new THREE.Vector3()).z / 6);
@@ -574,6 +578,7 @@ export class BoardView {
   /** (Re)construit les obstacles de chaque hexagone si leur liste a changé. */
   refreshObstacles() {
     const hi = this.quality === 'high';
+    for (const [k, [m, t]] of this.specials ?? []) m.visible = this.game.board.get(k).terrain === t; // bâtiment ou caverne détruit
     for (const [k, og] of this.obstacleGroups) {
       const [x, y] = k.split(',').map(Number);
       const cell = this.game.cell(x, y);
@@ -583,9 +588,10 @@ export class BoardView {
       this.obstacleSig.set(k, sig);
       while (og.children.length) og.remove(og.children[0]);
       const top = TOP[cell.terrain] ?? 0;
-      const base = cell.terrain === 'hill' || cell.terrain === 'dune' ? 0.42 : top;
+      const base = RAISED.has(cell.terrain) ? 0.42 : top;
       const add = (mesh, px, py, pz) => { mesh.position.set(px, base + py, pz); mesh.castShadow = hi; og.add(mesh); return mesh; };
       for (const o of cell.obstacles) {
+        if (drawObstacle(this, o, add)) continue;
         const NAMES = { bunker: 'ob_bunker', casemate: 'ob_bunker', sandbags: 'ob_sandbags', seawall: 'ob_sandbags', barbed: 'ob_barbed', antitank: 'ob_hedgehog', bridge: 'ob_bridge' };
         const asset = NAMES[o] ? getAsset(NAMES[o], this.quality) : null;
         if (asset) {
@@ -755,7 +761,9 @@ export class BoardView {
   /** Jour J : drapeau du camp qui contrôle chaque village, pions d'arrivée des renforts et jetons « cible » de l'artillerie lourde. */
   setControl(game) {
     const marks = Object.values(game.marks ?? {}), entries = game.scenario.rules?.reinforcements ?? {};
-    const sig = JSON.stringify([game.villages, marks, !!entries.allies, !!entries.axis]);
+    const crew = game.units.filter((u) => u.hero || u.boat).map((u) => [u.x, u.y, !!u.hero, !!u.boat]); // commandant héroïque, canots
+    const hidden = game.units.filter((u) => u.camo || u.rooted).map((u) => [u.x, u.y, !!u.rooted]); // unités camouflées, positions dissimulées
+    const sig = JSON.stringify([hidden, crew, game.villages, marks, !!entries.allies, !!entries.axis]);
     if (sig === this._ctlSig) return;
     this._ctlSig = sig;
     if (!this.ctlGroup) { this.ctlGroup = new THREE.Group(); this.group.add(this.ctlGroup); }
@@ -768,6 +776,10 @@ export class BoardView {
     };
     this._ctlGeo ??= { pole: new THREE.CylinderGeometry(0.025, 0.025, 1.15, 5), flag: new THREE.BoxGeometry(0.42, 0.26, 0.03), entry: new THREE.ConeGeometry(0.13, 0.3, 4).rotateX(Math.PI / 2),
       rings: [0.34, 0.24, 0.12].map((r, i) => new THREE.CylinderGeometry(r, r, 0.04 + i * 0.015, 16)) };
+    for (const [x, y, hero, boat] of crew) {
+      if (hero) { add(this._ctlGeo.pole, '#5a4426', { x, y }, -0.68, 0.5, 0); add(this._ctlGeo.flag, '#e0b02e', { x, y }, -0.48, 0.92, 0); }
+      if (boat) for (const s of [-1, 1]) { const m = add(this._ctlGeo.rings[0], '#4a5a34', { x, y }, 0, 0.04, s * 0.66); m.scale.set(1.5, 1.6, 0.42); }
+    }
     for (const [k, side] of Object.entries(game.villages ?? {})) {
       const [x, y] = k.split(',').map(Number);
       add(this._ctlGeo.pole, '#5a4426', { x, y }, 0.66, 0.57, -0.3); add(this._ctlGeo.flag, SIDE[side], { x, y }, 0.45, 1.0, -0.3);
@@ -776,6 +788,12 @@ export class BoardView {
       const up = y < game.rows / 2;
       const m = add(this._ctlGeo.entry, SIDE[side], { x, y }, 0, 0.05, up ? -0.68 : 0.68); // flèche vers l'intérieur du plateau
       m.scale.y = 0.3; if (!up) m.rotation.y = Math.PI;
+    }
+    this._ctlGeo.leaf ??= new THREE.ConeGeometry(0.17, 0.72, 5);
+    for (const [x, y, rooted] of hidden) for (let i = 0; i < 9; i++) { // branchages autour de l'unité
+      const a = (i / 9) * Math.PI * 2, r = 0.62 + (i % 3) * 0.05;
+      const m = add(this._ctlGeo.leaf, rooted ? '#b98a3a' : i % 2 ? '#9bbf3c' : '#5f8f24', { x, y }, Math.cos(a) * r, 0.3, Math.sin(a) * r);
+      m.rotation.set(Math.sin(a) * 0.5, a, -Math.cos(a) * 0.5);
     }
     for (const t of marks) this._ctlGeo.rings.forEach((geo, i) => add(geo, i % 2 ? '#f4f4f4' : '#c0392b', t, -0.55, 0.03, 0.4));
   }

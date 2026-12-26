@@ -6,6 +6,7 @@
 
 import { loadSave, clearSave } from '../save.js';
 import { loadRemotes, deleteRemote, endStatus } from '../remote.js';
+import { COMBAT_SPECIALS } from '../engine/data/combat-decks.js';
 
 const $ = (id) => document.getElementById(id);
 const el = (tag, cls, text) => { const e = document.createElement(tag); if (cls) e.className = cls; if (text != null) e.textContent = text; return e; };
@@ -204,7 +205,8 @@ export async function showMenu({ onPlay, onResume, onSettings, onRemote }) {
     selected = s;
     store.set(K.scn, s.id);
     $('menu-scn-name').textContent = s.name;
-    renderMode(); renderSides(); renderBrief(); renderModules();
+    combat = ''; // choix à refaire pour chaque partie
+    renderMode(); renderSides(); renderBrief(); renderModules(); renderCombat();
     go(3);
   }
   function renderMode() {
@@ -214,7 +216,7 @@ export async function showMenu({ onPlay, onResume, onSettings, onRemote }) {
     $('menu-remote-box').hidden = mode !== 'remote';
     $('menu-play').textContent = mode === 'remote' ? '▶ Créer la partie à distance' : '▶ Lancer la partie';
   }
-  for (const k of ['ai', 'hot', 'remote']) $(`menu-mode-${k}`).onclick = () => { mode = k; store.set(K.mode, k); renderMode(); renderBrief(); };
+  for (const k of ['ai', 'hot', 'remote']) $(`menu-mode-${k}`).onclick = () => { mode = k; store.set(K.mode, k); renderMode(); renderBrief(); renderCombat(); };
 
   function renderSides() {
     const sides = selected.playableSides ?? ['allies', 'axis'];
@@ -240,6 +242,18 @@ export async function showMenu({ onPlay, onResume, onSettings, onRemote }) {
       briefBox.append(ul);
     }
   }
+  // cartes Combat : un seul paquet par partie, dans tous les modes de jeu
+  let combat = '';
+  function renderCombat() {
+    for (const b of $('menu-combat').children) {
+      b.classList.toggle('on', b.dataset.k === combat);
+      b.onclick = () => { combat = b.dataset.k; renderCombat(); };
+    }
+    const sp = COMBAT_SPECIALS[combat];
+    $('menu-combat-hint').textContent = !sp ? 'Un paquet de 20 cartes à ajouter à n\'importe quel scénario.'
+      : `2 cartes par joueur au départ, jouées en plus des cartes de Commandement, à son tour ou en réaction à l'adversaire. Certaines peuvent se jouer en « ${sp.name} » : ${sp.text.toLowerCase()}`
+        + (mode === 'remote' ? ' À distance, chaque réaction possible demande un aller-retour de liens en plus.' : '');
+  }
   function renderModules() {
     modBox.textContent = '';
     const mods = selected.optionalModules ?? [];
@@ -256,11 +270,11 @@ export async function showMenu({ onPlay, onResume, onSettings, onRemote }) {
   $('menu-play').onclick = () => {
     menu.hidden = true;
     const modules = [...modBox.querySelectorAll('input:checked')].map((i) => i.value);
-    if (mode === 'remote') { onPlay({ scenarioId: selected.id, remote: { side, phone: $('menu-remote-phone').value } }); return; }
+    if (mode === 'remote') { onPlay({ scenarioId: selected.id, remote: { side, phone: $('menu-remote-phone').value }, combatCards: combat || null }); return; }
     const ai = mode === 'ai';
     onPlay({
       scenarioId: selected.id, hotseat: !ai && $('menu-relay').checked,
-      humanSide: ai ? side : null, aiSide: ai ? other(side) : null, modules,
+      humanSide: ai ? side : null, aiSide: ai ? other(side) : null, modules, combatCards: combat || null,
     });
   };
 

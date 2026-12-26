@@ -73,6 +73,18 @@
    "collection": "essai"
   },
   {
+   "id": "essai-03",
+   "name": "Scénario d'essai : terrains et règles des livrets",
+   "tag": "Essai",
+   "playableSides": [
+    "allies",
+    "axis"
+   ],
+   "optionalModules": [],
+   "description": "Plateau inventé pour essayer les nouveautés des livrets : attaque de nuit, cavernes, tranchées, hôpital, quartiers généraux, sabotages, ponts à faire sauter, cavalerie, tireur d'élite et jeep. Victoire à 8 médailles.",
+   "collection": "essai"
+  },
+  {
    "id": "omaha-beach",
    "name": "Omaha Beach",
    "tag": "6 juin 1944",
@@ -141,7 +153,7 @@
     "axis"
    ],
    "optionalModules": [],
-   "description": "Les Français débarqués attaquent sur deux axes, avec commando et Rangers, vers Hyères et Toulon. Victoire à 6 médailles.",
+   "description": "Les Américains débarqués attaquent sur deux axes, avec commando et Rangers, vers Hyères et Toulon. Victoire à 6 médailles.",
    "collection": "base"
   },
   {
@@ -321,7 +333,7 @@
     "allies": "Britanniques",
     "axis": "Allemands et Italiens"
    },
-   "description": "Les Matildas britanniques attaquent la passe tenue par l'Afrika Korps et les Italiens, derrière mines et barbelés. Chaque unité qui sort par le bord de l'Axe rapporte une médaille. Victoire à 6.",
+   "description": "Les Matildas britanniques attaquent la passe tenue par l'Afrika Korps et les Italiens, derrière mines et barbelés. Chaque unité de l'Axe qui s'échappe par le haut rapporte une médaille. Victoire à 6.",
    "collection": "mediterranee"
   },
   {
@@ -433,7 +445,7 @@
     "allies": "Canadiens",
     "axis": "Allemands"
    },
-   "description": "Les Canadiens débarquent de part et d'autre de la Seulles et doivent prendre Courseulles, Graye, Vaux et les deux ponts. Victoire à 6 médailles.",
+   "description": "Les Canadiens débarquent de part et d'autre de la Seulles et doivent prendre Courseulles, Graye, Vaux et les deux ponts, avec quatre barges. Victoire à 6 médailles.",
    "collection": "anniversaire"
   },
   {
@@ -481,7 +493,7 @@
     "allies": "Britanniques",
     "axis": "Allemands"
    },
-   "description": "Opération Epsom : la 49e division britannique attaque Fontenay-le-Pesnel et Raury, tenus par des SS et la Panzer Lehr. Premiers vergers du jeu (joués comme des forêts). Victoire à 5 médailles.",
+   "description": "Opération Epsom : la 49e division britannique attaque Fontenay-le-Pesnel et Raury, tenus par des SS et la Panzer Lehr. Victoire à 5 médailles.",
    "collection": "campaign-book"
   },
   {

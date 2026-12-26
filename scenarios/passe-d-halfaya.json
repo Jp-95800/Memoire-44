@@ -557,7 +557,7 @@
   "italianArmy": "axis",
   "mines": "axis",
   "exit": {
-   "side": "allies",
+   "side": "axis",
    "hexes": [
     [
      8,
@@ -595,17 +595,18 @@
   "allies": [
    "11e brigade indienne et Matildas du 4th Royal Tank Regiment.",
    "Vous prenez 4 cartes de Commandement. Vous jouez en premier.",
-   "Chaque unité qui quitte le plateau par le bord de l'Axe entre les deux pions « Exit » (hexagones dorés en haut) rapporte une médaille.",
+   "Attention : chaque unité de l'Axe qui s'échappe par le haut, entre les deux pions « Exit » (hexagones dorés), lui rapporte une médaille.",
    "Règles du désert (percée : un hexagone de plus). Vos blindés (Matildas d'élite, 4 figurines) se déplacent de 1-2 hexagones et combattent.",
    "Flegme britannique : une unité réduite à une figurine riposte."
   ],
   "axis": [
    "Afrika Korps et Armée royale italienne.",
    "Vous prenez 6 cartes de Commandement.",
+   "Chacune de vos unités, allemande ou italienne, qui s'échappe par votre bord entre les deux pions « Exit » (hexagones dorés en haut) rapporte une médaille.",
    "Vos champs de mines vous arrêtent sans exploser ; ils piègent les Britanniques.",
    "Italiens : retraite de 1, 2 ou 3 hexagones par drapeau. Deux unités portent une arme antichar (portée 3, une étoile touche les blindés ; se déplacer OU combattre)."
   ]
  },
- "victory": "6 médailles. Chaque unité britannique qui quitte le plateau par le bord de l'Axe entre les deux pions Exit rapporte une médaille.",
- "note": "Le livret français dit « Pour le joueur de l'Axe … côté Alliés » ; les pions Exit sont sur le bord de l'Axe : on suit la logique de la carte (sortie britannique). Répartition des jetons de mines supposée (voir questions). Italiens = pions à drapeau italien (8,2) (2,4) (4,4). Ergs et dunes (Théâtre méditerranéen p. 4) : comme des collines, mais on s'arrête en y montant."
+ "victory": "6 médailles. Chaque unité de l'Axe qui quitte le plateau par le haut, entre les deux pions Exit, rapporte une médaille.",
+ "note": "Pions Exit : ce sont les unités de l'Axe qui s'échappent ; « côté Alliés » désigne les alliés des Allemands (réponse de l'utilisateur, 26/12/2026). Répartition des jetons de mines supposée (voir questions). Italiens = pions à drapeau italien (8,2) (2,4) (4,4). Ergs et dunes (Théâtre méditerranéen p. 4) : comme des collines, mais on s'arrête en y montant."
 }

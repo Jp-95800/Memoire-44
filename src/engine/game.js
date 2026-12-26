@@ -11,6 +11,8 @@ import { BADGES, DEFAULT_FIGURES } from './data/badges.js';
 import { REINFORCEMENTS, ANY_COST, ANY_NEAR_COST } from './data/reinforcements.js';
 import { hasLineOfSight } from './los.js';
 import { makeRng } from './rng.js';
+import { installCombatCards } from './combat-cards.js';
+import { installSpecialRules } from './special-rules.js';
 
 export const FACES = ['infantry', 'infantry', 'armor', 'grenade', 'flag', 'star'];
 const INFANTRY_DICE = [0, 3, 2, 1];
@@ -28,8 +30,8 @@ const AIRSTRIKE_AS_BARRAGE = {
   text: 'Règle du scénario : cette carte se joue comme un Tir de barrage. Ciblez 1 unité ennemie. 4 dés, sans tenir compte du terrain. Une perte par symbole de l\'unité visée et par grenade (l\'étoile ne touche pas) ; un drapeau = retraite d\'1 hexagone (jamais ignoré).',
 };
 
-// Jetons de champ de mines (valeur = nombre de dés ; 0 = leurre). Valeurs 0 à 4 ; répartition supposée (voir reponses/questions_v0.15.xlsx).
-const MINE_TOKENS = [0, 0, 1, 1, 2, 2, 2, 3, 3, 4];
+// Jetons de champ de mines (valeur = nombre de dés ; 0 = leurre). 48 jetons, comptés par l'utilisateur dans sa boîte (26/12/2026).
+export const MINE_TOKENS = [16, 11, 12, 4, 5].flatMap((n, v) => Array(n).fill(v));
 
 export class Game {
   /**
@@ -92,8 +94,8 @@ export class Game {
       const figs = u.figs ?? BADGES[u.badge]?.figures ?? DEFAULT_FIGURES[u.type];
       this.units.push({
         id: u.id ?? `u${n++}`, side: u.side, type: u.type, badge: u.badge ?? null,
-        nation: u.nation ?? null, medalValue: u.medalValue ?? 1,
-        x, y, figs, maxFigs: figs, ...this._freshFlags(),
+        nation: u.nation ?? null, medalValue: u.medalValue ?? (BADGES[u.badge]?.noMedal ? 0 : 1),
+        x, y, figs, maxFigs: figs, ...this._freshFlags(), ...(u.camo ? { camo: true } : {}), ...(u.boat ? { boat: true } : {}),
       });
     }
     for (const u of this.units) {
@@ -156,6 +158,8 @@ export class Game {
     // ou {side, from, choose:[…]} : un accessoire au choix pour chaque unité `from` (Funnies). Plusieurs groupes : une liste.
     this.equipQueue = [scenario.rules?.equip ?? []].flat().map((e) => ({ ...e }));
     this._nextEquip();
+    this._initSpecial(); // attaque de nuit, quartier général, sabotage, cavernes… (voir special-rules.js)
+    this._initCombat(opts.combatCards ?? null); // cartes Combat (option de la partie) : 'winter', 'desert', 'jungle'
   }
 
   /** Prochain groupe de matériel à attribuer avant la partie, ou début de la partie. */
@@ -242,7 +246,7 @@ export class Game {
       turnsPlayed: this.turnsPlayed, phase: this.phase, pending: this.pending, orders: this.orders,
       rule: this.rule, playedCard: this.playedCard, lastPlayed: this.lastPlayed, ambushDraw: this.ambushDraw,
       strikeQueue: this.strikeQueue ?? [], commissar: this.commissar, mines: this.mines,
-      villages: this.villages, barges: this.barges, exitsUsed: this.exitsUsed, bridgeBuilt: this.bridgeBuilt, decoyFound: this.decoyFound, equipQueue: this.equipQueue, marks: this.marks, reinf: this.reinf, reinfDenied: this.reinfDenied, vehicleKills: this.vehicleKills,
+      villages: this.villages, barges: this.barges, exitsUsed: this.exitsUsed, bridgeBuilt: this.bridgeBuilt, decoyFound: this.decoyFound, equipQueue: this.equipQueue, marks: this.marks, reinf: this.reinf, reinfDenied: this.reinfDenied, vehicleKills: this.vehicleKills, combat: this.combat, special: this.special,
       claimed: this.objectives.map((o) => o.claimed), armed: this.objectives.map((o) => !!o.armed), rng: this.rng.state,
     }));
   }
@@ -263,6 +267,8 @@ export class Game {
     this.exitsUsed = st.exitsUsed ?? []; this.bridgeBuilt = !!st.bridgeBuilt; this.decoyFound = !!st.decoyFound; this.equipQueue = st.equipQueue ?? [];
     this.marks = st.marks ?? {}; this.reinf = st.reinf ?? null; this.reinfDenied = st.reinfDenied ?? null;
     this.vehicleKills = st.vehicleKills ?? { allies: 0, axis: 0 };
+    this.combat = st.combat ?? null;
+    this._restoreSpecial(st);
     // sauvegardes d'avant la v0.10 : l'ancienne Contre-attaque « en réaction » n'existe plus
     if (this.phase === 'counterOffer') { this.phase = 'activate'; this.pending = null; }
     for (const c of [...(this.hands?.allies ?? []), ...(this.hands?.axis ?? []), ...(this.deck ?? []), ...(this.discard ?? [])]) {
@@ -279,13 +285,14 @@ export class Game {
     const rng = g.rng.state;
     g.restore(this.serialize());
     g.rng.state = rng;
+    g.quiet = true; // l'IA n'essaie pas les réactions : elle n'a pas à connaître les cartes Combat adverses
     return g;
   }
 
   /** Camp qui doit prendre la décision en cours (retraite : le propriétaire de l'unité qui recule). */
   actor() {
     const p = this.pending;
-    if (['ambushOffer', 'drawChoice', 'commissar', 'reinforce', 'equip'].includes(this.phase)) return p.side;
+    if (['ambushOffer', 'combatOffer', 'combatPlace', 'drawChoice', 'commissar', 'reinforce', 'equip'].includes(this.phase)) return p.side;
     if (this.phase === 'retreat') return this.unit(p.targetId)?.side ?? this.turn;
     return this.turn;
   }
@@ -321,6 +328,8 @@ export class Game {
       extraAttack: false, inBarbed: false, barbedRemoved: false,
       bonusDice: 0, bonusClose: 0, noMove: false, assault: false, artyCard: false, shotTwice: false,
       infiltrator: false, stage: 0, banzai: false, furiaUsed: false, deployed: false, moveOnly: false, bridgeStep: null,
+      // cartes Combat (voir combat-cards.js)
+      carded: false, extraMove: 0, raid: 0, allow: 0, noGround: false, heart: false, bonusRanged: 0, ignoreFlags: false, plainIn: null, fightIn: null,
     };
   }
 
@@ -335,13 +344,16 @@ export class Game {
   _inBunker(u) { return this.hasObstacle(u.x, u.y, 'bunker') || this.hasObstacle(u.x, u.y, 'casemate'); }
 
   /** Infanterie japonaise (règle de scénario « japanese » : camp concerné ; `japaneseNation` la limite à une nation), Pacifique p. 7. */
-  _isJapInf(u) { const r = this.scenario.rules; return u.type === 'infantry' && r?.japanese === u.side && (!r.japaneseNation || u.nation === r.japaneseNation); }
+  _isJapInf(u) { const r = this.scenario.rules; return u.type === 'infantry' && !BADGES[u.badge]?.sniper && r?.japanese === u.side && (!r.japaneseNation || u.nation === r.japaneseNation); }
 
   /** Drapeaux ignorés par l'unité attaquée : obstacle protecteur (1) + Yamato Damashi de l'infanterie japonaise (+1). */
   _ignoredFlags(u, noCover = false) {
+    if (u.ignoreFlags) return 99; // Baroud d'honneur
     const c = this.cell(u.x, u.y);
-    let n = !noCover && !BADGES[u.badge]?.noCover && (TERRAINS[c.terrain].ignoreFirstFlag || c.obstacles.some((o) => OBSTACLES[o].ignoreFirstFlag)) ? 1 : 0;
+    if (!noCover && (TERRAINS[c.terrain].ignoreAllFlags || (TERRAINS[c.terrain].cave && this._isJapInf(u)))) return 99; // forteresse ; Japonais dans une caverne
+    let n = !noCover && !BADGES[u.badge]?.noCover && (TERRAINS[c.terrain].ignoreFirstFlag || (TERRAINS[c.terrain].ignoreFlagInf && u.type === 'infantry') || c.obstacles.some((o) => OBSTACLES[o].ignoreFirstFlag)) ? 1 : 0;
     if (this._isJapInf(u)) n += 1;
+    if (u.hero) n += 1; // commandant héroïque
     if (this.isNaval(u)) n += 1; // destroyer : premier drapeau ignoré
     if (u.type === 'artillery' && this._isItalian(u)) n += 1; // Bravoure des artilleurs (Méditerranée p. 7)
     return n;
@@ -356,7 +368,12 @@ export class Game {
     const cell = this.cell(u.x, u.y);
     const m = this.mines[key(u.x, u.y)];
     if (!cell.obstacles.includes('mines') || !m || u.side === this.scenario.rules?.mines) return;
+    const hidden = !m.shown;
     m.shown = true;
+    if (this.combat?.demine && u.type === 'infantry' && u.side === this.turn && u.activated && !u.fought && !u.cannotFight && this.canFightAfterMove(u, u.moved)) {
+      this._removeMines(u); u.cannotFight = true; // carte Combat « Déminage » : au lieu de combattre
+      return;
+    }
     if (BADGES[u.badge]?.clearsMines) { // Génie : déminer au lieu de combattre (leurre compris)
       cell.obstacles.splice(cell.obstacles.indexOf('mines'), 1);
       delete this.mines[key(u.x, u.y)];
@@ -364,6 +381,7 @@ export class Game {
       this._emit({ type: 'obstacleRemoved', obstacle: 'mines', x: u.x, y: u.y, reason: 'engineer' });
       return;
     }
+    if (this.quiet && hidden) { m.shown = false; return; } // essai de l'IA : elle ne connaît pas la valeur d'un jeton caché
     if (m.v === 0) { // leurre : retiré
       cell.obstacles.splice(cell.obstacles.indexOf('mines'), 1);
       delete this.mines[key(u.x, u.y)];
@@ -420,12 +438,13 @@ export class Game {
    */
   /** Règle de scénario (Lüttich) : tant qu'une unité du camp tient l'hexagone, Reconnaissance = Attaque aérienne. */
   canReconAirstrike(side, card) {
+    if (this.special?.visibility) return false; // la nuit, pas d'attaque aérienne
     if (this.scenario.rules?.blitz && side === 'axis' && card?.drawTwo) return true; // règles de Blitz (Actions 15)
     const r = this.scenario.rules?.reconAirstrike;
     return !!r && r.side === side && !!card?.drawTwo && this.unitAt(r.x, r.y)?.side === side;
   }
   /** Soutien d'artillerie hors-carte (Actions 35) : une Reconnaissance 1 se joue comme un Tir de barrage, où l'étoile touche. */
-  canReconBarrage(side, card) { return this.scenario.rules?.offMapArtillery === side && !!card?.drawTwo; }
+  canReconBarrage(side, card) { return !this.special?.visibility && this.scenario.rules?.offMapArtillery === side && !!card?.drawTwo; }
   playCard(side, cardId, opts = {}) {
     this._assert(this.phase === 'play' && side === this.turn, 'Ce n\'est pas le moment de jouer une carte');
     if (opts.commissar) return this._playCommissar(side, cardId);
@@ -495,15 +514,17 @@ export class Game {
 
   _play(side, card, opts) {
     const recon = !!card.drawTwo;
+    card = this._nightCard(card);
+    const base = card.base ?? card;
     if (opts.asBarrage) {
       this._assert(this.canReconBarrage(side, card), 'Cette carte ne peut pas être jouée en Tir de barrage');
-      card = { ...card, effect: 'barrage', kind: 'tactic', orders: {}, moves: 0, drawTwo: false, starHits: true, name: 'Reconnaissance (soutien d\'artillerie hors-carte)' };
+      card = { ...card, base, effect: 'barrage', kind: 'tactic', orders: {}, moves: 0, drawTwo: false, starHits: true, name: 'Reconnaissance (soutien d\'artillerie hors-carte)' };
     }
     if (opts.asAirstrike) {
       this._assert(this.canReconAirstrike(side, card), 'Cette carte ne peut pas être jouée en Attaque aérienne');
       // Blitz : la cible doit toucher la section de la carte, 1 dé par hexagone (attaque aérienne de l'Axe)
       const blitz = this.scenario.rules?.blitz ? { airSection: Object.keys(card.orders ?? {}).find((k) => card.orders[k] > 0), airDice: 1 } : {};
-      card = { ...card, ...blitz, effect: 'airstrike', kind: 'tactic', orders: {}, moves: 0, drawTwo: false, name: 'Reconnaissance (Attaque aérienne)' };
+      card = { ...card, base, ...blitz, effect: 'airstrike', kind: 'tactic', orders: {}, moves: 0, drawTwo: false, name: 'Reconnaissance (Attaque aérienne)' };
     }
     let preset = {};
     if (card.effect === 'counter') ({ card, preset } = this._counterCopy(card, side));
@@ -512,7 +533,11 @@ export class Game {
     this._setupCard(card, side, preset);
     // Supériorité aérienne au Jour J : après une Attaque aérienne, l'adversaire n'a pas de jet de renforts à son tour suivant
     if (card.effect === 'airstrike' && this.scenario.rules?.airSuperiority === side && this.scenario.rules.reinforcements) this.reinfDenied = other(side);
+    this._damRoll(); // sabotage d'un barrage : après avoir montré la carte, avant d'activer
+    if (this.winner) return card;
     this._rollReinforcements(side, recon);
+    if (card.effect === 'heroic') this._heroicCombat();
+    this._offerCombat('oppCommand', other(side));
     return card;
   }
 
@@ -575,6 +600,7 @@ export class Game {
     switch (card.effect) {
       case 'airstrike':
       case 'barrage':
+        if (!this.strikeCandidates().length) { this._toCombat(); return false; } // toutes les unités ennemies sont camouflées
         this.phase = 'strike';
         this.pending = { type: 'strike', kind: card.effect, max: card.effect === 'airstrike' ? 4 : 1, section: card.airSection ?? null, perHex: card.airDice ?? null, both: !!card.bothSides, star: !!card.starHits };
         return false;
@@ -652,7 +678,7 @@ export class Game {
   canActivate(unitIds) {
     const ids = [...new Set(unitIds)];
     const units = ids.map((id) => this.unit(id));
-    if (units.some((u) => !u || u.side !== this.turn)) return false;
+    if (units.some((u) => !u || u.side !== this.turn || (this.phase === 'activate' && u.activated && u.carded))) return false; // déjà active : renfort d'une carte Combat
     const rule = this.rule ?? {};
     if (rule.filter && !units.every((u) => this._passes(u, rule.filter))) return false;
     if (['consolidate', 'infiltration'].includes(this.playedCard?.effect) && units.some((u) => this._onWheels(u) || this.isNaval(u))) return false;
@@ -719,12 +745,9 @@ export class Game {
     this._emit({ type: 'activated', side: this.turn, unitIds: ids });
     if (eff === 'consolidate') {
       for (const id of ids) {
-        const u = this.unit(id), cell = this.cell(u.x, u.y);
+        const u = this.unit(id);
         u.fought = true; u.moved = 1; // ne fait rien d'autre
-        if (!TERRAINS[cell.terrain].isSea && !cell.ford && !TERRAINS[cell.terrain].noBridgeAccess && !cell.obstacles.some((o) => ['sandbags', 'bunker', 'casemate', 'antitank'].includes(o))) {
-          cell.obstacles.push('sandbags');
-          this._emit({ type: 'obstacleAdded', obstacle: 'sandbags', x: u.x, y: u.y });
-        }
+        this._sandbag(u);
       }
       this._toCombat();
       return;
@@ -735,9 +758,18 @@ export class Game {
 
   // ---------------------------------------------------------------- déplacement
   movementAllowance(u) {
-    if (u.noMove) return 0;
+    if (u.noMove || u.rooted) return 0;
+    if (u.allow) return u.allow;
+    const n = this._allowance(u) + (u.extraMove ?? 0) - (u.type === 'armor' ? this.special?.slow[u.side] ?? 0 : 0); // dépôt détruit : blindés ralentis
+    return this._storm(u) ? Math.min(1, n) : n; // Tempête de sable : 1 hexagone
+  }
+  _allowance(u) { // chute de neige (Compendium, Actions 26) : blindés et véhicules, 2 hexagones au plus (la route en ajoute 1)
+    const n = this._baseAllowance(u);
+    return this.scenario.rules?.snowfall && (u.type === 'armor' || this._onWheels(u)) ? Math.min(2, n) : n;
+  }
+  _baseAllowance(u) {
     if (this.isNaval(u) || this.isAboard(u)) return 2; // destroyer, barge et son passager
-    if (u.infiltrator) return 3;
+    if (u.infiltrator) return u.raid || 3;
     if (u.type === 'armor' && BADGES[u.badge]?.move) return BADGES[u.badge].move;
     if (u.type === 'armor') return this.scenario.rules?.armorMove?.[u.side] ?? (this.scenario.rules?.blitz && u.side === 'allies' ? 2 : 3);
     if (u.type === 'artillery') return u.artyCard ? 3 : BADGES[u.badge]?.move ?? 1;
@@ -752,7 +784,7 @@ export class Game {
     if (u.infiltrator) return true; // l'infiltrateur combat après son premier déplacement
     if (u.type === 'armor') return true;
     if (u.type === 'artillery') return steps === 0 || (steps === 1 && !!BADGES[u.badge]?.mobile && !u.artyCard);
-    if (u.assault) return steps <= 2;
+    if (u.assault && !(BADGES[u.badge]?.moveAndFight && BADGES[u.badge].move)) return steps <= 2; // (skis, cavalerie, jeeps : combattent après tout leur déplacement)
     if (BADGES[u.badge]?.moveOrFight) return steps === 0; // matériel (mortier, mitrailleuse) : se déplace OU combat
     if (BADGES[u.badge]?.moveAndFight) return true;
     if (steps === 2 && this._isJapInf(u)) return true; // Banzaï : combat rapproché seulement (voir legalTargets)
@@ -772,6 +804,7 @@ export class Game {
     if (this._blocked(cell, u) || (T.noArtillery && u.type === 'artillery')) return false;
     for (const o of cell.obstacles) if (OBSTACLES[o].infantryOnly && !this._onFoot(u)) return false;
     if (this._bunkerForbidden(cell, u)) return false;
+    if (T.noSeaAccess && TERRAINS[this.cell(...(path.length ? [path.at(-1).x, path.at(-1).y] : [u.x, u.y])).terrain].isSea) return false; // quai : jamais depuis la mer
     if (!this._bridgeStepOk(path.length ? path[path.length - 1] : { x: u.x, y: u.y }, to)) return false;
     if (!this._bankStepOk(path.length ? path[path.length - 1] : { x: u.x, y: u.y }, to)) return false;
     if (!this._mountainStepOk(path.length ? path[path.length - 1] : { x: u.x, y: u.y }, to, this._onFoot(u) ? 'infantry' : 'armor')) return false;
@@ -787,7 +820,7 @@ export class Game {
   }
 
   /** Accessoire des Funnies : ce terrain ou cet obstacle compte comme une plaine pour l'unité (bobine, fascines). */
-  _asPlain(u, what) { return !!u && !!BADGES[u.badge]?.asPlain?.includes(what); }
+  _asPlain(u, what) { return !!u && (!!BADGES[u.badge]?.asPlain?.includes(what) || !!u.plainIn?.includes(what)); }
 
   /** Points de déplacement d'un pas : escalader une falaise depuis la plage ou la mer en coûte 2. */
   _stepCost(from, to) {
@@ -810,6 +843,10 @@ export class Game {
     // Embouchure (Jour J p. 3) : on ne passe jamais d'une embouchure à un pont
     const T = (h) => TERRAINS[this.cell(h.x, h.y).terrain], br = (h) => this.cell(h.x, h.y).obstacles.includes('bridge');
     if ((T(from).noBridgeAccess && br(to)) || (br(from) && T(to).noBridgeAccess)) return false;
+    return this._bridgeEntryOk(from, to);
+  }
+  /** Aussi pour les retraites et la prise de terrain. */
+  _bridgeEntryOk(from, to) {
     const entries = this.scenario.rules?.bridgeEntries;
     if (!entries) return true;
     const isB = (h) => this.cell(h.x, h.y).obstacles.includes('bridge');
@@ -878,6 +915,7 @@ export class Game {
     const T = TERRAINS[cell.terrain];
     if (u && ((T.noArmor && u.type === 'armor') || (T.infantryOnly && !this._onFoot(u)))) return true;
     if (u && cell.fordFor && !cell.obstacles.includes('bridge') && (u.side !== cell.fordFor || !this._onFoot(u))) return true;
+    if (this._boatRiver(u, cell)) return false; // canot : la rivière se franchit
     return !!cell.impassable || (!!T.impassableUnless && !cell.obstacles.includes(T.impassableUnless) && !cell.ford);
   }
 
@@ -885,7 +923,9 @@ export class Game {
     const T = TERRAINS[cell.terrain];
     if (u && this.isAboard(u)) return !T.isSea; // la barge s'arrête à la côte
     if (cell.ford && !cell.obstacles.includes('bridge') && !this._asPlain(u, 'ford')) return true;
+    if (this._boatRiver(u, cell)) return true;
     if (u?.infiltrator) return false;
+    if (cell.railBridge && (u?.type ?? this._movingType) !== 'infantry') return true; // pont ferroviaire
     if (T.stopTypes?.includes(u?.type ?? this._movingType)) return true; // voie ferrée : blindés et artillerie s'arrêtent
     if (T.noBridgeAccess && this._asPlain(u, 'ford')) return false; // embouchure = rivière guéable
     return (!!T.stopOnEnter && !this._asPlain(u, cell.terrain)) || cell.obstacles.some((o) => OBSTACLES[o].stopOnEnter && !this._asPlain(u, o));
@@ -916,10 +956,11 @@ export class Game {
       }
     };
     dfs({ x: u.x, y: u.y }, [], 0);
+    for (const c of this._caveHexes(u)) if (!out.has(key(c.x, c.y))) out.set(key(c.x, c.y), { x: c.x, y: c.y, steps: 1, path: [{ x: c.x, y: c.y }], tunnel: true }); // réseau des cavernes
     // Route (Théâtre méditerranéen p. 6) : une unité qui part d'une route et reste dessus gagne 1 hexagone.
     // Ce hexagone en plus ne compte pas pour le droit de combattre (dest.road).
     if (!u.infiltrator && this._isRoad(u)) {
-      const bonus = BADGES[u.badge]?.roadBonus ?? 1; // camions : +2 hexagones
+      const bonus = this._storm(u) || u.allow ? 0 : BADGES[u.badge]?.roadBonus ?? 1; // camions : +2 hexagones
       const rdfs = (pos, path, spent) => {
         if (spent >= max + bonus) return;
         for (const nb of neighbors(pos.x, pos.y, this.rows)) {
@@ -963,12 +1004,20 @@ export class Game {
     this._assert(!u.noMove, 'Cette unité ne peut pas se déplacer avec cette carte');
     const dest = bridged ? this.legalMoves(unitId)[0] : this.reachable(unitId).get(key(x, y));
     this._assert(dest && dest.x === x && dest.y === y, 'Déplacement illégal');
+    if (!bridged && !u.stage && this._offerCombat('oppMove', other(u.side), { unitId, x, y })) return { offered: true };
+    return this._doMove(unitId, x, y);
+  }
+  _doMove(unitId, x, y) {
+    const u = this.unit(unitId), bridged = u.bridgeStep;
+    const dest = bridged ? this.legalMoves(unitId)[0] : this.reachable(unitId).get(key(x, y));
+    const river = this._boatRiver(u, this.cell(u.x, u.y));
     this._leaveHex(u);
     const barge = this.isNaval(u) ? null : this.bargeAt(u.x, u.y);
     this._emit({ type: 'move', unitId: u.id, from: { x: u.x, y: u.y }, path: dest.path, barge: barge?.id });
     if (this._asPlain(u, 'barbed')) for (const h of dest.path.slice(0, -1)) this._clearBarbed(h); // bobine : barbelés traversés
     u.x = x; u.y = y; u.moved = (bridged ? u.moved : 0) + dest.steps; u.bridgeStep = null;
     if (barge && TERRAINS[this.cell(x, y).terrain].isSea) { barge.x = x; barge.y = y; }
+    if (river && !this._boatRiver(u, this.cell(x, y))) delete u.boat; // rivière franchie : canots abandonnés
     this._enterHex(u);
     if (barge && !TERRAINS[this.cell(x, y).terrain].isSea) { // l'unité débarque : elle ne combat pas ce tour-ci, la barge repart
       u.cannotFight = true;
@@ -981,7 +1030,7 @@ export class Game {
     if (u.infiltrator) u.stage = Math.min(2, u.stage + 1);
     const fightSteps = dest.road ? dest.steps - 1 : dest.steps;
     // Jungle (Pacifique p. 5) : on ne combat que si l'on y est entré depuis un hexagone adjacent
-    if (TERRAINS[this.cell(x, y).terrain].jungle && dest.steps > 1 && !BADGES[u.badge]?.ignoreEnterNoCombat) u.cannotFight = true;
+    if (TERRAINS[this.cell(x, y).terrain].jungle && dest.steps > 1 && !BADGES[u.badge]?.ignoreEnterNoCombat && !this._asPlain(u, 'jungle')) u.cannotFight = true;
     if (!this.canFightAfterMove(u, fightSteps)) u.cannotFight = true;
     else if (fightSteps === 2 && this._isJapInf(u) && !u.assault && !BADGES[u.badge]?.moveAndFight) u.banzai = true;
     this._updateObjectives();
@@ -1073,6 +1122,7 @@ export class Game {
 
   _leaveHex(u) {
     this._dropMarks(u);
+    this._uncamo(u);
     const cell = this.cell(u.x, u.y);
     const i = cell.obstacles.findIndex((o) => OBSTACLES[o].removeOnLeave);
     if (i >= 0) {
@@ -1094,8 +1144,9 @@ export class Game {
   _enterHex(u) {
     const cell = this.cell(u.x, u.y);
     const T = TERRAINS[cell.terrain];
-    if (T.noCombatOnEnter && !BADGES[u.badge]?.ignoreEnterNoCombat) u.cannotFight = true;
+    if (T.noCombatOnEnter && !BADGES[u.badge]?.ignoreEnterNoCombat && !u.fightIn?.includes(cell.terrain) && !this._asPlain(u, cell.terrain)) u.cannotFight = true;
     if (T.armorNoCombat && u.type === 'armor' && !this._asPlain(u, cell.terrain)) u.cannotFight = true;
+    if (cell.obstacles.includes('abatis')) u.inBarbed = true;
     if (cell.obstacles.includes('barbed')) {
       if (u.type === 'armor') this._clearBarbed(u);
       else {
@@ -1121,14 +1172,16 @@ export class Game {
     const u = this.unit(unitId);
     this._assert(this.phase === 'combat' && u.activated && u.inBarbed && !u.fought && !u.cannotFight && this._onFoot(u), 'Action impossible');
     const cell = this.cell(u.x, u.y);
-    cell.obstacles.splice(cell.obstacles.indexOf('barbed'), 1);
+    const what = cell.obstacles.includes('barbed') ? 'barbed' : 'abatis';
+    cell.obstacles.splice(cell.obstacles.indexOf(what), 1);
     u.inBarbed = false; u.fought = true;
-    this._emit({ type: 'obstacleRemoved', obstacle: 'barbed', x: u.x, y: u.y, reason: 'infantry' });
+    this._emit({ type: 'obstacleRemoved', obstacle: what, x: u.x, y: u.y, reason: 'infantry' });
   }
 
   endMovePhase() {
     this._assert(this.phase === 'move', 'Pas en phase de déplacement');
     this.phase = 'combat';
+    this._offerCombat('oppMoveEnd', other(this.turn));
   }
 
   /** Infiltration : après son combat, l'unité peut se déplacer de nouveau jusqu'à 3 hexagones. */
@@ -1168,8 +1221,9 @@ export class Game {
 
   // ---------------------------------------------------------------- combat
   /** Portée maximale de tir (troupes à skis : 2 hexagones). */
-  range(u) {
-    const B = BADGES[u.badge];
+  range(u) { return Math.min(this.visibility(), this._range(u)); } // attaque de nuit : pas plus loin que la visibilité
+  _range(u) {
+    const B = BADGES[this._fireBadge(u)];
     if (B?.still?.dice && this._still(u)) return B.still.dice.length - 1;
     if (B?.range) return B.range;
     if (this._mountainArtillery(u)) return 7;
@@ -1195,15 +1249,15 @@ export class Game {
   /** Dés réellement lancés par `attacker` contre `target` (terrains et obstacles inclus). */
   diceCount(attacker, target) {
     const dist = distance(attacker, target);
-    const AB = BADGES[attacker.badge] ?? {};
-    const bonus = (attacker.bonusDice ?? 0) + (dist === 1 ? (attacker.bonusClose ?? 0) : 0);
-    let dice = this._mountainArtillery(attacker) ? ([0, 3, 3, 2, 2, 1, 1, 1][dist] ?? 0) : (AB.still?.dice && this._still(attacker) ? AB.still.dice[dist] ?? 0 : this.baseDice(attacker.type, dist, attacker.badge));
+    const badge = this._fireBadge(attacker), AB = BADGES[badge] ?? {};
+    const bonus = (attacker.bonusDice ?? 0) + (dist === 1 ? (attacker.bonusClose ?? 0) : (attacker.bonusRanged ?? 0)) + this._artyBonus(attacker) + (attacker.hero ? 1 : 0);
+    let dice = this._mountainArtillery(attacker) ? ([0, 3, 3, 2, 2, 1, 1, 1][dist] ?? 0) : (AB.still?.dice && this._still(attacker) ? AB.still.dice[dist] ?? 0 : this.baseDice(attacker.type, dist, badge));
     // jeton « cible » : +1 dé pour toute artillerie lourde qui vise cet hexagone
     if (AB.targetMarker && dice > 0 && Object.values(this.marks).some((m) => m.x === target.x && m.y === target.y)) dice += 1;
     const own = this.cell(attacker.x, attacker.y);
-    if (!this._asPlain(attacker, 'ford')) dice -= Math.max(TERRAINS[own.terrain].fightPenalty ?? 0, own.fordPenalty && !own.obstacles.includes('bridge') ? 1 : 0);
+    if (!this._asPlain(attacker, 'ford')) dice -= Math.max(TERRAINS[own.terrain].fightPenalty ?? 0, (own.fordPenalty && !own.obstacles.includes('bridge')) || this._boatRiver(attacker, own) ? 1 : 0);
     if (dist === 1 && AB.petard && this._bunkerIn(this.cell(target.x, target.y))) dice += 1; // mortier « pétard »
-    if (dist === 1 && this._isJapInf(attacker) && attacker.figs >= attacker.maxFigs) dice += 1; // Seishin Kyoiku
+    if (dist === 1 && this._isJapInf(attacker) && !attacker.rooted && attacker.figs >= attacker.maxFigs) dice += 1; // Seishin Kyoiku
     dice -= TERRAINS[this.cell(target.x, target.y).terrain].defenseAll ?? 0; // oued : même l'artillerie
     if (this._ignoresTerrain(attacker)) { // l'artillerie (et le mortier) ignore les protections du terrain
       if (attacker.inBarbed) dice -= OBSTACLES.barbed.infantryAttackPenalty; // FAQ : −1 dé dans les barbelés
@@ -1217,6 +1271,7 @@ export class Game {
     let terrainDef = T.defense?.[as] ?? 0;
     if (T.mountain && this._sameMassif(a, t)) terrainDef = 0; // attaquant sur la même chaîne de montagnes : pas de malus
     if (T.hillAdvantage && !(TERRAINS[a.terrain].hillAdvantage && (!this.scenario.rules?.bluffs || this._sameMassif(a, t, 'hillAdvantage')))) terrainDef = Math.max(terrainDef, 1);
+    if (T.cave && this._isJapInf(target)) terrainDef = 2; // caverne : position défensive des seuls Japonais
     let obstacleDef = 0;
     for (const o of t.obstacles) obstacleDef = Math.max(obstacleDef, OBSTACLES[o].defense?.[as] ?? 0);
     // Les protections du terrain et de l'obstacle ne se cumulent pas : on garde la meilleure
@@ -1241,8 +1296,10 @@ export class Game {
     for (const e of pool) {
       const d = distance(u, e);
       if (d > this.range(u)) continue;
-      if (u.extraAttack && BADGES[u.badge]?.overrun && d > 1) continue; // infanterie soutenue : second combat au contact seulement
+      if (e.type === 'armor' && BADGES[u.badge]?.sniper) continue; // tireur d'élite : jamais contre les blindés
+      if (u.extraAttack && BADGES[u.badge]?.overrun === true && d > 1) continue; // infanterie soutenue : second combat au contact seulement
       if (d > 1 && u.type !== 'artillery' && [u, e].some((h) => TERRAINS[this.cell(h.x, h.y).terrain].closeOnly)) continue; // oued : au contact seulement
+      if (d > 1 && (e.camo || this._storm(u))) continue; // unité camouflée, Tempête de sable : au contact seulement
       if (u.banzai && d > 1) continue; // Banzaï : seulement au contact
       if (this._needsLOS(u) && d > 1 && !this.lineOfSight(u, e)) continue;
       if (this.ruleBlocksFire(u, e)) continue;
@@ -1255,6 +1312,7 @@ export class Game {
     if (!u.activated || u.cannotFight || BADGES[u.badge]?.noFight) return false;
     if (u.fought && !u.extraAttack) return false;
     if (TERRAINS[this.cell(u.x, u.y).terrain].isSea && !this.isNaval(u)) return false;
+    if (u.type === 'armor' && TERRAINS[this.cell(u.x, u.y).terrain].armorNoFight) return false; // tranchées
     // FAQ : une unité activée par Fusillade ne peut plus tirer si un ennemi a reculé à côté d'elle
     if (this.playedCard?.effect === 'firefight' && this._adjacentEnemy(u)) return false;
     return true;
@@ -1277,6 +1335,14 @@ export class Game {
     this._assert(this.phase === 'combat' || this.pending?.type === 'breakthrough', 'Pas en phase de combat');
     const legal = this.legalTargets(unitId).find((x) => x.targetId === targetId);
     this._assert(legal, 'Cible illégale');
+    // Cartes Combat jouées en réaction (À l'affût, Repli, Plus de munitions), avant les dés
+    if (this._offerCombat('oppAttack', t.side, { unitId, targetId, forcedDice, dist: legal.distance })) return { offered: true };
+    return this._attackNow(u, t, forcedDice);
+  }
+
+  _attackNow(u, t, forcedDice) {
+    const unitId = u.id, targetId = t.id;
+    const legal = this.legalTargets(unitId).find((x) => x.targetId === targetId);
     // Embuscade : l'adversaire peut réagir à une attaque en combat rapproché, avant les dés
     if (legal.distance === 1 && this.hands[t.side].some((c) => c.reaction === 'ambush')) {
       this.pending = { type: 'ambushOffer', side: t.side, attackerId: unitId, targetId, forcedDice, resume: this.pending, resumePhase: this.phase };
@@ -1287,6 +1353,7 @@ export class Game {
   }
 
   _executeAttack(u, t, legal, forcedDice) {
+    this._uncamo(u);
     const wasExtra = u.extraAttack;
     u.fought = true; u.extraAttack = false;
     if (wasExtra) u.breakthroughDone = true;
@@ -1308,25 +1375,45 @@ export class Game {
 
     const result = { faces, hits, flags, losses: loss, targetKilled: t.figs === 0, origin, dist };
     if (this.winner) return result;
-    if (t.figs > 0 && flags > 0) {
-      const options = this._retreatOptions(t, flags);
-      this.pending = { type: 'retreat', attackerId: u.id, targetId: t.id, flags, options, origin, dist, penalty: options.penalty };
-      if (options.dests.length <= 1) {
-        // aucun choix à faire : on l'applique tout de suite
-        this.chooseRetreat(options.dests[0] ? options.dests[0] : null);
-      } else {
-        this.phase = 'retreat';
-      }
-    } else {
-      if (hits > 0 && t.figs > 0 && BADGES[u.badge]?.targetMarker) { // cible repérée par l'artillerie lourde
-        this.marks[u.id] = { x: t.x, y: t.y, unitId: t.id };
-        this._emit({ type: 'marked', unitId: t.id, x: t.x, y: t.y });
-      }
-      // Flegme britannique : réduite à 1 figurine au contact, sans retraite, l'unité riposte avec 1 dé
-      if (dist === 1 && t.figs === 1 && this._isBcf(t) && this._riposte(t, u)) return result;
-      this._afterRetreat(u, origin, dist);
-    }
+    if (t.figs > 0) this._checkFlags({ kind: 'attack', attackerId: u.id, targetId: t.id, flags, hits, origin, dist });
+    else this._afterRetreat(u, origin, dist);
     return result;
+  }
+
+  /**
+   * Drapeaux obtenus contre une unité encore en vie : son camp peut d'abord jouer une carte Combat (Ténacité, Baroud d'honneur).
+   * `c.kind` : 'attack' (attaque normale), 'ambush' (dés lancés avant l'attaquant), 'riposte', 'hidden' (position dissimulée), 'strike' (frappe).
+   */
+  _checkFlags(c) {
+    if (this._offerCombat('oppDice', this.unit(c.targetId).side, c)) return undefined;
+    return this._flagsDone(c);
+  }
+  _flagsDone(c) {
+    const t = this.unit(c.targetId), u = this.unit(c.attackerId) ?? null;
+    if (c.flags > 0) {
+      const options = this._retreatOptions(t, c.flags);
+      this.pending = { type: 'retreat', attackerId: u?.id ?? null, targetId: t.id, flags: c.flags, options, origin: c.origin, dist: c.dist, penalty: options.penalty,
+        ...(['ambush', 'riposte'].includes(c.kind) ? { ambush: true } : c.kind === 'hidden' ? { keep: true } : c.kind === 'strike' ? { strike: true } : {}) };
+      this.phase = 'retreat';
+      if (options.dests.length <= 1) this.chooseRetreat(options.dests[0] ?? null); // aucun choix à faire : on l'applique tout de suite
+      return undefined;
+    }
+    switch (c.kind) {
+      case 'strike': return this._continueStrike();
+      case 'ambush': { // ni éliminée ni en retraite : l'unité attaque normalement
+        const legal = this.legalTargets(t.id).find((x) => x.targetId === u.id);
+        return legal ? this._executeAttack(t, u, legal, c.forcedDice) : undefined;
+      }
+      case 'riposte': case 'hidden': this.pending = null; this.phase = 'combat'; return undefined;
+      default:
+        if (c.hits > 0 && BADGES[this._fireBadge(u)]?.targetMarker) { // cible repérée par l'artillerie lourde
+          this.marks[u.id] = { x: t.x, y: t.y, unitId: t.id };
+          this._emit({ type: 'marked', unitId: t.id, x: t.x, y: t.y });
+        }
+        // Flegme britannique : réduite à 1 figurine au contact, sans retraite, l'unité riposte avec 1 dé
+        if (c.dist === 1 && t.figs === 1 && this._isBcf(t) && this._riposte(t, u)) return undefined;
+        return this._afterRetreat(u, c.origin, c.dist);
+    }
   }
 
   /** Forces britanniques du Commonwealth (règle de scénario « bcf » : camp concerné). */
@@ -1347,10 +1434,7 @@ export class Game {
     this._lose(u, Math.min(hits, u.figs), t.side);
     if (this.winner) return true;
     if (!this.units.includes(u) || !flags) return false;
-    const options = this._retreatOptions(u, flags);
-    this.pending = { type: 'retreat', ambush: true, attackerId: t.id, targetId: u.id, flags, options, origin: { x: u.x, y: u.y }, dist: 1, penalty: options.penalty };
-    if (options.dests.length <= 1) this.chooseRetreat(options.dests[0] ?? null);
-    else this.phase = 'retreat';
+    this._checkFlags({ kind: 'riposte', attackerId: t.id, targetId: u.id, flags, origin: { x: u.x, y: u.y }, dist: 1 });
     return true;
   }
 
@@ -1371,27 +1455,11 @@ export class Game {
     this.discard.push(card);
     this.ambushDraw.push(t.side); // carte : « À la fin du tour, piochez une carte en premier »
     this._emit({ type: 'ambush', side: t.side, card });
-    // le défenseur lance ses dés en premier, contre l'attaquant (terrain de l'attaquant compris)
-    const n = this.diceCount(t, u);
-    const faces = dice ?? this.rollDice(n);
-    const { hits, flags: rawFlags, reroll } = this._resolveDice(t, u, faces);
-    const flags = Math.max(0, rawFlags - this._ignoredFlags(u));
-    this._emit({ reroll, type: 'attack', attackerId: t.id, targetId: u.id, distance: 1, faces, hits, flags, ambush: true, from: { x: t.x, y: t.y }, to: { x: u.x, y: u.y }, attackerType: t.type });
-    this._lose(u, Math.min(hits, u.figs), t.side);
-    if (this.winner) return { ambush: true };
-    if (!this.units.includes(u)) { this.phase = 'combat'; return { ambush: true, attackerKilled: true }; }
-    if (flags > 0) {
-      const options = this._retreatOptions(u, flags);
-      this.pending = { type: 'retreat', ambush: true, attackerId: t.id, targetId: u.id, flags, options, origin: { x: u.x, y: u.y }, dist: 1, penalty: options.penalty };
-      if (options.dests.length <= 1) this.chooseRetreat(options.dests[0] ?? null);
-      else this.phase = 'retreat';
-      return { ambush: true, retreat: true };
-    }
-    // ni éliminée ni en retraite : l'unité attaque normalement
-    const legal2 = this.legalTargets(u.id).find((x) => x.targetId === t.id);
-    if (!legal2) return { ambush: true };
-    return this._executeAttack(u, t, legal2, p.forcedDice);
+    return this._firstStrike(u, t, p.forcedDice, dice);
   }
+
+  /** Le défenseur lance ses dés en premier, contre l'attaquant (terrain de l'attaquant compris) ; puis l'attaque continue s'il y a lieu. */
+  _firstStrike(u, t, forcedDice, dice, bonus = 0) { return this._strikeBack(t, u, { kind: 'ambush', forcedDice }, dice, bonus); }
 
   /**
    * Pertes et drapeaux donnés par des dés lancés contre `t` par `u` (null : frappe ou mine).
@@ -1400,7 +1468,10 @@ export class Game {
    */
   _resolveDice(u, t, faces, kind = null) {
     const on = { infantry: ['infantry', 'grenade'], armor: ['armor', 'grenade'], artillery: ['grenade'] }[t.type];
+    // visibilité réduite (Compendium, Actions 27) : le symbole de l'unité ne touche qu'au contact (Tir de barrage et mines exceptés)
+    if (this.scenario.rules?.lowVisibility && on.length > 1 && (u ? distance(u, t) > 1 : kind === 'star')) on.shift();
     const B = BADGES[u?.badge] ?? {}, TB = BADGES[t.badge] ?? {};
+    if (TB.sniper && on.length > 1) on.shift(); // tireur d'élite : la grenade seule (et l'étoile quand elle touche l'infanterie)
     if (TB.naval) return { hits: faces.filter((f) => f === 'grenade').length, flags: faces.filter((f) => f === 'flag').length, reroll: undefined }; // destroyer : la grenade seule
     if (B.starHits && (!B.starStill || this._still(u)) && (B.starHits.includes(t.type) || (TB.vehicle && B.starHits.includes('armor')))) on.push('star'); // mitrailleuse, armes antichars
     if (kind === 'star') on.push('star');
@@ -1425,6 +1496,7 @@ export class Game {
     if (unit.figs <= 0) {
       this.units.splice(this.units.indexOf(unit), 1);
       this._dropMarks(unit);
+      this._heroFalls(unit, byWhom);
       const barge = this.bargeAt(unit.x, unit.y); // l'unité coule avec sa barge (Compendium, Troupes 15)
       if (barge) { this.barges.splice(this.barges.indexOf(barge), 1); this._emit({ type: 'bargeLost', id: barge.id, x: unit.x, y: unit.y }); }
       let medal = unit.medalValue ?? 1;
@@ -1454,11 +1526,11 @@ export class Game {
       if (T.isSea) return false;
       if (this._blocked(cell, t) || (T.noArtillery && t.type === 'artillery')) return false;
       if (this._bunkerForbidden(cell, t)) return false;
-      if (!this._bankStepOk(from ?? t, { x, y })) return false;
+      if (!this._bankStepOk(from ?? t, { x, y }) || !this._bridgeEntryOk(from ?? t, { x, y })) return false;
       if (!this._mountainStepOk(from ?? t, { x, y }, this._onFoot(t) ? 'infantry' : 'armor')) return false;
       return !cell.obstacles.some((o) => OBSTACLES[o].infantryOnly && !this._onFoot(t));
     };
-    const blockedInPlace = t.type === 'artillery' && this._inBunker(t);
+    const blockedInPlace = !!t.rooted || this._boatRiver(t, this.cell(t.x, t.y)) || (t.type === 'artillery' && this._inBunker(t)); // position dissimulée : ne bouge jamais
     const found = new Map(); // dest key → { x, y, steps, path }
     const r = this.scenario.rules ?? {};
     // Jour J : parachutistes et commandos reculent dans toutes les directions ; `retreatAnyEdge` : vers l'une ou l'autre ligne de départ
@@ -1521,6 +1593,7 @@ export class Game {
     this.phase = 'combat';
     if (this.winner) return;
     if (p.ambush) { t.fought = true; this.phase = 'combat'; this._updateObjectives(); return; } // l'attaquant a reculé : plus d'attaque
+    if (p.keep) { this._updateObjectives(); return; } // position dissimulée : l'unité garde son combat
     if (p.strike) { this._continueStrike(); return; }
     this._afterRetreat(a, p.origin, p.dist);
   }
@@ -1544,12 +1617,12 @@ export class Game {
   }
 
   _canTakeGround(u, to) {
-    if (BADGES[u.badge]?.noTakeGround) return false; // une unité avec du matériel ne fait jamais de prise de terrain
+    if (BADGES[u.badge]?.noTakeGround || u.noGround || u.rooted) return false; // une unité avec du matériel ne fait jamais de prise de terrain
     const cell = this.cell(to.x, to.y);
     const T = TERRAINS[cell.terrain];
     if (this._blocked(cell, u) || this.bargeAt(to.x, to.y)) return false;
     if (cell.obstacles.some((o) => OBSTACLES[o].infantryOnly && !this._onFoot(u))) return false;
-    if (this._bunkerForbidden(cell, u) || !this._bankStepOk(u, to)) return false;
+    if (this._bunkerForbidden(cell, u) || !this._bankStepOk(u, to) || !this._bridgeEntryOk(u, to)) return false;
     const bluff = this._bluff(u, to); // falaise : jamais ; escarpement : infanterie seulement
     return !bluff || (bluff === 'beach' && this._onFoot(u));
   }
@@ -1587,7 +1660,13 @@ export class Game {
     this._iceCheck(u, [p.to]);
     this._mineCheck(u);
     this._updateObjectives();
-    if (!this.units.includes(u)) return;
+    if (!this.units.includes(u) || this.winner) return;
+    if (u.heart) { // Au cœur du combat : un nouveau combat tout de suite, même si l'hexagone l'interdit
+      Object.assign(u, { heart: false, cannotFight: false, extraAttack: true, banzai: false });
+      this.pending = { type: 'breakthrough', unitId: u.id, heart: true };
+      if (!this.legalTargets(u.id).length) this.declineBreakthrough();
+      return;
+    }
     // Percée de blindés : une seule fois par action de combat, et seulement si l'unité peut encore combattre
     // (infanterie soutenue : second combat, au contact seulement ; half-tracks et chasseurs de chars : jamais)
     const UB = BADGES[u.badge] ?? {};
@@ -1633,7 +1712,7 @@ export class Game {
   // ---------------------------------------------------------------- cartes tactiques : frappes
   /** Cibles possibles de l'Attaque aérienne / du Tir de barrage (toute unité ennemie). */
   strikeCandidates() {
-    return this.units.filter((u) => u.side !== this.turn);
+    return this.units.filter((u) => u.side !== this.turn && !u.camo); // une unité camouflée ne s'attaque qu'au contact
   }
 
   /** Les unités ciblées forment-elles un groupe d'unités adjacentes les unes aux autres ? */
@@ -1652,7 +1731,7 @@ export class Game {
   strikeDice() {
     const p = this.pending;
     const air = this.scenario.rules?.airPowerDice; // ex. Saint-Roche : 2 dés pour l'Axe, 1 pour les Alliés
-    return p.kind === 'barrage' ? 4 : p.perHex ?? air?.[this.turn] ?? (this.scenario.rules?.airSuperiority ? (this.scenario.rules.airSuperiority === this.turn ? 2 : 1) : null) ?? (p.both || this.turn === 'allies' ? 2 : 1);
+    return p.kind === 'barrage' ? 4 : this.scenario.rules?.snowfall ? 1 : p.perHex ?? air?.[this.turn] ?? (this.scenario.rules?.airSuperiority ? (this.scenario.rules.airSuperiority === this.turn ? 2 : 1) : null) ?? (p.both || this.turn === 'allies' ? 2 : 1);
   }
 
   strikeValid(targetIds) {
@@ -1660,7 +1739,7 @@ export class Game {
     if (p?.type !== 'strike') return false;
     const ids = [...new Set(targetIds)];
     const ts = ids.map((id) => this.unit(id));
-    if (!ts.length || ts.length > p.max || ts.some((t) => !t || t.side === this.turn)) return false;
+    if (!ts.length || ts.length > p.max || ts.some((t) => !t || t.side === this.turn || t.camo)) return false;
     if (p.section && !ts.some((t) => sectionsFor(t.x, t.y, this.homeEdge[this.turn]).includes(p.section))) return false;
     return this._connected(ts);
   }
@@ -1692,11 +1771,9 @@ export class Game {
       const { targetId, flags } = this.strikeQueue.shift();
       const t = this.unit(targetId);
       if (!t) continue;
-      const options = this._retreatOptions(t, flags); // un drapeau ne peut pas être ignoré ici
-      this.pending = { type: 'retreat', strike: true, attackerId: null, targetId: t.id, flags, options, origin: { x: t.x, y: t.y }, dist: 0, penalty: options.penalty };
-      if (options.dests.length <= 1) { this.chooseRetreat(options.dests[0] ?? null); if (this.winner) return; continue; }
-      this.phase = 'retreat';
-      return;
+      // un drapeau ne peut pas être ignoré ici, sauf avec une carte Combat (Ténacité, Baroud d'honneur)
+      this._checkFlags({ kind: 'strike', attackerId: null, targetId: t.id, flags, origin: { x: t.x, y: t.y }, dist: 0 });
+      return; // la suite de la frappe reprend après la retraite
     }
     this._toCombat();
     this._updateObjectives();
@@ -1767,7 +1844,7 @@ export class Game {
     const side = this.turn;
     const card = this.playedCard;
     if (card) {
-      this.discard.push(card.counterCard ?? card); // Contre-attaque : c'est la carte Contre-attaque qui est défaussée
+      this.discard.push(card.counterCard ?? card.base ?? card); // Contre-attaque : c'est la carte Contre-attaque qui est défaussée
       this.lastPlayed[side] = { card, chosenSection: this.rule?.chosenSection ?? null };
     }
     if (card?.effect === 'heroic' && !this.scenario.rules?.noReshuffle) { // mélanger pioche et défausse
@@ -1776,6 +1853,8 @@ export class Game {
     }
     this.pending = null;
     this.turnsPlayed[side]++;
+    this._combatEndTurn(side, !!card?.drawTwo);
+    if (this.special?.noDraw) { this.special.noDraw = false; this._finishTurn(side); return; } // pont détruit à coup sûr : aucune carte piochée
     // Embuscade jouée pendant ce tour : son joueur pioche en premier
     for (const s of this.ambushDraw.splice(0)) { this._draw(s); if (this.winner) return; }
     if (card?.drawTwo) { // Reconnaissance : 2 cartes piochées, on en garde une
@@ -1832,6 +1911,7 @@ export class Game {
     for (let i = 0; i < extra; i++) this._draw(side);
     this.playedCard = null; this.orders = null; this.pending = null; this.rule = null; this.reinf = null;
     for (const u of this.units) Object.assign(u, this._freshFlags(), { breakthroughDone: false });
+    this._resetCombatTurn();
     this._returnBarges();
     this.turn = other(side);
     this.turnCount++;
@@ -1840,6 +1920,7 @@ export class Game {
     // médailles « en début de tour » : gagnées si la condition est remplie au début du tour du camp
     for (const o of this.objectives) if (o.turnStart && o.side === this.turn && this._objOccupied(o, o.side)) o.armed = true;
     this._updateObjectives();
+    this._nightRoll();
     this._reinforceRoll();
   }
 
@@ -2037,10 +2118,8 @@ export class Game {
     this._assert(this.flagMoves(unitId).some((h) => h.x === x && h.y === y), 'Déplacement impossible');
     if (this.rule?.moves > 0) this.rule.moves--;
     else this.reinf.flags--;
-    u.activated = true; u.moveOnly = true;
-    const dest = this.move(unitId, x, y);
-    u.cannotFight = true;
-    return dest;
+    u.activated = true; u.moveOnly = true; u.cannotFight = true;
+    return this.move(unitId, x, y);
   }
 
   // ---------------------------------------------------------------- camions et half-tracks : renforcement d'effectif (Actions 24)
@@ -2068,6 +2147,8 @@ export class Game {
   }
   _checkVictory() {
     this._trackVillages();
+    this._trackHq();
+    this._trackDam();
     for (const o of this.objectives) if (o.turnStart && o.armed && !this._objOccupied(o, o.side)) o.armed = false;
     for (const side of ['allies', 'axis']) {
       if (this.medalCount(side) >= this.medalsToWin && this._mustHoldOk(side) && !this.winner) {
@@ -2082,3 +2163,6 @@ export class Game {
     if (!cond) throw new Error(msg);
   }
 }
+
+installCombatCards(Game);
+installSpecialRules(Game);

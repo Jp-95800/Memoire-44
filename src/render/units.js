@@ -14,6 +14,7 @@ const BADGE_COLORS = {
   elite: ['#5a2a86', '#f2c230'], ranger: ['#1f4fa0', '#f2c230'], para: ['#8a2433', '#f6f3ea'], commando: ['#1f5a35', '#f6f3ea'],
   kommando: ['#2a2a30', '#f6f3ea'], resistance: ['#1f4fa0', '#f4f4f4', '#d2433a'], ski: ['#f6f3ea', '#1f4fa0'],
   mortar: ['#f5cb2e', '#1d1a1f'], mg: ['#e8762a', '#1d1a1f'], at: ['#4c5c26', '#f6f3ea'], at1941: ['#4c5c26', '#f6f3ea'],
+  cavalry: ['#e8762a', '#f6f3ea'], sniper: ['#1f5a35', '#f6f3ea'], jeep: ['#f5cb2e', '#1d1a1f'],
 };
 
 // Positions des figurines dans l'hexagone (x, z), selon l'effectif maximal
@@ -107,6 +108,10 @@ function vehicle(kind, side, hi) {
   } else if (kind === 'halftrack') { // caisse ouverte, chenilles à l'arrière, roues à l'avant
     box(0.7, 0.24, 0.42, -0.14, 0.33, 0, c.main); box(0.62, 0.02, 0.32, -0.14, 0.46, 0, '#2b2b2b'); box(0.34, 0.17, 0.32, 0.36, 0.29, 0, c.main); box(0.3, 0.03, 0.03, 0.1, 0.52, 0, '#3a3a3a');
     for (const z of zs) { box(0.68, 0.18, 0.1, -0.18, 0.11, z, '#2b2b2b'); wheel(0.4, z, 0.11); }
+  } else if (kind === 'jeep') { // jeep : capot plat, pare-brise rabattable, mitrailleuse
+    box(0.82, 0.14, 0.4, 0, 0.23, 0, c.main); box(0.28, 0.1, 0.36, 0.27, 0.33, 0, c.main); box(0.02, 0.15, 0.34, 0.1, 0.42, 0, '#9cc4d6'); for (const z of [-0.09, 0.09]) box(0.12, 0.14, 0.14, -0.08, 0.36, z, '#5a4636');
+    box(0.02, 0.26, 0.02, -0.26, 0.43, 0, '#3a3a3a'); box(0.3, 0.03, 0.03, -0.16, 0.56, 0, '#2b2b2b'); box(0.05, 0.2, 0.2, -0.44, 0.32, 0, '#2b2b2b');
+    for (const z of zs) for (const x of [-0.27, 0.28]) wheel(x, z, 0.12);
   } else { // voiture découverte et son fanion
     box(0.86, 0.13, 0.36, 0, 0.22, 0, c.main); box(0.3, 0.1, 0.32, 0.28, 0.32, 0, c.main); box(0.02, 0.13, 0.32, 0.12, 0.4, 0, '#9cc4d6'); box(0.3, 0.1, 0.3, -0.16, 0.3, 0, '#5a4636');
     box(0.015, 0.34, 0.015, 0.4, 0.5, 0.15, '#3a3a3a'); box(0.14, 0.09, 0.012, 0.33, 0.62, 0.15, '#b3261e');

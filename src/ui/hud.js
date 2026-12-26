@@ -32,6 +32,19 @@ export class Hud {
     $('brief').addEventListener('click', (e) => { if (e.target.id === 'brief') $('brief').classList.remove('show'); });
   }
 
+  /** Attaque de nuit : jauge de visibilité, de 1 à 6 (6 : il fait jour). `n` = null si le scénario se joue de jour. */
+  _nightGauge(n) {
+    const el = $('night');
+    el.hidden = n == null;
+    if (el.hidden || el.dataset.n === String(n)) return;
+    el.dataset.n = n;
+    el.title = n >= 6 ? 'Il fait jour : combats normaux' : `Nuit : on voit à ${n} hexagone${n > 1 ? 's' : ''}`;
+    el.setAttribute('aria-label', el.title);
+    el.textContent = '';
+    el.append(n >= 6 ? '☀' : '🌙');
+    for (let i = 1; i <= 6; i++) { const b = document.createElement('b'); b.textContent = i; if (i <= n) b.className = 'on'; el.append(b); }
+  }
+
   /** Briefing du scénario en cours : conditions de victoire, objectifs à médaille (et qui les tient), consignes. */
   openBrief() {
     const g = this.ctl?.game;
@@ -90,11 +103,12 @@ export class Hud {
     const p = document.createElement('p'); p.textContent = intro; body.append(p);
     for (const it of items) {
       const b = document.createElement('button');
-      b.className = 'choice';
+      b.className = (it.note?.length ?? 0) > 30 ? 'choice long' : 'choice'; // longue explication : sous le nom
       if (it.unit?.badge) b.append(this._badgeImg(it.unit));
       const name = document.createElement('span'), note = document.createElement('small');
       name.textContent = it.label; note.textContent = it.note ?? '';
       b.append(name, note);
+      b.disabled = !!it.disabled;
       b.onclick = () => { $('brief').classList.remove('show'); onPick(it.id); };
       body.append(b);
     }
@@ -265,11 +279,11 @@ export class Hud {
 
   bind(ctl) { this.ctl = ctl; $('ready').onclick = () => ctl.act('ready'); }
 
-  toast(text) {
+  toast(text, ms = 2600) {
     const t = $('toast');
     t.textContent = text; t.classList.add('show');
     clearTimeout(this._toastTimer);
-    this._toastTimer = setTimeout(() => t.classList.remove('show'), 2600);
+    this._toastTimer = setTimeout(() => t.classList.remove('show'), ms);
   }
 
   log(text) {
@@ -314,6 +328,7 @@ export class Hud {
     $('turn').dataset.side = d.turnSide ?? d.side;
     // médailles : pastille verte = Alliés, pastille bleue = Allemands
     $('score').innerHTML = `<span>🏅&nbsp;<i class="dot a"></i>${Number(d.medals.allies)} – ${Number(d.medals.axis)}<i class="dot x"></i><small>/&nbsp;${Number(d.medalsToWin)}</small></span>`;
+    this._nightGauge(d.night);
     $('medals').title = `Médailles : ${d.camp?.allies ?? 'Alliés'} ${d.medals.allies}, ${d.camp?.axis ?? 'Allemands'} ${d.medals.axis} (objectif ${d.medalsToWin})`;
 
     // passage de relais
@@ -323,6 +338,7 @@ export class Hud {
 
     $('message').textContent = d.message;
     $('message').style.display = d.message ? '' : 'none';
+    $('message').classList.toggle('tall', !!d.tall); // texte des cartes à lire avant de répondre
 
     this._showBadges(d.badges ?? []);
 
@@ -351,11 +367,11 @@ export class Hud {
     hand.classList.toggle('peek', !choosing);
     for (const c of cards) {
       const el = document.createElement('button');
-      el.className = 'card' + (c.id === d.selectedCard ? ' sel' : '');
+      el.className = 'card' + (c.combat ? ' combat' : '') + (c.id === d.selectedCard ? ' sel' : '');
       el.title = c.text ?? '';
-      el.innerHTML = `<b>${c.kind === 'tactic' ? 'Tactique' : 'Section'}</b><span></span>`;
+      el.innerHTML = `<b>${c.combat ? '⚡ Combat' : c.kind === 'tactic' ? 'Tactique' : 'Section'}</b><span></span>`;
       el.querySelector('span').textContent = c.name;
-      el.onclick = choosing ? () => this.ctl.playCard(c.id) : () => { this.peek = false; this.update(d); };
+      el.onclick = choosing ? () => this.ctl.playCard(c.id) : c.combat ? () => this.toast(c.text, 7000) : () => { this.peek = false; this.update(d); };
       hand.appendChild(el);
     }
     hand.style.display = cards.length ? 'flex' : 'none';

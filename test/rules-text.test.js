@@ -65,13 +65,14 @@ test('fiche : la valeur d\'un jeton de mine caché n\'est pas révélée', () =>
 test('scénario d\'essai : contient chaque terrain, chaque obstacle et chaque écusson du moteur', () => {
   const g = new Game(load('essai-01'), { rng: makeRng(3), deck: makeDeck() });
   const j = new Game(load('essai-02'), { rng: makeRng(3), deck: makeDeck() }); // unités et terrains du Jour J
-  const cells = [...g.board.values(), ...j.board.values()];
+  const l = new Game(load('essai-03'), { rng: makeRng(3), deck: makeDeck() }); // Terrain Pack, Front de l'Est, Pacifique
+  const cells = [g, j, l].flatMap((p) => [...p.board.values()]);
   // une nouveauté du moteur doit aussi être ajoutée à outils/essai/generer.py (ou generer_jourj.py)
   assert.deepEqual(Object.keys(TERRAINS).filter((t) => !cells.some((c) => c.terrain === t)), []);
   assert.deepEqual(Object.keys(OBSTACLES).filter((o) => !cells.some((c) => c.obstacles.includes(o))), []);
-  assert.deepEqual(Object.keys(BADGES).filter((b) => ![...g.units, ...j.units].some((u) => u.badge === b)), []);
+  assert.deepEqual(Object.keys(BADGES).filter((b) => ![...g.units, ...j.units, ...l.units].some((u) => u.badge === b)), []);
   assert.deepEqual([...new Set(g.units.map((u) => u.nation))].filter(Boolean).sort(), ['fi', 'fr', 'gb', 'gr', 'it', 'jp', 'ru']);
-  for (const p of [g, j]) for (const u of p.units) { // personne ne démarre sur un hexagone interdit
+  for (const p of [g, j, l]) for (const u of p.units) { // personne ne démarre sur un hexagone interdit
     const c = p.cell(u.x, u.y);
     assert.ok(!p._blocked(c), u.id);
     if (u.type !== 'infantry') assert.ok(!c.obstacles.includes('antitank'), u.id);

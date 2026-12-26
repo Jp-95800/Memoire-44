@@ -5,6 +5,8 @@ import { distance } from '../engine/hex.js';
 import { Ai } from '../ai/ai.js';
 import { sfx } from '../audio/sound.js';
 import { hexSheet, badgeSheet } from './rules-text.js';
+import { installCombatUi } from './combat-cards-ui.js';
+import { installSpecialUi } from './special-rules-ui.js';
 import { BADGES } from '../engine/data/badges.js';
 
 const other = (s) => (s === 'allies' ? 'axis' : 'allies');
@@ -45,6 +47,8 @@ export class Controller {
     this.targets = new Set();      // cibles choisies (Attaque aérienne, Tir de barrage)
     this.recent = [];              // dernières lignes du journal (affichées pendant le jeu de l'IA)
     this.focus = [];               // dernière action de l'IA à mettre en évidence
+    this.combatSel = null;         // carte Combat en cours : unités à choisir
+    this.combatType = 0;           // renfort d'une carte Combat : type d'unité choisi
     this.cardSel = null;           // carte touchée dans la main (en attente de confirmation)
     this.moveUndo = [];            // états avant chaque déplacement du tour (annulation)
     this.inspecting = false;       // mode « Règles d'un hexagone » (Paramètres)
@@ -83,8 +87,11 @@ export class Controller {
     if (!hit || this.covered || this.game.phase === 'over' || this.aiBusy()) return;
     const g = this.game;
     const unitAtHit = hit.unitId ? g.unit(hit.unitId) : g.unitAt(hit.x, hit.y);
+    if (this.combatSel) return this._tapCombatSel(unitAtHit);
     try {
       switch (g.phase) {
+        case 'combatPlace': return this._tapCombatPlace(hit);
+        case 'play': return this._tapBridge(hit);
         case 'activate': return this._tapActivate(unitAtHit);
         case 'move': return this._tapMove(hit, unitAtHit);
         case 'combat': return this._tapCombat(hit, unitAtHit);
@@ -282,6 +289,7 @@ export class Controller {
     if (name === 'sendRemote') { this.onSend?.(); return; }
     if (name === 'endInspect') { this.stopInspect(); return; }
     if (this.aiBusy() && name !== 'ready') return;
+    if (this._actCombat(name)) return;
     if (name.startsWith('equip:')) { // accessoire choisi pour les Funnies
       const id = this._equipping();
       this.selected = null;
@@ -290,7 +298,7 @@ export class Controller {
       return;
     }
     try {
-      switch (name) {
+      if (!this._actSpecial(name)) switch (name) {
         case 'playCard': break;
         case 'layBridge': this.bridging = !this.bridging; break;
         case 'validate':
@@ -387,7 +395,7 @@ export class Controller {
 
   // ------------------------------------------------------------------ mise à jour
   after() {
-    if (this.game.phase !== 'move' || this.game.winner) this.moveUndo = []; // plus d'annulation après la phase de déplacement
+    if (!['move', 'combatOffer', 'combatPlace'].includes(this.game.phase) || this.game.winner) this.moveUndo = []; // plus d'annulation après la phase de déplacement
     this.view.sync();
     this._consumeEvents();
     const acting = this.actingSide();
@@ -406,6 +414,8 @@ export class Controller {
     for (const e of this.game.drainEvents()) {
       const L = (t) => { this.ui.log(t); this.recent.push(t.trim()); if (this.recent.length > 3) this.recent.shift(); };
       this._sound(e);
+      this._combatEvent(e, L, FACE, FACE_FR);
+      this._specialEvent(e, L, FACE, FACE_FR);
       switch (e.type) {
         case 'cardPlayed': L(`${this.camp[e.side]} jouent « ${e.card.name} »`); break;
         case 'activated': L(`${e.unitIds.length} unité(s) activée(s)`); break;
@@ -413,7 +423,7 @@ export class Controller {
         case 'attack': {
           const faces = e.faces.map((f) => FACE[f]).join(' ') || '—';
           const who = e.strike ? (e.strike === 'airstrike' ? 'Attaque aérienne' : 'Tir de barrage') : this.label(e.attackerId);
-          L(`${who} → ${this.label(e.targetId)} : ${faces}${e.reroll ? ` — relance : ${e.reroll.map((f) => FACE[f]).join(' ')}` : ''}${e.ambush ? ' (embuscade)' : ''}${e.riposte ? ' (riposte : flegme britannique)' : ''}`);
+          L(`${who} → ${this.label(e.targetId)} : ${faces}${e.reroll ? ` — relance : ${e.reroll.map((f) => FACE[f]).join(' ')}` : ''}${e.ambush ? ' (embuscade)' : ''}${e.riposte ? (e.riposte === 'combat' ? ' (riposte)' : ' (riposte : flegme britannique)') : ''}`);
           this.ui.showDice(e.faces, e.hits, e.flags, FACE, FACE_FR, this.view.rollDice?.(e.faces));
           this.focus = [...(e.attackerId ? [{ id: e.attackerId, kind: 'selected' }] : []), { id: e.targetId, kind: 'target' }]; // Attaque aérienne / barrage : pas d'attaquant
           this.view.fire?.(e);
@@ -449,7 +459,7 @@ export class Controller {
         case 'resupply': L(`${this.label(e.unitId)} est renforcée : ${e.figs} figurines`); break;
         case 'supportLost': this.labels.set(e.unitId, this._makeLabel(this.game.unit(e.unitId) ?? {})); L(`   ${this.label(e.unitId)} : la figurine de soutien est perdue`); break;
         case 'marked': L(`🎯 ${this.label(e.unitId)} est repérée par l'artillerie lourde (+1 dé)`); break;
-        case 'obstacleRemoved': L(e.reason === 'petard' ? '💥 Le bunker est détruit' : `Obstacle retiré (${e.obstacle})`); break;
+        case 'obstacleRemoved': if (e.reason !== 'blown') L(e.reason === 'petard' ? '💥 Le bunker est détruit' : `Obstacle retiré (${e.obstacle})`); break;
         case 'victory': L(`🏆 Victoire des ${this.camp[e.side]} !`); break;
         default: break;
       }
@@ -459,7 +469,7 @@ export class Controller {
   /** Effet sonore d'un événement. Tirs, explosions et dés sont joués par l'animation (fx.js, dice.js). */
   _sound(e) {
     switch (e.type) {
-      case 'cardPlayed': case 'commissar': sfx.play('card', { gap: 0.1 }); break;
+      case 'cardPlayed': case 'commissar': case 'combatCard': sfx.play('card', { gap: 0.1 }); break;
       case 'move': case 'retreat': case 'takeGround': case 'unitExited': case 'reinforcement': {
         const type = this.game.unit(e.unitId)?.type ?? e.unitType;
         sfx.play({ armor: 'engine', artillery: 'wheels' }[type] ?? 'march', { gap: 0.3 });
@@ -471,7 +481,7 @@ export class Controller {
       case 'resupply': sfx.play('heal'); break;
       case 'heal': if (e.gain) sfx.play('heal', { delay: 1 }); break;
       case 'ambush': sfx.play('whistle'); break;
-      case 'obstacleRemoved': if (e.obstacle === 'barbed') sfx.play('snip'); break;
+      case 'obstacleRemoved': if (e.obstacle === 'barbed' || e.obstacle === 'abatis') sfx.play('snip'); break;
       case 'paradrop': sfx.play('plane'); break;
       case 'victory': { // contre l'IA ou à distance : défaite si l'autre camp gagne
         const lost = this.aiSide && e.side === this.aiSide;
@@ -494,6 +504,7 @@ export class Controller {
       for (const u of g.units) if (u.side === me && u.activated) hl.push({ x: u.x, y: u.y, kind: 'activated' });
     }
     if (this.selected && !g.unit(this.selected)) this.selected = null;
+    if (this.combatSel && !g.combat?.hands[g.turn].some((c) => c.id === this.combatSel.id)) this.combatSel = null;
     if (g.phase !== 'move' || !this.selected) this.bridging = false;
     if (this.selected) {
       const u = g.unit(this.selected);
@@ -523,6 +534,8 @@ export class Controller {
     if (g.phase !== 'move') this.calling = null;
     if (this.calling) { hl.length = 0; for (const h of g.reinforcementOptions().find((o) => o.id === this.calling)?.hexes ?? []) hl.push({ x: h.x, y: h.y, kind: 'move' }); }
     if (g.phase === 'reinforce') for (const h of g.reinforceHexes()) hl.push({ x: h.x, y: h.y, kind: 'move' });
+    this._combatHighlights(hl);
+    this._specialHighlights(hl);
     if (this.aiBusy()) { // montre où l'IA vient d'agir
       for (const f of this.focus ?? []) {
         const u = f.id ? g.unit(f.id) : f;
@@ -568,6 +581,7 @@ export class Controller {
       aiThinking: false,
       turnText: ['commissar', 'equip'].includes(g.phase) ? `Avant la bataille — ${this.camp[acting]}` : `Tour ${g.turnCount} — ${this.camp[g.turn]}`, side: acting,
       medals: { allies: g.medalCount('allies'), axis: g.medalCount('axis') }, medalsToWin: g.medalsToWin, camp: this.camp,
+      night: g.scenario.rules?.night ? g.special?.visibility ?? 6 : null,
       phase: g.phase, covered: this.covered, hand: [], buttons: [], message: '', winner: g.winner, selectedCard: null,
     };
     d.turnSide = g.turn;
@@ -579,14 +593,15 @@ export class Controller {
     }
     d.badges = this.selectedBadges();
     // main consultable (bouton 🂠) quand on n'a pas de carte à choisir
-    d.peekHand = this.humanSide ? g.hands[this.humanSide] : this.covered ? [] : g.hands[acting] ?? [];
+    const mySide = this.humanSide ?? acting;
+    d.peekHand = this.covered ? [] : [...(g.combat?.hands[mySide] ?? []).map((c) => ({ ...c, combat: true })), ...(g.hands[mySide] ?? [])];
     if (this.remote && g.phase !== 'over' && this.aiBusy()) {
       if (!this.remote.idle()) {
         d.message = `Les ${this.camp[this.aiSide]} ont joué : leurs actions se rejouent…` + (this.recent.length ? `\n${this.recent.slice(-2).join('\n')}` : '');
         return d;
       }
       d.message = `À votre adversaire (${this.camp[this.aiSide]}) de jouer`
-        + (g.actor() !== g.turn ? ` : il doit décider ${g.phase === 'retreat' ? 'de la retraite' : g.phase === 'ambushOffer' ? "s'il joue son Embuscade" : 'de sa réponse'}` : '')
+        + (g.actor() !== g.turn ? ` : il doit décider ${g.phase === 'retreat' ? 'de la retraite' : g.phase === 'ambushOffer' ? "s'il joue son Embuscade" : g.phase === 'combatOffer' ? 's\'il joue une carte Combat' : 'de sa réponse'}` : '')
         + '. Envoyez-lui le lien, puis attendez le sien.';
       d.buttons.push({ id: 'sendRemote', label: '📨 Envoyer à mon adversaire (WhatsApp)', primary: true });
       return d;
@@ -596,6 +611,8 @@ export class Controller {
       return d;
     }
 
+    if (this._describeCombat(d)) return d;
+    if (['play', 'activate', 'move', 'combat', 'takeGround'].includes(g.phase) && !this.calling) this._combatButton(d);
     switch (g.phase) {
       case 'equip': {
         if (g.pending.choose) { // Funnies : un accessoire au choix par unité
@@ -649,7 +666,8 @@ export class Controller {
               : { id: 'none', label: 'Pas jouable maintenant', disabled: true });
           if (g.canReconAirstrike(g.turn, c)) d.buttons.push({ id: 'playAir', label: g.scenario.rules?.blitz ? 'Jouer en Attaque aérienne (règles de Blitz : 1 dé par hexagone, dans cette section)' : 'Jouer en Attaque aérienne (colline tenue)' });
           if (g.canReconBarrage(g.turn, c)) d.buttons.push({ id: 'playBarrage', label: 'Jouer en Tir de barrage (soutien d\'artillerie hors-carte)' });
-        } else d.message = 'Touchez une carte de Commandement pour la lire, puis « Jouer cette carte ».';
+          this._bridgeButtons(d, c);
+        } else d.message = 'Touchez une carte de Commandement pour la lire, puis « Jouer cette carte ».' + this._specialStatus();
         if (!g.canPlayAny()) {
           d.message = 'Aucune de vos cartes ne peut être jouée maintenant (Embuscade, ou Contre-attaque sans ordre à copier) : passez votre tour.';
           d.buttons.push({ id: 'passTurn', label: 'Passer le tour', primary: true });
@@ -736,13 +754,14 @@ export class Controller {
           d.buttons.push({ id: 'layBridge', label: this.bridging ? 'Ne pas poser le pont' : 'Poser le pont', primary: !this.bridging });
         }
         if (this.selected && g.canExit(g.unit(this.selected))) { const pays = g.exitScores(g.unit(this.selected)); d.buttons.push({ id: 'exitBoard', label: `Quitter le plateau par ce bord (${pays ? 'médaille' : 'sans médaille'})`, primary: pays }); }
+        this._specialButtons(d);
         if (this.moveUndo.length) d.buttons.push({ id: 'undoMove', label: 'Annuler le dernier déplacement' });
         d.buttons.push({ id: 'endMove', label: 'Fin des déplacements → Combat', primary: true });
         break;
       case 'combat': {
         const pend = g.pending;
         if (pend?.type === 'breakthrough') {
-          d.message = pend.extraMove
+          d.message = pend.heart ? 'Au cœur du combat : attaquez une nouvelle fois (cible rouge) ou renoncez.' : pend.extraMove
             ? 'Percée de blindés (désert) : vous pouvez d\'abord avancer d\'un hexagone de plus (hexagone bleu), puis attaquer à nouveau (cible rouge) — ou renoncer.'
             : g.unit(pend.unitId)?.type === 'infantry' ? 'Infanterie soutenue : combattez une seconde fois au contact (cible rouge) ou renoncez.'
             : 'Percée de blindés : attaquez à nouveau (cible rouge) ou renoncez.';
@@ -756,8 +775,10 @@ export class Controller {
           if (g.emptyBunkers(u.id).length) d.message = `${this.label(u.id)} : ${ts.length ? 'touchez une cible rouge. Vous pouvez aussi attaquer' : 'vous pouvez attaquer'} le bunker vide voisin (en rouge) : une étoile le détruit.`;
           const rs = g.resupplyTargets(u.id);
           if (rs.length) d.message += ` Renforcement d'effectif : touchez une unité amie voisine (hexagone bleu) pour lui rendre 1 figurine ; le véhicule quitte le plateau.`;
-          if (u.inBarbed && !u.fought && !u.cannotFight) d.buttons.push({ id: 'barbed', label: 'Enlever les barbelés (au lieu de combattre)' });
-          if (g.canMoveAgain(u.id)) d.buttons.push({ id: 'moveAgain', label: 'Se déplacer de nouveau (jusqu\'à 3)', primary: true });
+          if (u.inBarbed && !u.fought && !u.cannotFight) d.buttons.push({ id: 'barbed', label: `Enlever ${g.hasObstacle(u.x, u.y, 'barbed') ? 'les barbelés' : 'les abattis'} (au lieu de combattre)` });
+          this._specialButtons(d);
+          if (g.canDemine(u.id)) d.buttons.push({ id: 'demine', label: 'Retirer les mines (au lieu de combattre)' });
+          if (g.canMoveAgain(u.id)) d.buttons.push({ id: 'moveAgain', label: `Se déplacer de nouveau (jusqu'à ${u.raid || 3})`, primary: true });
         } else {
           const anyActive = g.units.some((x) => x.side === g.turn && x.activated);
           d.message = anyActive ? 'Combat : touchez une unité activée, puis sa cible.' : 'Rien d\'autre à faire : terminez le tour.';
@@ -803,3 +824,6 @@ export class Controller {
     return d;
   }
 }
+
+installCombatUi(Controller);
+installSpecialUi(Controller);

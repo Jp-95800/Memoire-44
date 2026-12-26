@@ -52,6 +52,10 @@ export const BADGES = {
     starHits: ['armor'],
     noTakeGround: true,
   },
+  // Front de l'Est p. 6 : 3 hexagones et combat, 2 dés au contact et 1 à 2 hexagones, percée comme les blindés (overrun 'any' : second combat à toute portée)
+  cavalry: { name: 'Cavalerie', move: 3, moveAndFight: true, dice: [0, 2, 1], overrun: 'any' },
+  // Front de l'Est p. 5 et Equipment Pack p. 9 : 1 dé jusqu'à 5 hexagones, l'étoile touche ; jamais contre les blindés ; ne rapporte pas de médaille
+  sniper: { name: "Tireur d'élite", figures: 1, moveAndFight: true, ignoreEnterNoCombat: true, retreatPerFlag: 3, dice: [0, 1, 1, 1, 1, 1], ignoreTerrain: true, starHits: ['infantry', 'artillery'], sniper: true, noMedal: true },
   resistance: {
     name: 'Résistance française (FFI)',
     ignoreEnterNoCombat: true,
@@ -99,6 +103,7 @@ export const BADGES = {
   nebel: { name: 'Nebelwerfer', noCover: true, flagsNotIgnored: true },
   truck: { name: 'Camion de transport', figures: 1, vehicle: true, onWheels: true, noFight: true, noTakeGround: true, roadBonus: 2, resupply: true },
   halftrack: { name: 'Half-track', figures: 1, vehicle: true, onWheels: true, move: 2, dice: [0, 2, 2], noOverrun: true, resupply: true },
+  jeep: { name: 'Voitures tout-terrain', figures: 1, onWheels: true, move: 4, dice: [0, 3, 2, 1], moveAndFight: true, tough: true }, // Equipment Pack p. 7 : 1 à 3 figurines
   car: { name: 'Voiture de commandement', figures: 1, onWheels: true, move: 3, noFight: true, noTakeGround: true, tough: true, command: true },
 };
 
