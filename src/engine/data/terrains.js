@@ -30,6 +30,13 @@ export const TERRAINS = {
     defense: { infantry: 1, armor: 2 },
     blocksLOS: true,
   },
+  forestHill: { // Compendium, Terrain 48 : forêt sur colline, mêmes effets qu'une forêt (Winter Wars, scénario 10)
+    name: 'Forêt sur colline',
+    stopOnEnter: true,
+    noCombatOnEnter: true,
+    defense: { infantry: 1, armor: 2 },
+    blocksLOS: true,
+  },
   cemetery: { name: 'Cimetière', ignoreFirstFlag: true }, // Terrain Pack p. 10 : seul effet, le premier drapeau ignoré
   ruins: { // Compendium, Terrain 45
     name: 'Ruines urbaines',

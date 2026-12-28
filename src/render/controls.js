@@ -7,8 +7,10 @@ import * as THREE from 'three';
 
 export class OrbitControls {
   /** `depth` : longueur du plateau du haut vers le bas (12 ; 33 pour le grand plateau de 23 rangées). */
-  constructor(camera, element, target, depth = 12) {
+  constructor(camera, element, target, depth = 12, width = 20.8) {
     this.depth = depth;
+    this.width = width; // 43,3 pour le plateau Overlord
+    this.wide = width > 30;
     this.tall = depth > 20;
     this.camera = camera;
     this.el = element;
@@ -17,7 +19,7 @@ export class OrbitControls {
     this.azimuth = 0;                 // 0 = on regarde le plateau depuis le camp du bas
     this.polar = THREE.MathUtils.degToRad(46);
     this.distance = 19.5;
-    this.minDistance = 6; this.maxDistance = depth > 20 ? 85 : 60;
+    this.minDistance = 6; this.maxDistance = depth > 20 || this.wide ? 85 : 60;
     this.onTap = null;
     this._aspectBoost = 1;
     this._pointers = new Map();
@@ -61,6 +63,11 @@ export class OrbitControls {
       this.distance = this._portrait ? 44 : 23;
       const near = this._portrait ? 10.5 : 7.5;
       this.target.z = flip ? near : this.depth - near;
+    } else if (this.wide) { // plateau Overlord : même sens que le plateau habituel, vu de plus loin
+      this.azimuth = (this._portrait ? Math.PI / 2 : 0) + flip;
+      this.polar = THREE.MathUtils.degToRad(this._portrait ? 34 : 46);
+      this.distance = this._portrait ? 62 : 32;
+      if (this._portrait) this.target.z = 6.0;
     } else if (this._portrait) {
       this.azimuth = Math.PI / 2 + flip;
       this.polar = THREE.MathUtils.degToRad(40);
@@ -94,7 +101,7 @@ export class OrbitControls {
     const fwd = new THREE.Vector3(-Math.sin(this.azimuth), 0, -Math.cos(this.azimuth));
     this._userMoved = true;
     this.target.addScaledVector(right, -dx * scale).addScaledVector(fwd, dy * scale);
-    this.target.x = THREE.MathUtils.clamp(this.target.x, -2, 23);
+    this.target.x = THREE.MathUtils.clamp(this.target.x, -2, this.width + 2.2);
     this.target.z = THREE.MathUtils.clamp(this.target.z, -2, this.depth + 2);
     this._dirty = true;
   }

@@ -6,7 +6,7 @@ const rad = (d) => (d * Math.PI) / 180;
 const DIRS = [[2, 0, 0], [1, 1, 60], [-1, 1, 120], [-2, 0, 180], [-1, -1, 240], [1, -1, 300]];
 
 /** Modèle de tuile qui sert de fond (les autres terrains de cette liste sont posés sur la plaine). */
-export const BASE = { palmGrove: 'plain', hillCave: 'hill', mountainCave: 'mountain' };
+export const BASE = { palmGrove: 'plain', forestHill: 'forest', hillCave: 'hill', mountainCave: 'mountain' };
 for (const t of ['barracks', 'industrial', 'lighthouse', 'station', 'laborCamp', 'powerPlant', 'chateau', 'prisonCamp', 'radar', 'dam', 'fortress', 'depot', 'hospital', 'hq', 'quay', 'levee', 'flooded', 'ravine', 'trench', 'ricePaddy', 'waterHole', 'stream', 'balka']) BASE[t] = 'plain';
 
 /** Tracés continus d'un hexagone à l'autre : largeur et couleurs [bord, fond]. */
@@ -47,6 +47,8 @@ export function drawTerrain(board, g, cell, h) {
       box(0.17, 0.09, 0.1, i % 2 ? '#c9b27a' : '#b79f68', Math.cos(rad(a)) * u - Math.sin(rad(a)) * v, Math.sin(rad(a)) * u + Math.cos(rad(a)) * v, 0.05, -rad(a));
     }
     if (t === 'dam') for (const a of angs) box(0.1, 0.22, 0.06, '#6f7478', Math.cos(rad(a)) * 0.6, Math.sin(rad(a)) * 0.6, 0.26);
+  } else if (t === 'forestHill') { // rebord de la colline autour des arbres
+    for (const [, , a] of DIRS) box(0.84, 0.12, 0.14, board.winter ? '#8f9a94' : '#7d8a4c', Math.cos(rad(a)) * 0.76, Math.sin(rad(a)) * 0.76, 0.06, -rad(a) + Math.PI / 2);
   } else if (t === 'flooded' || t === 'ricePaddy' || t === 'waterHole') {
     const pool = (x, z, sx, sz) => { const m = cyl(1, 0.015, board.winter ? '#c9dfea' : t === 'waterHole' ? '#6b7f5f' : '#5b9fb5', x, z, 0.012); m.scale.set(sx, 1, sz); m.castShadow = false; };
     if (t === 'flooded') { pool(0, 0, 0.78, 0.7); for (const [x, z] of [[-0.45, -0.35], [0.4, 0.42], [0.1, -0.5]]) box(0.03, 0.2, 0.03, '#7d8f4a', x, z); }

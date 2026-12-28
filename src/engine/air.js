@@ -97,7 +97,7 @@ const methods = {
     while (todo.length) {
       const q = todo.pop();
       if (this.unitAt(q.x, q.y)?.side === other(side)) return false;
-      for (const n of neighbors(q.x, q.y, this.rows)) if (is(n) && !seen.has(key(n.x, n.y))) { seen.add(key(n.x, n.y)); todo.push(n); }
+      for (const n of neighbors(q.x, q.y, this.dims)) if (is(n) && !seen.has(key(n.x, n.y))) { seen.add(key(n.x, n.y)); todo.push(n); }
     }
     return true;
   },
@@ -121,7 +121,7 @@ const methods = {
     const r = this.rule ?? {}, o = this.orders ?? {};
     if (this.phase !== 'activate' || r.only || r.filter || r.sameSection || NOT_FOR_PLANES.has(this.playedCard?.effect) && !r.fellBack) return null;
     if (r.byType) return !deploy && r.star > 0 ? 'star' : null;
-    const secs = sectionsFor(h.x, h.y, this.homeEdge[this.turn]);
+    const secs = sectionsFor(h.x, h.y, this.homeEdge[this.turn], this.dims);
     const s = secs.filter((k) => o[k] > 0).sort((x, y) => o[y] - o[x])[0];
     if (s) return s;
     if (o.bonus > 0 && r.bonusSecs?.some((k) => secs.includes(k))) return 'bonus';
@@ -221,7 +221,7 @@ const methods = {
     if (path.length >= this.airRange()) return [];
     if (!path.length && t.entering) return [{ x: p.x, y: p.y }];
     const from = path[path.length - 1] ?? p, done = new Set([...path, p].map((h) => key(h.x, h.y)));
-    return neighbors(from.x, from.y, this.rows).filter((h) => !done.has(key(h.x, h.y)) && !this._planeBars(h.x, h.y, this.turn));
+    return neighbors(from.x, from.y, this.dims).filter((h) => !done.has(key(h.x, h.y)) && !this._planeBars(h.x, h.y, this.turn));
   },
   /** Peut-on finir le vol sur cet hexagone ? 'fly', 'land' (seulement en atterrissant) ou null. */
   airEnd(h) {
@@ -276,7 +276,7 @@ const methods = {
     if (!this._airMayFight()) return [];
     const p = this.air.planes[this.turn], c = this.airEffect() ?? {}, foe = path.map((h) => this.unitAt(h.x, h.y)).map((u) => (u && u.side !== this.turn ? u : null));
     if (c.carpet) {
-      const worth = (h) => [h, ...neighbors(h.x, h.y, this.rows)].reduce((n, q, i) => { const u = this.unitAt(q.x, q.y); return n + (u ? (u.side === this.turn ? -1.2 : 1) * (i ? 1 : 2) : 0); }, 0);
+      const worth = (h) => [h, ...neighbors(h.x, h.y, this.dims)].reduce((n, q, i) => { const u = this.unitAt(q.x, q.y); return n + (u ? (u.side === this.turn ? -1.2 : 1) * (i ? 1 : 2) : 0); }, 0);
       const best = path.map((h, i) => ({ i, v: worth(h) })).sort((x, y) => y.v - x.v)[0];
       return best && best.v > 0 && p.bomb ? [{ i: best.i, kind: 'bomb', n: 1 }] : [];
     }
@@ -461,7 +461,7 @@ const methods = {
     const a = this.air, c = this.airEffect() ?? {}, q = [];
     for (const k of a.tokens) {
       if (c.carpet) {
-        for (const h of [k, ...neighbors(k.x, k.y, this.rows)]) { const u = this.unitAt(h.x, h.y); if (u) q.push({ unitId: u.id, x: h.x, y: h.y, kind: 'bomb', dice: (h === k ? 2 : 1) + (h === k ? a.act.bonus : 0) }); }
+        for (const h of [k, ...neighbors(k.x, k.y, this.dims)]) { const u = this.unitAt(h.x, h.y); if (u) q.push({ unitId: u.id, x: h.x, y: h.y, kind: 'bomb', dice: (h === k ? 2 : 1) + (h === k ? a.act.bonus : 0) }); }
       } else {
         const u = this.unit(k.unitId);
         if (!u || u.x !== k.x || u.y !== k.y) continue; // cible partie : jeton retiré

@@ -17,7 +17,7 @@ const BADGE_FR = {
   kommando: 'Kommandos', resistance: 'Résistance', ski: 'à skis',
   mortar: 'avec mortier', mg: 'avec mitrailleuse', at1941: 'avec arme antichar', at: 'avec arme antichar',
   airborne: 'parachutistes', at1942: 'avec arme antichar', mortar1942: 'avec mortier', mg1942: 'avec mitrailleuse', engineer: 'du Génie', airborneMortar: 'parachutistes avec mortier', airborneMg: 'parachutistes avec mitrailleuse',
-  eliteMortar: "d'élite avec mortier", eliteMg: "d'élite avec mitrailleuse",
+  eliteMortar: "d'élite avec mortier", eliteMg: "d'élite avec mitrailleuse", eliteEngineer: "du Génie d'élite",
   commandoAt: 'Commandos avec arme antichar', commandoMortar: 'Commandos avec mortier', commandoMg: 'Commandos avec mitrailleuse',
   supInf: 'soutenue', supArm: 'soutenus', flame: 'lance-flammes', heavyArt: 'lourde', mobile: 'mobile',
 };

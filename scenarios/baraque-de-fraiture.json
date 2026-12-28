@@ -1,0 +1,594 @@
+{
+ "id": "baraque-de-fraiture",
+ "name": "Baraque de Fraiture — 20-23 décembre 1944",
+ "source": "Mémoire 44 — Winter Wars, « Unternehmen Wacht am Rhein », scénario 5 / 6775 (« scenario_WW_0001.pdf », livret p. 20-21). Carte relevée sur une grille, comptes conformes à la légende.",
+ "board": "hiver",
+ "sides": {
+  "allies": {
+   "name": "Américains",
+   "adj": "américaine"
+  },
+  "axis": {
+   "name": "Allemands",
+   "adj": "allemande"
+  }
+ },
+ "modules": {
+  "required": [],
+  "optional": []
+ },
+ "firstPlayer": "axis",
+ "medalsToWin": 6,
+ "handSize": {
+  "axis": 5,
+  "allies": 4
+ },
+ "homeEdge": {
+  "allies": "bottom",
+  "axis": "top"
+ },
+ "objectives": [],
+ "zoneObjectives": [],
+ "rules": {
+  "instantWin": {
+   "side": "axis",
+   "count": 3,
+   "hexes": [
+    [
+     12,
+     4
+    ],
+    [
+     9,
+     5
+    ],
+    [
+     12,
+     6
+    ]
+   ],
+   "now": true
+  },
+  "noResupply": true,
+  "snowfall": true,
+  "roadBreaks": [
+   [
+    9,
+    3,
+    8,
+    4
+   ],
+   [
+    3,
+    5,
+    2,
+    4
+   ],
+   [
+    22,
+    6,
+    20,
+    6
+   ]
+  ]
+ },
+ "briefing": {
+  "axis": [
+   "Emparez-vous du carrefour.",
+   "Vous prenez 5 cartes de Commandement. Vous jouez en premier.",
+   "Mort subite : vous gagnez dès que vous tenez les 3 villages voisins du carrefour central.",
+   "Blindés d'élite : 4 chars.",
+   "Infanterie d'élite (écusson) : 2 hexagones et combat.",
+   "Mortier : sans bouger, il tire jusqu'à 4 hexagones, sans ligne de mire.",
+   "Chute de neige : les blindés et les véhicules ne se déplacent que de 2 hexagones (3 si tout le trajet suit une route). Attaque aérienne : 1 dé par hexagone.",
+   "Le livret demande les cartes Combat d'hiver (choisies par défaut à l'étape 3)."
+  ],
+  "allies": [
+   "Le major Parker tient le carrefour : gagnez du temps.",
+   "Vous prenez 4 cartes de Commandement.",
+   "Mort subite : vous perdez si l'Axe tient les 3 villages voisins du carrefour central.",
+   "Canons antichars lourds (écusson 88) : une étoile touche les blindés, mais il leur faut une ligne de mire.",
+   "Chasseurs de chars (écusson) : 2 hexagones, 2 dés jusqu'à 4 hexagones, une étoile touche les blindés ; sans bouger, ils ignorent les protections.",
+   "Half-tracks (3 véhicules) : 2 hexagones, 2 dés jusqu'à 2 hexagones. Ils ne peuvent pas renforcer une autre unité ici.",
+   "Chute de neige : les blindés et les véhicules ne se déplacent que de 2 hexagones (3 si tout le trajet suit une route). Attaque aérienne : 1 dé par hexagone.",
+   "Le livret demande les cartes Combat d'hiver (choisies par défaut à l'étape 3)."
+  ]
+ },
+ "victory": "6 médailles. L'Axe gagne aussitôt s'il tient les 3 villages voisins du carrefour central.",
+ "front": "ouest",
+ "year": 1944,
+ "hexes": [
+  {
+   "x": 6,
+   "y": 0,
+   "terrain": "road"
+  },
+  {
+   "x": 1,
+   "y": 1,
+   "terrain": "forest"
+  },
+  {
+   "x": 3,
+   "y": 1,
+   "terrain": "forest"
+  },
+  {
+   "x": 7,
+   "y": 1,
+   "terrain": "road"
+  },
+  {
+   "x": 13,
+   "y": 1,
+   "terrain": "forest"
+  },
+  {
+   "x": 15,
+   "y": 1,
+   "terrain": "forest"
+  },
+  {
+   "x": 8,
+   "y": 2,
+   "terrain": "road"
+  },
+  {
+   "x": 16,
+   "y": 2,
+   "terrain": "forest"
+  },
+  {
+   "x": 1,
+   "y": 3,
+   "terrain": "forest"
+  },
+  {
+   "x": 3,
+   "y": 3,
+   "terrain": "forest"
+  },
+  {
+   "x": 9,
+   "y": 3,
+   "terrain": "road"
+  },
+  {
+   "x": 17,
+   "y": 3,
+   "terrain": "forest"
+  },
+  {
+   "x": 0,
+   "y": 4,
+   "terrain": "road"
+  },
+  {
+   "x": 2,
+   "y": 4,
+   "terrain": "road"
+  },
+  {
+   "x": 4,
+   "y": 4,
+   "terrain": "road"
+  },
+  {
+   "x": 6,
+   "y": 4,
+   "terrain": "road"
+  },
+  {
+   "x": 8,
+   "y": 4,
+   "terrain": "road"
+  },
+  {
+   "x": 10,
+   "y": 4,
+   "terrain": "road"
+  },
+  {
+   "x": 12,
+   "y": 4,
+   "terrain": "village",
+   "obstacles": [
+    "sandbags"
+   ]
+  },
+  {
+   "x": 20,
+   "y": 4,
+   "terrain": "forest"
+  },
+  {
+   "x": 22,
+   "y": 4,
+   "terrain": "forest"
+  },
+  {
+   "x": 1,
+   "y": 5,
+   "terrain": "forest"
+  },
+  {
+   "x": 3,
+   "y": 5,
+   "terrain": "road"
+  },
+  {
+   "x": 9,
+   "y": 5,
+   "terrain": "village",
+   "obstacles": [
+    "sandbags"
+   ]
+  },
+  {
+   "x": 11,
+   "y": 5,
+   "terrain": "road"
+  },
+  {
+   "x": 13,
+   "y": 5,
+   "terrain": "road"
+  },
+  {
+   "x": 15,
+   "y": 5,
+   "terrain": "road"
+  },
+  {
+   "x": 17,
+   "y": 5,
+   "terrain": "road"
+  },
+  {
+   "x": 19,
+   "y": 5,
+   "terrain": "road"
+  },
+  {
+   "x": 23,
+   "y": 5,
+   "terrain": "forest"
+  },
+  {
+   "x": 2,
+   "y": 6,
+   "terrain": "road"
+  },
+  {
+   "x": 4,
+   "y": 6,
+   "terrain": "forest"
+  },
+  {
+   "x": 8,
+   "y": 6,
+   "terrain": "forest",
+   "obstacles": [
+    "sandbags"
+   ]
+  },
+  {
+   "x": 10,
+   "y": 6,
+   "terrain": "road"
+  },
+  {
+   "x": 12,
+   "y": 6,
+   "terrain": "village",
+   "obstacles": [
+    "sandbags"
+   ]
+  },
+  {
+   "x": 14,
+   "y": 6,
+   "terrain": "forest",
+   "obstacles": [
+    "sandbags"
+   ]
+  },
+  {
+   "x": 18,
+   "y": 6,
+   "terrain": "forest"
+  },
+  {
+   "x": 20,
+   "y": 6,
+   "terrain": "road"
+  },
+  {
+   "x": 22,
+   "y": 6,
+   "terrain": "road"
+  },
+  {
+   "x": 24,
+   "y": 6,
+   "terrain": "road"
+  },
+  {
+   "x": 1,
+   "y": 7,
+   "terrain": "village"
+  },
+  {
+   "x": 3,
+   "y": 7,
+   "terrain": "road"
+  },
+  {
+   "x": 5,
+   "y": 7,
+   "terrain": "forest"
+  },
+  {
+   "x": 11,
+   "y": 7,
+   "terrain": "road"
+  },
+  {
+   "x": 13,
+   "y": 7,
+   "terrain": "forest"
+  },
+  {
+   "x": 15,
+   "y": 7,
+   "terrain": "forest"
+  },
+  {
+   "x": 17,
+   "y": 7,
+   "terrain": "forest"
+  },
+  {
+   "x": 21,
+   "y": 7,
+   "terrain": "road"
+  },
+  {
+   "x": 2,
+   "y": 8,
+   "terrain": "road"
+  },
+  {
+   "x": 4,
+   "y": 8,
+   "terrain": "village"
+  },
+  {
+   "x": 6,
+   "y": 8,
+   "terrain": "forest"
+  },
+  {
+   "x": 12,
+   "y": 8,
+   "terrain": "road"
+  },
+  {
+   "x": 14,
+   "y": 8,
+   "terrain": "road"
+  },
+  {
+   "x": 16,
+   "y": 8,
+   "terrain": "road"
+  },
+  {
+   "x": 18,
+   "y": 8,
+   "terrain": "road"
+  },
+  {
+   "x": 20,
+   "y": 8,
+   "terrain": "forest"
+  },
+  {
+   "x": 22,
+   "y": 8,
+   "terrain": "road"
+  }
+ ],
+ "units": [
+  {
+   "id": "g1",
+   "side": "axis",
+   "type": "armor",
+   "x": 0,
+   "y": 0,
+   "badge": "elite",
+   "figs": 4
+  },
+  {
+   "id": "g2",
+   "side": "axis",
+   "type": "armor",
+   "x": 4,
+   "y": 0,
+   "badge": "elite",
+   "figs": 4
+  },
+  {
+   "id": "g3",
+   "side": "axis",
+   "type": "armor",
+   "x": 8,
+   "y": 0,
+   "badge": "elite",
+   "figs": 4
+  },
+  {
+   "id": "g4",
+   "side": "axis",
+   "type": "infantry",
+   "x": 12,
+   "y": 0,
+   "badge": "mortar1942"
+  },
+  {
+   "id": "g5",
+   "side": "axis",
+   "type": "armor",
+   "x": 14,
+   "y": 0
+  },
+  {
+   "id": "g6",
+   "side": "axis",
+   "type": "artillery",
+   "x": 18,
+   "y": 0
+  },
+  {
+   "id": "g7",
+   "side": "axis",
+   "type": "infantry",
+   "x": 3,
+   "y": 1
+  },
+  {
+   "id": "g8",
+   "side": "axis",
+   "type": "infantry",
+   "x": 9,
+   "y": 1
+  },
+  {
+   "id": "g9",
+   "side": "axis",
+   "type": "infantry",
+   "x": 15,
+   "y": 1
+  },
+  {
+   "id": "g10",
+   "side": "axis",
+   "type": "infantry",
+   "x": 8,
+   "y": 2
+  },
+  {
+   "id": "g11",
+   "side": "axis",
+   "type": "infantry",
+   "x": 22,
+   "y": 4
+  },
+  {
+   "id": "g12",
+   "side": "axis",
+   "type": "infantry",
+   "x": 24,
+   "y": 4
+  },
+  {
+   "id": "g13",
+   "side": "axis",
+   "type": "infantry",
+   "x": 5,
+   "y": 1,
+   "badge": "elite"
+  },
+  {
+   "id": "g14",
+   "side": "axis",
+   "type": "infantry",
+   "x": 23,
+   "y": 3,
+   "badge": "elite"
+  },
+  {
+   "id": "a1",
+   "side": "allies",
+   "type": "armor",
+   "x": 10,
+   "y": 4,
+   "badge": "halftrack",
+   "figs": 3
+  },
+  {
+   "id": "a2",
+   "side": "allies",
+   "type": "infantry",
+   "x": 12,
+   "y": 4
+  },
+  {
+   "id": "a3",
+   "side": "allies",
+   "type": "infantry",
+   "x": 8,
+   "y": 6
+  },
+  {
+   "id": "a4",
+   "side": "allies",
+   "type": "infantry",
+   "x": 14,
+   "y": 6
+  },
+  {
+   "id": "a5",
+   "side": "allies",
+   "type": "infantry",
+   "x": 2,
+   "y": 6
+  },
+  {
+   "id": "a6",
+   "side": "allies",
+   "type": "infantry",
+   "x": 3,
+   "y": 7
+  },
+  {
+   "id": "a7",
+   "side": "allies",
+   "type": "artillery",
+   "x": 9,
+   "y": 5,
+   "badge": "flak"
+  },
+  {
+   "id": "a8",
+   "side": "allies",
+   "type": "artillery",
+   "x": 12,
+   "y": 6,
+   "badge": "flak"
+  },
+  {
+   "id": "a9",
+   "side": "allies",
+   "type": "armor",
+   "x": 2,
+   "y": 8
+  },
+  {
+   "id": "a10",
+   "side": "allies",
+   "type": "armor",
+   "x": 18,
+   "y": 8
+  },
+  {
+   "id": "a11",
+   "side": "allies",
+   "type": "armor",
+   "x": 24,
+   "y": 6,
+   "badge": "hunter",
+   "figs": 3
+  }
+ ]
+}

@@ -1,0 +1,732 @@
+{
+ "id": "au-secours-de-peiper",
+ "name": "Au secours de « Peiper » — 21-22 décembre 1944",
+ "source": "Mémoire 44 — Winter Wars, « Unternehmen Wacht am Rhein », scénario 6 / 6783 (« scenario_WW_0001.pdf », livret p. 22-23). Carte relevée sur une grille, comptes conformes à la légende.",
+ "board": "hiver",
+ "sides": {
+  "allies": {
+   "name": "Américains",
+   "adj": "américaine"
+  },
+  "axis": {
+   "name": "Allemands",
+   "adj": "allemande"
+  }
+ },
+ "modules": {
+  "required": [],
+  "optional": []
+ },
+ "firstPlayer": "axis",
+ "medalsToWin": 6,
+ "handSize": {
+  "axis": 4,
+  "allies": 5
+ },
+ "homeEdge": {
+  "allies": "bottom",
+  "axis": "top"
+ },
+ "objectives": [],
+ "zoneObjectives": [],
+ "rules": {
+  "exit": {
+   "side": "axis",
+   "hexes": [
+    [
+     0,
+     8
+    ],
+    [
+     2,
+     8
+    ],
+    [
+     4,
+     8
+    ],
+    [
+     6,
+     8
+    ],
+    [
+     8,
+     8
+    ],
+    [
+     10,
+     8
+    ],
+    [
+     12,
+     8
+    ],
+    [
+     14,
+     8
+    ],
+    [
+     16,
+     8
+    ],
+    [
+     18,
+     8
+    ],
+    [
+     20,
+     8
+    ],
+    [
+     22,
+     8
+    ],
+    [
+     24,
+     8
+    ]
+   ],
+   "medals": 1
+  },
+  "blowBridges": {
+   "side": "allies",
+   "hexes": [
+    [
+     4,
+     6
+    ],
+    [
+     13,
+     5
+    ],
+    [
+     18,
+     6
+    ],
+    [
+     22,
+     6
+    ]
+   ],
+   "option": 1,
+   "max": 2
+  },
+  "snowfall": true,
+  "roadBreaks": [
+   [
+    3,
+    5,
+    4,
+    6
+   ],
+   [
+    12,
+    4,
+    13,
+    5
+   ],
+   [
+    15,
+    3,
+    16,
+    4
+   ],
+   [
+    15,
+    3,
+    14,
+    2
+   ],
+   [
+    20,
+    2,
+    21,
+    1
+   ]
+  ],
+  "roadExits": [
+   [
+    18,
+    4,
+    19,
+    5
+   ]
+  ]
+ },
+ "briefing": {
+  "axis": [
+   "Franchissez la Salm pour secourir le Kampfgruppe Peiper.",
+   "Vous prenez 4 cartes de Commandement. Vous jouez en premier.",
+   "Chaque unité qui sort par le bord du plateau côté allié rapporte une médaille.",
+   "La Salm est infranchissable, sauf par les ponts.",
+   "Toute votre infanterie est d'élite : 2 hexagones et combat.",
+   "Les Alliés peuvent faire sauter jusqu'à deux ponts.",
+   "Chute de neige : les blindés et les véhicules ne se déplacent que de 2 hexagones (3 si tout le trajet suit une route). Attaque aérienne : 1 dé par hexagone.",
+   "Le livret demande les cartes Combat d'hiver (choisies par défaut à l'étape 3)."
+  ],
+  "allies": [
+   "Le 505e régiment de parachutistes tient les ponts de la Salm.",
+   "Vous prenez 5 cartes de Commandement.",
+   "Toute votre infanterie est d'élite : 2 hexagones et combat.",
+   "Ponts : une carte Section, jouée sans activer d'unité, fait sauter un pont de cette section. La carte n'est pas remplacée. Deux ponts au plus.",
+   "Génie (écusson) : il ignore les protections au corps à corps et retire les mines.",
+   "Chaque unité ennemie qui sort par votre bord du plateau rapporte une médaille à l'Axe.",
+   "Chute de neige : les blindés et les véhicules ne se déplacent que de 2 hexagones (3 si tout le trajet suit une route). Attaque aérienne : 1 dé par hexagone.",
+   "Le livret demande les cartes Combat d'hiver (choisies par défaut à l'étape 3)."
+  ]
+ },
+ "victory": "6 médailles. Chaque unité de l'Axe qui sort par le bord allié rapporte une médaille.",
+ "front": "ouest",
+ "year": 1944,
+ "hexes": [
+  {
+   "x": 4,
+   "y": 0,
+   "terrain": "road"
+  },
+  {
+   "x": 12,
+   "y": 0,
+   "terrain": "road"
+  },
+  {
+   "x": 20,
+   "y": 0,
+   "terrain": "road"
+  },
+  {
+   "x": 3,
+   "y": 1,
+   "terrain": "road"
+  },
+  {
+   "x": 7,
+   "y": 1,
+   "terrain": "forest"
+  },
+  {
+   "x": 9,
+   "y": 1,
+   "terrain": "forest"
+  },
+  {
+   "x": 13,
+   "y": 1,
+   "terrain": "road"
+  },
+  {
+   "x": 21,
+   "y": 1,
+   "terrain": "road"
+  },
+  {
+   "x": 2,
+   "y": 2,
+   "terrain": "road"
+  },
+  {
+   "x": 8,
+   "y": 2,
+   "terrain": "hill"
+  },
+  {
+   "x": 10,
+   "y": 2,
+   "terrain": "hill"
+  },
+  {
+   "x": 12,
+   "y": 2,
+   "terrain": "hill"
+  },
+  {
+   "x": 14,
+   "y": 2,
+   "terrain": "road"
+  },
+  {
+   "x": 16,
+   "y": 2,
+   "terrain": "road"
+  },
+  {
+   "x": 18,
+   "y": 2,
+   "terrain": "road"
+  },
+  {
+   "x": 20,
+   "y": 2,
+   "terrain": "road"
+  },
+  {
+   "x": 22,
+   "y": 2,
+   "terrain": "road"
+  },
+  {
+   "x": 1,
+   "y": 3,
+   "terrain": "road"
+  },
+  {
+   "x": 9,
+   "y": 3,
+   "terrain": "forest"
+  },
+  {
+   "x": 15,
+   "y": 3,
+   "terrain": "road"
+  },
+  {
+   "x": 17,
+   "y": 3,
+   "terrain": "village",
+   "obstacles": [
+    "sandbags"
+   ]
+  },
+  {
+   "x": 23,
+   "y": 3,
+   "terrain": "road"
+  },
+  {
+   "x": 0,
+   "y": 4,
+   "terrain": "road"
+  },
+  {
+   "x": 2,
+   "y": 4,
+   "terrain": "hill",
+   "obstacles": [
+    "sandbags"
+   ]
+  },
+  {
+   "x": 4,
+   "y": 4,
+   "terrain": "hill"
+  },
+  {
+   "x": 6,
+   "y": 4,
+   "terrain": "hill",
+   "obstacles": [
+    "sandbags"
+   ]
+  },
+  {
+   "x": 8,
+   "y": 4,
+   "terrain": "road"
+  },
+  {
+   "x": 10,
+   "y": 4,
+   "terrain": "road"
+  },
+  {
+   "x": 12,
+   "y": 4,
+   "terrain": "road",
+   "obstacles": [
+    "sandbags"
+   ]
+  },
+  {
+   "x": 14,
+   "y": 4,
+   "terrain": "road"
+  },
+  {
+   "x": 16,
+   "y": 4,
+   "terrain": "road"
+  },
+  {
+   "x": 18,
+   "y": 4,
+   "terrain": "road"
+  },
+  {
+   "x": 24,
+   "y": 4,
+   "terrain": "road"
+  },
+  {
+   "x": 1,
+   "y": 5,
+   "terrain": "village"
+  },
+  {
+   "x": 3,
+   "y": 5,
+   "terrain": "road"
+  },
+  {
+   "x": 5,
+   "y": 5,
+   "terrain": "road"
+  },
+  {
+   "x": 7,
+   "y": 5,
+   "terrain": "road"
+  },
+  {
+   "x": 9,
+   "y": 5,
+   "terrain": "river"
+  },
+  {
+   "x": 11,
+   "y": 5,
+   "terrain": "river"
+  },
+  {
+   "x": 13,
+   "y": 5,
+   "terrain": "river",
+   "obstacles": [
+    "bridge"
+   ],
+   "road": true
+  },
+  {
+   "x": 15,
+   "y": 5,
+   "terrain": "river"
+  },
+  {
+   "x": 19,
+   "y": 5,
+   "terrain": "village"
+  },
+  {
+   "x": 23,
+   "y": 5,
+   "terrain": "village"
+  },
+  {
+   "x": 0,
+   "y": 6,
+   "terrain": "river"
+  },
+  {
+   "x": 2,
+   "y": 6,
+   "terrain": "river"
+  },
+  {
+   "x": 4,
+   "y": 6,
+   "terrain": "river",
+   "obstacles": [
+    "bridge"
+   ],
+   "road": true
+  },
+  {
+   "x": 6,
+   "y": 6,
+   "terrain": "river"
+  },
+  {
+   "x": 8,
+   "y": 6,
+   "terrain": "river"
+  },
+  {
+   "x": 10,
+   "y": 6,
+   "terrain": "forest"
+  },
+  {
+   "x": 12,
+   "y": 6,
+   "terrain": "village"
+  },
+  {
+   "x": 14,
+   "y": 6,
+   "terrain": "road"
+  },
+  {
+   "x": 16,
+   "y": 6,
+   "terrain": "river"
+  },
+  {
+   "x": 18,
+   "y": 6,
+   "terrain": "river",
+   "obstacles": [
+    "bridge"
+   ],
+   "road": true
+  },
+  {
+   "x": 20,
+   "y": 6,
+   "terrain": "river"
+  },
+  {
+   "x": 22,
+   "y": 6,
+   "terrain": "river",
+   "obstacles": [
+    "bridge"
+   ],
+   "road": true
+  },
+  {
+   "x": 24,
+   "y": 6,
+   "terrain": "river"
+  },
+  {
+   "x": 1,
+   "y": 7,
+   "terrain": "village"
+  },
+  {
+   "x": 3,
+   "y": 7,
+   "terrain": "road"
+  },
+  {
+   "x": 5,
+   "y": 7,
+   "terrain": "village"
+  },
+  {
+   "x": 7,
+   "y": 7,
+   "terrain": "hill"
+  },
+  {
+   "x": 13,
+   "y": 7,
+   "terrain": "road"
+  },
+  {
+   "x": 17,
+   "y": 7,
+   "terrain": "forest"
+  },
+  {
+   "x": 19,
+   "y": 7,
+   "terrain": "village"
+  },
+  {
+   "x": 21,
+   "y": 7,
+   "terrain": "road"
+  },
+  {
+   "x": 2,
+   "y": 8,
+   "terrain": "road"
+  },
+  {
+   "x": 12,
+   "y": 8,
+   "terrain": "road"
+  },
+  {
+   "x": 14,
+   "y": 8,
+   "terrain": "forest"
+  },
+  {
+   "x": 20,
+   "y": 8,
+   "terrain": "road"
+  }
+ ],
+ "units": [
+  {
+   "id": "g1",
+   "side": "axis",
+   "type": "infantry",
+   "x": 2,
+   "y": 0,
+   "badge": "elite"
+  },
+  {
+   "id": "g2",
+   "side": "axis",
+   "type": "infantry",
+   "x": 8,
+   "y": 0,
+   "badge": "elite"
+  },
+  {
+   "id": "g3",
+   "side": "axis",
+   "type": "infantry",
+   "x": 12,
+   "y": 0,
+   "badge": "elite"
+  },
+  {
+   "id": "g4",
+   "side": "axis",
+   "type": "infantry",
+   "x": 14,
+   "y": 0,
+   "badge": "elite"
+  },
+  {
+   "id": "g5",
+   "side": "axis",
+   "type": "infantry",
+   "x": 18,
+   "y": 0,
+   "badge": "elite"
+  },
+  {
+   "id": "g6",
+   "side": "axis",
+   "type": "infantry",
+   "x": 3,
+   "y": 1,
+   "badge": "elite"
+  },
+  {
+   "id": "g7",
+   "side": "axis",
+   "type": "infantry",
+   "x": 5,
+   "y": 1,
+   "badge": "elite"
+  },
+  {
+   "id": "g8",
+   "side": "axis",
+   "type": "infantry",
+   "x": 19,
+   "y": 1,
+   "badge": "elite"
+  },
+  {
+   "id": "g9",
+   "side": "axis",
+   "type": "infantry",
+   "x": 21,
+   "y": 1,
+   "badge": "elite"
+  },
+  {
+   "id": "g10",
+   "side": "axis",
+   "type": "armor",
+   "x": 4,
+   "y": 0
+  },
+  {
+   "id": "g11",
+   "side": "axis",
+   "type": "armor",
+   "x": 10,
+   "y": 0
+  },
+  {
+   "id": "g12",
+   "side": "axis",
+   "type": "armor",
+   "x": 20,
+   "y": 0
+  },
+  {
+   "id": "a1",
+   "side": "allies",
+   "type": "infantry",
+   "x": 17,
+   "y": 3,
+   "badge": "elite"
+  },
+  {
+   "id": "a2",
+   "side": "allies",
+   "type": "infantry",
+   "x": 2,
+   "y": 4,
+   "badge": "elite"
+  },
+  {
+   "id": "a3",
+   "side": "allies",
+   "type": "infantry",
+   "x": 6,
+   "y": 4,
+   "badge": "elite"
+  },
+  {
+   "id": "a4",
+   "side": "allies",
+   "type": "infantry",
+   "x": 12,
+   "y": 4,
+   "badge": "elite"
+  },
+  {
+   "id": "a5",
+   "side": "allies",
+   "type": "infantry",
+   "x": 5,
+   "y": 7,
+   "badge": "elite"
+  },
+  {
+   "id": "a6",
+   "side": "allies",
+   "type": "infantry",
+   "x": 13,
+   "y": 7,
+   "badge": "elite"
+  },
+  {
+   "id": "a7",
+   "side": "allies",
+   "type": "infantry",
+   "x": 19,
+   "y": 7,
+   "badge": "elite"
+  },
+  {
+   "id": "a8",
+   "side": "allies",
+   "type": "infantry",
+   "x": 23,
+   "y": 7,
+   "badge": "elite"
+  },
+  {
+   "id": "a9",
+   "side": "allies",
+   "type": "infantry",
+   "x": 4,
+   "y": 8,
+   "badge": "eliteEngineer"
+  },
+  {
+   "id": "a10",
+   "side": "allies",
+   "type": "artillery",
+   "x": 7,
+   "y": 7
+  },
+  {
+   "id": "a11",
+   "side": "allies",
+   "type": "artillery",
+   "x": 18,
+   "y": 8
+  }
+ ]
+}

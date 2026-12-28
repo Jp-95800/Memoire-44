@@ -92,6 +92,19 @@
    "format": "classique"
   },
   {
+   "id": "essai-04",
+   "name": "Scénario d'essai : plateau Overlord",
+   "tag": "Essai",
+   "playableSides": [
+    "allies",
+    "axis"
+   ],
+   "optionalModules": [],
+   "description": "Plateau inventé de 26 hexagones de large, très chargé, pour voir si l'appareil reste fluide. Les règles Overlord (équipes, généraux) n'y sont pas encore. Victoire à 10 médailles.",
+   "collection": "essai",
+   "format": "overlord"
+  },
+  {
    "id": "omaha-beach",
    "name": "Omaha Beach",
    "tag": "6 juin 1944",
@@ -1143,6 +1156,186 @@
    "description": "Opération Torch : les Américains avancent vers Oran, défendue par l'armée de Vichy. Victoire à 6 médailles.",
    "collection": "remembrance",
    "format": "classique"
+  },
+  {
+   "id": "longvilly",
+   "name": "Le piège de Longvilly",
+   "tag": "19 décembre 1944",
+   "playableSides": [
+    "allies",
+    "axis"
+   ],
+   "optionalModules": [],
+   "sides": {
+    "allies": "Américains",
+    "axis": "Allemands"
+   },
+   "description": "Devant Bastogne, l'équipe Cherry est encerclée à Longvilly et doit forcer le passage. Victoire à 6 médailles.",
+   "collection": "winter-wars",
+   "combat": "winter",
+   "format": "classique"
+  },
+  {
+   "id": "clervaux",
+   "name": "Clervaux – la route de Bastogne",
+   "tag": "16-17 décembre 1944",
+   "playableSides": [
+    "allies",
+    "axis"
+   ],
+   "optionalModules": [],
+   "sides": {
+    "allies": "Américains",
+    "axis": "Allemands"
+   },
+   "description": "La 2e Panzerdivision doit jeter des ponts sur l'Our et prendre Clervaux. Victoire à 8 médailles.",
+   "collection": "winter-wars",
+   "combat": "winter",
+   "format": "classique"
+  },
+  {
+   "id": "schnee-eifel",
+   "name": "Bataille du Schnee Eifel",
+   "tag": "16-17 décembre 1944",
+   "playableSides": [
+    "allies",
+    "axis"
+   ],
+   "optionalModules": [],
+   "sides": {
+    "allies": "Américains",
+    "axis": "Allemands"
+   },
+   "description": "Deux colonnes allemandes contournent les hauteurs du Schnee Eifel pour encercler les Américains. Victoire à 6 médailles.",
+   "collection": "winter-wars",
+   "combat": "winter",
+   "format": "classique"
+  },
+  {
+   "id": "wardin",
+   "name": "Wardin",
+   "tag": "19 décembre 1944",
+   "playableSides": [
+    "allies",
+    "axis"
+   ],
+   "optionalModules": [],
+   "sides": {
+    "allies": "Américains",
+    "axis": "Allemands"
+   },
+   "description": "À l'est de Bastogne, l'équipe O'Hara défend Wardin derrière ses mines et ses half-tracks. Victoire à 7 médailles.",
+   "collection": "winter-wars",
+   "combat": "winter",
+   "format": "classique"
+  },
+  {
+   "id": "baraque-de-fraiture",
+   "name": "Baraque de Fraiture",
+   "tag": "20-23 décembre 1944",
+   "playableSides": [
+    "allies",
+    "axis"
+   ],
+   "optionalModules": [],
+   "sides": {
+    "allies": "Américains",
+    "axis": "Allemands"
+   },
+   "description": "Une poignée d'Américains tient un carrefour isolé, au milieu des bois, face aux blindés d'élite. Victoire à 6 médailles.",
+   "collection": "winter-wars",
+   "combat": "winter",
+   "format": "classique"
+  },
+  {
+   "id": "au-secours-de-peiper",
+   "name": "Au secours de « Peiper »",
+   "tag": "21-22 décembre 1944",
+   "playableSides": [
+    "allies",
+    "axis"
+   ],
+   "optionalModules": [],
+   "sides": {
+    "allies": "Américains",
+    "axis": "Allemands"
+   },
+   "description": "Les parachutistes américains défendent les ponts de la Salm, prêts à les faire sauter. Victoire à 6 médailles.",
+   "collection": "winter-wars",
+   "combat": "winter",
+   "format": "classique"
+  },
+  {
+   "id": "peiper-a-stoumont",
+   "name": "Peiper à Stoumont",
+   "tag": "19-20 décembre 1944",
+   "playableSides": [
+    "allies",
+    "axis"
+   ],
+   "optionalModules": [],
+   "sides": {
+    "allies": "Américains",
+    "axis": "Allemands"
+   },
+   "description": "Grand plateau. La colonne blindée de Peiper avance le long de l'Amblève vers Stoumont et Cheneux. Victoire à 11 médailles.",
+   "collection": "winter-wars",
+   "combat": "winter",
+   "format": "breakthrough"
+  },
+  {
+   "id": "fuite-de-salmchateau",
+   "name": "La fuite de Salmchâteau",
+   "tag": "23 décembre 1944",
+   "playableSides": [
+    "allies",
+    "axis"
+   ],
+   "optionalModules": [],
+   "sides": {
+    "allies": "Américains",
+    "axis": "Allemands"
+   },
+   "description": "Grand plateau. Une colonne américaine encerclée près de Salmchâteau cherche une issue entre les collines. Victoire à 9 médailles.",
+   "collection": "winter-wars",
+   "combat": "winter",
+   "format": "breakthrough"
+  },
+  {
+   "id": "resistance-a-marvie",
+   "name": "Résistance à Marvie",
+   "tag": "23-24 décembre 1944",
+   "playableSides": [
+    "allies",
+    "axis"
+   ],
+   "optionalModules": [],
+   "sides": {
+    "allies": "Américains",
+    "axis": "Allemands"
+   },
+   "description": "Grand plateau. Les Allemands attaquent Marvie, aux portes de Bastogne, par le nord et par le sud-est. Victoire à 9 médailles.",
+   "collection": "winter-wars",
+   "combat": "winter",
+   "format": "breakthrough"
+  },
+  {
+   "id": "contre-attaque-finale",
+   "name": "La contre-attaque finale",
+   "tag": "30 décembre 1944",
+   "playableSides": [
+    "allies",
+    "axis"
+   ],
+   "optionalModules": [],
+   "sides": {
+    "allies": "Américains",
+    "axis": "Allemands"
+   },
+   "description": "Grand plateau. Les Allemands tentent une dernière fois d'encercler Bastogne, à travers bois et villages. Victoire à 11 médailles.",
+   "collection": "winter-wars",
+   "combat": "winter",
+   "format": "breakthrough"
   }
  ],
  "collections": [
@@ -1174,6 +1367,12 @@
    "name": "Front de l'Est",
    "note": "Armée rouge, commissaire politique, Blitz, hiver (scénarios 38 à 45).",
    "planned": 8
+  },
+  {
+   "id": "winter-wars",
+   "name": "Winter Wars",
+   "note": "Bataille des Ardennes, décembre 1944 : neige, brouillard et cartes Combat d'hiver.",
+   "planned": 10
   },
   {
    "id": "jour-j",

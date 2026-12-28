@@ -9,7 +9,7 @@
 //
 // L'IA ne triche pas : les copies utilisent d'autres dés, et elle ne regarde jamais la main de l'adversaire.
 
-import { distance, sectionsFor } from '../engine/hex.js';
+import { distance, neighbors, sectionsFor, maxXOf } from '../engine/hex.js';
 import { TERRAINS, OBSTACLES } from '../engine/data/terrains.js';
 import { BADGES } from '../engine/data/badges.js';
 import { MINE_TOKENS } from '../engine/game.js';
@@ -30,6 +30,8 @@ function hitProbOn(g, u, t) {
   return TB.tough ? p / 6 : p;
 }
 /** Une unité qui ne combat pas (camion, voiture de commandement). */
+/** Objectif à plusieurs hexagones (majorité, nombre à tenir) : chacun compte comme un but, pour sa part de médaille. */
+const goalHexes = (o) => (o.hexes?.length > 1 && (o.majority || o.most || o.count > 1) ? o.hexes.map((h) => ({ x: h.x, y: h.y, side: o.side, medals: (o.medals ?? 1) / 2 })) : [o]);
 const unarmed = (u) => !!BADGES[u.badge]?.noFight;
 
 /** P(Binomiale(n, p) >= k). */
@@ -126,7 +128,9 @@ export class Ai {
   }
 
   /** Objectifs que mon camp doit prendre / tenir. */
-  myObjectives(g) { return [...g.objectives.filter((o) => o.side === this.side && !o.control), ...g.controlGoals(this.side), ...this.specialGoals(g)]; }
+  myObjectives(g) { return [...g.objectives.filter((o) => o.side === this.side && !o.control && !((o.permanent || o.last) && o.claimed)).flatMap(goalHexes), ...g.controlGoals(this.side), ...this.instantGoals(g, this.side), ...this.specialGoals(g)]; }
+  /** Hexagones qui font gagner aussitôt ce camp (`instantWin`). */
+  instantGoals(g, side) { const w = g.scenario.rules?.instantWin; return w?.side === side ? w.hexes.map(([x, y]) => ({ x, y, side, medals: 1 })) : []; }
 
   /** Hexagones utiles des règles facultatives : sabotage, barrages, poste d'observation, quartiers généraux. */
   specialGoals(g) {
@@ -151,8 +155,43 @@ export class Ai {
     return false;
   }
 
+  /** Pont flottant : quand au moins deux unités sont coincées derrière la rivière, sans ennemi de leur côté. */
+  tryFloatBridge() {
+    const g = this.g;
+    if (g.scenario.rules?.floatBridge?.side !== this.side) return false;
+    const cards = g.hands[this.side].map((c) => [c, g.bridgeCardHexes(c, this.side).float]).filter(([, f]) => f.length);
+    if (!cards.length) return false;
+    const mine = g.units.filter((u) => u.side === this.side && u.type !== 'artillery'), zone = new Set();
+    const spread = (start) => { // hexagones que l'on atteint sans franchir l'eau
+      const seen = new Set([`${start.x},${start.y}`]), todo = [start];
+      while (todo.length) {
+        const h = todo.pop();
+        for (const n of neighbors(h.x, h.y, g.dims)) { const k = `${n.x},${n.y}`, c = g.cell(n.x, n.y); if (c && !seen.has(k) && !g._blocked(c)) { seen.add(k); todo.push(n); } }
+      }
+      return seen;
+    };
+    const stuck = mine.filter((u) => {
+      if (zone.has(`${u.x},${u.y}`)) return true;
+      const s = spread(u);
+      if (g.units.some((e) => e.side !== this.side && s.has(`${e.x},${e.y}`))) return false;
+      for (const k of s) zone.add(k);
+      return true;
+    });
+    if (stuck.length < 2) return false;
+    let best = null;
+    for (const [c, hexes] of cards) for (const h of hexes) {
+      const near = neighbors(h.x, h.y, g.dims).filter((n) => !g._blocked(g.cell(n.x, n.y)));
+      if (!near.some((n) => zone.has(`${n.x},${n.y}`)) || near.every((n) => zone.has(`${n.x},${n.y}`))) continue; // le pont doit relier les deux rives
+      const v = -stuck.reduce((n, u) => n + distance(u, h), 0) / stuck.length + near.filter((n) => g._isRoad(n)).length * 0.5 - this.scoreCard(c) * 0.5;
+      if (!best || v > best.v) best = { v, c, h };
+    }
+    if (!best) return false;
+    g.playBridgeCard(this.side, best.c.id, 'float', best.h.x, best.h.y);
+    return true;
+  }
+
   /** Objectifs de l'adversaire (que je dois empêcher de tenir). */
-  foeObjectives(g) { return [...g.objectives.filter((o) => o.side !== this.side && !o.control), ...g.controlGoals(other(this.side))]; }
+  foeObjectives(g) { return [...g.objectives.filter((o) => o.side !== this.side && !o.control && !(o.permanent && o.claimed)).flatMap(goalHexes), ...g.controlGoals(other(this.side)), ...this.instantGoals(g, other(this.side))]; }
 
   /** Ce que l'unité gagne à être activée (estimation grossière, avant déplacement). */
   potential(g, u) {
@@ -255,7 +294,7 @@ export class Ai {
   playCard() {
     const g = this.g;
     if (!g.canPlayAny()) { g.passTurn(); return true; }
-    if (this.tryBlowBridge()) return true;
+    if (this.tryBlowBridge() || this.tryFloatBridge()) return true;
     const playable = g.hands[this.side].filter((c) => g.canPlayCard(c, this.side));
     if (g.canPlayCommissar(this.side)) { // carte préparée, sauf si une Reconnaissance / Contre-attaque fait mieux
       const next = this.bestForCommissar();
@@ -297,7 +336,7 @@ export class Ai {
     let best = null;
     for (const s of ['left', 'center', 'right']) {
       const v = g.units.filter((u) => u.side === this.side && u.type === 'infantry'
-        && sectionsFor(u.x, u.y, g.homeEdge[this.side]).includes(s)).reduce((n, u) => n + this.potential(g, u), 0);
+        && sectionsFor(u.x, u.y, g.homeEdge[this.side], g.dims).includes(s)).reduce((n, u) => n + this.potential(g, u), 0);
       if (!best || v > best.v) best = { s, v };
     }
     g.chooseSection(best.s);
@@ -460,7 +499,7 @@ export class Ai {
     const sim = g.clone();
     const ghost = { id: 'ghost', side: this.side, ...sim._freshFlags() };
     sim.units.push(ghost);
-    const start = { x: 12, y: g.homeEdge[this.side] === 'top' ? 0 : g.rows - 1 };
+    const start = { x: 2 * Math.round(maxXOf(g.dims) / 4), y: g.homeEdge[this.side] === 'top' ? 0 : g.rows - 1 };
     let best = null;
     for (const o of opts) {
       Object.assign(ghost, { type: o.type, badge: o.badge ?? null, nation: null, figs: BADGES[o.badge]?.figures ?? 4, maxFigs: 4, deployed: true, moved: 1 });

@@ -4,7 +4,7 @@
 // ou l'IA pourront lire (animations, journal, etc.).
 
 import {
-  key, fromRowCol, isValid, neighbors, distance, allHexes, sectionsFor, retreatNeighbors, ROWS,
+  key, fromRowCol, isValid, neighbors, distance, allHexes, sectionsFor, retreatNeighbors, ROWS, boardDims,
 } from './hex.js';
 import { TERRAINS, OBSTACLES } from './data/terrains.js';
 import { BADGES, DEFAULT_FIGURES } from './data/badges.js';
@@ -51,8 +51,10 @@ export class Game {
     this.humanSide = opts.humanSide ?? null;
 
     // --- plateau --- (`rows` : 9 rangées, ou 23 pour le grand plateau)
+    // `cols` : 13 hexagones de large, ou 26 pour le plateau Overlord
     this.rows = scenario.rows ?? ROWS;
-    this.hexes = allHexes(this.rows);
+    this.dims = boardDims(scenario);
+    this.hexes = allHexes(this.dims);
     this.board = new Map();
     for (const h of this.hexes) this.board.set(key(h.x, h.y), { x: h.x, y: h.y, terrain: 'plain', obstacles: [] });
     for (const h of scenario.hexes ?? []) {
@@ -124,9 +126,10 @@ export class Game {
     // --- objectifs de scénario (médailles pour occupation d'un hexagone) ---
     this.objectives = (scenario.objectives ?? []).map((o, i) => {
       const { x, y } = o.row !== undefined ? fromRowCol(o.row, o.col) : o;
-      return { id: o.id ?? `o${i + 1}`, name: o.name ?? 'Objectif', side: o.side, x, y, medals: o.medals ?? 1, permanent: !!o.permanent, claimed: false };
+      return { id: o.id ?? `o${i + 1}`, name: o.name ?? 'Objectif', side: o.side, x, y, medals: o.medals ?? 1, permanent: !!o.permanent, last: !!o.last, claimed: !!o.last && this.unitAt(x, y)?.side === o.side };
     });
 
+    // last = médaille persistante : au dernier camp qui a occupé l'hexagone (Winter Wars, scénario 10) ; un objectif par camp
     // médaille « zone » : par défaut, n'importe quel hexagone de la liste ;
     // count = nombre d'hexagones à tenir (Héraklion : 3 villes), majority = majorité absolue des hexagones (Crète),
     // most = plus d'hexagones que l'adversaire (Ponyri),
@@ -211,7 +214,7 @@ export class Game {
   /** Destroyer : océan seulement, jamais à côté de la côte. */
   _navalStepOk(cell) {
     return !!TERRAINS[cell.terrain].isSea && !this.bargeAt(cell.x, cell.y)
-      && neighbors(cell.x, cell.y, this.rows).every((n) => { const c = this.cell(n.x, n.y); return !c || !!TERRAINS[c.terrain].isSea; });
+      && neighbors(cell.x, cell.y, this.dims).every((n) => { const c = this.cell(n.x, n.y); return !c || !!TERRAINS[c.terrain].isSea; });
   }
 
   /**
@@ -322,6 +325,7 @@ export class Game {
   _updateObjectives() {
     if (this.air) this._airObjectives();
     for (const o of this.objectives) {
+      if (o.last) { const u = this.unitAt(o.x, o.y); if (u) o.claimed = u.side === o.side; }
       if (o.turnStart && !this._objOccupied(o, o.side)) o.armed = false; // condition perdue : la médaille l'est aussi
       if (o.permanent && !o.claimed && (!o.turnStart || o.armed) && this._objOccupied(o, o.side)) o.claimed = true;
     }
@@ -594,7 +598,7 @@ export class Game {
     }
     // Voiture de commandement : +1 unité dans la section de la carte où elle se trouve
     if (card.kind === 'section') {
-      const secs = ['left', 'center', 'right'].filter((s) => this.orders[s] > 0 && this.units.some((u) => u.side === side && BADGES[u.badge]?.command && sectionsFor(u.x, u.y, this.homeEdge[side]).includes(s)));
+      const secs = ['left', 'center', 'right'].filter((s) => this.orders[s] > 0 && this.units.some((u) => u.side === side && BADGES[u.badge]?.command && sectionsFor(u.x, u.y, this.homeEdge[side], this.dims).includes(s)));
       if (secs.length) { this.orders.bonus = (this.orders.bonus ?? 0) + 1; this.rule.bonusSecs = [...new Set([...(this.rule.bonusSecs ?? []), ...secs])]; }
     }
     switch (card.effect) {
@@ -686,7 +690,7 @@ export class Game {
     if (rule.sameSection && units.length) {
       let common = null;
       for (const u of units) {
-        const secs = sectionsFor(u.x, u.y, this.homeEdge[this.turn]);
+        const secs = sectionsFor(u.x, u.y, this.homeEdge[this.turn], this.dims);
         common = common ? common.filter((x) => secs.includes(x)) : [...secs];
       }
       if (rule.chosenSection) common = (common ?? []).filter((x) => x === rule.chosenSection);
@@ -704,7 +708,7 @@ export class Game {
     const assign = (i) => {
       if (i === units.length) return true;
       // sections vues depuis le camp du joueur qui joue (gauche/droite inversées pour l'adversaire)
-      const secs = sectionsFor(units[i].x, units[i].y, this.homeEdge[this.turn]);
+      const secs = sectionsFor(units[i].x, units[i].y, this.homeEdge[this.turn], this.dims);
       const bonus = rule.bonusSecs?.some((s) => secs.includes(s)) ? ['bonus'] : [];
       for (const s of [...secs, 'any', ...bonus]) {
         if (quota[s] > 0) {
@@ -904,9 +908,9 @@ export class Game {
     while (todo.length) {
       const h = todo.pop();
       if (h.x === b.x && h.y === b.y) return true;
-      for (const n of neighbors(h.x, h.y, this.rows)) {
+      for (const n of neighbors(h.x, h.y, this.dims)) {
         const k = key(n.x, n.y);
-        if (seen.has(k) || !isValid(n.x, n.y, this.rows) || !isM(n)) continue;
+        if (seen.has(k) || !isValid(n.x, n.y, this.dims) || !isM(n)) continue;
         seen.add(k); todo.push(n);
       }
     }
@@ -947,7 +951,7 @@ export class Game {
     this._movingType = u.type;
     const dfs = (pos, path, spent) => {
       if (spent >= max) return;
-      for (const nb of neighbors(pos.x, pos.y, this.rows)) {
+      for (const nb of neighbors(pos.x, pos.y, this.dims)) {
         if (!this._stepLegal(u, path, nb)) continue;
         const cost = spent + this._stepCost(pos, nb);
         if (cost > max) continue;
@@ -966,8 +970,8 @@ export class Game {
       const bonus = this._storm(u) || u.allow ? 0 : BADGES[u.badge]?.roadBonus ?? 1; // camions : +2 hexagones
       const rdfs = (pos, path, spent) => {
         if (spent >= max + bonus) return;
-        for (const nb of neighbors(pos.x, pos.y, this.rows)) {
-          if (!isValid(nb.x, nb.y, this.rows) || !this._roadLinked(pos, nb) || !this._stepLegal(u, path, nb)) continue;
+        for (const nb of neighbors(pos.x, pos.y, this.dims)) {
+          if (!isValid(nb.x, nb.y, this.dims) || !this._roadLinked(pos, nb) || !this._stepLegal(u, path, nb)) continue;
           const cost = spent + 1;
           const np = [...path, nb];
           const k = key(nb.x, nb.y);
@@ -1048,7 +1052,7 @@ export class Game {
   bridgeSites(unitId) {
     const u = this.unit(unitId);
     if (this.phase !== 'move' || !u?.activated || u.moveOnly || u.fought || u.bridgeLaid || !BADGES[u.badge]?.layBridge) return [];
-    return neighbors(u.x, u.y, this.rows).filter((h) => { const c = this.cell(h.x, h.y); return c?.terrain === 'river' && !c.obstacles.includes('bridge'); }).map((h) => ({ x: h.x, y: h.y }));
+    return neighbors(u.x, u.y, this.dims).filter((h) => { const c = this.cell(h.x, h.y); return c?.terrain === 'river' && !c.obstacles.includes('bridge'); }).map((h) => ({ x: h.x, y: h.y }));
   }
   layBridge(unitId, x, y) {
     this._assert(this.bridgeSites(unitId).some((h) => h.x === x && h.y === y), 'Pose du pont impossible ici');
@@ -1074,7 +1078,7 @@ export class Game {
   emptyBunkers(unitId) {
     const u = this.unit(unitId);
     if (this.phase !== 'combat' || this.pending || !u || u.side !== this.turn || !BADGES[u.badge]?.petard || !this._mayFight(u) || this._adjacentEnemy(u)) return [];
-    return neighbors(u.x, u.y, this.rows).filter((h) => this._bunkerIn(this.cell(h.x, h.y)) && !this.unitAt(h.x, h.y)).map((h) => ({ x: h.x, y: h.y }));
+    return neighbors(u.x, u.y, this.dims).filter((h) => this._bunkerIn(this.cell(h.x, h.y)) && !this.unitAt(h.x, h.y)).map((h) => ({ x: h.x, y: h.y }));
   }
   /** Mêmes dés que contre un occupant (3 au contact, -2 pour le bunker, +1 pour le mortier) ; seule l'étoile compte. */
   attackBunker(unitId, x, y, forcedDice) {
@@ -1121,6 +1125,7 @@ export class Game {
     // fullStrengthMedals : médailles d'une unité sortie à plein effectif (Petite Saturne)
     if (scores) this.medals[u.side] += (e.fullStrengthMedals && u.figs >= u.maxFigs ? e.fullStrengthMedals : e.medals) ?? 1;
     this._emit({ type: 'unitExited', unitId: u.id, side: u.side, x: u.x, y: u.y, medal: scores });
+    if (e.win && !this.winner) { this.winner = u.side; this.phase = 'over'; this._emit({ type: 'victory', side: u.side, reason: 'exit' }); return; } // mort subite (Winter Wars, scénario 3)
     this._updateObjectives();
   }
 
@@ -1163,7 +1168,7 @@ export class Game {
   _iceCheck(u, path) {
     for (const h of path) {
       const n = TERRAINS[this.cell(h.x, h.y).terrain].iceDice;
-      if (!n || !this.units.includes(u) || this.winner) continue;
+      if (!n || this.hasObstacle(h.x, h.y, 'bridge') || !this.units.includes(u) || this.winner) continue;
       const faces = this.rollDice(n);
       const hits = faces.filter((f) => f === 'star').length;
       this._emit({ type: 'ice', unitId: u.id, x: h.x, y: h.y, faces, hits });
@@ -1524,7 +1529,7 @@ export class Game {
     const edge = this.homeEdge[t.side];
     const aboard = !this.isNaval(t) && this.isAboard(t);
     const canEnter = (x, y, from) => {
-      if (!isValid(x, y, this.rows) || this.unitAt(x, y) || this._planeBars(x, y, t.side)) return false;
+      if (!isValid(x, y, this.dims) || this.unitAt(x, y) || this._planeBars(x, y, t.side)) return false;
       const cell = this.cell(x, y);
       const T = TERRAINS[cell.terrain];
       if (this.isNaval(t)) return this._navalStepOk(cell);
@@ -1544,7 +1549,7 @@ export class Game {
     const dirs = !free && r.retreatAnyEdge === t.side ? ['top', 'bottom'] : [edge];
     const dfs = (pos, path, dir) => {
       if (path.length >= maxSteps) return;
-      for (const nb of free ? neighbors(pos.x, pos.y, this.rows) : retreatNeighbors(pos.x, pos.y, dir, this.rows)) {
+      for (const nb of free ? neighbors(pos.x, pos.y, this.dims) : retreatNeighbors(pos.x, pos.y, dir, this.dims)) {
         if (!canEnter(nb.x, nb.y, pos)) continue;
         if (free && path.some((h) => h.x === nb.x && h.y === nb.y)) continue;
         const np = [...path, nb];
@@ -1691,7 +1696,7 @@ export class Game {
     if (p?.type !== 'breakthrough' || !p.extraMove) return [];
     const u = this.unit(p.unitId);
     this._movingType = u.type;
-    return neighbors(u.x, u.y, this.rows).filter((nb) => isValid(nb.x, nb.y, this.rows) && this._stepLegal(u, [], nb) && !this._planeStops(nb.x, nb.y, u.side));
+    return neighbors(u.x, u.y, this.dims).filter((nb) => isValid(nb.x, nb.y, this.dims) && this._stepLegal(u, [], nb) && !this._planeStops(nb.x, nb.y, u.side));
   }
   overrunMove(x, y) {
     const p = this.pending;
@@ -1747,7 +1752,7 @@ export class Game {
     const ids = [...new Set(targetIds)];
     const ts = ids.map((id) => this.unit(id));
     if (!ts.length || ts.length > p.max || ts.some((t) => !t || t.side === this.turn || t.camo)) return false;
-    if (p.section && !ts.some((t) => sectionsFor(t.x, t.y, this.homeEdge[this.turn]).includes(p.section))) return false;
+    if (p.section && !ts.some((t) => sectionsFor(t.x, t.y, this.homeEdge[this.turn], this.dims).includes(p.section))) return false;
     return this._connected(ts);
   }
 
@@ -2001,7 +2006,7 @@ export class Game {
     }
     if (r.beachControl) {
       for (const sec of r.beachControl.sections ?? ['left', 'center', 'right']) {
-        const hexes = [...this.board.values()].filter((c) => this._isBeachHex(c) && sectionsFor(c.x, c.y, 'bottom').includes(sec)).map((c) => ({ x: c.x, y: c.y }));
+        const hexes = [...this.board.values()].filter((c) => this._isBeachHex(c) && sectionsFor(c.x, c.y, 'bottom', this.dims).includes(sec)).map((c) => ({ x: c.x, y: c.y }));
         if (!hexes.length) continue;
         const name = `Plage (${{ left: 'gauche', center: 'centre', right: 'droite' }[sec]} du plateau)`;
         for (const side of ['axis', 'allies']) add({ id: `beach-${sec}-${side}`, name, control: 'beach', section: sec, side, hexes, medals: r.beachControl.medals?.[side] ?? { allies: 2, axis: 1 }[side] });
@@ -2025,7 +2030,7 @@ export class Game {
       case 'village': return (this.villageCount('allies') >= o.count) === (o.side === 'allies');
       case 'beach': return o.hexes.some((h) => near(h, 'axis')) === (o.side === 'axis');
       case 'bridge': return near(o.hexes[0], o.side) && !near(o.hexes[0], other(o.side));
-      case 'sections': return !['left', 'center', 'right'].every((s) => this.units.some((u) => u.side === o.of && sectionsFor(u.x, u.y, 'bottom').includes(s)));
+      case 'sections': return !['left', 'center', 'right'].every((s) => this.units.some((u) => u.side === o.of && sectionsFor(u.x, u.y, 'bottom', this.dims).includes(s)));
       default: return false;
     }
   }
@@ -2085,7 +2090,7 @@ export class Game {
     const friend = (h) => this.units.some((u) => u.side === side && distance(u, h) === 1);
     const entry = (h) => (conf.entry ?? []).some(([x, y]) => x === h.x && y === h.y);
     const beach = conf.beach ? this._landingSections(side) : [];
-    const landing = (c) => !!TERRAINS[c.terrain].isBeach && sectionsFor(c.x, c.y, 'bottom').some((s) => beach.includes(s));
+    const landing = (c) => !!TERRAINS[c.terrain].isBeach && sectionsFor(c.x, c.y, 'bottom', this.dims).some((s) => beach.includes(s));
     return [...this.board.values()].filter((c) => {
       if (conf.barges && !o.place && !this.unitAt(c.x, c.y) && this.bargeAt(c.x, c.y)) return true;
       if (this.unitAt(c.x, c.y) || this.planeAt(c.x, c.y) || this._seaOrImpassable(c.x, c.y) || this._bunkerForbidden(c, ghost)) return false;
@@ -2146,7 +2151,7 @@ export class Game {
   // ---------------------------------------------------------------- camions et half-tracks : renforcement d'effectif (Actions 24)
   resupplyTargets(unitId) {
     const u = this.unit(unitId);
-    if (this.phase !== 'combat' || this.pending || !u?.activated || u.fought || u.deployed || u.moveOnly || !BADGES[u.badge]?.resupply) return [];
+    if (this.phase !== 'combat' || this.pending || !u?.activated || u.fought || u.deployed || u.moveOnly || !BADGES[u.badge]?.resupply || this.scenario.rules?.noResupply) return [];
     return this.units.filter((t) => t.side === u.side && t !== u && distance(t, u) === 1 && t.figs < t.maxFigs && t.maxFigs > 1 && !t.fought);
   }
   /** Le véhicule quitte le plateau (sans médaille) et rend une figurine ; l'unité renforcée ne combat pas ce tour-ci. */
@@ -2170,6 +2175,7 @@ export class Game {
     return !m || m.side !== side || this.objectivesHeld(side).some((o) => o.id === m.id);
   }
   _checkVictory() {
+    if (this.scenario.rules?.instantWin?.now) this._checkInstantWin(this.scenario.rules.instantWin.side); // sans attendre la fin du tour
     this._trackVillages();
     this._trackHq();
     this._trackDam();

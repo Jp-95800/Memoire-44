@@ -113,7 +113,7 @@ const methods = {
         return ph === 'move' ? pick(mine.filter(ready), card.max ?? 1) : null;
       case 'street':
         return ph === 'combat' ? pick(mine.filter((u) => u.type !== 'artillery' && this.legalTargets(u.id).some((t) => t.distance === 1)
-          && [u, ...neighbors(u.x, u.y, this.rows)].some((h) => this._isBuilding(h)))) : null;
+          && [u, ...neighbors(u.x, u.y, this.dims)].some((h) => this._isBuilding(h)))) : null;
       case 'camouflage': return ph === 'combat' ? pick(mine.filter((u) => this._acted(u) && !u.camo && !this.isNaval(u))) : null;
       case 'sandbag': return ph === 'combat' ? pick(mine.filter((u) => (card.both ? u.moved > 0 && !u.deployed && u.fought : this._acted(u)) && this._typeOk(u, card.types) && !this.isNaval(u) && this._sandbagOk(u))) : null;
       case 'reposition': {
@@ -158,7 +158,7 @@ const methods = {
       case 'demine': c.demine = true; break;
       case 'extraMove': for (const u of us) u.extraMove += 1; break;
       case 'raid': Object.assign(us[0], { infiltrator: true, stage: 0, raid: card.move, noGround: !!card.noGround }); us[0].bonusDice += card.die; break;
-      case 'fightIn': us[0].fightIn = [card.terrain]; break;
+      case 'fightIn': us[0].fightIn = card.terrain === 'forest' ? ['forest', 'forestHill'] : [card.terrain]; break;
       case 'plainIn': us[0].plainIn = [card.terrain]; us[0].extraMove += card.extra ?? 0; break;
       case 'street': us[0].bonusClose += 1; break;
       case 'camouflage': this._camouflage(us[0]); break;
@@ -423,13 +423,13 @@ const methods = {
     const found = new Map(), edge = this.homeEdge[t.side], foot = this._onFoot(t) ? 'infantry' : 'armor';
     const pass = (from, h) => {
       const c = this.cell(h.x, h.y);
-      return !!c && isValid(h.x, h.y, this.rows) && !this._seaOrImpassable(h.x, h.y) && !this._blocked(c, t) && !this._bunkerForbidden(c, t)
+      return !!c && isValid(h.x, h.y, this.dims) && !this._seaOrImpassable(h.x, h.y) && !this._blocked(c, t) && !this._bunkerForbidden(c, t)
         && !(TERRAINS[c.terrain].noArtillery && t.type === 'artillery') && this._bankStepOk(from, h) && this._bridgeEntryOk(from, h) && this._mountainStepOk(from, h, foot)
         && !c.obstacles.some((o) => OBSTACLES[o].infantryOnly && !this._onFoot(t));
     };
     const dfs = (pos, path) => {
       if (path.length >= n) return;
-      for (const nb of retreatNeighbors(pos.x, pos.y, edge, this.rows)) {
+      for (const nb of retreatNeighbors(pos.x, pos.y, edge, this.dims)) {
         if (!pass(pos, nb)) continue;
         const np = [...path, { x: nb.x, y: nb.y }], k = key(nb.x, nb.y);
         if (!this.unitAt(nb.x, nb.y) && !this.planeAt(nb.x, nb.y) && !(found.get(k)?.path.length <= np.length)) found.set(k, { x: nb.x, y: nb.y, path: np });
@@ -443,7 +443,7 @@ const methods = {
   _ammoHexes(u, card) {
     if (this.isNaval(u) || this.isAboard(u) || u.rooted || (u.type === 'artillery' && this._inBunker(u))) return [];
     const edge = this.homeEdge[u.side], home = edge === 'top' ? 0 : this.rows - 1, back = u.y + (edge === 'top' ? -4 : 4);
-    const secs = sectionsFor(u.x, u.y, edge), same = (h) => sectionsFor(h.x, h.y, edge).some((s) => secs.includes(s));
+    const secs = sectionsFor(u.x, u.y, edge, this.dims), same = (h) => sectionsFor(h.x, h.y, edge, this.dims).some((s) => secs.includes(s));
     return this.hexes.filter((h) => (card.where === 'home' ? h.y === home && same(h) : h.y === home || (h.y === back && distance(h, u) === 4 && same(h))) && this._canStand(u, h))
       .map((h) => ({ x: h.x, y: h.y, path: [{ x: h.x, y: h.y }] }));
   },

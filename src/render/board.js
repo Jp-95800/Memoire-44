@@ -2,7 +2,7 @@
 // Les tuiles et obstacles utilisent les modèles .glb (assets/glb) ; à défaut, formes simples générées par le code.
 
 import * as THREE from 'three';
-import { planePos, key } from '../engine/hex.js';
+import { planePos, key, maxXOf, sectionLines } from '../engine/hex.js';
 import { getAsset } from './glb.js';
 import { animatedWater } from './water.js';
 import { lakeGeometry, coastGeometry, streamGeometry } from './lake.js';
@@ -32,7 +32,7 @@ const COLORS = {
 const WINTER = {
   GRASS: '#e9eef1', GRASS_DARK: '#d3dde3', HUMUS: '#c9d3d8', EARTH: '#c4cdd2', REED: '#d6dde1',
   ROOF_GRASS: '#e4eaee', ROOF_RED: '#d9e0e4', ROOF_SLATE: '#cdd6dc', ROOF_B: '#dbe2e6',
-  LEAF_A: '#4f6b5c', LEAF_B: '#5f7c6c', LEAF_C: '#a9bdb3', SAND: '#e3e8ea', SAND_DARK: '#cfd6da',
+  BANK: '#dce4e8', LEAF_A: '#4f6b5c', LEAF_B: '#5f7c6c', LEAF_C: '#a9bdb3', SAND: '#e3e8ea', SAND_DARK: '#cfd6da',
 };
 // Plateau désert (« board »: "desert") : sable
 const DESERT = {
@@ -66,6 +66,7 @@ export class BoardView {
   constructor(game, quality = 'high') {
     this.game = game;
     this.quality = quality;
+    this.big = game.hexes.length > 113; // plus grand que le plateau habituel : décor réuni, eau simplifiée
     this.group = new THREE.Group();
     this.tiles = new Map();          // clé → mesh de la tuile (cible des clics)
     this.obstacleGroups = new Map(); // clé → groupe d'obstacles
@@ -357,7 +358,7 @@ export class BoardView {
       // `rules.riverBreaks` : hexagones de rivière voisins que le cours d'eau dessiné ne relie pas
       const cut = (x, y) => this.game.scenario.rules?.riverBreaks?.some(([a, b, c, d]) => (a === h.x && b === h.y && c === x && d === y) || (c === h.x && d === h.y && a === x && b === y));
       const a = DIRS.filter(([dx, dy]) => WATERISH.has(this.game.board.get(key(h.x + dx, h.y + dy))?.terrain) && !cut(h.x + dx, h.y + dy)).map((d) => d[2]);
-      const pool = () => this._waterTile(h, 'tile_pond', this.game.rows > 9 ? { stream: a } : {}); // grand plateau : filet d'eau, pas de bassin
+      const pool = () => this._waterTile(h, 'tile_pond', this.big ? { stream: a } : {}); // grand plateau : filet d'eau, pas de bassin
       if (!a.length) return tile('tile_pond');
       if (a.length === 1) { // la rivière sort du plateau (tout droit de préférence) ; sinon elle finit là, en petit bassin
         const out = this._wayOut(h, a[0]);
@@ -378,7 +379,7 @@ export class BoardView {
   _build() {
     const hexes = this.game.hexes;
     const depth = (this.game.rows - 1) * 1.5; // 12 sur le plateau habituel, 33 sur le grand (23 rangées)
-    const maxPx = 24 * (Math.sqrt(3) / 2);
+    const maxPx = maxXOf(this.game.dims) * (Math.sqrt(3) / 2); // 20,8 ; 43,3 sur le plateau Overlord
     // plaque du plateau
     const plate = new THREE.Mesh(new THREE.BoxGeometry(maxPx + 3.2, 0.3, depth + 3.2), this.mat('#4a3f2c'));
     plate.position.set(maxPx / 2, -0.42, depth / 2);
@@ -430,14 +431,14 @@ export class BoardView {
       // eau animée (mer, rivière, étang) ; mate sur le grand plateau, où le reflet du soleil l'éblouissait
       if (glb && !frozen) tile.traverse((o) => {
         if (!o.isMesh || o.userData.iced) return;
-        if (o.userData.matName === 'WATER' || o.userData.matName === 'WATER_DEEP') o.material = animatedWater(o.material, this.game.rows > 9 ? 'low' : this.quality);
+        if (o.userData.matName === 'WATER' || o.userData.matName === 'WATER_DEEP') o.material = animatedWater(o.material, this.big ? 'low' : this.quality);
         if (o.userData.matName === 'FOAM') { // écume : glisse et respire doucement (voir view._animate)
           o.userData.base = o.position.clone();
           o.userData.phase = hash(h.x, h.y) * 6.28 + this.foam.length * 0.7;
           this.foam.push(o);
         }
       });
-      else if (WATERISH.has(cell.terrain) && !frozen) tile.material = animatedWater(tile.material, this.game.rows > 9 ? 'low' : this.quality);
+      else if (WATERISH.has(cell.terrain) && !frozen) tile.material = animatedWater(tile.material, this.big ? 'low' : this.quality);
       this.tiles.set(key(h.x, h.y), tile);
       tile.userData.hex = { x: h.x, y: h.y };
 
@@ -451,23 +452,24 @@ export class BoardView {
       this.group.add(g);
     }
     this._sectionLines();
-    if (this.game.rows > 9) this._mergeScenery(); // avant les obstacles, qui changent en cours de partie
+    if (this.big) this._mergeScenery(); // avant les obstacles, qui changent en cours de partie
     this.refreshObstacles();
   }
 
   /**
-   * Grand plateau : le décor fixe est réuni en un maillage par matière et par bande de 4 rangées
+   * Grand plateau : le décor fixe est réuni en un maillage par matière et par bande de 4 rangées (ou de 3 à 4 hexagones de large)
    * (beaucoup moins de dessins pour le téléphone). Les originaux, invisibles, restent la cible des touchers.
    */
   _mergeScenery() {
     const lots = new Map();
-    const foam = new Set(this.foam);
+    const foam = new Set(this.foam), wide = maxXOf(this.game.dims) > 24; // plateau Overlord : bandes dans le sens de la largeur
     this.group.updateMatrixWorld(true);
     this.group.traverse((o) => {
       if (!o.isMesh || o.isInstancedMesh || foam.has(o) || o.userData.special || Array.isArray(o.material)) return;
       const a = o.geometry.attributes, names = Object.keys(a).sort();
       if (names.some((n) => a[n].isInterleavedBufferAttribute)) return;
-      const band = Math.floor(o.getWorldPosition(new THREE.Vector3()).z / 6);
+      const at = o.getWorldPosition(new THREE.Vector3());
+      const band = Math.floor((wide ? at.x : at.z) / 6);
       const k = [o.material.uuid, band, o.castShadow, o.receiveShadow, o.renderOrder, ...names.map((n) => n + a[n].itemSize)].join();
       if (!lots.has(k)) lots.set(k, []);
       lots.get(k).push(o);
@@ -504,9 +506,9 @@ export class BoardView {
   }
 
   _sectionLines() {
-    // pointillé rouge entre les sections (x = 7 et x = 17 en coordonnées doublées)
+    // pointillé rouge entre les sections (x = 7 et x = 17 sur le plateau habituel)
     const mat = this.mat('#c0392b');
-    for (const x of [7, 17]) {
+    for (const x of sectionLines(this.game.dims)) {
       const px = x * (Math.sqrt(3) / 2);
       for (let z = -0.9; z <= (this.game.rows - 1) * 1.5 + 0.9; z += 0.45) {
         const m = new THREE.Mesh(new THREE.BoxGeometry(0.07, 0.03, 0.22), mat);
@@ -686,13 +688,14 @@ export class BoardView {
     const mat = new THREE.MeshBasicMaterial({ color: '#e0a526', transparent: true, opacity: 0.85, depthWrite: false, side: THREE.DoubleSide });
     this._exitMarks = new Map(); // sortie à usage unique : effacée après la première unité
     const arrow = new THREE.ConeGeometry(0.2, 0.42, 3).rotateX(Math.PI / 2);
-    const sideways = ex.hexes.length > 1 && new Set(ex.hexes.map(([x]) => x < 12)).size === 1 && ex.hexes.every(([x]) => x < 2 || x > 22); // toutes sur le même côté
+    const mid = maxXOf(this.game.dims) / 2;
+    const sideways = ex.hexes.length > 1 && new Set(ex.hexes.map(([x]) => x < mid)).size === 1 && ex.hexes.every(([x]) => x < 2 || x > 2 * mid - 2); // toutes sur le même côté
     for (const [x, y] of ex.hexes) {
       const p = hexWorld(x, y);
       const gy = groundY(this.game.cell(x, y).terrain) + 0.03;
       const r = new THREE.Mesh(ring, mat); r.position.set(p.x, gy, p.z); r.raycast = () => {}; this.group.add(r);
       const a = new THREE.Mesh(arrow, mat); // pointe vers le bord du plateau (haut, bas, sinon gauche ou droite)
-      const [ox, oz] = sideways ? [x < 12 ? -1 : 1, 0] : y === 0 ? [0, -1] : y === this.game.rows - 1 ? [0, 1] : x < 12 ? [-1, 0] : [1, 0];
+      const [ox, oz] = sideways ? [x < mid ? -1 : 1, 0] : y === 0 ? [0, -1] : y === this.game.rows - 1 ? [0, 1] : x < mid ? [-1, 0] : [1, 0];
       a.rotation.y = Math.atan2(ox, oz);
       a.position.set(p.x + ox * 0.6, gy + 0.02, p.z + oz * 0.6); a.scale.y = 0.15; a.raycast = () => {}; this.group.add(a);
       this._exitMarks.set(key(x, y), [r, a]);

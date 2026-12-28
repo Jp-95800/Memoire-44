@@ -8,6 +8,7 @@ import { Fx } from './fx.js';
 import { Dice3D } from './dice.js';
 import { installPlanes } from './planes.js';
 import { waterTime } from './water.js';
+import { maxXOf } from '../engine/hex.js';
 import { Weather, weatherPref, resolveWeather } from './weather.js';
 
 export class View {
@@ -28,8 +29,9 @@ export class View {
 
     // légèrement décalé vers le camp du bas : la barre de cartes masque le bas de l'écran
     const depth = (game.rows - 1) * 1.5; // 12 sur le plateau habituel
-    const center = new THREE.Vector3(24 * (Math.sqrt(3) / 2) / 2, 0, depth / 2 + 0.9);
-    this.controls = new OrbitControls(this.camera, canvas, center, depth);
+    const width = maxXOf(game.dims) * (Math.sqrt(3) / 2); // 20,8 ; 43,3 sur le plateau Overlord
+    const center = new THREE.Vector3(width / 2, 0, depth / 2 + 0.9);
+    this.controls = new OrbitControls(this.camera, canvas, center, depth, width);
 
     this.scene.add(new THREE.HemisphereLight('#ffffff', '#5b6b4a', hi ? 0.9 : 1.1));
     const sun = new THREE.DirectionalLight('#fff4dd', hi ? 1.6 : 0.9);
@@ -39,7 +41,7 @@ export class View {
       sun.castShadow = true;
       sun.shadow.mapSize.set(2048, 2048);
       const s = sun.shadow.camera;
-      const r = Math.max(16, depth * 0.62);
+      const r = Math.max(16, depth * 0.62, width * 0.62);
       s.left = -r; s.right = r; s.top = r; s.bottom = -r; s.near = 1; s.far = 70;
       sun.shadow.bias = -0.0008;
     }
@@ -47,7 +49,7 @@ export class View {
 
     this.board = new BoardView(game, quality);
     this.scene.add(this.board.group);
-    this.weather = new Weather(this.scene, quality, this.renderer.getPixelRatio(), depth);
+    this.weather = new Weather(this.scene, quality, this.renderer.getPixelRatio(), depth, width);
     this.setWeather(weatherPref());
 
     this.unitGroups = new Map();

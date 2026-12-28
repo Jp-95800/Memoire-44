@@ -68,7 +68,7 @@ export function unitRules(game, u) {
   if (B.support) out.push(`À sa ${B.support}e perte, la figurine de soutien et l'écusson sont retirés : l'unité redevient ordinaire (${DEFAULT_FIGURES[u.type]} figurines au complet).`);
   if (B.command) out.push('Quand vous jouez une carte Section qui couvre sa section, vous y activez 1 unité de plus.');
   if (B.resupply) {
-    out.push("Pendant les combats, peut rendre 1 figurine à une unité amie voisine qui a subi des pertes : le véhicule quitte alors le plateau, sans médaille, et l'unité renforcée ne combat pas ce tour-ci.");
+    out.push(r.noResupply ? 'Dans ce scénario, ne peut pas renforcer une autre unité.' : "Pendant les combats, peut rendre 1 figurine à une unité amie voisine qui a subi des pertes : le véhicule quitte alors le plateau, sans médaille, et l'unité renforcée ne combat pas ce tour-ci.");
     out.push('Trois véhicules détruits rapportent 1 médaille.');
   }
   const sym = { infantry: 'soldat ou grenade', armor: 'char ou grenade', artillery: 'grenade seulement' }[u.type];
@@ -147,7 +147,7 @@ function terrainRules(game, cell) {
   if (T.noBridgeAccess) out.push("On ne passe pas directement de cet hexagone à un pont, ni l'inverse.");
   if (T.coast) out.push('Ne compte pas comme plage pour le contrôle des plages.');
   if (r.bluffs && T.hillAdvantage) {
-    const near = ['sea', 'coast', 'beach'].filter((k) => neighbors(cell.x, cell.y, game.rows).some((h) => game._bluff(cell, h) === k));
+    const near = ['sea', 'coast', 'beach'].filter((k) => neighbors(cell.x, cell.y, game.dims).some((h) => game._bluff(cell, h) === k));
     if (near.includes('sea') || near.includes('coast')) out.push("Falaise du côté de la mer : l'infanterie seule y monte ou en descend par le littoral, pour 2 hexagones de déplacement ; jamais de prise de terrain par là.");
     if (near.includes('beach')) out.push("Escarpement du côté de la plage : l'infanterie seule y monte ou en descend, pour 2 hexagones de déplacement.");
   }
@@ -232,6 +232,7 @@ export function objectiveText(o, camp = CAMP) {
   }
   const nh = o.hexes?.length ?? 1;
   if (o.vacant) return `${o.name} : ${n} pour les ${camp[o.side]} (si aucune unité ${{ gb: 'britannique' }[o.vacant] ?? 'ennemie'} ne s'y trouve au début de votre tour ; perdue dès qu'une y revient)`;
+  if (o.last) return `${o.name} : ${n} pour les ${camp[o.side]} (au dernier camp qui a occupé l'hexagone, même s'il l'a quitté)`;
   const cond = o.majority ? `la majorité des ${nh} hexagones` : (o.count > 1 ? `${o.count} des ${nh} hexagones` : (nh > 1 ? 'un des hexagones' : "l'hexagone"));
   const kind = (o.permanent ? 'définitive' : (o.most ? `tant que ce camp tient plus de ces ${nh} hexagones que l'adversaire` : `tant que ${cond} ${o.majority || o.count > 1 ? 'sont tenus' : 'est tenu'}`)) + (o.turnStart ? ', gagnée au début de votre tour' : '');
   return `${o.name} : ${n} pour les ${camp[o.side]} (${kind})`;
@@ -254,12 +255,13 @@ function scenarioLines(game, x, y, camp) {
   if (ds?.hexes.some(([a, b]) => a === x && b === y)) out.push(`Sabotage : quand l'infanterie des ${camp[ds.side]} tient un barrage, ils lancent 2 dés à chaque tour, après avoir montré leur carte. ${ds.stars ?? 4} étoiles : ${ds.medals ?? 4} médailles. Si l'ennemi occupe un barrage, tout repart de zéro.`);
   for (const side of ['allies', 'axis']) if (r.hq?.[side]?.[0] === x && r.hq[side][1] === y) out.push(`Quartier général des ${camp[side]} : si l'ennemi l'occupe, ils perdent une carte au hasard et jouent avec une carte de moins jusqu'à ce qu'ils le reprennent (ils piochent alors 1 carte).`);
   if (r.spotting?.x === x && r.spotting.y === y) out.push(`Poste d'observation : tant que les ${camp[r.spotting.side]} l'occupent, toute leur artillerie tire comme de l'artillerie lourde.`);
-  if (r.blowBridges?.hexes.some(([a, b]) => a === x && b === y) && game.hasObstacle(x, y, 'bridge')) out.push(`Les ${camp[r.blowBridges.side]} peuvent faire sauter ce pont avec une carte Section de ce côté : ${(r.blowBridges.option ?? 2) === 1 ? 'il est détruit à coup sûr, mais ils ne repiochent pas' : '2 dés, une étoile suffit'}.`);
+  if (r.blowBridges?.hexes.some(([a, b]) => a === x && b === y) && game.hasObstacle(x, y, 'bridge')) out.push(`Les ${camp[r.blowBridges.side]} peuvent faire sauter ce pont avec une carte Section de ce côté : ${(r.blowBridges.option ?? 2) === 1 ? 'il est détruit à coup sûr, mais ils ne repiochent pas' : '2 dés, une étoile suffit'}${r.blowBridges.max ? ` (${r.blowBridges.max} ponts au plus dans la partie, ${game.special.blown ?? 0} déjà détruit${(game.special.blown ?? 0) > 1 ? 's' : ''})` : ''}.`);
   const bm = r.bridgeMedal;
   if (bm && !game.bridgeBuilt && bm.hexes.some(([a, b]) => a === x && b === y)) out.push(`Rivière ${bm.name ?? 'désignée'} : le premier pont posé ici par des Funnies rapporte ${bm.medals ?? 1} médailles aux ${camp[bm.side]}.`);
   if (r.exit?.once && game.exitUsed(x, y) && game.isExitHex(x, y, r.exit.side)) out.push('Sortie déjà empruntée : elle ne rapporte plus de médaille.');
   else if (r.exit && game.isExitHex(x, y, r.exit.side)) {
-    out.push(`Sortie : une unité des ${camp[r.exit.side]} peut quitter le plateau par ici et rapporte ${r.exit.medals > 1 ? `${r.exit.medals} médailles` : '1 médaille'}`
+    if (r.exit.win) out.push(`Mort subite : dès qu'une unité des ${camp[r.exit.side]} quitte le plateau par ici, ils gagnent la partie.`);
+    else out.push(`Sortie : une unité des ${camp[r.exit.side]} peut quitter le plateau par ici et rapporte ${r.exit.medals > 1 ? `${r.exit.medals} médailles` : '1 médaille'}`
       + (r.exit.fullStrengthOnly ? ', si son effectif est complet' : '') + (r.exit.fullStrengthMedals ? ` (${r.exit.fullStrengthMedals} si son effectif est complet)` : '') + (r.exit.once ? ' (une seule fois)' : '') + (r.exit.startOnly ? '. Elle doit commencer son tour sur cet hexagone.' : '.'));
   }
   const dm = r.decoyMedal;
@@ -267,7 +269,7 @@ function scenarioLines(game, x, y, camp) {
   const mh = r.mustHold, mo = mh && game.objectives.find((o) => o.id === mh.id);
   if (mo && (mo.hexes ?? [mo]).some((h) => h.x === x && h.y === y)) out.push(`Médaille obligatoire : les ${camp[mh.side]} ne peuvent pas gagner sans elle.`);
   const w = r.instantWin;
-  if (w?.hexes.some(([a, b]) => a === x && b === y)) out.push(`Les ${camp[w.side]} gagnent aussitôt s'ils tiennent ${w.count} des ${w.hexes.length} hexagones désignés par le scénario à la fin de leur tour.`);
+  if (w?.hexes.some(([a, b]) => a === x && b === y)) out.push(`Les ${camp[w.side]} gagnent aussitôt s'ils tiennent ${w.count} des ${w.hexes.length} hexagones désignés par le scénario${w.now ? '' : ' à la fin de leur tour'}.`);
   const ra = r.reconAirstrike;
   if (ra && ra.x === x && ra.y === y) out.push(`Tant que les ${camp[ra.side]} tiennent cet hexagone, ils peuvent jouer une Reconnaissance comme une Attaque aérienne.`);
   return out;

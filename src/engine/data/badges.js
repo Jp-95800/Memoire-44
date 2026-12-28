@@ -76,6 +76,7 @@ export const BADGES = {
   eliteMortar: { model: 'mortar', name: "Forces d'élite avec mortier", moveAndFight: true, noTakeGround: true, still: { dice: [0, 3, 2, 1, 1], ignoreTerrain: true, noLOS: true } },
   eliteMg: { model: 'mg', name: "Forces d'élite avec mitrailleuse", moveAndFight: true, starHits: ['infantry'], starStill: true, noTakeGround: true },
   engineer: { name: 'Troupes du Génie', closeDefense: 0, clearsMines: true },
+  eliteEngineer: { model: 'engineer', name: "Troupes du Génie d'élite", moveAndFight: true, closeDefense: 0, clearsMines: true }, // Winter Wars, scénario 6
   supInf: { name: 'Infanterie soutenue', figures: 5, dice: [0, 3, 3, 2], support: 3, overrun: true },
   supArm: { name: 'Blindés soutenus', figures: 4, support: 3, closeAsInfantry: true },
   // commandos équipés (Sword Beach) : comme les parachutistes équipés

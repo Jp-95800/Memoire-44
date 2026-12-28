@@ -6,10 +6,19 @@
 //   - rangée impaire (1,3,5,7)  : 12 hexagones, x = 1,3,...,23
 // Voisins d'un hexagone (x,y) : (x±2,y) et (x±1,y±1).
 // Grand plateau (Breakthrough étendu, Jour J) : même largeur, 23 rangées (champ `rows` du scénario).
-// Les fonctions ci-dessous prennent le nombre de rangées en dernier paramètre (9 par défaut).
+// Plateau Overlord : deux plateaux côte à côte, 9 rangées de 26 et 25 hexagones (champ `cols: 26` du scénario).
+// Les fonctions ci-dessous prennent la taille en dernier paramètre : un nombre de rangées (9 par défaut),
+// ou `{ rows, maxX }` pour un plateau d'une autre largeur (voir `boardDims`).
 
 export const ROWS = 9;
 export const MAX_X = 24;
+
+/** Taille du plateau d'un scénario, à passer aux fonctions ci-dessous (`game.dims`). */
+export function boardDims(scenario) {
+  const rows = scenario.rows ?? ROWS, cols = scenario.cols ?? 13;
+  return cols === 13 ? rows : { rows, maxX: 2 * (cols - 1) };
+}
+export const maxXOf = (size) => size?.maxX ?? MAX_X;
 
 export const key = (x, y) => `${x},${y}`;
 export const parseKey = (k) => k.split(',').map(Number);
@@ -18,23 +27,24 @@ export const parseKey = (k) => k.split(',').map(Number);
 export const fromRowCol = (row, col) => ({ x: 2 * col + (row & 1), y: row });
 export const toRowCol = (x, y) => ({ row: y, col: (x - (y & 1)) / 2 });
 
-export function isValid(x, y, rows = ROWS) {
+export function isValid(x, y, size = ROWS) {
+  const rows = size.rows ?? size, maxX = size.maxX ?? MAX_X;
   if (!Number.isInteger(x) || !Number.isInteger(y)) return false;
   if (y < 0 || y >= rows) return false;
   if (((x + y) & 1) !== 0) return false;
-  if (y % 2 === 0) return x >= 0 && x <= MAX_X;
-  return x >= 1 && x <= MAX_X - 1;
+  if (y % 2 === 0) return x >= 0 && x <= maxX;
+  return x >= 1 && x <= maxX - 1;
 }
 
 const DIRS = [
   [2, 0], [1, -1], [-1, -1], [-2, 0], [-1, 1], [1, 1],
 ];
 
-export function neighbors(x, y, rows = ROWS) {
+export function neighbors(x, y, size = ROWS) {
   const out = [];
   for (const [dx, dy] of DIRS) {
     const nx = x + dx, ny = y + dy;
-    if (isValid(nx, ny, rows)) out.push({ x: nx, y: ny });
+    if (isValid(nx, ny, size)) out.push({ x: nx, y: ny });
   }
   return out;
 }
@@ -45,10 +55,11 @@ export function distance(a, b) {
   return dy + Math.max(0, (dx - dy) / 2);
 }
 
-export function allHexes(rows = ROWS) {
+export function allHexes(size = ROWS) {
+  const rows = size.rows ?? size, maxX = maxXOf(size);
   const out = [];
   for (let y = 0; y < rows; y++) {
-    for (let x = y & 1; x <= MAX_X; x += 2) if (isValid(x, y, rows)) out.push({ x, y });
+    for (let x = y & 1; x <= maxX; x += 2) if (isValid(x, y, size)) out.push({ x, y });
   }
   return out;
 }
@@ -63,17 +74,25 @@ export const planePos = (x, y) => ({ px: x * (SQRT3 / 2), py: y * 1.5 });
  * paires, et AU MILIEU d'un hexagone sur les rangées impaires (x = 7 et x = 17),
  * qui appartient alors aux deux sections.
  * (À vérifier sur le plateau physique, cf. synthèse étape 1.)
+ * Plateau plus large : trois sections de largeur voisine, PROVISOIRE (essai Overlord, à revoir avec les vraies règles).
  */
-export function sectionsOf(x, y) {
+export function sectionLines(size = ROWS) {
+  const maxX = maxXOf(size);
+  if (maxX === MAX_X) return [7, 17];
+  const a = 2 * Math.floor(maxX / 6) + 1; // impair : la ligne passe au milieu d'un hexagone des rangées impaires
+  return [a, maxX - a];
+}
+export function sectionsOf(x, y, size = ROWS) {
+  const [a, b] = sectionLines(size);
   if (y % 2 === 0) {
-    if (x <= 6) return ['left'];
-    if (x <= 16) return ['center'];
+    if (x < a) return ['left'];
+    if (x < b) return ['center'];
     return ['right'];
   }
-  if (x <= 5) return ['left'];
-  if (x === 7) return ['left', 'center'];
-  if (x <= 15) return ['center'];
-  if (x === 17) return ['center', 'right'];
+  if (x < a) return ['left'];
+  if (x === a) return ['left', 'center'];
+  if (x < b) return ['center'];
+  if (x === b) return ['center', 'right'];
   return ['right'];
 }
 
@@ -83,8 +102,8 @@ export function sectionsOf(x, y) {
  * Le camp du bas (homeEdge = 'bottom') voit « gauche » du côté des x petits ;
  * le camp du haut voit « gauche » du côté des x grands.
  */
-export function sectionsFor(x, y, homeEdge) {
-  const abs = sectionsOf(x, y);
+export function sectionsFor(x, y, homeEdge, size = ROWS) {
+  const abs = sectionsOf(x, y, size);
   if (homeEdge !== 'top') return abs;
   const mirror = { left: 'right', center: 'center', right: 'left' };
   return abs.map((s) => mirror[s]);
@@ -94,10 +113,10 @@ export function sectionsFor(x, y, homeEdge) {
  * Directions de retraite : « vers son camp ».
  * homeEdge = 'top' (camp en haut, y décroissant) ou 'bottom' (y croissant).
  */
-export function retreatNeighbors(x, y, homeEdge, rows = ROWS) {
+export function retreatNeighbors(x, y, homeEdge, size = ROWS) {
   const dy = homeEdge === 'top' ? -1 : 1;
   return [
     { x: x - 1, y: y + dy },
     { x: x + 1, y: y + dy },
-  ].filter((h) => isValid(h.x, h.y, rows));
+  ].filter((h) => isValid(h.x, h.y, size));
 }

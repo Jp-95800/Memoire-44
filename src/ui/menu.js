@@ -25,7 +25,7 @@ const K = { scn: 'm44lastScenario', side: 'm44side', mode: 'm44mode', format: 'm
 const SAVES_SHOWN = 3; // parties en cours affichées avant « Voir toutes les parties »
 const FORMATS = [
   { id: 'classique', name: 'Classique', hint: 'Un plateau de 13 × 9 hexagones, deux joueurs.' },
-  { id: 'overlord', name: 'Overlord', hint: 'Deux plateaux côte à côte (26 × 9 hexagones), en équipes. Aucun scénario de ce format n\'est encore dans le jeu.' },
+  { id: 'overlord', name: 'Overlord', hint: 'Deux plateaux côte à côte (26 × 9 hexagones), en équipes. Pour l\'instant, un seul plateau d\'essai, sans les règles d\'équipe.' },
   { id: 'breakthrough', name: 'Breakthrough', hint: 'Le grand plateau en profondeur et son paquet de 80 cartes.' },
   { id: 'serie', name: 'Série', hint: 'Une campagne : plusieurs scénarios à la suite, chaque victoire compte pour la bataille suivante.' },
 ];
@@ -149,7 +149,7 @@ export async function showMenu({ onPlay, onResume, onSettings, onRemote }) {
       box.append(b);
     }
     $('menu-format-hint').textContent = FORMATS.find((f) => f.id === format).hint;
-    $('menu-collections-title').hidden = format === 'overlord';
+    $('menu-collections-title').hidden = !scenarios.some((s) => formatOf(s) === format) && format !== 'serie';
     $('menu-collections-title').textContent = format === 'serie' ? 'Choisissez une campagne' : 'Choisissez une collection';
     renderCollections();
   }
@@ -264,7 +264,7 @@ export async function showMenu({ onPlay, onResume, onSettings, onRemote }) {
     $('menu-scn-name').textContent = s.name;
     campaign = null;
     air = false;
-    combat = ''; // choix à refaire pour chaque partie
+    combat = s.combat ?? ''; // choix à refaire pour chaque partie (`combat` : paquet demandé par le livret)
     renderMode(); renderSides(); renderBrief(); renderModules(); renderCombat(); renderAir();
     go(3);
   }
@@ -312,7 +312,8 @@ export async function showMenu({ onPlay, onResume, onSettings, onRemote }) {
     const sp = COMBAT_SPECIALS[combat];
     $('menu-combat-hint').textContent = !sp ? 'Un paquet de 20 cartes à ajouter à n\'importe quel scénario.'
       : `2 cartes par joueur au départ, jouées en plus des cartes de Commandement, à son tour ou en réaction à l'adversaire. Certaines peuvent se jouer en « ${sp.name} » : ${sp.text.toLowerCase()}`
-        + (mode === 'remote' ? ' À distance, chaque réaction possible demande un aller-retour de liens en plus.' : '');
+        + (mode === 'remote' ? ' À distance, chaque réaction possible demande un aller-retour de liens en plus.' : '')
+        + (selected?.combat === combat ? ' Prévu par le livret de ce scénario.' : '');
   }
   // avions (New Flight Plan) : dans tous les scénarios, sauf ceux dont le livret interdit les règles aériennes
   let air = false;

@@ -54,8 +54,9 @@ void main() {
 }`;
 
 export class Weather {
-  /** `depth` : longueur du plateau (12 ; 33 pour le grand plateau). */
-  constructor(scene, quality, pixelRatio, depth = 12) {
+  /** `depth` : longueur du plateau (12 ; 33 pour le grand plateau) ; `width` : largeur (20,8 ; 43,3 pour Overlord). */
+  constructor(scene, quality, pixelRatio, depth = 12, width = 20.8) {
+    this.x1 = width + 4.2;
     this.z1 = depth + 5;
     this.scene = scene;
     this.quality = quality;
@@ -74,13 +75,13 @@ export class Weather {
     if (this.background) this.scene.background = this.background.clone();
     if (kind === 'none') return;
     const s = SETTINGS[kind];
-    const n = Math.round((this.quality === 'high' ? s.hi : s.lo) * (this.z1 - BOX.z0) / (BOX.z1 - BOX.z0));
+    const n = Math.round((this.quality === 'high' ? s.hi : s.lo) * (this.z1 - BOX.z0) / (BOX.z1 - BOX.z0) * (this.x1 - BOX.x0) / (BOX.x1 - BOX.x0));
     if (n) {
       const pos = new Float32Array(n * 3), seed = new Float32Array(n);
       // avec du vent, les flocons partent plus en amont pour couvrir tout le plateau
       const sx = s.wind[0] * BOX.h, sz = s.wind[1] * BOX.h;
       for (let i = 0; i < n; i++) {
-        pos[i * 3] = BOX.x0 - sx + Math.random() * (BOX.x1 - BOX.x0);
+        pos[i * 3] = BOX.x0 - sx + Math.random() * (this.x1 - BOX.x0);
         pos[i * 3 + 1] = Math.random() * BOX.h;
         pos[i * 3 + 2] = BOX.z0 - sz + Math.random() * (this.z1 - BOX.z0);
         seed[i] = Math.random();

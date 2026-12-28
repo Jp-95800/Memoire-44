@@ -9,7 +9,7 @@
 //   sabotage     [{side, x, y, name, medals, slowArmor}]          Terrain Pack p. 7 : dés d'un combat au contact, une étoile détruit
 //   damSabotage  {side, hexes:[[x,y]…], stars, medals}            Terrain Pack p. 9 : 2 dés par tour, avant d'activer
 //   heroes       {allies: idUnité, axis: idUnité}                 Terrain Pack p. 9
-//   blowBridges  {side, hexes:[[x,y]…], option: 1|2}              Terrain Pack p. 8
+//   blowBridges  {side, hexes:[[x,y]…], option: 1|2, max}         Terrain Pack p. 8 ; max = nombre de ponts
 //   floatBridge  {side}                                           Terrain Pack p. 12
 // Attributs d'unité : boat (canot, Terrain Pack p. 8), hero.
 
@@ -214,8 +214,8 @@ const methods = {
   bridgeCardHexes(card, side = this.turn) {
     const out = { blow: [], float: [] }, r = this.scenario.rules ?? {};
     if (card.kind !== 'section' || !this.canPlayCard(card, side)) return out;
-    const inSec = (x, y) => sectionsFor(x, y, this.homeEdge[side]).some((s) => (card.orders?.[s] ?? 0) > 0);
-    if (r.blowBridges?.side === side) out.blow = r.blowBridges.hexes.filter(([x, y]) => this.hasObstacle(x, y, 'bridge') && inSec(x, y)).map(([x, y]) => ({ x, y }));
+    const inSec = (x, y) => sectionsFor(x, y, this.homeEdge[side], this.dims).some((s) => (card.orders?.[s] ?? 0) > 0);
+    if (r.blowBridges?.side === side && (this.special.blown ?? 0) < (r.blowBridges.max ?? Infinity)) out.blow = r.blowBridges.hexes.filter(([x, y]) => this.hasObstacle(x, y, 'bridge') && inSec(x, y)).map(([x, y]) => ({ x, y }));
     if (r.floatBridge?.side === side && /^Attaque \(/.test(card.name ?? '')) out.float = [...this.board.values()].filter((c) => TERRAINS[c.terrain].fordable && !c.obstacles.includes('bridge') && !c.impassable && inSec(c.x, c.y)).map((c) => ({ x: c.x, y: c.y }));
     return out;
   },
@@ -237,6 +237,7 @@ const methods = {
     if (sure) this.special.noDraw = true; // une carte de Commandement de moins jusqu'à la fin de la partie
     this._emit({ type: 'demolish', kind: 'bridge', name: 'Le pont', faces, done, x, y });
     if (!done) return;
+    this.special.blown = (this.special.blown ?? 0) + 1;
     cell.obstacles.splice(cell.obstacles.indexOf('bridge'), 1);
     this._emit({ type: 'obstacleRemoved', obstacle: 'bridge', x, y, reason: 'blown' });
     const u = this.unitAt(x, y);
