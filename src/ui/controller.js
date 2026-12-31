@@ -9,6 +9,7 @@ import { installCombatUi } from './combat-cards-ui.js';
 import { installSpecialUi } from './special-rules-ui.js';
 import { installAirUi } from './air-ui.js';
 import { installOverlordUi } from './overlord-ui.js';
+import { installMultiBoardUi } from './multiboard-ui.js';
 import { BADGES } from '../engine/data/badges.js';
 import { OBSTACLES } from '../engine/data/terrains.js';
 
@@ -93,7 +94,7 @@ export class Controller {
     const g = this.game;
     const unitAtHit = hit.unitId ? g.unit(hit.unitId) : g.unitAt(hit.x, hit.y);
     if (this.combatSel) return this._tapCombatSel(unitAtHit);
-    if (this._tapAir(hit)) return undefined;
+    if (this._tapAir(hit) || this._tapOtherBoard(unitAtHit)) return undefined;
     try {
       switch (g.phase) {
         case 'setupPlace':
@@ -308,7 +309,8 @@ export class Controller {
       return;
     }
     try {
-      if (!this._actSpecial(name) && !this._actOverlord(name)) switch (name) {
+      if (name === 'mbList') { this._actBoards(name); return; }
+      if (!this._actSpecial(name) && !this._actOverlord(name) && !this._actBoards(name)) switch (name) {
         case 'playCard': break;
         case 'layBridge': this.bridging = !this.bridging; break;
         case 'validate':
@@ -456,6 +458,7 @@ export class Controller {
         case 'ambush': L(`${this.camp[e.side]} jouent « Embuscade »`); break;
         case 'obstacleAdded': L({ bridge: 'Pont posé sur la rivière', mines: 'Champ de mines posé', barbed: 'Barbelés posés' }[e.obstacle] ?? 'Sacs de sable posés'); break;
         case 'bridgeMedal': L(e.decoy ? `★ Voie de ravitaillement ouverte dans les mines : 1 médaille pour les ${this.camp[e.side]}` : `★ Premier pont construit : ${e.medals} médailles pour les ${this.camp[e.side]}`); break;
+        case 'crossMedal': L(`★ ${e.name} : ${this.label(e.unitId)} passe sur la carte voisine, ${e.medals} médaille pour les ${this.camp[e.side]}`); break;
         case 'bargeReturn': L('   Une barge vide repart au large'); break;
         case 'bargeLost': L('   La barge est perdue avec son unité'); break;
         case 'bunkerAttack': L(`${this.label(e.unitId)} → bunker vide : ${e.faces.map((f) => FACE[f]).join(' ')}${e.hit ? '' : ' (il résiste)'}`); this.ui.showDice(e.faces, e.hit ? 1 : 0, 0, FACE, FACE_FR, this.view.rollDice?.(e.faces)); this.focus = [{ id: e.unitId, kind: 'selected' }, { x: e.x, y: e.y, kind: 'target' }]; break;
@@ -465,7 +468,7 @@ export class Controller {
         case 'furia': L(`Furia Francese ! ${this.label(e.unitId)} attaque ${this.label(e.targetId)} (1 dé, sans protection du terrain)`); break;
         case 'reinforceRoll': L(`Renforts britanniques : dé ${FACE[e.face] ?? e.face} — ${e.unitType ? { infantry: 'une unité d\'infanterie', armor: 'une unité de blindés', artillery: 'une unité d\'artillerie' }[e.unitType] + ' arrive' : 'pas de renfort'}`); this.ui.showDice([e.face], 0, 0, FACE, FACE_FR, this.view.rollDice?.([e.face])); break;
         case 'reinforcement': L(e.name ? `➕ Renfort des ${this.camp[e.side]} : ${e.name}` : `Renfort placé en ${e.x},${e.y}`); if (e.name) this.focus = [{ x: e.x, y: e.y, kind: 'selected' }]; break;
-        case 'reinforceDice': L(`Jet de renforts des ${this.camp[e.side]} : ${e.faces.map((f) => FACE[f]).join(' ')}`);
+        case 'reinforceDice': L(`Jet de renforts des ${this.camp[e.side]}${this._overlordTo(e)}${this.game.mb ? ` sur ${this._boardName()}` : ''} : ${e.faces.map((f) => FACE[f]).join(' ')}`);
           this.ui.showDice(e.faces, 0, 0, FACE, FACE_FR, this.view.rollDice?.(e.faces), 'Jet de renforts'); break;
         case 'reinforceDenied': L(`Supériorité aérienne : pas de renforts pour les ${this.camp[e.side]} ce tour-ci`); break;
         case 'resupply': L(`${this.label(e.unitId)} est renforcée : ${e.figs} figurines`); break;
@@ -513,7 +516,7 @@ export class Controller {
       for (const id of this.chosen) { const u = g.unit(id); hl.push({ x: u.x, y: u.y, kind: 'selected' }); }
     }
     if (g.phase === 'move' || g.phase === 'combat') {
-      for (const u of g.units) if (u.side === me && u.activated) hl.push({ x: u.x, y: u.y, kind: 'activated' });
+      for (const u of g.units) if (u.side === me && u.activated && g.mbMine(u)) hl.push({ x: u.x, y: u.y, kind: 'activated' });
     }
     if (this.selected && !g.unit(this.selected)) this.selected = null;
     if (this.combatSel && !g.combat?.hands[g.turn].some((c) => c.id === this.combatSel.id)) this.combatSel = null;
@@ -562,6 +565,7 @@ export class Controller {
       if (this.inspected) hl.push({ ...this.inspected, kind: 'selected' });
     }
     this.view.setHighlights(hl);
+    this._followBoard();
     this.ui.update(this.describe());
   }
 
@@ -594,6 +598,7 @@ export class Controller {
   describe() {
     const d = this._describe();
     this._airNotes(d);
+    this._boardNotes(d);
     return d;
   }
   _describe() {
@@ -862,3 +867,4 @@ installCombatUi(Controller);
 installSpecialUi(Controller);
 installAirUi(Controller);
 installOverlordUi(Controller);
+installMultiBoardUi(Controller);

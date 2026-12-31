@@ -12,10 +12,13 @@
 
 export const ROWS = 9;
 export const MAX_X = 24;
+/** Pas en x d'une carte à la suivante quand plusieurs plateaux du Jour J sont posés côte à côte (voir multiboard.js). */
+export const BOARD_WIDTH = 26;
 
 /** Taille du plateau d'un scénario, à passer aux fonctions ci-dessous (`game.dims`). */
 export function boardDims(scenario) {
   const rows = scenario.rows ?? ROWS, cols = scenario.cols ?? 13;
+  if (scenario.boards) return { rows, maxX: 2 * (cols - 1), boards: scenario.boards.map((b) => [b.y, b.y + (b.rows ?? 23) - 1]) }; // cartes décalées en hauteur
   return cols === 13 ? rows : { rows, maxX: 2 * (cols - 1) };
 }
 export const maxXOf = (size) => size?.maxX ?? MAX_X;
@@ -32,6 +35,10 @@ export function isValid(x, y, size = ROWS) {
   if (!Number.isInteger(x) || !Number.isInteger(y)) return false;
   if (y < 0 || y >= rows) return false;
   if (((x + y) & 1) !== 0) return false;
+  if (size.boards) {
+    const i = Math.floor(x / BOARD_WIDTH), on = (r) => !!r && y >= r[0] && y <= r[1];
+    if (!on(size.boards[i]) || (x % BOARD_WIDTH === BOARD_WIDTH - 1 && !on(size.boards[i + 1]))) return false; // hexagone de jonction : il faut ses deux moitiés
+  }
   if (y % 2 === 0) return x >= 0 && x <= maxX;
   return x >= 1 && x <= maxX - 1;
 }

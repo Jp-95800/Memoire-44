@@ -19,7 +19,7 @@ export class OrbitControls {
     this.azimuth = 0;                 // 0 = on regarde le plateau depuis le camp du bas
     this.polar = THREE.MathUtils.degToRad(46);
     this.distance = 19.5;
-    this.minDistance = 6; this.maxDistance = depth > 20 || this.wide ? 85 : 60;
+    this.minDistance = 6; this.maxDistance = depth > 20 || this.wide ? Math.max(85, width * 1.05) : 60;
     this.onTap = null;
     this._aspectBoost = 1;
     this._pointers = new Map();
@@ -54,15 +54,26 @@ export class OrbitControls {
     this.reset();
   }
 
+  /** Plusieurs plateaux réunis : partie regardée { id, x, z0, z1 }. En changer déplace la vue sans toucher au zoom ni à l'angle. */
+  setArea(a) {
+    const old = this.area;
+    if (old?.id === a.id) return;
+    this.area = a;
+    if (!old) { this.reset(); return; }
+    this.target.x += a.x - old.x; this.target.z += a.z0 - old.z0;
+    this._dirty = true;
+  }
+
   reset() {
     this.target.copy(this.home);
+    if (this.area) this.target.x = this.area.x;
     const flip = this._side === 'axis' ? Math.PI : 0;
     if (this.tall) { // grand plateau, plus long que large : dans le sens de l'écran, au-dessus de sa propre moitié
       this.azimuth = flip;
       this.polar = THREE.MathUtils.degToRad(this._portrait ? 34 : 46);
       this.distance = this._portrait ? 44 : 23;
       const near = this._portrait ? 10.5 : 7.5;
-      this.target.z = flip ? near : this.depth - near;
+      this.target.z = flip ? (this.area?.z0 ?? 0) + near : (this.area?.z1 ?? this.depth) - near;
     } else if (this.wide) { // plateau Overlord : même sens que le plateau habituel, vu de plus loin
       this.azimuth = (this._portrait ? Math.PI / 2 : 0) + flip;
       this.polar = THREE.MathUtils.degToRad(this._portrait ? 34 : 46);

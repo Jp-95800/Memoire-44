@@ -286,7 +286,7 @@ export class Ai {
     if (!opts) return null;
     const has = (b) => g.units.some((u) => u.badge === b);
     const want = [];
-    if (g.scenario.rules?.bridgeMedal && !g.bridgeBuilt && !has('funBridge')) want.push('funBridge');
+    if (g.bridgeMedals(this.side).length > g.units.filter((u) => u.badge === 'funBridge').length) want.push('funBridge');
     if (!has('funPetard') && [...g.board.values()].some((c) => c.obstacles.includes('bunker'))) want.push('funPetard');
     return [...want, 'funBobbin', ...opts].find((b) => opts.includes(b));
   }
@@ -343,7 +343,7 @@ export class Ai {
     let best = null;
     for (const s of ['left', 'center', 'right']) {
       const v = g.units.filter((u) => u.side === this.side && u.type === 'infantry'
-        && sectionsFor(u.x, u.y, g.homeEdge[this.side], g.dims).includes(s)).reduce((n, u) => n + this.potential(g, u), 0);
+        && g.mbMine(u) && g.secsOf(u, this.side).includes(s)).reduce((n, u) => n + this.potential(g, u), 0);
       if (!best || v > best.v) best = { s, v };
     }
     g.chooseSection(best.s);
@@ -459,9 +459,10 @@ export class Ai {
     const exits = this.exitGoals(sim);
     if (u.type === 'infantry' && u.figs <= 2) for (const c of sim.units) if (sim.isCraft(c) && c.side === u.side && !c.cargo) goals.push({ x: c.x, y: c.y }); // Dunkerque : rejoindre une embarcation
     const exitGoal = exits.length > 0 && sim._exitAllowed(u) && u.type !== 'artillery' && (!ex.fullStrengthOnly || u.figs >= u.maxFigs);
-    const bm = sim.scenario.rules?.bridgeMedal; // premier pont posé par les Funnies : approcher de la rivière désignée
-    if (bm?.side === this.side && !sim.bridgeBuilt && !u.bridgeLaid && BADGES[u.badge]?.layBridge) { goals.length = 0; for (const [x, y] of bm.hexes) goals.push({ x, y }); }
+    const bm = sim.bridgeMedals(this.side); // premier pont posé par les Funnies : approcher de la rivière désignée
+    if (bm.length && !u.bridgeLaid && BADGES[u.badge]?.layBridge) { goals.length = 0; for (const [x, y] of bm.flatMap((m) => m.hexes)) goals.push({ x, y }); }
     if (exitGoal) for (const [x, y] of exits) if (!sim.unitAt(x, y) || (x === u.x && y === u.y)) goals.push({ x, y });
+    if (u.type !== 'artillery') for (const c of sim.scenario.rules?.crossMedals ?? []) if (c.side === this.side) for (const [x, y] of c.hexes) if (sim.isCrossHex(x, y, this.side) && distance(fromPos, { x, y }) <= 8) goals.push({ x, y });
     let pull = 0;
     if (goals.length) {
       const dist = (p) => Math.min(...goals.map((o) => distance(p, o)));
@@ -490,9 +491,11 @@ export class Ai {
     if (dest) sim.move(u.id, dest.x, dest.y);
     if (sim.winner) return sim.winner === this.side ? 100 : -100; // un déplacement qui gagne (ou perd) la partie
     if (!sim.unit(u.id) && sim.medalCount(this.side) > base.medalsBefore) return 9; // sortie par le bord : une médaille
-    if (sim.phase === 'move') sim.endMovePhase();
+    const crossed = dest && sim.exitsUsed.length > (base.state.exitsUsed?.length ?? 0) ? 6 : 0; // passage sur la carte voisine : une médaille
+    if (sim.mb && sim.phase === 'move') sim.phase = 'combat'; // plateaux réunis : on reste sur la carte en cours
+    else if (sim.phase === 'move') sim.endMovePhase();
     const att = sim.legalTargets(u.id).reduce((m, t) => Math.max(m, this.attackValue(sim, su, sim.unit(t.targetId), t.dice)), 0);
-    return att * 1.2 + this.hexValue(sim, su, from) - (dest ? this.mineRisk(sim, su) : 0) + this.rand() * 0.05;
+    return crossed + att * 1.2 + this.hexValue(sim, su, from) - (dest ? this.mineRisk(sim, su) : 0) + this.rand() * 0.05;
   }
 
   /** Champ de mines encore caché : risque moyen sur les 48 jetons de la boîte (l'IA ne regarde pas la valeur du jeton). */
@@ -554,7 +557,7 @@ export class Ai {
   /** Déplace UNE unité par appel (le joueur peut suivre) ; quand il n'y en a plus, passe au combat. */
   doMove() {
     const g = this.g;
-    const key = `${g.turnCount}:${g.turn}:${g.playedCard?.id}`;
+    const key = `${g.turnCount}:${g.turn}:${g.playedCard?.id}:${g.mb?.i ?? ''}`;
     if (this._stay?.key !== key) this._stay = { key, ids: new Set() };
     const base = { constructor: g.constructor, scenario: g.scenario, state: g.serialize(), medalsBefore: g.medalCount(this.side) };
     // unité déjà sur un hexagone de sortie : elle quitte le plateau (médaille)
@@ -563,17 +566,18 @@ export class Ai {
     if (out) { g.exitBoard(out.id); return true; }
     for (const u of g.units) { // pont des Funnies : sur la rivière à médaille, sinon là où l'unité ne peut pas passer autrement
       if (u.side !== this.side || !u.activated) continue;
-      const sites = g.bridgeSites(u.id), bm = g.scenario.rules?.bridgeMedal;
-      const h = bm && !g.bridgeBuilt ? sites.find((s) => bm.hexes.some(([x, y]) => x === s.x && y === s.y)) : sites.length && !g.legalTargets(u.id).length && u.moved > 0 ? sites[0] : null;
+      const sites = g.bridgeSites(u.id), bm = g.bridgeMedals(this.side).flatMap((m) => m.hexes);
+      const h = bm.length ? sites.find((s) => bm.some(([x, y]) => x === s.x && y === s.y)) : sites.length && !g.legalTargets(u.id).length && u.moved > 0 ? sites[0] : null;
       if (h) { g.layBridge(u.id, h.x, h.y); return true; }
       if (u.bridgeStep) { const [m] = g.legalMoves(u.id); if (m) { g.move(u.id, m.x, m.y); return true; } }
     }
     if (g.pending?.type === 'reinforceType') { g.chooseReinforcement(['armor', 'artillery', 'infantry'].find((t) => g.pending.types.includes(t))); return true; }
     const zone = g.breakReinforceHexes();
     if (zone.length && g.units.filter((u) => u.side === this.side).length < 14) { const foes = g.units.filter((u) => u.side !== this.side), d = (h) => Math.min(99, ...foes.map((e) => distance(h, e))); const h = zone.reduce((b, q) => (d(q) < d(b) ? q : b)); g.callBreakReinforcement(h.x, h.y); return true; }
+    if (g.ov?.reinfs && g.ovReinfChoices().length && !g.ovReinfChoices().includes(g.ov.ri)) { g.selectReinf(g.ovReinfChoices()[0]); return true; } // renforts du général suivant
     const call = g.reinf && this.bestReinforcement();
     if (call) { g.callReinforcement(call.id, call.x, call.y); return true; }
-    const todo = g.units.filter((u) => u.side === this.side && u.activated && u.moved === 0 && !u.noMove
+    const todo = g.units.filter((u) => u.side === this.side && u.activated && g.mbMine(u) && u.moved === 0 && !u.noMove
       && !(u.fought && !u.infiltrator) && !this._stay.ids.has(u.id));
     todo.sort((a, b) => this.potential(g, b) - this.potential(g, a));
     for (const u of todo) {

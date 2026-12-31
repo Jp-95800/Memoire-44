@@ -108,7 +108,11 @@ const methods = {
     if (this.winner) return;
     this.pending = null; this.rule = null; this.orders = null; this.playedCard = null;
     const q = this.ov.queue.shift();
-    if (!q) { this.phase = this.units.some((u) => u.activated) ? 'move' : 'combat'; return; }
+    if (!q) {
+      if (this.boards && !this.ov.reinfs) this._ovReinforce(); // Jour J, double plateau
+      this.phase = this.units.some((u) => u.activated) || (this.ov.reinfs && this.reinforcementsLeft()) ? 'move' : 'combat';
+      return;
+    }
     if (q.i !== null) { this._ovCard(this.ov.plays[q.i], q.to); return; }
     if (!this.ovUnits(q.to).length) { this._ovNext(); return; }
     this.phase = 'initiative';
@@ -228,7 +232,8 @@ const methods = {
   // ---------------------------------------------------------------- fin de tour (p. 5)
   _ovEndTurn(side) {
     const ov = this.ov, plays = ov.plays;
-    this.pending = null; ov.queue = [];
+    if (plays.some((p) => p.card.effect === 'airstrike') && this.scenario.rules?.airSuperiority === side && this.boards) ov.airCut = other(side);
+    this.pending = null; ov.queue = []; ov.reinfs = null; ov.ri = 0;
     for (const p of plays) this.discard.push(p.card.base ?? p.card);
     ov.last[side] = plays.map((p) => ({ to: p.to, halves: p.halves ?? null, card: (({ base, ...c }) => c)(p.card) }));
     if (plays.some((p) => p.card.effect === 'heroic') && !this.scenario.rules?.noReshuffle) { this.deck = this.rng.shuffle([...this.deck, ...this.discard]); this.discard = []; }

@@ -15,7 +15,7 @@ export const ACTIONS = [
   'playCombat', 'respondCombat', 'placeCombat', 'skipCombatPlace', 'demine',
   'heal', 'demolish', 'playBridgeCard', 'fireSmoke', 'announceAir', 'callDrop', 'callBreakReinforcement', 'chooseReinforcement',
   'armorBreak',
-  'giveOrders', 'initiative', 'initiativeUnit',
+  'giveOrders', 'initiative', 'initiativeUnit', 'mbSwitch', 'selectReinf',
   'placeSetup', 'airWithdraw', 'airDeploy', 'airActivate', 'airCancel', 'airMoveOrder', 'airPlay', 'airCardEffect', 'airMove', 'airRespond', 'airAttack', 'airDuel', 'attackPlane',
 ];
 

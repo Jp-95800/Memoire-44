@@ -46,7 +46,7 @@ const methods = {
   _armorOrder(h) {
     const r = this.rule ?? {};
     if (r.byType) return r.byType.armor > 0 ? [r.byType, 'armor'] : r.star > 0 ? [r, 'star'] : null;
-    const secs = sectionsFor(h.x, h.y, this.homeEdge[this.turn], this.dims);
+    const secs = this.secsOf(h, this.turn);
     const k = [...secs, ...(r.bonusSecs?.some((s) => secs.includes(s)) ? ['bonus'] : []), 'any'].find((s) => this.orders?.[s] > 0);
     return k ? [this.orders, k] : null;
   },

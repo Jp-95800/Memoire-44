@@ -814,6 +814,142 @@
    "format": "breakthrough"
   },
   {
+   "id": "jourj-double-sword-juno",
+   "name": "Sword et Juno (double plateau)",
+   "tag": "6 juin 1944",
+   "playableSides": [
+    "allies",
+    "axis"
+   ],
+   "optionalModules": [],
+   "sides": {
+    "allies": "Alliés",
+    "axis": "Allemands"
+   },
+   "description": "Sword et Juno côte à côte, avec les règles Overlord et les renforts du Jour J. Partie longue. Victoire à 29 médailles.",
+   "collection": "jour-j",
+   "format": "overlord"
+  },
+  {
+   "id": "jourj-double-juno-gold",
+   "name": "Juno et Gold (double plateau)",
+   "tag": "6 juin 1944",
+   "playableSides": [
+    "allies",
+    "axis"
+   ],
+   "optionalModules": [],
+   "sides": {
+    "allies": "Alliés",
+    "axis": "Allemands"
+   },
+   "description": "Juno et Gold côte à côte, avec les règles Overlord et les renforts du Jour J. Partie longue. Victoire à 25 médailles.",
+   "collection": "jour-j",
+   "format": "overlord"
+  },
+  {
+   "id": "jourj-double-gold-omaha",
+   "name": "Gold et Omaha (double plateau)",
+   "tag": "6 juin 1944",
+   "playableSides": [
+    "allies",
+    "axis"
+   ],
+   "optionalModules": [],
+   "sides": {
+    "allies": "Alliés",
+    "axis": "Allemands"
+   },
+   "description": "Gold et Omaha côte à côte, avec les règles Overlord et les renforts du Jour J. Partie longue. Victoire à 28 médailles.",
+   "collection": "jour-j",
+   "format": "overlord"
+  },
+  {
+   "id": "jourj-double-omaha-utah",
+   "name": "Omaha et Utah (double plateau)",
+   "tag": "6 juin 1944",
+   "playableSides": [
+    "allies",
+    "axis"
+   ],
+   "optionalModules": [],
+   "sides": {
+    "allies": "Alliés",
+    "axis": "Allemands"
+   },
+   "description": "Omaha et Utah côte à côte, avec les règles Overlord et les renforts du Jour J. Partie longue. Victoire à 28 médailles.",
+   "collection": "jour-j",
+   "format": "overlord"
+  },
+  {
+   "id": "jourj-double-utah-airborne",
+   "name": "Utah et American Airborne (double plateau)",
+   "tag": "6 juin 1944",
+   "playableSides": [
+    "allies",
+    "axis"
+   ],
+   "optionalModules": [],
+   "sides": {
+    "allies": "Alliés",
+    "axis": "Allemands"
+   },
+   "description": "Utah et American Airborne côte à côte, avec les règles Overlord et les renforts du Jour J. Partie longue. Victoire à 21 médailles.",
+   "collection": "jour-j",
+   "format": "overlord"
+  },
+  {
+   "id": "jourj-triple-britannique",
+   "name": "Plages britanniques (triple plateau)",
+   "tag": "6 juin 1944",
+   "playableSides": [
+    "allies",
+    "axis"
+   ],
+   "optionalModules": [],
+   "sides": {
+    "allies": "Alliés",
+    "axis": "Allemands"
+   },
+   "description": "Sword, Juno et Gold côte à côte, une main de cartes par plateau. Partie longue, à jouer de préférence sur un ordinateur. Victoire à 41 médailles.",
+   "collection": "jour-j",
+   "format": "overlord"
+  },
+  {
+   "id": "jourj-triple-americain",
+   "name": "Secteur américain (triple plateau)",
+   "tag": "6 juin 1944",
+   "playableSides": [
+    "allies",
+    "axis"
+   ],
+   "optionalModules": [],
+   "sides": {
+    "allies": "Alliés",
+    "axis": "Allemands"
+   },
+   "description": "Omaha, Utah et American Airborne côte à côte, une main de cartes par plateau. Partie longue, à jouer de préférence sur un ordinateur. Victoire à 37 médailles.",
+   "collection": "jour-j",
+   "format": "overlord"
+  },
+  {
+   "id": "jourj-neptune",
+   "name": "Opération Neptune (les six plateaux)",
+   "tag": "6 juin 1944",
+   "playableSides": [
+    "allies",
+    "axis"
+   ],
+   "optionalModules": [],
+   "sides": {
+    "allies": "Alliés",
+    "axis": "Allemands"
+   },
+   "description": "Sword, Juno, Gold, Omaha, Utah et American Airborne côte à côte, une main de cartes par plateau. Partie très longue, à jouer de préférence sur un ordinateur. Victoire à 78 médailles.",
+   "collection": "jour-j",
+   "format": "overlord"
+  },
+  {
    "id": "le-chaudron",
    "name": "Le Chaudron — 5 juin 1942",
    "tag": "5 juin 1942",

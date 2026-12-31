@@ -2,7 +2,7 @@
 // Les tuiles et obstacles utilisent les modèles .glb (assets/glb) ; à défaut, formes simples générées par le code.
 
 import * as THREE from 'three';
-import { planePos, key, maxXOf, sectionLines } from '../engine/hex.js';
+import { planePos, key, maxXOf, sectionLines, BOARD_WIDTH } from '../engine/hex.js';
 import { getAsset } from './glb.js';
 import { animatedWater } from './water.js';
 import { lakeGeometry, coastGeometry, streamGeometry } from './lake.js';
@@ -384,12 +384,16 @@ export class BoardView {
     const depth = (this.game.rows - 1) * 1.5; // 12 sur le plateau habituel, 33 sur le grand (23 rangées)
     const maxPx = maxXOf(this.game.dims) * (Math.sqrt(3) / 2); // 20,8 ; 43,3 sur le plateau Overlord
     // plaque du plateau
-    const plate = new THREE.Mesh(new THREE.BoxGeometry(maxPx + 3.2, 0.3, depth + 3.2), this.mat('#4a3f2c'));
-    plate.position.set(maxPx / 2, -0.42, depth / 2);
-    plate.receiveShadow = true;
-    plate.raycast = () => {};
-    this.group.add(plate);
-    const table = new THREE.Mesh(new THREE.PlaneGeometry(120, 120), this.mat('#2f3b2a'));
+    const W = 24 * (Math.sqrt(3) / 2), step = BOARD_WIDTH * (Math.sqrt(3) / 2); // plateaux du Jour J réunis : une plaque par carte, à sa hauteur
+    const plates = this.game.boards?.map((b, i) => [i * step + W / 2, (b.y + (b.rows - 1) / 2) * 1.5, W + 3.2, (b.rows - 1) * 1.5 + 3.2]) ?? [[maxPx / 2, depth / 2, maxPx + 3.2, depth + 3.2]];
+    plates.forEach(([x, z, w, d], i) => {
+      const plate = new THREE.Mesh(new THREE.BoxGeometry(w, 0.3, d), this.mat('#4a3f2c'));
+      plate.position.set(x, -0.42 - (i % 2) * 0.004, z); // les bords se recouvrent : hauteurs à peine différentes
+      plate.receiveShadow = true;
+      plate.raycast = () => {};
+      this.group.add(plate);
+    });
+    const wide = Math.max(120, maxPx + 80), table = new THREE.Mesh(new THREE.PlaneGeometry(wide, wide), this.mat('#2f3b2a'));
     table.rotation.x = -Math.PI / 2; table.position.set(maxPx / 2, -0.6, depth / 2);
     table.receiveShadow = true; table.raycast = () => {};
     this.group.add(table);
@@ -510,11 +514,13 @@ export class BoardView {
 
   _sectionLines() {
     // pointillé rouge entre les sections (x = 7 et x = 17 sur le plateau habituel)
-    const overlord = this.game.ov ? [7, 25, 43] : []; // Overlord : chaque général commande deux sections, séparées par une ligne claire
-    for (const x of [...sectionLines(this.game.dims), ...overlord]) {
+    const B = this.game.boards, multi = !!this.game.mb; // une main par plateau : les sections de chaque carte, et la limite entre deux cartes
+    const overlord = multi ? B.slice(1).map((b, i) => (i + 1) * BOARD_WIDTH - 1) : this.game.ov ? [7, 25, 43] : []; // Overlord : chaque général commande deux sections, séparées par une ligne claire
+    for (const x of [...(multi ? B.flatMap((b, i) => [7, 17].map((x) => x + i * BOARD_WIDTH)) : sectionLines(this.game.dims)), ...overlord]) {
       const mat = this.mat(overlord.includes(x) ? '#e9dfc4' : '#c0392b');
       const px = x * (Math.sqrt(3) / 2);
-      for (let z = -0.9; z <= (this.game.rows - 1) * 1.5 + 0.9; z += 0.45) {
+      const near = B?.filter((b, i) => Math.abs(x - (i * BOARD_WIDTH + 12)) <= 13), z0 = near ? Math.max(...near.map((b) => b.y)) * 1.5 : 0, z1 = near ? Math.min(...near.map((b) => b.y + b.rows - 1)) * 1.5 : (this.game.rows - 1) * 1.5;
+      for (let z = z0 - 0.9; z <= z1 + 0.9; z += 0.45) {
         const m = new THREE.Mesh(new THREE.BoxGeometry(0.07, 0.03, 0.22), mat);
         m.position.set(px, 0.02, z);
         m.raycast = () => {};
@@ -686,7 +692,8 @@ export class BoardView {
    */
   /** Hexagones de sortie (pions « Exit ») : liseré doré et flèche tournée vers le bord. */
   _drawExits() {
-    const ex = this.game.scenario.rules?.exit;
+    const cross = (this.game.scenario.rules?.crossMedals ?? []).flatMap((c) => c.hexes.map(([x, y]) => [x, y, true])); // passages vers la carte voisine : flèche à droite
+    const out = this.game.scenario.rules?.exit, ex = cross.length ? { ...out, hexes: [...(out?.hexes ?? []), ...cross] } : out;
     if (!ex || this._exitsDrawn) return;
     this._exitsDrawn = true;
     const ring = new THREE.RingGeometry(0.8, 0.95, 6, 1, Math.PI / 2).rotateX(-Math.PI / 2);
@@ -695,8 +702,8 @@ export class BoardView {
     const arrow = new THREE.ConeGeometry(0.2, 0.42, 3).rotateX(Math.PI / 2);
     const mid = maxXOf(this.game.dims) / 2;
     const sideways = ex.hexes.length > 1 && new Set(ex.hexes.map(([x]) => x < mid)).size === 1 && ex.hexes.every(([x]) => x < 2 || x > 2 * mid - 2); // toutes sur le même côté
-    const rings = [], arrows = new Map(), many = !ex.once && ex.hexes.length > 4; // aucune sortie à effacer : un seul dessin
-    for (const [x, y] of ex.hexes) {
+    const rings = [], arrows = new Map(), many = !cross.length && !ex.once && ex.hexes.length > 4; // aucune sortie à effacer : un seul dessin
+    for (const [x, y, right] of ex.hexes) {
       const p = hexWorld(x, y);
       const gy = groundY(this.game.cell(x, y).terrain) + 0.03;
       if (many) {
@@ -708,7 +715,7 @@ export class BoardView {
       }
       const r = new THREE.Mesh(ring, mat); r.position.set(p.x, gy, p.z); r.raycast = () => {}; this.group.add(r);
       const a = new THREE.Mesh(arrow, mat); // pointe vers le bord du plateau (haut, bas, sinon gauche ou droite)
-      const [ox, oz] = sideways ? [x < mid ? -1 : 1, 0] : y === 0 ? [0, -1] : y === this.game.rows - 1 ? [0, 1] : x < mid ? [-1, 0] : [1, 0];
+      const [ox, oz] = right ? [1, 0] : sideways ? [x < mid ? -1 : 1, 0] : y === 0 ? [0, -1] : y === this.game.rows - 1 ? [0, 1] : x < mid ? [-1, 0] : [1, 0];
       a.rotation.y = Math.atan2(ox, oz);
       a.position.set(p.x + ox * 0.6, gy + 0.02, p.z + oz * 0.6); a.scale.y = 0.15; a.raycast = () => {}; this.group.add(a);
       this._exitMarks.set(key(x, y), [r, a]);
@@ -741,7 +748,7 @@ export class BoardView {
     const objectives = all.filter((o) => !o.hidden); // villages, plages, sections : voir setControl
     this._drawExits();
     this._drawBargeIcons();
-    for (const [k, marks] of this._exitMarks ?? []) { const [x, y] = k.split(',').map(Number); for (const m of marks) m.visible = !(this.game.scenario.rules.exit.once && this.game.exitUsed(x, y)); }
+    for (const [k, marks] of this._exitMarks ?? []) { const [x, y] = k.split(',').map(Number); for (const m of marks) m.visible = !((this.game.scenario.rules.exit?.once || this.game.boards) && this.game.exitUsed(x, y)); }
     if (!this.objGroup) { this.objGroup = new THREE.Group(); this.group.add(this.objGroup); }
     const sig = objectives.map((o) => `${o.id}:${o.claimed}`).join('|');
     if (sig === this._objSig) return;
@@ -782,7 +789,7 @@ export class BoardView {
 
   /** Jour J : drapeau du camp qui contrôle chaque village, pions d'arrivée des renforts et jetons « cible » de l'artillerie lourde. */
   setControl(game) {
-    const marks = Object.values(game.marks ?? {}), entries = game.scenario.rules?.reinforcements ?? {};
+    const marks = Object.values(game.marks ?? {}), all = game.boards?.map((b) => b.rules.reinforcements ?? {}), entries = all ? { allies: { entry: all.flatMap((r) => r.allies?.entry ?? []) }, axis: { entry: all.flatMap((r) => r.axis?.entry ?? []) } } : game.scenario.rules?.reinforcements ?? {};
     const crew = game.units.filter((u) => u.hero || u.boat).map((u) => [u.x, u.y, !!u.hero, !!u.boat]); // commandant héroïque, canots
     const hidden = game.units.filter((u) => u.camo || u.rooted).map((u) => [u.x, u.y, !!u.rooted]); // unités camouflées, positions dissimulées
     const smoke = game.special?.smoke ?? [];
@@ -808,7 +815,7 @@ export class BoardView {
       add(this._ctlGeo.pole, '#5a4426', { x, y }, 0.66, 0.57, -0.3); add(this._ctlGeo.flag, SIDE[side], { x, y }, 0.45, 1.0, -0.3);
     }
     for (const side of ['allies', 'axis']) for (const [x, y] of entries[side]?.entry ?? []) {
-      const up = y < game.rows / 2;
+      const top = game.boards?.[Math.floor(x / BOARD_WIDTH)], up = top ? y < top.y + top.rows / 2 : y < game.rows / 2;
       const m = add(this._ctlGeo.entry, SIDE[side], { x, y }, 0, 0.05, up ? -0.68 : 0.68); // flèche vers l'intérieur du plateau
       m.scale.y = 0.3; if (!up) m.rotation.y = Math.PI;
     }

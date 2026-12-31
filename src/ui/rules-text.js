@@ -274,8 +274,10 @@ function scenarioLines(game, x, y, camp) {
   }
   const v = game.villages?.[`${x},${y}`];
   if (v) out.push(`Village contrôlé par les ${camp[v]} : il change de camp dès qu'une unité ennemie y entre, et le reste quand elle repart.`);
-  for (const side of ['allies', 'axis']) if (r.reinforcements?.[side]?.entry?.some(([a, b]) => a === x && b === y)) out.push(`Hexagone d'arrivée des renforts des ${camp[side]}.`);
-  if (game.bargeAt(x, y)) out.push(game.isAboard(game.unitAt(x, y)) ? 'Barge de débarquement, avec une unité à bord.' : 'Barge vide : aucune autre unité ne peut entrer ici.' + (r.reinforcements?.[r.barges.side]?.barges ? ' Un renfort peut y arriver.' : ''));
+  const conf = (side) => (game.boards ? game.boardsOf({ x, y }).map((i) => game.boards[i].rules.reinforcements?.[side]).find((c) => c?.entry?.some(([a, b]) => a === x && b === y) || c?.barges) : r.reinforcements?.[side]);
+  for (const c of r.crossMedals ?? []) if (c.hexes.some(([a, b]) => a === x && b === y)) out.push(game.isCrossHex(x, y, c.side) ? `${c.name} : la première unité des ${camp[c.side]} qui passe sur la carte voisine par cet hexagone rapporte 1 médaille définitive, et reste en jeu.` : `${c.name} : passage déjà emprunté, il ne rapporte plus de médaille.`);
+  for (const side of ['allies', 'axis']) if (conf(side)?.entry?.some(([a, b]) => a === x && b === y)) out.push(`Hexagone d'arrivée des renforts des ${camp[side]}.`);
+  if (game.bargeAt(x, y)) out.push(game.isAboard(game.unitAt(x, y)) ? 'Barge de débarquement, avec une unité à bord.' : 'Barge vide : aucune autre unité ne peut entrer ici.' + (conf(r.barges.side)?.barges ? ' Un renfort peut y arriver.' : ''));
   else if (game.bargeIcons.some((h) => h.x === x && h.y === y)) out.push('Les barges vides reviennent ici.');
   for (const q of r.sabotage ?? []) if (q.x === x && q.y === y) out.push(game.special?.razed[`${x},${y}`] ? 'Objectif de sabotage : détruit.' : `Objectif de sabotage : une unité des ${camp[q.side]} placée ici lance ses dés au contact au lieu de combattre ; une étoile le détruit (${(q.medals ?? 1) > 1 ? `${q.medals} médailles` : '1 médaille'})${q.slowArmor ? ' et les blindés ennemis avancent d\'1 hexagone de moins' : ''}.`);
   const ds = r.damSabotage;
@@ -283,8 +285,8 @@ function scenarioLines(game, x, y, camp) {
   for (const side of ['allies', 'axis']) if (r.hq?.[side]?.[0] === x && r.hq[side][1] === y) out.push(`Quartier général des ${camp[side]} : si l'ennemi l'occupe, ils perdent une carte au hasard et jouent avec une carte de moins jusqu'à ce qu'ils le reprennent (ils piochent alors 1 carte).`);
   if (r.spotting?.x === x && r.spotting.y === y) out.push(`Poste d'observation : tant que les ${camp[r.spotting.side]} l'occupent, toute leur artillerie tire comme de l'artillerie lourde.`);
   if (r.blowBridges?.hexes.some(([a, b]) => a === x && b === y) && game.hasObstacle(x, y, 'bridge')) out.push(`Les ${camp[r.blowBridges.side]} peuvent faire sauter ce pont avec une carte Section de ce côté : ${(r.blowBridges.option ?? 2) === 1 ? 'il est détruit à coup sûr, mais ils ne repiochent pas' : '2 dés, une étoile suffit'}${r.blowBridges.max ? ` (${r.blowBridges.max} ponts au plus dans la partie, ${game.special.blown ?? 0} déjà détruit${(game.special.blown ?? 0) > 1 ? 's' : ''})` : ''}.`);
-  const bm = r.bridgeMedal;
-  if (bm && !game.bridgeBuilt && bm.hexes.some(([a, b]) => a === x && b === y)) out.push(`Rivière ${bm.name ?? 'désignée'} : le premier pont posé ici par des Funnies rapporte ${bm.medals ?? 1} médailles aux ${camp[bm.side]}.`);
+  const bm = [...game.bridgeMedals('allies'), ...game.bridgeMedals('axis')].find((m) => m.hexes.some(([a, b]) => a === x && b === y));
+  if (bm) out.push(`Rivière ${bm.name ?? 'désignée'} : le premier pont posé ici par des Funnies rapporte ${bm.medals ?? 1} médailles aux ${camp[bm.side]}.`);
   if (r.exit?.once && game.exitUsed(x, y) && game.isExitHex(x, y, r.exit.side)) out.push('Sortie déjà empruntée : elle ne rapporte plus de médaille.');
   else if (r.exit && game.isExitHex(x, y, r.exit.side)) {
     if (r.exit.win) out.push(`Mort subite : dès qu'une unité des ${camp[r.exit.side]} quitte le plateau par ici, ils gagnent la partie.`);

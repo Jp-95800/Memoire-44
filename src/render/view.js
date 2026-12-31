@@ -25,7 +25,7 @@ export class View {
 
     this.scene = new THREE.Scene();
     this.scene.background = new THREE.Color('#bcd3e8');
-    this.camera = new THREE.PerspectiveCamera(42, 1, 0.1, 200);
+    this.camera = new THREE.PerspectiveCamera(42, 1, 0.1, maxXOf(game.dims) > 60 ? 320 : 200);
 
     // légèrement décalé vers le camp du bas : la barre de cartes masque le bas de l'écran
     const depth = (game.rows - 1) * 1.5; // 12 sur le plateau habituel
@@ -42,7 +42,7 @@ export class View {
       sun.shadow.mapSize.set(2048, 2048);
       const s = sun.shadow.camera;
       const r = Math.max(16, depth * 0.62, width * 0.62);
-      s.left = -r; s.right = r; s.top = r; s.bottom = -r; s.near = 1; s.far = 70;
+      s.left = -r; s.right = r; s.top = r; s.bottom = -r; s.near = 1; s.far = Math.max(70, r * 1.6);
       sun.shadow.bias = -0.0008;
     }
     this.scene.add(sun, sun.target);

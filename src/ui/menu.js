@@ -25,7 +25,7 @@ const K = { scn: 'm44lastScenario', side: 'm44side', mode: 'm44mode', format: 'm
 const SAVES_SHOWN = 3; // parties en cours affichées avant « Voir toutes les parties »
 const FORMATS = [
   { id: 'classique', name: 'Classique', hint: 'Un plateau de 13 × 9 hexagones, deux joueurs.' },
-  { id: 'overlord', name: 'Overlord', hint: 'Deux plateaux côte à côte (26 × 9 hexagones). Vous êtes le commandant en chef et donnez vos cartes à trois généraux.' },
+  { id: 'overlord', name: 'Overlord', hint: 'Plusieurs plateaux côte à côte. Vous êtes le commandant en chef et donnez vos cartes à trois généraux. Jour J : jusqu\'à six plateaux réunis.' },
   { id: 'breakthrough', name: 'Breakthrough', hint: 'Le grand plateau en profondeur et son paquet de 80 cartes.' },
   { id: 'serie', name: 'Série', hint: 'Une campagne : plusieurs scénarios à la suite, chaque victoire compte pour la bataille suivante.' },
 ];
