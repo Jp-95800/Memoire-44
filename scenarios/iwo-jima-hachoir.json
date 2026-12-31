@@ -1,0 +1,522 @@
+{
+ "id": "iwo-jima-hachoir",
+ "name": "Iwo Jima – le hachoir à viande — 26 février - 6 mars 1945",
+ "source": "Mémoire 44 — Guerre du Pacifique, scénario 55 (« mm_pacific_fr.pdf », p. 24-25). Carte relevée sur une grille, comptes conformes à la légende.",
+ "board": "campagne",
+ "sides": {
+  "allies": {
+   "name": "Américains",
+   "adj": "américaine"
+  },
+  "axis": {
+   "name": "Japonais",
+   "adj": "japonaise"
+  }
+ },
+ "modules": {
+  "required": [],
+  "optional": []
+ },
+ "firstPlayer": "allies",
+ "medalsToWin": 7,
+ "handSize": {
+  "axis": 5,
+  "allies": 5
+ },
+ "homeEdge": {
+  "allies": "bottom",
+  "axis": "top"
+ },
+ "objectives": [],
+ "zoneObjectives": [],
+ "rules": {
+  "japanese": "axis",
+  "gungHo": "allies",
+  "bunkerSide": "axis",
+  "mines": "axis"
+ },
+ "briefing": {
+  "axis": [
+   "La cote 382 et l'Amphithéâtre sont truffés de galeries : usez l'assaillant.",
+   "Vous prenez 5 cartes de Commandement.",
+   "Votre infanterie passe d'une caverne à une autre ; vous seul occupez les bunkers.",
+   "Armée impériale : votre infanterie ignore un drapeau, lance 1 dé de plus au corps à corps tant qu'elle est complète, et peut avancer de 2 hexagones pour attaquer au contact.",
+   "Vos champs de mines arrêtent vos unités sans exploser ; ils piègent l'adversaire."
+  ],
+  "allies": [
+   "Réduisez une à une les positions enterrées autour de la cote 382.",
+   "Vous prenez 5 cartes de Commandement. Vous jouez en premier.",
+   "Seuls les Japonais peuvent occuper les bunkers et les cavernes.",
+   "Gung-Ho ! : vos cartes activent une unité de plus (Section, ou Tactique qui en active 4).",
+   "Les champs de mines sont à l'adversaire : une unité qui y entre s'arrête et révèle le jeton. Il peut être un leurre.",
+   "Génie (écusson) : il ignore les protections au corps à corps et retire les mines.",
+   "Lance-flammes (écusson) : au corps à corps, les protections ne retirent jamais plus d'1 dé."
+  ]
+ },
+ "victory": "7 médailles.",
+ "front": "pacifique",
+ "year": 1945,
+ "hexes": [
+  {
+   "x": 2,
+   "y": 0,
+   "terrain": "jungle"
+  },
+  {
+   "x": 18,
+   "y": 0,
+   "terrain": "jungle"
+  },
+  {
+   "x": 5,
+   "y": 1,
+   "terrain": "hillCave"
+  },
+  {
+   "x": 11,
+   "y": 1,
+   "terrain": "hill"
+  },
+  {
+   "x": 13,
+   "y": 1,
+   "terrain": "hillCave"
+  },
+  {
+   "x": 17,
+   "y": 1,
+   "terrain": "jungle"
+  },
+  {
+   "x": 2,
+   "y": 2,
+   "terrain": "hill"
+  },
+  {
+   "x": 4,
+   "y": 2,
+   "terrain": "hill"
+  },
+  {
+   "x": 6,
+   "y": 2,
+   "terrain": "hillCave"
+  },
+  {
+   "x": 8,
+   "y": 2,
+   "terrain": "hill"
+  },
+  {
+   "x": 10,
+   "y": 2,
+   "terrain": "hillCave"
+  },
+  {
+   "x": 12,
+   "y": 2,
+   "terrain": "hill",
+   "obstacles": [
+    "bunker"
+   ]
+  },
+  {
+   "x": 14,
+   "y": 2,
+   "terrain": "hill"
+  },
+  {
+   "x": 20,
+   "y": 2,
+   "terrain": "village",
+   "obstacles": [
+    "sandbags"
+   ]
+  },
+  {
+   "x": 22,
+   "y": 2,
+   "terrain": "village",
+   "obstacles": [
+    "sandbags"
+   ]
+  },
+  {
+   "x": 1,
+   "y": 3,
+   "terrain": "hill"
+  },
+  {
+   "x": 3,
+   "y": 3,
+   "terrain": "hill",
+   "obstacles": [
+    "bunker"
+   ]
+  },
+  {
+   "x": 5,
+   "y": 3,
+   "terrain": "hill"
+  },
+  {
+   "x": 7,
+   "y": 3,
+   "terrain": "hillCave"
+  },
+  {
+   "x": 11,
+   "y": 3,
+   "terrain": "hillCave"
+  },
+  {
+   "x": 13,
+   "y": 3,
+   "terrain": "hillCave"
+  },
+  {
+   "x": 17,
+   "y": 3,
+   "obstacles": [
+    "bunker"
+   ]
+  },
+  {
+   "x": 23,
+   "y": 3,
+   "terrain": "village",
+   "obstacles": [
+    "sandbags"
+   ]
+  },
+  {
+   "x": 2,
+   "y": 4,
+   "terrain": "hillCave"
+  },
+  {
+   "x": 4,
+   "y": 4,
+   "terrain": "hillCave"
+  },
+  {
+   "x": 6,
+   "y": 4,
+   "terrain": "hillCave"
+  },
+  {
+   "x": 7,
+   "y": 5,
+   "obstacles": [
+    "mines"
+   ]
+  },
+  {
+   "x": 9,
+   "y": 5,
+   "obstacles": [
+    "mines"
+   ]
+  },
+  {
+   "x": 15,
+   "y": 5,
+   "terrain": "jungle"
+  },
+  {
+   "x": 19,
+   "y": 5,
+   "terrain": "jungle"
+  },
+  {
+   "x": 23,
+   "y": 5,
+   "terrain": "jungle"
+  },
+  {
+   "x": 0,
+   "y": 6,
+   "terrain": "jungle"
+  },
+  {
+   "x": 2,
+   "y": 6,
+   "obstacles": [
+    "mines"
+   ]
+  },
+  {
+   "x": 4,
+   "y": 6,
+   "obstacles": [
+    "mines"
+   ]
+  },
+  {
+   "x": 6,
+   "y": 6,
+   "obstacles": [
+    "mines"
+   ]
+  },
+  {
+   "x": 8,
+   "y": 6,
+   "terrain": "jungle"
+  },
+  {
+   "x": 18,
+   "y": 6,
+   "terrain": "jungle"
+  },
+  {
+   "x": 24,
+   "y": 6,
+   "terrain": "jungle"
+  },
+  {
+   "x": 13,
+   "y": 7,
+   "terrain": "jungle"
+  }
+ ],
+ "units": [
+  {
+   "id": "g1",
+   "side": "axis",
+   "type": "infantry",
+   "x": 10,
+   "y": 2
+  },
+  {
+   "id": "g2",
+   "side": "axis",
+   "type": "infantry",
+   "x": 20,
+   "y": 2
+  },
+  {
+   "id": "g3",
+   "side": "axis",
+   "type": "infantry",
+   "x": 22,
+   "y": 2
+  },
+  {
+   "id": "g4",
+   "side": "axis",
+   "type": "infantry",
+   "x": 7,
+   "y": 3
+  },
+  {
+   "id": "g5",
+   "side": "axis",
+   "type": "infantry",
+   "x": 11,
+   "y": 3
+  },
+  {
+   "id": "g6",
+   "side": "axis",
+   "type": "infantry",
+   "x": 13,
+   "y": 3
+  },
+  {
+   "id": "g7",
+   "side": "axis",
+   "type": "infantry",
+   "x": 23,
+   "y": 3
+  },
+  {
+   "id": "g8",
+   "side": "axis",
+   "type": "infantry",
+   "x": 2,
+   "y": 4
+  },
+  {
+   "id": "g9",
+   "side": "axis",
+   "type": "infantry",
+   "x": 6,
+   "y": 4
+  },
+  {
+   "id": "g10",
+   "side": "axis",
+   "type": "artillery",
+   "x": 12,
+   "y": 2
+  },
+  {
+   "id": "g11",
+   "side": "axis",
+   "type": "artillery",
+   "x": 3,
+   "y": 3
+  },
+  {
+   "id": "g12",
+   "side": "axis",
+   "type": "artillery",
+   "x": 17,
+   "y": 3
+  },
+  {
+   "id": "g13",
+   "side": "axis",
+   "type": "armor",
+   "x": 20,
+   "y": 0
+  },
+  {
+   "id": "g14",
+   "side": "axis",
+   "type": "armor",
+   "x": 22,
+   "y": 0
+  },
+  {
+   "id": "a1",
+   "side": "allies",
+   "type": "infantry",
+   "x": 1,
+   "y": 7
+  },
+  {
+   "id": "a2",
+   "side": "allies",
+   "type": "infantry",
+   "x": 5,
+   "y": 7
+  },
+  {
+   "id": "a3",
+   "side": "allies",
+   "type": "infantry",
+   "x": 9,
+   "y": 7
+  },
+  {
+   "id": "a4",
+   "side": "allies",
+   "type": "infantry",
+   "x": 11,
+   "y": 7
+  },
+  {
+   "id": "a5",
+   "side": "allies",
+   "type": "infantry",
+   "x": 23,
+   "y": 7
+  },
+  {
+   "id": "a6",
+   "side": "allies",
+   "type": "infantry",
+   "x": 16,
+   "y": 8
+  },
+  {
+   "id": "a7",
+   "side": "allies",
+   "type": "infantry",
+   "x": 22,
+   "y": 8
+  },
+  {
+   "id": "a8",
+   "side": "allies",
+   "type": "infantry",
+   "x": 3,
+   "y": 7,
+   "badge": "engineer"
+  },
+  {
+   "id": "a9",
+   "side": "allies",
+   "type": "infantry",
+   "x": 7,
+   "y": 7,
+   "badge": "engineer"
+  },
+  {
+   "id": "a10",
+   "side": "allies",
+   "type": "infantry",
+   "x": 19,
+   "y": 7,
+   "badge": "engineer"
+  },
+  {
+   "id": "a11",
+   "side": "allies",
+   "type": "armor",
+   "x": 2,
+   "y": 8
+  },
+  {
+   "id": "a12",
+   "side": "allies",
+   "type": "armor",
+   "x": 8,
+   "y": 8
+  },
+  {
+   "id": "a13",
+   "side": "allies",
+   "type": "armor",
+   "x": 10,
+   "y": 8
+  },
+  {
+   "id": "a14",
+   "side": "allies",
+   "type": "armor",
+   "x": 20,
+   "y": 8
+  },
+  {
+   "id": "a15",
+   "side": "allies",
+   "type": "armor",
+   "x": 6,
+   "y": 8,
+   "badge": "flame"
+  },
+  {
+   "id": "a16",
+   "side": "allies",
+   "type": "armor",
+   "x": 12,
+   "y": 8,
+   "badge": "flame"
+  },
+  {
+   "id": "a17",
+   "side": "allies",
+   "type": "armor",
+   "x": 18,
+   "y": 8,
+   "badge": "flame"
+  },
+  {
+   "id": "a18",
+   "side": "allies",
+   "type": "artillery",
+   "x": 4,
+   "y": 8
+  },
+  {
+   "id": "a19",
+   "side": "allies",
+   "type": "artillery",
+   "x": 14,
+   "y": 8
+  }
+ ]
+}

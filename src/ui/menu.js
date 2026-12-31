@@ -25,7 +25,7 @@ const K = { scn: 'm44lastScenario', side: 'm44side', mode: 'm44mode', format: 'm
 const SAVES_SHOWN = 3; // parties en cours affichées avant « Voir toutes les parties »
 const FORMATS = [
   { id: 'classique', name: 'Classique', hint: 'Un plateau de 13 × 9 hexagones, deux joueurs.' },
-  { id: 'overlord', name: 'Overlord', hint: 'Deux plateaux côte à côte (26 × 9 hexagones), en équipes. Pour l\'instant, un seul plateau d\'essai, sans les règles d\'équipe.' },
+  { id: 'overlord', name: 'Overlord', hint: 'Deux plateaux côte à côte (26 × 9 hexagones). Vous êtes le commandant en chef et donnez vos cartes à trois généraux.' },
   { id: 'breakthrough', name: 'Breakthrough', hint: 'Le grand plateau en profondeur et son paquet de 80 cartes.' },
   { id: 'serie', name: 'Série', hint: 'Une campagne : plusieurs scénarios à la suite, chaque victoire compte pour la bataille suivante.' },
 ];
@@ -305,6 +305,9 @@ export async function showMenu({ onPlay, onResume, onSettings, onRemote }) {
   // cartes Combat : un seul paquet par partie, dans tous les modes de jeu
   let combat = '';
   function renderCombat() {
+    const ov = selected?.format === 'overlord'; // Overlord : ni cartes Combat, ni avions pour l'instant
+    $('menu-combat-section').hidden = ov; $('menu-air-section').hidden = ov;
+    if (ov) combat = '';
     for (const b of $('menu-combat').children) {
       b.classList.toggle('on', b.dataset.k === combat);
       b.onclick = () => { combat = b.dataset.k; renderCombat(); };

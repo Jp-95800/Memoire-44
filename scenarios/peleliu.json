@@ -1,0 +1,1580 @@
+{
+ "id": "peleliu",
+ "name": "Peleliu – Débarquements — 15 septembre 1944",
+ "source": "Mémoire 44 — Théâtre du Pacifique, scénario 54 (« mm_pacific_fr.pdf », livret p. 22-23) ; quatre baraquements au lieu de QG : FAQ (« mm_faq_supp_v1-0_fr.pdf », p. 9). Carte relevée sur une grille, comptes conformes à la légende.",
+ "board": "plage",
+ "sides": {
+  "allies": {
+   "name": "US Marines",
+   "adj": "américaine"
+  },
+  "axis": {
+   "name": "Japonais",
+   "adj": "japonaise"
+  }
+ },
+ "modules": {
+  "required": [],
+  "optional": []
+ },
+ "firstPlayer": "allies",
+ "medalsToWin": 13,
+ "handSize": {
+  "axis": 8,
+  "allies": 11
+ },
+ "homeEdge": {
+  "allies": "bottom",
+  "axis": "top"
+ },
+ "objectives": [],
+ "zoneObjectives": [
+  {
+   "id": "aerodrome",
+   "name": "Bâtiments de l'aérodrome",
+   "side": "allies",
+   "hexes": [
+    {
+     "x": 22,
+     "y": 0
+    },
+    {
+     "x": 30,
+     "y": 0
+    },
+    {
+     "x": 33,
+     "y": 1
+    },
+    {
+     "x": 29,
+     "y": 3
+    }
+   ],
+   "medals": 1,
+   "count": 3,
+   "permanent": true
+  }
+ ],
+ "rules": {
+  "overlord": true,
+  "gungHo": "allies",
+  "japanese": "axis",
+  "bunkerSide": "axis",
+  "mines": "axis",
+  "exit": {
+   "side": "allies",
+   "hexes": [
+    [
+     32,
+     0
+    ],
+    [
+     34,
+     0
+    ]
+   ],
+   "medals": 1
+  }
+ },
+ "briefing": {
+  "axis": [
+   "Repoussez le débarquement et gardez l'aérodrome.",
+   "Vous prenez 8 cartes de Commandement.",
+   "Yamato Damashi : votre infanterie ignore le premier drapeau. Seishin Kyoiku : intacte (4 figurines), elle lance 1 dé de plus au contact.",
+   "Banzaï ! : votre infanterie peut se déplacer de 2 hexagones et combattre, si elle arrive au contact.",
+   "Vous seul pouvez vous abriter dans le bunker, à votre droite. Les trois casemates servent aux deux camps.",
+   "Vos champs de mines arrêtent vos unités sans exploser ; ils piègent l'adversaire.",
+   "Overlord : vous êtes le commandant en chef. Donnez 1 à 3 cartes à vos trois généraux (gauche, centre, droite) en gardant toujours une carte en main.",
+   "Chaque général commande deux sections. Une carte Section vaut pour une seule des deux, à son choix ; Reconnaissance en force et Attaque frontale valent pour les deux.",
+   "Un général sans carte peut lancer un dé pour prendre l'initiative.",
+   "Tous les déplacements d'abord, puis tous les combats. Fin du tour : 2 cartes piochées, ou 3 si vous avez joué une Reconnaissance d'une seule unité."
+  ],
+  "allies": [
+   "Débarquez, percez les défenses et prenez l'aérodrome.",
+   "Vous prenez 11 cartes de Commandement. Vous jouez en premier.",
+   "Chaque unité qui sort par un des deux hexagones marqués du bord japonais rapporte une médaille.",
+   "Tenir 3 des 4 bâtiments de l'aérodrome rapporte une médaille, gardée ensuite.",
+   "Gung-Ho ! À chaque tour, une de vos cartes Section active 1 unité de plus. Une carte Tactique qui active 1 à 4 unités en active aussi 1 de plus.",
+   "Unités du Génie (écusson) : elles déminent au lieu de combattre et ignorent les protections au corps à corps.",
+   "Les champs de mines sont à l'adversaire : une unité qui y entre s'arrête et révèle le jeton. Il peut être un leurre.",
+   "Destroyer : il tire jusqu'à 8 hexagones et repère sa cible (+1 dé au tir suivant).",
+   "Overlord : vous êtes le commandant en chef. Donnez 1 à 3 cartes à vos trois généraux (gauche, centre, droite) en gardant toujours une carte en main.",
+   "Chaque général commande deux sections. Une carte Section vaut pour une seule des deux, à son choix ; Reconnaissance en force et Attaque frontale valent pour les deux.",
+   "Un général sans carte peut lancer un dé pour prendre l'initiative.",
+   "Tous les déplacements d'abord, puis tous les combats. Fin du tour : 2 cartes piochées, ou 3 si vous avez joué une Reconnaissance d'une seule unité."
+  ]
+ },
+ "victory": "13 médailles. Chaque unité de Marines qui sort par un des deux hexagones marqués rapporte une médaille. Tenir 3 des 4 bâtiments de l'aérodrome rapporte une médaille, gardée ensuite.",
+ "front": "pacifique",
+ "year": 1944,
+ "cols": 26,
+ "deck": "overlord",
+ "hexes": [
+  {
+   "x": 0,
+   "y": 0,
+   "terrain": "jungle"
+  },
+  {
+   "x": 2,
+   "y": 0,
+   "terrain": "mountain"
+  },
+  {
+   "x": 4,
+   "y": 0,
+   "terrain": "mountain"
+  },
+  {
+   "x": 6,
+   "y": 0,
+   "terrain": "hill"
+  },
+  {
+   "x": 10,
+   "y": 0,
+   "terrain": "hill"
+  },
+  {
+   "x": 22,
+   "y": 0,
+   "terrain": "barracks"
+  },
+  {
+   "x": 24,
+   "y": 0,
+   "obstacles": [
+    "sandbags"
+   ]
+  },
+  {
+   "x": 28,
+   "y": 0,
+   "terrain": "airfield"
+  },
+  {
+   "x": 30,
+   "y": 0,
+   "terrain": "barracks"
+  },
+  {
+   "x": 36,
+   "y": 0,
+   "terrain": "jungle"
+  },
+  {
+   "x": 38,
+   "y": 0,
+   "obstacles": [
+    "sandbags"
+   ]
+  },
+  {
+   "x": 3,
+   "y": 1,
+   "terrain": "hill"
+  },
+  {
+   "x": 5,
+   "y": 1,
+   "terrain": "mountain"
+  },
+  {
+   "x": 7,
+   "y": 1,
+   "terrain": "hill"
+  },
+  {
+   "x": 9,
+   "y": 1,
+   "terrain": "mountain"
+  },
+  {
+   "x": 11,
+   "y": 1,
+   "terrain": "mountain"
+  },
+  {
+   "x": 13,
+   "y": 1,
+   "terrain": "mountain"
+  },
+  {
+   "x": 23,
+   "y": 1,
+   "terrain": "airfield"
+  },
+  {
+   "x": 25,
+   "y": 1,
+   "terrain": "airfield"
+  },
+  {
+   "x": 27,
+   "y": 1,
+   "terrain": "airfield"
+  },
+  {
+   "x": 29,
+   "y": 1,
+   "terrain": "airfield"
+  },
+  {
+   "x": 33,
+   "y": 1,
+   "terrain": "barracks"
+  },
+  {
+   "x": 41,
+   "y": 1,
+   "terrain": "jungle"
+  },
+  {
+   "x": 47,
+   "y": 1,
+   "terrain": "jungle"
+  },
+  {
+   "x": 0,
+   "y": 2,
+   "terrain": "jungle"
+  },
+  {
+   "x": 4,
+   "y": 2,
+   "terrain": "mountain"
+  },
+  {
+   "x": 6,
+   "y": 2,
+   "terrain": "mountain"
+  },
+  {
+   "x": 10,
+   "y": 2,
+   "terrain": "jungle"
+  },
+  {
+   "x": 14,
+   "y": 2,
+   "terrain": "mountain"
+  },
+  {
+   "x": 16,
+   "y": 2,
+   "terrain": "mountain"
+  },
+  {
+   "x": 22,
+   "y": 2,
+   "terrain": "airfield"
+  },
+  {
+   "x": 30,
+   "y": 2,
+   "terrain": "airfield"
+  },
+  {
+   "x": 36,
+   "y": 2,
+   "terrain": "jungle"
+  },
+  {
+   "x": 40,
+   "y": 2,
+   "terrain": "jungle"
+  },
+  {
+   "x": 42,
+   "y": 2,
+   "terrain": "jungle"
+  },
+  {
+   "x": 44,
+   "y": 2,
+   "terrain": "jungle"
+  },
+  {
+   "x": 48,
+   "y": 2,
+   "terrain": "jungle"
+  },
+  {
+   "x": 1,
+   "y": 3,
+   "terrain": "jungle"
+  },
+  {
+   "x": 9,
+   "y": 3,
+   "terrain": "jungle"
+  },
+  {
+   "x": 11,
+   "y": 3,
+   "terrain": "jungle"
+  },
+  {
+   "x": 17,
+   "y": 3,
+   "terrain": "jungle"
+  },
+  {
+   "x": 29,
+   "y": 3,
+   "terrain": "barracks"
+  },
+  {
+   "x": 33,
+   "y": 3,
+   "terrain": "jungle"
+  },
+  {
+   "x": 35,
+   "y": 3,
+   "terrain": "jungle"
+  },
+  {
+   "x": 37,
+   "y": 3,
+   "terrain": "jungle"
+  },
+  {
+   "x": 39,
+   "y": 3,
+   "terrain": "marsh"
+  },
+  {
+   "x": 41,
+   "y": 3,
+   "terrain": "marsh"
+  },
+  {
+   "x": 0,
+   "y": 4,
+   "terrain": "jungle"
+  },
+  {
+   "x": 2,
+   "y": 4,
+   "terrain": "hill",
+   "obstacles": [
+    "sandbags"
+   ]
+  },
+  {
+   "x": 4,
+   "y": 4,
+   "terrain": "beach",
+   "obstacles": [
+    "bunker"
+   ]
+  },
+  {
+   "x": 6,
+   "y": 4,
+   "terrain": "beach",
+   "obstacles": [
+    "barbed"
+   ]
+  },
+  {
+   "x": 8,
+   "y": 4,
+   "terrain": "beach",
+   "obstacles": [
+    "barbed"
+   ]
+  },
+  {
+   "x": 10,
+   "y": 4,
+   "terrain": "jungle"
+  },
+  {
+   "x": 12,
+   "y": 4,
+   "terrain": "beach"
+  },
+  {
+   "x": 14,
+   "y": 4,
+   "terrain": "jungle",
+   "obstacles": [
+    "sandbags"
+   ]
+  },
+  {
+   "x": 16,
+   "y": 4,
+   "terrain": "jungle"
+  },
+  {
+   "x": 18,
+   "y": 4,
+   "terrain": "beach",
+   "obstacles": [
+    "casemate"
+   ]
+  },
+  {
+   "x": 20,
+   "y": 4,
+   "terrain": "beach",
+   "obstacles": [
+    "mines"
+   ]
+  },
+  {
+   "x": 22,
+   "y": 4,
+   "terrain": "beach",
+   "obstacles": [
+    "mines"
+   ]
+  },
+  {
+   "x": 24,
+   "y": 4,
+   "terrain": "beach",
+   "obstacles": [
+    "mines"
+   ]
+  },
+  {
+   "x": 26,
+   "y": 4,
+   "terrain": "beach",
+   "obstacles": [
+    "sandbags"
+   ]
+  },
+  {
+   "x": 28,
+   "y": 4,
+   "terrain": "beach",
+   "obstacles": [
+    "mines"
+   ]
+  },
+  {
+   "x": 30,
+   "y": 4,
+   "terrain": "beach",
+   "obstacles": [
+    "mines"
+   ]
+  },
+  {
+   "x": 32,
+   "y": 4,
+   "terrain": "beach",
+   "obstacles": [
+    "mines"
+   ]
+  },
+  {
+   "x": 34,
+   "y": 4,
+   "terrain": "beach",
+   "obstacles": [
+    "casemate"
+   ]
+  },
+  {
+   "x": 36,
+   "y": 4,
+   "terrain": "jungle"
+  },
+  {
+   "x": 38,
+   "y": 4,
+   "terrain": "beach",
+   "obstacles": [
+    "mines"
+   ]
+  },
+  {
+   "x": 40,
+   "y": 4,
+   "terrain": "marsh"
+  },
+  {
+   "x": 42,
+   "y": 4,
+   "terrain": "marsh"
+  },
+  {
+   "x": 44,
+   "y": 4,
+   "terrain": "beach",
+   "obstacles": [
+    "casemate"
+   ]
+  },
+  {
+   "x": 46,
+   "y": 4,
+   "terrain": "beach"
+  },
+  {
+   "x": 48,
+   "y": 4,
+   "terrain": "jungle"
+  },
+  {
+   "x": 50,
+   "y": 4,
+   "terrain": "beach"
+  },
+  {
+   "x": 1,
+   "y": 5,
+   "terrain": "hill"
+  },
+  {
+   "x": 3,
+   "y": 5,
+   "terrain": "beach"
+  },
+  {
+   "x": 5,
+   "y": 5,
+   "terrain": "beach"
+  },
+  {
+   "x": 7,
+   "y": 5,
+   "terrain": "jungle"
+  },
+  {
+   "x": 9,
+   "y": 5,
+   "terrain": "beach"
+  },
+  {
+   "x": 11,
+   "y": 5,
+   "terrain": "jungle"
+  },
+  {
+   "x": 13,
+   "y": 5,
+   "terrain": "beach",
+   "obstacles": [
+    "barbed"
+   ]
+  },
+  {
+   "x": 15,
+   "y": 5,
+   "terrain": "beach"
+  },
+  {
+   "x": 17,
+   "y": 5,
+   "terrain": "beach",
+   "obstacles": [
+    "barbed"
+   ]
+  },
+  {
+   "x": 19,
+   "y": 5,
+   "terrain": "beach",
+   "obstacles": [
+    "barbed"
+   ]
+  },
+  {
+   "x": 21,
+   "y": 5,
+   "terrain": "beach"
+  },
+  {
+   "x": 23,
+   "y": 5,
+   "terrain": "beach"
+  },
+  {
+   "x": 25,
+   "y": 5,
+   "terrain": "beach",
+   "obstacles": [
+    "barbed"
+   ]
+  },
+  {
+   "x": 27,
+   "y": 5,
+   "terrain": "beach",
+   "obstacles": [
+    "barbed"
+   ]
+  },
+  {
+   "x": 29,
+   "y": 5,
+   "terrain": "beach"
+  },
+  {
+   "x": 31,
+   "y": 5,
+   "terrain": "beach"
+  },
+  {
+   "x": 33,
+   "y": 5,
+   "terrain": "beach",
+   "obstacles": [
+    "barbed"
+   ]
+  },
+  {
+   "x": 35,
+   "y": 5,
+   "terrain": "jungle"
+  },
+  {
+   "x": 37,
+   "y": 5,
+   "terrain": "beach"
+  },
+  {
+   "x": 39,
+   "y": 5,
+   "terrain": "beach"
+  },
+  {
+   "x": 41,
+   "y": 5,
+   "terrain": "beach"
+  },
+  {
+   "x": 43,
+   "y": 5,
+   "terrain": "beach",
+   "obstacles": [
+    "barbed"
+   ]
+  },
+  {
+   "x": 45,
+   "y": 5,
+   "terrain": "jungle"
+  },
+  {
+   "x": 47,
+   "y": 5,
+   "terrain": "beach"
+  },
+  {
+   "x": 49,
+   "y": 5,
+   "terrain": "jungle",
+   "obstacles": [
+    "sandbags"
+   ]
+  },
+  {
+   "x": 0,
+   "y": 6,
+   "terrain": "beach"
+  },
+  {
+   "x": 2,
+   "y": 6,
+   "terrain": "beach"
+  },
+  {
+   "x": 4,
+   "y": 6,
+   "terrain": "beach"
+  },
+  {
+   "x": 6,
+   "y": 6,
+   "terrain": "beach"
+  },
+  {
+   "x": 8,
+   "y": 6,
+   "terrain": "beach"
+  },
+  {
+   "x": 10,
+   "y": 6,
+   "terrain": "beach"
+  },
+  {
+   "x": 12,
+   "y": 6,
+   "terrain": "beach"
+  },
+  {
+   "x": 14,
+   "y": 6,
+   "terrain": "beach"
+  },
+  {
+   "x": 16,
+   "y": 6,
+   "terrain": "beach"
+  },
+  {
+   "x": 18,
+   "y": 6,
+   "terrain": "beach"
+  },
+  {
+   "x": 20,
+   "y": 6,
+   "terrain": "beach"
+  },
+  {
+   "x": 22,
+   "y": 6,
+   "terrain": "beach"
+  },
+  {
+   "x": 24,
+   "y": 6,
+   "terrain": "beach"
+  },
+  {
+   "x": 26,
+   "y": 6,
+   "terrain": "beach"
+  },
+  {
+   "x": 28,
+   "y": 6,
+   "terrain": "beach"
+  },
+  {
+   "x": 30,
+   "y": 6,
+   "terrain": "beach"
+  },
+  {
+   "x": 32,
+   "y": 6,
+   "terrain": "beach"
+  },
+  {
+   "x": 34,
+   "y": 6,
+   "terrain": "beach"
+  },
+  {
+   "x": 36,
+   "y": 6,
+   "terrain": "beach"
+  },
+  {
+   "x": 38,
+   "y": 6,
+   "terrain": "beach"
+  },
+  {
+   "x": 40,
+   "y": 6,
+   "terrain": "beach"
+  },
+  {
+   "x": 42,
+   "y": 6,
+   "terrain": "beach"
+  },
+  {
+   "x": 44,
+   "y": 6,
+   "terrain": "beach",
+   "obstacles": [
+    "barbed"
+   ]
+  },
+  {
+   "x": 46,
+   "y": 6,
+   "terrain": "hill"
+  },
+  {
+   "x": 48,
+   "y": 6,
+   "terrain": "beach"
+  },
+  {
+   "x": 50,
+   "y": 6,
+   "terrain": "jungle"
+  },
+  {
+   "x": 1,
+   "y": 7,
+   "terrain": "sea"
+  },
+  {
+   "x": 3,
+   "y": 7,
+   "terrain": "sea"
+  },
+  {
+   "x": 5,
+   "y": 7,
+   "terrain": "sea"
+  },
+  {
+   "x": 7,
+   "y": 7,
+   "terrain": "sea"
+  },
+  {
+   "x": 9,
+   "y": 7,
+   "terrain": "sea"
+  },
+  {
+   "x": 11,
+   "y": 7,
+   "terrain": "sea"
+  },
+  {
+   "x": 13,
+   "y": 7,
+   "terrain": "sea"
+  },
+  {
+   "x": 15,
+   "y": 7,
+   "terrain": "sea"
+  },
+  {
+   "x": 17,
+   "y": 7,
+   "terrain": "sea"
+  },
+  {
+   "x": 19,
+   "y": 7,
+   "terrain": "sea"
+  },
+  {
+   "x": 21,
+   "y": 7,
+   "terrain": "sea"
+  },
+  {
+   "x": 23,
+   "y": 7,
+   "terrain": "sea"
+  },
+  {
+   "x": 25,
+   "y": 7,
+   "terrain": "sea"
+  },
+  {
+   "x": 27,
+   "y": 7,
+   "terrain": "sea"
+  },
+  {
+   "x": 29,
+   "y": 7,
+   "terrain": "sea"
+  },
+  {
+   "x": 31,
+   "y": 7,
+   "terrain": "sea"
+  },
+  {
+   "x": 33,
+   "y": 7,
+   "terrain": "sea"
+  },
+  {
+   "x": 35,
+   "y": 7,
+   "terrain": "sea"
+  },
+  {
+   "x": 37,
+   "y": 7,
+   "terrain": "sea"
+  },
+  {
+   "x": 39,
+   "y": 7,
+   "terrain": "sea"
+  },
+  {
+   "x": 41,
+   "y": 7,
+   "terrain": "sea"
+  },
+  {
+   "x": 43,
+   "y": 7,
+   "terrain": "sea"
+  },
+  {
+   "x": 45,
+   "y": 7,
+   "terrain": "mountain"
+  },
+  {
+   "x": 47,
+   "y": 7,
+   "terrain": "sea"
+  },
+  {
+   "x": 49,
+   "y": 7,
+   "terrain": "sea"
+  },
+  {
+   "x": 0,
+   "y": 8,
+   "terrain": "sea"
+  },
+  {
+   "x": 2,
+   "y": 8,
+   "terrain": "sea"
+  },
+  {
+   "x": 4,
+   "y": 8,
+   "terrain": "sea"
+  },
+  {
+   "x": 6,
+   "y": 8,
+   "terrain": "sea"
+  },
+  {
+   "x": 8,
+   "y": 8,
+   "terrain": "sea"
+  },
+  {
+   "x": 10,
+   "y": 8,
+   "terrain": "sea"
+  },
+  {
+   "x": 12,
+   "y": 8,
+   "terrain": "sea"
+  },
+  {
+   "x": 14,
+   "y": 8,
+   "terrain": "sea"
+  },
+  {
+   "x": 16,
+   "y": 8,
+   "terrain": "sea"
+  },
+  {
+   "x": 18,
+   "y": 8,
+   "terrain": "sea"
+  },
+  {
+   "x": 20,
+   "y": 8,
+   "terrain": "sea"
+  },
+  {
+   "x": 22,
+   "y": 8,
+   "terrain": "sea"
+  },
+  {
+   "x": 24,
+   "y": 8,
+   "terrain": "sea"
+  },
+  {
+   "x": 26,
+   "y": 8,
+   "terrain": "sea"
+  },
+  {
+   "x": 28,
+   "y": 8,
+   "terrain": "sea"
+  },
+  {
+   "x": 30,
+   "y": 8,
+   "terrain": "sea"
+  },
+  {
+   "x": 32,
+   "y": 8,
+   "terrain": "sea"
+  },
+  {
+   "x": 34,
+   "y": 8,
+   "terrain": "sea"
+  },
+  {
+   "x": 36,
+   "y": 8,
+   "terrain": "sea"
+  },
+  {
+   "x": 38,
+   "y": 8,
+   "terrain": "sea"
+  },
+  {
+   "x": 40,
+   "y": 8,
+   "terrain": "sea"
+  },
+  {
+   "x": 42,
+   "y": 8,
+   "terrain": "sea"
+  },
+  {
+   "x": 44,
+   "y": 8,
+   "terrain": "sea"
+  },
+  {
+   "x": 46,
+   "y": 8,
+   "terrain": "sea"
+  },
+  {
+   "x": 48,
+   "y": 8,
+   "terrain": "sea"
+  },
+  {
+   "x": 50,
+   "y": 8,
+   "terrain": "sea"
+  }
+ ],
+ "units": [
+  {
+   "id": "g1",
+   "side": "axis",
+   "type": "infantry",
+   "x": 2,
+   "y": 0,
+   "nation": "jp"
+  },
+  {
+   "id": "g2",
+   "side": "axis",
+   "type": "infantry",
+   "x": 7,
+   "y": 1,
+   "nation": "jp"
+  },
+  {
+   "id": "g3",
+   "side": "axis",
+   "type": "infantry",
+   "x": 9,
+   "y": 1,
+   "nation": "jp"
+  },
+  {
+   "id": "g4",
+   "side": "axis",
+   "type": "infantry",
+   "x": 4,
+   "y": 2,
+   "nation": "jp"
+  },
+  {
+   "id": "g5",
+   "side": "axis",
+   "type": "infantry",
+   "x": 17,
+   "y": 1,
+   "nation": "jp"
+  },
+  {
+   "id": "g6",
+   "side": "axis",
+   "type": "infantry",
+   "x": 18,
+   "y": 0,
+   "nation": "jp"
+  },
+  {
+   "id": "g7",
+   "side": "axis",
+   "type": "infantry",
+   "x": 22,
+   "y": 0,
+   "nation": "jp"
+  },
+  {
+   "id": "g8",
+   "side": "axis",
+   "type": "infantry",
+   "x": 30,
+   "y": 0,
+   "nation": "jp"
+  },
+  {
+   "id": "g9",
+   "side": "axis",
+   "type": "infantry",
+   "x": 33,
+   "y": 1,
+   "nation": "jp"
+  },
+  {
+   "id": "g10",
+   "side": "axis",
+   "type": "infantry",
+   "x": 29,
+   "y": 3,
+   "nation": "jp"
+  },
+  {
+   "id": "g11",
+   "side": "axis",
+   "type": "infantry",
+   "x": 2,
+   "y": 4,
+   "nation": "jp"
+  },
+  {
+   "id": "g12",
+   "side": "axis",
+   "type": "infantry",
+   "x": 4,
+   "y": 4,
+   "nation": "jp"
+  },
+  {
+   "id": "g13",
+   "side": "axis",
+   "type": "infantry",
+   "x": 14,
+   "y": 4,
+   "nation": "jp"
+  },
+  {
+   "id": "g14",
+   "side": "axis",
+   "type": "infantry",
+   "x": 18,
+   "y": 4,
+   "nation": "jp"
+  },
+  {
+   "id": "g15",
+   "side": "axis",
+   "type": "infantry",
+   "x": 26,
+   "y": 4,
+   "nation": "jp"
+  },
+  {
+   "id": "g16",
+   "side": "axis",
+   "type": "infantry",
+   "x": 34,
+   "y": 4,
+   "nation": "jp"
+  },
+  {
+   "id": "g17",
+   "side": "axis",
+   "type": "infantry",
+   "x": 44,
+   "y": 4,
+   "nation": "jp"
+  },
+  {
+   "id": "g18",
+   "side": "axis",
+   "type": "infantry",
+   "x": 37,
+   "y": 3,
+   "nation": "jp"
+  },
+  {
+   "id": "g19",
+   "side": "axis",
+   "type": "infantry",
+   "x": 40,
+   "y": 2,
+   "nation": "jp"
+  },
+  {
+   "id": "g20",
+   "side": "axis",
+   "type": "infantry",
+   "x": 45,
+   "y": 1,
+   "nation": "jp"
+  },
+  {
+   "id": "g21",
+   "side": "axis",
+   "type": "infantry",
+   "x": 45,
+   "y": 7,
+   "nation": "jp"
+  },
+  {
+   "id": "g22",
+   "side": "axis",
+   "type": "infantry",
+   "x": 49,
+   "y": 5,
+   "nation": "jp"
+  },
+  {
+   "id": "g23",
+   "side": "axis",
+   "type": "armor",
+   "x": 10,
+   "y": 0,
+   "nation": "jp"
+  },
+  {
+   "id": "g24",
+   "side": "axis",
+   "type": "armor",
+   "x": 12,
+   "y": 0,
+   "nation": "jp"
+  },
+  {
+   "id": "g25",
+   "side": "axis",
+   "type": "armor",
+   "x": 14,
+   "y": 0,
+   "nation": "jp"
+  },
+  {
+   "id": "g26",
+   "side": "axis",
+   "type": "armor",
+   "x": 16,
+   "y": 0,
+   "nation": "jp"
+  },
+  {
+   "id": "g27",
+   "side": "axis",
+   "type": "armor",
+   "x": 42,
+   "y": 0,
+   "nation": "jp"
+  },
+  {
+   "id": "g28",
+   "side": "axis",
+   "type": "armor",
+   "x": 44,
+   "y": 0,
+   "nation": "jp"
+  },
+  {
+   "id": "g29",
+   "side": "axis",
+   "type": "artillery",
+   "x": 24,
+   "y": 0,
+   "nation": "jp"
+  },
+  {
+   "id": "g30",
+   "side": "axis",
+   "type": "artillery",
+   "x": 38,
+   "y": 0,
+   "nation": "jp"
+  },
+  {
+   "id": "a1",
+   "side": "allies",
+   "type": "armor",
+   "x": 6,
+   "y": 6,
+   "nation": "us"
+  },
+  {
+   "id": "a2",
+   "side": "allies",
+   "type": "armor",
+   "x": 8,
+   "y": 6,
+   "nation": "us"
+  },
+  {
+   "id": "a3",
+   "side": "allies",
+   "type": "armor",
+   "x": 16,
+   "y": 6,
+   "nation": "us"
+  },
+  {
+   "id": "a4",
+   "side": "allies",
+   "type": "armor",
+   "x": 20,
+   "y": 6,
+   "nation": "us"
+  },
+  {
+   "id": "a5",
+   "side": "allies",
+   "type": "armor",
+   "x": 22,
+   "y": 6,
+   "nation": "us"
+  },
+  {
+   "id": "a6",
+   "side": "allies",
+   "type": "armor",
+   "x": 28,
+   "y": 6,
+   "nation": "us"
+  },
+  {
+   "id": "a7",
+   "side": "allies",
+   "type": "armor",
+   "x": 30,
+   "y": 6,
+   "nation": "us"
+  },
+  {
+   "id": "a8",
+   "side": "allies",
+   "type": "armor",
+   "x": 32,
+   "y": 6,
+   "nation": "us"
+  },
+  {
+   "id": "a9",
+   "side": "allies",
+   "type": "armor",
+   "x": 38,
+   "y": 6,
+   "nation": "us"
+  },
+  {
+   "id": "a10",
+   "side": "allies",
+   "type": "armor",
+   "x": 40,
+   "y": 6,
+   "nation": "us"
+  },
+  {
+   "id": "a11",
+   "side": "allies",
+   "type": "armor",
+   "x": 17,
+   "y": 7,
+   "nation": "us"
+  },
+  {
+   "id": "a12",
+   "side": "allies",
+   "type": "armor",
+   "x": 33,
+   "y": 7,
+   "nation": "us"
+  },
+  {
+   "id": "a13",
+   "side": "allies",
+   "type": "infantry",
+   "x": 12,
+   "y": 6,
+   "nation": "us"
+  },
+  {
+   "id": "a14",
+   "side": "allies",
+   "type": "infantry",
+   "x": 14,
+   "y": 6,
+   "nation": "us"
+  },
+  {
+   "id": "a15",
+   "side": "allies",
+   "type": "infantry",
+   "x": 3,
+   "y": 7,
+   "nation": "us"
+  },
+  {
+   "id": "a16",
+   "side": "allies",
+   "type": "infantry",
+   "x": 5,
+   "y": 7,
+   "nation": "us"
+  },
+  {
+   "id": "a17",
+   "side": "allies",
+   "type": "infantry",
+   "x": 7,
+   "y": 7,
+   "nation": "us"
+  },
+  {
+   "id": "a18",
+   "side": "allies",
+   "type": "infantry",
+   "x": 19,
+   "y": 7,
+   "nation": "us"
+  },
+  {
+   "id": "a19",
+   "side": "allies",
+   "type": "infantry",
+   "x": 21,
+   "y": 7,
+   "nation": "us"
+  },
+  {
+   "id": "a20",
+   "side": "allies",
+   "type": "infantry",
+   "x": 23,
+   "y": 7,
+   "nation": "us"
+  },
+  {
+   "id": "a21",
+   "side": "allies",
+   "type": "infantry",
+   "x": 27,
+   "y": 7,
+   "nation": "us"
+  },
+  {
+   "id": "a22",
+   "side": "allies",
+   "type": "infantry",
+   "x": 31,
+   "y": 7,
+   "nation": "us"
+  },
+  {
+   "id": "a23",
+   "side": "allies",
+   "type": "infantry",
+   "x": 35,
+   "y": 7,
+   "nation": "us"
+  },
+  {
+   "id": "a24",
+   "side": "allies",
+   "type": "infantry",
+   "x": 39,
+   "y": 7,
+   "nation": "us"
+  },
+  {
+   "id": "a25",
+   "side": "allies",
+   "type": "infantry",
+   "x": 41,
+   "y": 7,
+   "nation": "us"
+  },
+  {
+   "id": "a26",
+   "side": "allies",
+   "type": "infantry",
+   "x": 49,
+   "y": 7,
+   "nation": "us"
+  },
+  {
+   "id": "a27",
+   "side": "allies",
+   "type": "infantry",
+   "x": 4,
+   "y": 8,
+   "nation": "us"
+  },
+  {
+   "id": "a28",
+   "side": "allies",
+   "type": "infantry",
+   "x": 48,
+   "y": 8,
+   "nation": "us"
+  },
+  {
+   "id": "a29",
+   "side": "allies",
+   "type": "infantry",
+   "x": 50,
+   "y": 8,
+   "nation": "us"
+  },
+  {
+   "id": "a30",
+   "side": "allies",
+   "type": "infantry",
+   "x": 11,
+   "y": 7,
+   "nation": "us",
+   "badge": "engineer"
+  },
+  {
+   "id": "a31",
+   "side": "allies",
+   "type": "infantry",
+   "x": 26,
+   "y": 8,
+   "nation": "us",
+   "badge": "engineer"
+  },
+  {
+   "id": "a32",
+   "side": "allies",
+   "type": "infantry",
+   "x": 38,
+   "y": 8,
+   "nation": "us",
+   "badge": "engineer"
+  },
+  {
+   "id": "a33",
+   "side": "allies",
+   "type": "artillery",
+   "x": 16,
+   "y": 8,
+   "nation": "us",
+   "badge": "destroyer",
+   "figs": 3
+  }
+ ]
+}

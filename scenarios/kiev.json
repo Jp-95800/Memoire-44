@@ -1,0 +1,517 @@
+{
+ "id": "kiev",
+ "name": "Kiev — septembre 1941",
+ "source": "Mémoire 44 — Campaign Book vol. 1 (en anglais), scénario 51 / 4102, p. 112. Carte relevée sur une grille, comptes conformes à la légende.",
+ "board": "campagne",
+ "sides": {
+  "allies": {
+   "name": "Soviétiques",
+   "adj": "soviétique"
+  },
+  "axis": {
+   "name": "Allemands",
+   "adj": "allemande"
+  }
+ },
+ "modules": {
+  "required": [],
+  "optional": []
+ },
+ "firstPlayer": "axis",
+ "medalsToWin": 5,
+ "handSize": {
+  "axis": 6,
+  "allies": 5
+ },
+ "homeEdge": {
+  "allies": "bottom",
+  "axis": "top"
+ },
+ "objectives": [],
+ "zoneObjectives": [
+  {
+   "id": "kiev",
+   "name": "Kiev",
+   "side": "axis",
+   "hexes": [
+    {
+     "x": 7,
+     "y": 7
+    },
+    {
+     "x": 4,
+     "y": 8
+    },
+    {
+     "x": 6,
+     "y": 8
+    },
+    {
+     "x": 8,
+     "y": 8
+    }
+   ],
+   "medals": 1,
+   "majority": true
+  }
+ ],
+ "rules": {
+  "blitz": true,
+  "commissar": "allies",
+  "train": {
+   "side": "allies",
+   "line": [
+    [
+     10,
+     8
+    ],
+    [
+     11,
+     7
+    ],
+    [
+     12,
+     6
+    ],
+    [
+     14,
+     6
+    ],
+    [
+     16,
+     6
+    ],
+    [
+     18,
+     6
+    ],
+    [
+     20,
+     6
+    ],
+    [
+     22,
+     6
+    ],
+    [
+     24,
+     6
+    ]
+   ],
+   "gun": true
+  }
+ },
+ "briefing": {
+  "axis": [
+   "Encerclez Kiev et prenez la ville.",
+   "Vous prenez 6 cartes de Commandement. Vous jouez en premier.",
+   "Kiev (4 hexagones) : 1 médaille tant que vous en tenez au moins 3.",
+   "Blitz : une Reconnaissance peut se jouer en Attaque aérienne dans sa section (1 dé par hexagone).",
+   "Génie (écusson) : il ignore les protections au corps à corps et retire les mines."
+  ],
+  "allies": [
+   "Une ceinture de fortins protège Kiev : tenez-la.",
+   "Vous prenez 5 cartes de Commandement.",
+   "Kiev (4 hexagones) : 1 médaille pour l'ennemi tant qu'il en tient au moins 3.",
+   "Votre train blindé roule de 1 à 3 hexagones sur la voie et son canon tire comme une artillerie.",
+   "Commissaire politique : la carte jouée passe d'abord sous le commissaire et ne sert qu'au tour suivant (sauf Reconnaissance et Contre-attaque).",
+   "Blitz : vos blindés ne se déplacent que de 2 hexagones.",
+   "Tireur d'élite (écusson) : 1 dé jusqu'à 5 hexagones, sans tenir compte des protections ; jamais contre des blindés."
+  ]
+ },
+ "victory": "5 médailles. Kiev : 1 médaille pour l'Axe tant qu'il tient au moins 3 de ses 4 hexagones.",
+ "front": "est",
+ "year": 1941,
+ "hexes": [
+  {
+   "x": 1,
+   "y": 3,
+   "obstacles": [
+    "barbed"
+   ]
+  },
+  {
+   "x": 3,
+   "y": 3,
+   "obstacles": [
+    "antitank"
+   ]
+  },
+  {
+   "x": 5,
+   "y": 3,
+   "obstacles": [
+    "antitank"
+   ]
+  },
+  {
+   "x": 7,
+   "y": 3,
+   "obstacles": [
+    "casemate"
+   ]
+  },
+  {
+   "x": 9,
+   "y": 3,
+   "obstacles": [
+    "antitank"
+   ]
+  },
+  {
+   "x": 11,
+   "y": 3,
+   "obstacles": [
+    "barbed"
+   ]
+  },
+  {
+   "x": 13,
+   "y": 3,
+   "obstacles": [
+    "antitank"
+   ]
+  },
+  {
+   "x": 15,
+   "y": 3,
+   "obstacles": [
+    "barbed"
+   ]
+  },
+  {
+   "x": 17,
+   "y": 3,
+   "obstacles": [
+    "casemate"
+   ]
+  },
+  {
+   "x": 19,
+   "y": 3,
+   "obstacles": [
+    "barbed"
+   ]
+  },
+  {
+   "x": 0,
+   "y": 4,
+   "terrain": "marsh"
+  },
+  {
+   "x": 2,
+   "y": 4,
+   "terrain": "marsh"
+  },
+  {
+   "x": 4,
+   "y": 4,
+   "terrain": "forest"
+  },
+  {
+   "x": 6,
+   "y": 4,
+   "terrain": "forest"
+  },
+  {
+   "x": 12,
+   "y": 4,
+   "terrain": "forest",
+   "obstacles": [
+    "sandbags"
+   ]
+  },
+  {
+   "x": 14,
+   "y": 4,
+   "terrain": "forest"
+  },
+  {
+   "x": 20,
+   "y": 4,
+   "obstacles": [
+    "antitank"
+   ]
+  },
+  {
+   "x": 22,
+   "y": 4,
+   "obstacles": [
+    "antitank"
+   ]
+  },
+  {
+   "x": 1,
+   "y": 5,
+   "terrain": "marsh"
+  },
+  {
+   "x": 21,
+   "y": 5,
+   "terrain": "forest"
+  },
+  {
+   "x": 23,
+   "y": 5,
+   "obstacles": [
+    "barbed"
+   ]
+  },
+  {
+   "x": 0,
+   "y": 6,
+   "terrain": "river"
+  },
+  {
+   "x": 4,
+   "y": 6,
+   "obstacles": [
+    "sandbags"
+   ]
+  },
+  {
+   "x": 10,
+   "y": 6,
+   "obstacles": [
+    "sandbags"
+   ]
+  },
+  {
+   "x": 12,
+   "y": 6,
+   "terrain": "rail"
+  },
+  {
+   "x": 14,
+   "y": 6,
+   "terrain": "rail"
+  },
+  {
+   "x": 16,
+   "y": 6,
+   "terrain": "rail"
+  },
+  {
+   "x": 18,
+   "y": 6,
+   "terrain": "rail"
+  },
+  {
+   "x": 20,
+   "y": 6,
+   "terrain": "rail"
+  },
+  {
+   "x": 22,
+   "y": 6,
+   "terrain": "rail"
+  },
+  {
+   "x": 24,
+   "y": 6,
+   "terrain": "rail"
+  },
+  {
+   "x": 1,
+   "y": 7,
+   "terrain": "river"
+  },
+  {
+   "x": 7,
+   "y": 7,
+   "terrain": "village"
+  },
+  {
+   "x": 11,
+   "y": 7,
+   "terrain": "rail"
+  },
+  {
+   "x": 2,
+   "y": 8,
+   "terrain": "river"
+  },
+  {
+   "x": 4,
+   "y": 8,
+   "terrain": "village"
+  },
+  {
+   "x": 6,
+   "y": 8,
+   "terrain": "village"
+  },
+  {
+   "x": 8,
+   "y": 8,
+   "terrain": "village"
+  },
+  {
+   "x": 10,
+   "y": 8,
+   "terrain": "rail"
+  }
+ ],
+ "units": [
+  {
+   "id": "g1",
+   "side": "axis",
+   "type": "infantry",
+   "x": 4,
+   "y": 0,
+   "badge": "engineer"
+  },
+  {
+   "id": "g2",
+   "side": "axis",
+   "type": "armor",
+   "x": 6,
+   "y": 0
+  },
+  {
+   "id": "g3",
+   "side": "axis",
+   "type": "infantry",
+   "x": 10,
+   "y": 0
+  },
+  {
+   "id": "g4",
+   "side": "axis",
+   "type": "infantry",
+   "x": 14,
+   "y": 0
+  },
+  {
+   "id": "g5",
+   "side": "axis",
+   "type": "infantry",
+   "x": 20,
+   "y": 0
+  },
+  {
+   "id": "g6",
+   "side": "axis",
+   "type": "infantry",
+   "x": 1,
+   "y": 1
+  },
+  {
+   "id": "g7",
+   "side": "axis",
+   "type": "infantry",
+   "x": 3,
+   "y": 1
+  },
+  {
+   "id": "g8",
+   "side": "axis",
+   "type": "infantry",
+   "x": 11,
+   "y": 1
+  },
+  {
+   "id": "g9",
+   "side": "axis",
+   "type": "infantry",
+   "x": 13,
+   "y": 1
+  },
+  {
+   "id": "g10",
+   "side": "axis",
+   "type": "infantry",
+   "x": 21,
+   "y": 1
+  },
+  {
+   "id": "g11",
+   "side": "axis",
+   "type": "infantry",
+   "x": 23,
+   "y": 1
+  },
+  {
+   "id": "g12",
+   "side": "axis",
+   "type": "artillery",
+   "x": 22,
+   "y": 0
+  },
+  {
+   "id": "a1",
+   "side": "allies",
+   "type": "infantry",
+   "x": 7,
+   "y": 3,
+   "nation": "ru"
+  },
+  {
+   "id": "a2",
+   "side": "allies",
+   "type": "infantry",
+   "x": 17,
+   "y": 3,
+   "nation": "ru"
+  },
+  {
+   "id": "a3",
+   "side": "allies",
+   "type": "infantry",
+   "x": 12,
+   "y": 4,
+   "nation": "ru"
+  },
+  {
+   "id": "a4",
+   "side": "allies",
+   "type": "infantry",
+   "x": 4,
+   "y": 6,
+   "nation": "ru"
+  },
+  {
+   "id": "a5",
+   "side": "allies",
+   "type": "infantry",
+   "x": 10,
+   "y": 6,
+   "nation": "ru"
+  },
+  {
+   "id": "a6",
+   "side": "allies",
+   "type": "infantry",
+   "x": 4,
+   "y": 4,
+   "nation": "ru",
+   "badge": "sniper"
+  },
+  {
+   "id": "a7",
+   "side": "allies",
+   "type": "infantry",
+   "x": 21,
+   "y": 5,
+   "nation": "ru",
+   "badge": "sniper"
+  },
+  {
+   "id": "a8",
+   "side": "allies",
+   "type": "armor",
+   "x": 19,
+   "y": 7,
+   "nation": "ru"
+  },
+  {
+   "id": "train",
+   "side": "allies",
+   "type": "artillery",
+   "x": 16,
+   "y": 6,
+   "badge": "train"
+  }
+ ],
+ "note": "Le canon du train tire depuis le wagon."
+}

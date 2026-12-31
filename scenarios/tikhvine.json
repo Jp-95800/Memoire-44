@@ -1,0 +1,633 @@
+{
+ "id": "tikhvine",
+ "name": "Tikhvine — décembre 1941",
+ "source": "Mémoire 44 — Campaign Book vol. 1 (en anglais), scénario 48 / 4116, p. 105. Carte relevée sur une grille, comptes conformes à la légende.",
+ "board": "hiver",
+ "sides": {
+  "allies": {
+   "name": "Soviétiques",
+   "adj": "soviétique"
+  },
+  "axis": {
+   "name": "Allemands",
+   "adj": "allemande"
+  }
+ },
+ "modules": {
+  "required": [],
+  "optional": []
+ },
+ "firstPlayer": "axis",
+ "medalsToWin": 7,
+ "handSize": {
+  "axis": 5,
+  "allies": 5
+ },
+ "homeEdge": {
+  "allies": "bottom",
+  "axis": "top"
+ },
+ "objectives": [
+  {
+   "id": "volkhov",
+   "name": "Volkhov",
+   "side": "axis",
+   "x": 22,
+   "y": 4,
+   "medals": 1,
+   "permanent": false
+  },
+  {
+   "id": "tikhvine",
+   "name": "Tikhvine",
+   "side": "axis",
+   "x": 14,
+   "y": 8,
+   "medals": 1,
+   "permanent": false
+  },
+  {
+   "id": "pont-gauche",
+   "name": "Pont de gauche",
+   "side": "allies",
+   "x": 8,
+   "y": 2,
+   "medals": 1,
+   "permanent": false
+  },
+  {
+   "id": "pont-droit",
+   "name": "Pont de droite",
+   "side": "allies",
+   "x": 14,
+   "y": 2,
+   "medals": 1,
+   "permanent": false
+  }
+ ],
+ "zoneObjectives": [],
+ "rules": {
+  "blitz": true,
+  "commissar": "allies",
+  "riverLinks": [
+   [
+    20,
+    4,
+    22,
+    4
+   ],
+   [
+    24,
+    4,
+    22,
+    4
+   ]
+  ],
+  "train": {
+   "side": "allies",
+   "line": [
+    [
+     22,
+     4
+    ],
+    [
+     21,
+     5
+    ],
+    [
+     20,
+     6
+    ],
+    [
+     19,
+     7
+    ],
+    [
+     17,
+     7
+    ],
+    [
+     15,
+     7
+    ],
+    [
+     14,
+     8
+    ]
+   ],
+   "station": [
+    22,
+    4
+   ],
+   "tailStation": [
+    14,
+    8
+   ],
+   "cargo": [
+    {
+     "type": "infantry"
+    },
+    {
+     "type": "infantry",
+     "badge": "elite"
+    }
+   ]
+  }
+ },
+ "briefing": {
+  "axis": [
+   "Coupez la dernière voie ferrée qui nourrit Leningrad.",
+   "Vous prenez 5 cartes de Commandement. Vous jouez en premier.",
+   "Volkhov et Tikhvine : 1 médaille chacune tant que vous les occupez.",
+   "Les deux ponts du centre : 1 médaille chacun pour l'ennemi tant qu'il les occupe.",
+   "En haut à gauche, la division Azul des volontaires espagnols se bat comme une infanterie ordinaire.",
+   "Blitz : une Reconnaissance peut se jouer en Attaque aérienne dans sa section (1 dé par hexagone).",
+   "Élite (écusson) : infanterie, 2 hexagones et combat ; blindés, 4 chars."
+  ],
+  "allies": [
+   "Leningrad affamée dépend de cette voie ferrée : gardez-la.",
+   "Vous prenez 5 cartes de Commandement.",
+   "Les deux ponts du centre : 1 médaille chacun tant que vous les occupez.",
+   "Volkhov et Tikhvine : 1 médaille chacune pour l'ennemi tant qu'il les occupe.",
+   "Votre train décharge ses troupes quand la locomotive atteint Volkhov, ou le wagon Tikhvine.",
+   "Commissaire politique : la carte jouée passe d'abord sous le commissaire et ne sert qu'au tour suivant (sauf Reconnaissance et Contre-attaque).",
+   "Blitz : vos blindés ne se déplacent que de 2 hexagones.",
+   "Tireur d'élite (écusson) : 1 dé jusqu'à 5 hexagones, sans tenir compte des protections ; jamais contre des blindés.",
+   "Cavalerie (écusson) : 3 hexagones et combat, puis percée comme les blindés.",
+   "Élite (écusson) : infanterie, 2 hexagones et combat ; blindés, 4 chars."
+  ]
+ },
+ "victory": "7 médailles. Volkhov et Tikhvine : 1 médaille chacune pour l'Axe ; les deux ponts du centre : 1 médaille chacun pour les Alliés ; tant qu'ils les occupent.",
+ "front": "est",
+ "year": 1941,
+ "hexes": [
+  {
+   "x": 0,
+   "y": 0,
+   "terrain": "village"
+  },
+  {
+   "x": 19,
+   "y": 1,
+   "terrain": "forest"
+  },
+  {
+   "x": 21,
+   "y": 1,
+   "terrain": "forest"
+  },
+  {
+   "x": 23,
+   "y": 1,
+   "terrain": "forest"
+  },
+  {
+   "x": 0,
+   "y": 2,
+   "terrain": "frozenRiver"
+  },
+  {
+   "x": 2,
+   "y": 2,
+   "terrain": "frozenRiver",
+   "obstacles": [
+    "bridge"
+   ]
+  },
+  {
+   "x": 4,
+   "y": 2,
+   "terrain": "frozenRiver"
+  },
+  {
+   "x": 6,
+   "y": 2,
+   "terrain": "frozenRiver"
+  },
+  {
+   "x": 8,
+   "y": 2,
+   "terrain": "frozenRiver",
+   "obstacles": [
+    "bridge"
+   ]
+  },
+  {
+   "x": 10,
+   "y": 2,
+   "terrain": "frozenRiver"
+  },
+  {
+   "x": 12,
+   "y": 2,
+   "terrain": "frozenRiver"
+  },
+  {
+   "x": 14,
+   "y": 2,
+   "terrain": "frozenRiver",
+   "obstacles": [
+    "bridge"
+   ]
+  },
+  {
+   "x": 16,
+   "y": 2,
+   "terrain": "frozenRiver"
+  },
+  {
+   "x": 18,
+   "y": 2,
+   "terrain": "frozenRiver"
+  },
+  {
+   "x": 1,
+   "y": 3,
+   "terrain": "forest"
+  },
+  {
+   "x": 5,
+   "y": 3,
+   "terrain": "forest"
+  },
+  {
+   "x": 7,
+   "y": 3,
+   "terrain": "marsh"
+  },
+  {
+   "x": 13,
+   "y": 3,
+   "terrain": "forest"
+  },
+  {
+   "x": 19,
+   "y": 3,
+   "terrain": "frozenRiver"
+  },
+  {
+   "x": 21,
+   "y": 3,
+   "terrain": "forest",
+   "obstacles": [
+    "sandbags"
+   ]
+  },
+  {
+   "x": 23,
+   "y": 3,
+   "terrain": "forest",
+   "obstacles": [
+    "sandbags"
+   ]
+  },
+  {
+   "x": 18,
+   "y": 4,
+   "terrain": "marsh"
+  },
+  {
+   "x": 20,
+   "y": 4,
+   "terrain": "frozenRiver"
+  },
+  {
+   "x": 22,
+   "y": 4,
+   "terrain": "village"
+  },
+  {
+   "x": 24,
+   "y": 4,
+   "terrain": "frozenRiver"
+  },
+  {
+   "x": 1,
+   "y": 5,
+   "terrain": "hill"
+  },
+  {
+   "x": 3,
+   "y": 5,
+   "terrain": "hill"
+  },
+  {
+   "x": 5,
+   "y": 5,
+   "terrain": "village",
+   "obstacles": [
+    "sandbags"
+   ]
+  },
+  {
+   "x": 11,
+   "y": 5,
+   "terrain": "forest"
+  },
+  {
+   "x": 13,
+   "y": 5,
+   "terrain": "village",
+   "obstacles": [
+    "sandbags"
+   ]
+  },
+  {
+   "x": 21,
+   "y": 5,
+   "terrain": "station",
+   "rail": true
+  },
+  {
+   "x": 14,
+   "y": 6,
+   "terrain": "forest"
+  },
+  {
+   "x": 18,
+   "y": 6,
+   "terrain": "forest"
+  },
+  {
+   "x": 20,
+   "y": 6,
+   "terrain": "rail"
+  },
+  {
+   "x": 22,
+   "y": 6,
+   "terrain": "forest"
+  },
+  {
+   "x": 1,
+   "y": 7,
+   "terrain": "hill"
+  },
+  {
+   "x": 3,
+   "y": 7,
+   "terrain": "hill"
+  },
+  {
+   "x": 7,
+   "y": 7,
+   "terrain": "hill"
+  },
+  {
+   "x": 15,
+   "y": 7,
+   "terrain": "rail"
+  },
+  {
+   "x": 17,
+   "y": 7,
+   "terrain": "rail"
+  },
+  {
+   "x": 19,
+   "y": 7,
+   "terrain": "rail"
+  },
+  {
+   "x": 10,
+   "y": 8,
+   "terrain": "hill"
+  },
+  {
+   "x": 14,
+   "y": 8,
+   "terrain": "station",
+   "rail": true
+  }
+ ],
+ "units": [
+  {
+   "id": "g1",
+   "side": "axis",
+   "type": "infantry",
+   "x": 0,
+   "y": 0
+  },
+  {
+   "id": "g2",
+   "side": "axis",
+   "type": "infantry",
+   "x": 18,
+   "y": 0
+  },
+  {
+   "id": "g3",
+   "side": "axis",
+   "type": "infantry",
+   "x": 20,
+   "y": 0
+  },
+  {
+   "id": "g4",
+   "side": "axis",
+   "type": "infantry",
+   "x": 24,
+   "y": 0
+  },
+  {
+   "id": "g5",
+   "side": "axis",
+   "type": "infantry",
+   "x": 5,
+   "y": 1
+  },
+  {
+   "id": "g6",
+   "side": "axis",
+   "type": "infantry",
+   "x": 15,
+   "y": 1
+  },
+  {
+   "id": "g7",
+   "side": "axis",
+   "type": "infantry",
+   "x": 6,
+   "y": 0,
+   "badge": "elite"
+  },
+  {
+   "id": "g8",
+   "side": "axis",
+   "type": "infantry",
+   "x": 22,
+   "y": 0,
+   "badge": "elite"
+  },
+  {
+   "id": "g9",
+   "side": "axis",
+   "type": "infantry",
+   "x": 9,
+   "y": 1,
+   "badge": "elite"
+  },
+  {
+   "id": "g10",
+   "side": "axis",
+   "type": "infantry",
+   "x": 13,
+   "y": 1,
+   "badge": "elite"
+  },
+  {
+   "id": "g11",
+   "side": "axis",
+   "type": "armor",
+   "x": 4,
+   "y": 0
+  },
+  {
+   "id": "g12",
+   "side": "axis",
+   "type": "armor",
+   "x": 10,
+   "y": 0
+  },
+  {
+   "id": "g13",
+   "side": "axis",
+   "type": "armor",
+   "x": 7,
+   "y": 1
+  },
+  {
+   "id": "g14",
+   "side": "axis",
+   "type": "armor",
+   "x": 11,
+   "y": 1
+  },
+  {
+   "id": "g15",
+   "side": "axis",
+   "type": "artillery",
+   "x": 12,
+   "y": 0
+  },
+  {
+   "id": "a1",
+   "side": "allies",
+   "type": "infantry",
+   "x": 1,
+   "y": 3,
+   "nation": "ru",
+   "badge": "sniper"
+  },
+  {
+   "id": "a2",
+   "side": "allies",
+   "type": "infantry",
+   "x": 21,
+   "y": 3,
+   "nation": "ru"
+  },
+  {
+   "id": "a3",
+   "side": "allies",
+   "type": "infantry",
+   "x": 23,
+   "y": 3,
+   "nation": "ru"
+  },
+  {
+   "id": "a4",
+   "side": "allies",
+   "type": "infantry",
+   "x": 5,
+   "y": 5,
+   "nation": "ru"
+  },
+  {
+   "id": "a5",
+   "side": "allies",
+   "type": "infantry",
+   "x": 13,
+   "y": 5,
+   "nation": "ru"
+  },
+  {
+   "id": "a6",
+   "side": "allies",
+   "type": "infantry",
+   "x": 20,
+   "y": 8,
+   "nation": "ru"
+  },
+  {
+   "id": "a7",
+   "side": "allies",
+   "type": "infantry",
+   "x": 10,
+   "y": 8,
+   "nation": "ru",
+   "badge": "cavalry",
+   "figs": 4
+  },
+  {
+   "id": "a8",
+   "side": "allies",
+   "type": "infantry",
+   "x": 2,
+   "y": 8,
+   "nation": "ru",
+   "badge": "elite"
+  },
+  {
+   "id": "a9",
+   "side": "allies",
+   "type": "armor",
+   "x": 0,
+   "y": 8,
+   "nation": "ru"
+  },
+  {
+   "id": "a10",
+   "side": "allies",
+   "type": "armor",
+   "x": 8,
+   "y": 8,
+   "nation": "ru"
+  },
+  {
+   "id": "a11",
+   "side": "allies",
+   "type": "armor",
+   "x": 22,
+   "y": 8,
+   "nation": "ru"
+  },
+  {
+   "id": "a12",
+   "side": "allies",
+   "type": "armor",
+   "x": 16,
+   "y": 8,
+   "nation": "ru",
+   "badge": "elite",
+   "figs": 4
+  },
+  {
+   "id": "a13",
+   "side": "allies",
+   "type": "artillery",
+   "x": 18,
+   "y": 8,
+   "nation": "ru"
+  },
+  {
+   "id": "train",
+   "side": "allies",
+   "type": "artillery",
+   "x": 19,
+   "y": 7,
+   "badge": "train"
+  }
+ ],
+ "note": "Si le wagon est détruit avant la gare, l'unité qu'il transporte est perdue, sans médaille (le livret ne le précise pas)."
+}

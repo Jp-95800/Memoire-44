@@ -1,0 +1,390 @@
+{
+ "id": "marche-sur-caen",
+ "name": "La marche sur Caen — 8-9 juillet 1944",
+ "source": "Mémoire 44 — Campaign Book vol. 1 (en anglais), scénario 7 / 4087, p. 30. Carte relevée sur une grille, comptes conformes à la légende.",
+ "board": "campagne",
+ "sides": {
+  "allies": {
+   "name": "Britanniques et Canadiens",
+   "adj": "du Commonwealth"
+  },
+  "axis": {
+   "name": "Allemands",
+   "adj": "allemande"
+  }
+ },
+ "modules": {
+  "required": [],
+  "optional": []
+ },
+ "firstPlayer": "allies",
+ "medalsToWin": 5,
+ "handSize": {
+  "axis": 5,
+  "allies": 5
+ },
+ "homeEdge": {
+  "allies": "bottom",
+  "axis": "top"
+ },
+ "objectives": [
+  {
+   "id": "caen-1",
+   "name": "Caen (gauche)",
+   "side": "allies",
+   "x": 10,
+   "y": 0,
+   "medals": 1,
+   "permanent": false
+  },
+  {
+   "id": "caen-2",
+   "name": "Caen (droite)",
+   "side": "allies",
+   "x": 14,
+   "y": 0,
+   "medals": 1,
+   "permanent": false
+  }
+ ],
+ "zoneObjectives": [],
+ "rules": {},
+ "briefing": {
+  "axis": [
+   "Caen résiste depuis un mois : tenez encore la ville.",
+   "Vous prenez 5 cartes de Commandement.",
+   "Les deux hexagones marqués de Caen : 1 médaille chacun pour l'ennemi tant qu'il les occupe.",
+   "Élite (écusson) : infanterie, 2 hexagones et combat ; blindés, 4 chars.",
+   "Arme antichar : l'unité bouge ou combat, et une étoile touche aussi les blindés."
+  ],
+  "allies": [
+   "Forcez la ceinture de villages et entrez dans Caen.",
+   "Vous prenez 5 cartes de Commandement. Vous jouez en premier.",
+   "Les deux hexagones marqués de Caen : 1 médaille chacun tant que vous les occupez."
+  ]
+ },
+ "victory": "5 médailles. Deux hexagones de Caen : 1 médaille chacun pour les Alliés tant qu'ils les occupent.",
+ "front": "ouest",
+ "year": 1944,
+ "hexes": [
+  {
+   "x": 10,
+   "y": 0,
+   "terrain": "village"
+  },
+  {
+   "x": 14,
+   "y": 0,
+   "terrain": "village"
+  },
+  {
+   "x": 1,
+   "y": 1,
+   "obstacles": [
+    "sandbags"
+   ]
+  },
+  {
+   "x": 7,
+   "y": 1,
+   "terrain": "village"
+  },
+  {
+   "x": 11,
+   "y": 1,
+   "terrain": "village"
+  },
+  {
+   "x": 15,
+   "y": 1,
+   "terrain": "village"
+  },
+  {
+   "x": 17,
+   "y": 1,
+   "terrain": "village"
+  },
+  {
+   "x": 4,
+   "y": 2,
+   "terrain": "village",
+   "obstacles": [
+    "sandbags"
+   ]
+  },
+  {
+   "x": 14,
+   "y": 2,
+   "terrain": "forest"
+  },
+  {
+   "x": 22,
+   "y": 2,
+   "terrain": "village",
+   "obstacles": [
+    "sandbags"
+   ]
+  },
+  {
+   "x": 3,
+   "y": 3,
+   "obstacles": [
+    "barbed"
+   ]
+  },
+  {
+   "x": 5,
+   "y": 3,
+   "obstacles": [
+    "barbed"
+   ]
+  },
+  {
+   "x": 7,
+   "y": 3,
+   "obstacles": [
+    "sandbags"
+   ]
+  },
+  {
+   "x": 17,
+   "y": 3,
+   "terrain": "village",
+   "obstacles": [
+    "sandbags"
+   ]
+  },
+  {
+   "x": 23,
+   "y": 3,
+   "obstacles": [
+    "barbed"
+   ]
+  },
+  {
+   "x": 6,
+   "y": 4,
+   "obstacles": [
+    "barbed"
+   ]
+  },
+  {
+   "x": 16,
+   "y": 4,
+   "obstacles": [
+    "barbed"
+   ]
+  },
+  {
+   "x": 18,
+   "y": 4,
+   "obstacles": [
+    "barbed"
+   ]
+  },
+  {
+   "x": 7,
+   "y": 5,
+   "terrain": "forest"
+  },
+  {
+   "x": 9,
+   "y": 5,
+   "terrain": "forest"
+  },
+  {
+   "x": 12,
+   "y": 6,
+   "terrain": "forest"
+  },
+  {
+   "x": 22,
+   "y": 6,
+   "terrain": "forest"
+  },
+  {
+   "x": 21,
+   "y": 7,
+   "terrain": "forest"
+  }
+ ],
+ "units": [
+  {
+   "id": "g1",
+   "side": "axis",
+   "type": "armor",
+   "x": 6,
+   "y": 0
+  },
+  {
+   "id": "g2",
+   "side": "axis",
+   "type": "armor",
+   "x": 14,
+   "y": 2
+  },
+  {
+   "id": "g3",
+   "side": "axis",
+   "type": "artillery",
+   "x": 22,
+   "y": 0
+  },
+  {
+   "id": "g4",
+   "side": "axis",
+   "type": "infantry",
+   "x": 11,
+   "y": 1,
+   "badge": "elite"
+  },
+  {
+   "id": "g5",
+   "side": "axis",
+   "type": "infantry",
+   "x": 4,
+   "y": 2,
+   "badge": "at1941"
+  },
+  {
+   "id": "g6",
+   "side": "axis",
+   "type": "infantry",
+   "x": 7,
+   "y": 3,
+   "badge": "at1941"
+  },
+  {
+   "id": "g7",
+   "side": "axis",
+   "type": "infantry",
+   "x": 1,
+   "y": 1
+  },
+  {
+   "id": "g8",
+   "side": "axis",
+   "type": "infantry",
+   "x": 17,
+   "y": 1
+  },
+  {
+   "id": "g9",
+   "side": "axis",
+   "type": "infantry",
+   "x": 22,
+   "y": 2
+  },
+  {
+   "id": "g10",
+   "side": "axis",
+   "type": "infantry",
+   "x": 17,
+   "y": 3
+  },
+  {
+   "id": "a1",
+   "side": "allies",
+   "type": "infantry",
+   "x": 8,
+   "y": 6,
+   "nation": "gb"
+  },
+  {
+   "id": "a2",
+   "side": "allies",
+   "type": "infantry",
+   "x": 22,
+   "y": 6,
+   "nation": "gb"
+  },
+  {
+   "id": "a3",
+   "side": "allies",
+   "type": "infantry",
+   "x": 24,
+   "y": 6,
+   "nation": "gb"
+  },
+  {
+   "id": "a4",
+   "side": "allies",
+   "type": "infantry",
+   "x": 5,
+   "y": 7,
+   "nation": "gb"
+  },
+  {
+   "id": "a5",
+   "side": "allies",
+   "type": "infantry",
+   "x": 13,
+   "y": 7,
+   "nation": "gb"
+  },
+  {
+   "id": "a6",
+   "side": "allies",
+   "type": "infantry",
+   "x": 19,
+   "y": 7,
+   "nation": "gb"
+  },
+  {
+   "id": "a7",
+   "side": "allies",
+   "type": "infantry",
+   "x": 6,
+   "y": 8,
+   "nation": "gb"
+  },
+  {
+   "id": "a8",
+   "side": "allies",
+   "type": "infantry",
+   "x": 14,
+   "y": 8,
+   "nation": "gb"
+  },
+  {
+   "id": "a9",
+   "side": "allies",
+   "type": "armor",
+   "x": 3,
+   "y": 7,
+   "nation": "gb"
+  },
+  {
+   "id": "a10",
+   "side": "allies",
+   "type": "armor",
+   "x": 11,
+   "y": 7,
+   "nation": "gb"
+  },
+  {
+   "id": "a11",
+   "side": "allies",
+   "type": "armor",
+   "x": 21,
+   "y": 7,
+   "nation": "gb"
+  },
+  {
+   "id": "a12",
+   "side": "allies",
+   "type": "armor",
+   "x": 10,
+   "y": 8,
+   "nation": "gb"
+  },
+  {
+   "id": "a13",
+   "side": "allies",
+   "type": "artillery",
+   "x": 24,
+   "y": 8,
+   "nation": "gb"
+  }
+ ]
+}

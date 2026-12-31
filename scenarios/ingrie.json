@@ -1,0 +1,461 @@
+{
+ "id": "ingrie",
+ "name": "L'Ingrie — 13 juillet 1941",
+ "source": "Mémoire 44 — Campaign Book vol. 1 (en anglais), scénario 43 / 4083, p. 100. Carte relevée sur une grille, comptes conformes à la légende.",
+ "board": "campagne",
+ "sides": {
+  "allies": {
+   "name": "Soviétiques",
+   "adj": "soviétique"
+  },
+  "axis": {
+   "name": "Allemands",
+   "adj": "allemande"
+  }
+ },
+ "modules": {
+  "required": [],
+  "optional": []
+ },
+ "firstPlayer": "axis",
+ "medalsToWin": 5,
+ "handSize": {
+  "axis": 5,
+  "allies": 4
+ },
+ "homeEdge": {
+  "allies": "bottom",
+  "axis": "top"
+ },
+ "objectives": [],
+ "zoneObjectives": [],
+ "rules": {
+  "commissar": "allies",
+  "armorMove": {
+   "allies": 2
+  },
+  "mines": "allies",
+  "exit": {
+   "side": "axis",
+   "hexes": [
+    [
+     0,
+     8
+    ],
+    [
+     2,
+     8
+    ],
+    [
+     4,
+     8
+    ],
+    [
+     6,
+     8
+    ],
+    [
+     8,
+     8
+    ],
+    [
+     10,
+     8
+    ],
+    [
+     12,
+     8
+    ]
+   ],
+   "medals": 1
+  }
+ },
+ "briefing": {
+  "axis": [
+   "Percez les bois et les abattis vers Leningrad.",
+   "Vous prenez 5 cartes de Commandement. Vous jouez en premier.",
+   "Chaque unité qui sort par le bord allié, entre les pions, rapporte 1 médaille.",
+   "Les champs de mines sont à l'adversaire : une unité qui y entre s'arrête et révèle le jeton. Il peut être un leurre.",
+   "Élite (écusson) : infanterie, 2 hexagones et combat ; blindés, 4 chars.",
+   "Génie (écusson) : il ignore les protections au corps à corps et retire les mines."
+  ],
+  "allies": [
+   "Mines, abattis et tireurs embusqués : retardez les Panzer.",
+   "Vous prenez 4 cartes de Commandement.",
+   "Chaque unité ennemie qui sort par votre bord, entre les pions, lui rapporte 1 médaille.",
+   "Commissaire politique : la carte jouée passe d'abord sous le commissaire et ne sert qu'au tour suivant (sauf Reconnaissance et Contre-attaque).",
+   "Vos blindés ne se déplacent que de 1 ou 2 hexagones (et combattent).",
+   "Vos champs de mines arrêtent vos unités sans exploser ; ils piègent l'adversaire.",
+   "Tireur d'élite (écusson) : 1 dé jusqu'à 5 hexagones, sans tenir compte des protections ; jamais contre des blindés."
+  ]
+ },
+ "victory": "5 médailles. Chaque unité de l'Axe sortie par le bord allié, entre les pions : 1 médaille.",
+ "note": "Cinq obstacles bruns absents de la légende du livret sont joués comme des abattis.",
+ "front": "est",
+ "year": 1941,
+ "hexes": [
+  {
+   "x": 7,
+   "y": 1,
+   "terrain": "forest"
+  },
+  {
+   "x": 6,
+   "y": 2,
+   "terrain": "forest"
+  },
+  {
+   "x": 16,
+   "y": 2,
+   "terrain": "forest"
+  },
+  {
+   "x": 5,
+   "y": 3,
+   "terrain": "forest"
+  },
+  {
+   "x": 17,
+   "y": 3,
+   "terrain": "forest"
+  },
+  {
+   "x": 6,
+   "y": 4,
+   "obstacles": [
+    "abatis"
+   ]
+  },
+  {
+   "x": 8,
+   "y": 4,
+   "terrain": "forest"
+  },
+  {
+   "x": 10,
+   "y": 4,
+   "obstacles": [
+    "mines"
+   ]
+  },
+  {
+   "x": 12,
+   "y": 4,
+   "terrain": "forest"
+  },
+  {
+   "x": 1,
+   "y": 5,
+   "terrain": "forest"
+  },
+  {
+   "x": 3,
+   "y": 5,
+   "obstacles": [
+    "abatis"
+   ]
+  },
+  {
+   "x": 5,
+   "y": 5,
+   "terrain": "forest"
+  },
+  {
+   "x": 9,
+   "y": 5,
+   "terrain": "forest"
+  },
+  {
+   "x": 13,
+   "y": 5,
+   "terrain": "forest"
+  },
+  {
+   "x": 15,
+   "y": 5,
+   "obstacles": [
+    "abatis"
+   ]
+  },
+  {
+   "x": 17,
+   "y": 5,
+   "terrain": "forest"
+  },
+  {
+   "x": 19,
+   "y": 5,
+   "terrain": "forest"
+  },
+  {
+   "x": 21,
+   "y": 5,
+   "obstacles": [
+    "mines"
+   ]
+  },
+  {
+   "x": 23,
+   "y": 5,
+   "terrain": "forest"
+  },
+  {
+   "x": 0,
+   "y": 6,
+   "obstacles": [
+    "mines"
+   ]
+  },
+  {
+   "x": 2,
+   "y": 6,
+   "terrain": "forest"
+  },
+  {
+   "x": 4,
+   "y": 6,
+   "obstacles": [
+    "mines"
+   ]
+  },
+  {
+   "x": 6,
+   "y": 6,
+   "terrain": "forest"
+  },
+  {
+   "x": 18,
+   "y": 6,
+   "terrain": "forest"
+  },
+  {
+   "x": 20,
+   "y": 6,
+   "obstacles": [
+    "abatis"
+   ]
+  },
+  {
+   "x": 22,
+   "y": 6,
+   "terrain": "forest"
+  },
+  {
+   "x": 7,
+   "y": 7,
+   "terrain": "forest"
+  },
+  {
+   "x": 9,
+   "y": 7,
+   "obstacles": [
+    "abatis"
+   ]
+  },
+  {
+   "x": 11,
+   "y": 7,
+   "terrain": "forest"
+  },
+  {
+   "x": 13,
+   "y": 7,
+   "terrain": "forest"
+  },
+  {
+   "x": 15,
+   "y": 7,
+   "obstacles": [
+    "mines"
+   ]
+  },
+  {
+   "x": 17,
+   "y": 7,
+   "terrain": "forest"
+  },
+  {
+   "x": 23,
+   "y": 7,
+   "terrain": "forest"
+  },
+  {
+   "x": 8,
+   "y": 8,
+   "terrain": "forest"
+  },
+  {
+   "x": 18,
+   "y": 8,
+   "terrain": "forest"
+  }
+ ],
+ "units": [
+  {
+   "id": "g1",
+   "side": "axis",
+   "type": "infantry",
+   "x": 0,
+   "y": 0,
+   "badge": "elite"
+  },
+  {
+   "id": "g2",
+   "side": "axis",
+   "type": "infantry",
+   "x": 2,
+   "y": 0,
+   "badge": "elite"
+  },
+  {
+   "id": "g3",
+   "side": "axis",
+   "type": "infantry",
+   "x": 12,
+   "y": 0,
+   "badge": "elite"
+  },
+  {
+   "id": "g4",
+   "side": "axis",
+   "type": "infantry",
+   "x": 19,
+   "y": 1,
+   "badge": "elite"
+  },
+  {
+   "id": "g5",
+   "side": "axis",
+   "type": "infantry",
+   "x": 23,
+   "y": 1,
+   "badge": "elite"
+  },
+  {
+   "id": "g6",
+   "side": "axis",
+   "type": "infantry",
+   "x": 10,
+   "y": 0,
+   "badge": "engineer"
+  },
+  {
+   "id": "g7",
+   "side": "axis",
+   "type": "artillery",
+   "x": 8,
+   "y": 0
+  },
+  {
+   "id": "g8",
+   "side": "axis",
+   "type": "armor",
+   "x": 14,
+   "y": 0
+  },
+  {
+   "id": "g9",
+   "side": "axis",
+   "type": "armor",
+   "x": 16,
+   "y": 0
+  },
+  {
+   "id": "g10",
+   "side": "axis",
+   "type": "armor",
+   "x": 3,
+   "y": 1
+  },
+  {
+   "id": "g11",
+   "side": "axis",
+   "type": "armor",
+   "x": 21,
+   "y": 1
+  },
+  {
+   "id": "a1",
+   "side": "allies",
+   "type": "infantry",
+   "x": 8,
+   "y": 4,
+   "nation": "ru"
+  },
+  {
+   "id": "a2",
+   "side": "allies",
+   "type": "infantry",
+   "x": 12,
+   "y": 4,
+   "nation": "ru"
+  },
+  {
+   "id": "a3",
+   "side": "allies",
+   "type": "infantry",
+   "x": 1,
+   "y": 5,
+   "nation": "ru"
+  },
+  {
+   "id": "a4",
+   "side": "allies",
+   "type": "infantry",
+   "x": 19,
+   "y": 5,
+   "nation": "ru"
+  },
+  {
+   "id": "a5",
+   "side": "allies",
+   "type": "infantry",
+   "x": 14,
+   "y": 8,
+   "nation": "ru"
+  },
+  {
+   "id": "a6",
+   "side": "allies",
+   "type": "infantry",
+   "x": 5,
+   "y": 5,
+   "nation": "ru",
+   "badge": "sniper"
+  },
+  {
+   "id": "a7",
+   "side": "allies",
+   "type": "infantry",
+   "x": 13,
+   "y": 5,
+   "nation": "ru",
+   "badge": "sniper"
+  },
+  {
+   "id": "a8",
+   "side": "allies",
+   "type": "infantry",
+   "x": 23,
+   "y": 5,
+   "nation": "ru",
+   "badge": "sniper"
+  },
+  {
+   "id": "a9",
+   "side": "allies",
+   "type": "artillery",
+   "x": 7,
+   "y": 7,
+   "nation": "ru"
+  },
+  {
+   "id": "a10",
+   "side": "allies",
+   "type": "armor",
+   "x": 17,
+   "y": 7,
+   "nation": "ru"
+  }
+ ]
+}

@@ -1,0 +1,462 @@
+{
+ "id": "cote-693",
+ "name": "La cote 693 — 24 mars 1942",
+ "source": "Mémoire 44 — série Remembrance, scénario 17, de jdrommel (« 73-M44-RemembranceScenarios-24032022-17.pdf »). Carte relevée sur une grille, comptes conformes à la légende.",
+ "board": "hiver",
+ "sides": {
+  "allies": {
+   "name": "Soviétiques",
+   "adj": "soviétique"
+  },
+  "axis": {
+   "name": "Allemands",
+   "adj": "allemande"
+  }
+ },
+ "modules": {
+  "required": [],
+  "optional": []
+ },
+ "firstPlayer": "allies",
+ "medalsToWin": 6,
+ "handSize": {
+  "axis": 5,
+  "allies": 5
+ },
+ "homeEdge": {
+  "allies": "bottom",
+  "axis": "top"
+ },
+ "objectives": [
+  {
+   "id": "cote-693",
+   "name": "Cote 693",
+   "side": "allies",
+   "x": 18,
+   "y": 2,
+   "medals": 1,
+   "permanent": false
+  }
+ ],
+ "zoneObjectives": [],
+ "rules": {
+  "commissar": "allies",
+  "blitz": true,
+  "mines": "axis",
+  "airCards": {
+   "axis": 3,
+   "allies": 1
+  }
+ },
+ "briefing": {
+  "axis": [
+   "Mines, forêts et canons antichars : la cote 693 doit tenir.",
+   "Vous prenez 5 cartes de Commandement.",
+   "La cote 693 : 1 médaille aux Alliés tant qu'ils l'occupent.",
+   "Rivière gelée : 2 dés pour l'unité qui y entre, une perte par étoile. Les ponts sont sûrs.",
+   "Blitz : une Reconnaissance peut se jouer en Attaque aérienne dans sa section (1 dé par hexagone).",
+   "Vos champs de mines arrêtent vos unités sans exploser ; ils piègent l'adversaire.",
+   "Arme antichar : une étoile touche aussi les blindés."
+  ],
+  "allies": [
+   "Vos lourds KV-2 ouvrent la voie à travers les mines.",
+   "Vous prenez 5 cartes de Commandement. Vous jouez en premier.",
+   "La cote 693 : 1 médaille tant que vous l'occupez.",
+   "Rivière gelée : 2 dés pour l'unité qui y entre, une perte par étoile. Les ponts sont sûrs.",
+   "Commissaire politique : la carte jouée passe d'abord sous le commissaire et ne sert qu'au tour suivant (sauf Reconnaissance et Contre-attaque).",
+   "Blitz : vos blindés ne se déplacent que de 2 hexagones.",
+   "Les champs de mines sont à l'adversaire : une unité qui y entre s'arrête et révèle le jeton. Il peut être un leurre.",
+   "Chars lourds : un seul char, mais chaque touche doit être confirmée par une grenade."
+  ]
+ },
+ "victory": "6 médailles. La cote 693 : 1 médaille pour les Alliés tant qu'ils l'occupent.",
+ "front": "est",
+ "year": 1942,
+ "hexes": [
+  {
+   "x": 8,
+   "y": 0,
+   "terrain": "frozenRiver"
+  },
+  {
+   "x": 22,
+   "y": 0,
+   "terrain": "forest"
+  },
+  {
+   "x": 3,
+   "y": 1,
+   "terrain": "forest"
+  },
+  {
+   "x": 5,
+   "y": 1,
+   "terrain": "forest"
+  },
+  {
+   "x": 9,
+   "y": 1,
+   "terrain": "frozenRiver"
+  },
+  {
+   "x": 23,
+   "y": 1,
+   "terrain": "forest"
+  },
+  {
+   "x": 4,
+   "y": 2,
+   "terrain": "forest",
+   "obstacles": [
+    "sandbags"
+   ]
+  },
+  {
+   "x": 10,
+   "y": 2,
+   "terrain": "frozenRiver"
+  },
+  {
+   "x": 12,
+   "y": 2,
+   "terrain": "forest",
+   "obstacles": [
+    "sandbags"
+   ]
+  },
+  {
+   "x": 16,
+   "y": 2,
+   "terrain": "forest"
+  },
+  {
+   "x": 18,
+   "y": 2,
+   "terrain": "forestHill",
+   "obstacles": [
+    "sandbags"
+   ]
+  },
+  {
+   "x": 1,
+   "y": 3,
+   "terrain": "forest",
+   "obstacles": [
+    "sandbags"
+   ]
+  },
+  {
+   "x": 7,
+   "y": 3,
+   "terrain": "forest"
+  },
+  {
+   "x": 11,
+   "y": 3,
+   "terrain": "frozenRiver"
+  },
+  {
+   "x": 17,
+   "y": 3,
+   "terrain": "forest",
+   "obstacles": [
+    "sandbags"
+   ]
+  },
+  {
+   "x": 0,
+   "y": 4,
+   "terrain": "forest"
+  },
+  {
+   "x": 6,
+   "y": 4,
+   "terrain": "forestHill",
+   "obstacles": [
+    "sandbags"
+   ]
+  },
+  {
+   "x": 8,
+   "y": 4,
+   "terrain": "forestHill",
+   "obstacles": [
+    "sandbags"
+   ]
+  },
+  {
+   "x": 12,
+   "y": 4,
+   "terrain": "frozenRiver"
+  },
+  {
+   "x": 22,
+   "y": 4,
+   "terrain": "forest",
+   "obstacles": [
+    "sandbags"
+   ]
+  },
+  {
+   "x": 1,
+   "y": 5,
+   "obstacles": [
+    "mines"
+   ]
+  },
+  {
+   "x": 11,
+   "y": 5,
+   "obstacles": [
+    "mines"
+   ]
+  },
+  {
+   "x": 13,
+   "y": 5,
+   "terrain": "frozenRiver"
+  },
+  {
+   "x": 15,
+   "y": 5,
+   "obstacles": [
+    "mines"
+   ]
+  },
+  {
+   "x": 17,
+   "y": 5,
+   "terrain": "forest"
+  },
+  {
+   "x": 19,
+   "y": 5,
+   "obstacles": [
+    "mines"
+   ]
+  },
+  {
+   "x": 21,
+   "y": 5,
+   "obstacles": [
+    "mines"
+   ]
+  },
+  {
+   "x": 23,
+   "y": 5,
+   "obstacles": [
+    "mines"
+   ]
+  },
+  {
+   "x": 2,
+   "y": 6,
+   "terrain": "forest"
+  },
+  {
+   "x": 4,
+   "y": 6,
+   "terrain": "forest"
+  },
+  {
+   "x": 6,
+   "y": 6,
+   "obstacles": [
+    "mines"
+   ]
+  },
+  {
+   "x": 8,
+   "y": 6,
+   "terrain": "forest"
+  },
+  {
+   "x": 10,
+   "y": 6,
+   "terrain": "forest"
+  },
+  {
+   "x": 14,
+   "y": 6,
+   "terrain": "frozenRiver"
+  },
+  {
+   "x": 20,
+   "y": 6,
+   "terrain": "forest"
+  },
+  {
+   "x": 3,
+   "y": 7,
+   "terrain": "forest"
+  },
+  {
+   "x": 9,
+   "y": 7,
+   "terrain": "forest"
+  },
+  {
+   "x": 15,
+   "y": 7,
+   "terrain": "frozenRiver"
+  },
+  {
+   "x": 4,
+   "y": 8,
+   "terrain": "forest"
+  },
+  {
+   "x": 16,
+   "y": 8,
+   "terrain": "frozenRiver"
+  }
+ ],
+ "units": [
+  {
+   "id": "g1",
+   "side": "axis",
+   "type": "infantry",
+   "x": 4,
+   "y": 2
+  },
+  {
+   "id": "g2",
+   "side": "axis",
+   "type": "infantry",
+   "x": 12,
+   "y": 2
+  },
+  {
+   "id": "g3",
+   "side": "axis",
+   "type": "infantry",
+   "x": 1,
+   "y": 3
+  },
+  {
+   "id": "g4",
+   "side": "axis",
+   "type": "infantry",
+   "x": 8,
+   "y": 4
+  },
+  {
+   "id": "g5",
+   "side": "axis",
+   "type": "infantry",
+   "x": 22,
+   "y": 4
+  },
+  {
+   "id": "g6",
+   "side": "axis",
+   "type": "infantry",
+   "x": 18,
+   "y": 2,
+   "badge": "at"
+  },
+  {
+   "id": "g7",
+   "side": "axis",
+   "type": "infantry",
+   "x": 17,
+   "y": 3,
+   "badge": "at"
+  },
+  {
+   "id": "g8",
+   "side": "axis",
+   "type": "infantry",
+   "x": 6,
+   "y": 4,
+   "badge": "at"
+  },
+  {
+   "id": "g9",
+   "side": "axis",
+   "type": "armor",
+   "x": 23,
+   "y": 1
+  },
+  {
+   "id": "a1",
+   "side": "allies",
+   "type": "armor",
+   "x": 0,
+   "y": 8
+  },
+  {
+   "id": "a2",
+   "side": "allies",
+   "type": "armor",
+   "x": 12,
+   "y": 8
+  },
+  {
+   "id": "a3",
+   "side": "allies",
+   "type": "armor",
+   "x": 24,
+   "y": 8
+  },
+  {
+   "id": "a4",
+   "side": "allies",
+   "type": "infantry",
+   "x": 2,
+   "y": 8
+  },
+  {
+   "id": "a5",
+   "side": "allies",
+   "type": "infantry",
+   "x": 4,
+   "y": 8
+  },
+  {
+   "id": "a6",
+   "side": "allies",
+   "type": "infantry",
+   "x": 10,
+   "y": 8
+  },
+  {
+   "id": "a7",
+   "side": "allies",
+   "type": "infantry",
+   "x": 14,
+   "y": 8
+  },
+  {
+   "id": "a8",
+   "side": "allies",
+   "type": "infantry",
+   "x": 20,
+   "y": 8
+  },
+  {
+   "id": "a9",
+   "side": "allies",
+   "type": "infantry",
+   "x": 22,
+   "y": 8
+  },
+  {
+   "id": "a10",
+   "side": "allies",
+   "type": "armor",
+   "x": 8,
+   "y": 8,
+   "badge": "tiger"
+  },
+  {
+   "id": "a11",
+   "side": "allies",
+   "type": "armor",
+   "x": 18,
+   "y": 8,
+   "badge": "tiger"
+  }
+ ]
+}

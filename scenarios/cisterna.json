@@ -1,0 +1,554 @@
+{
+ "id": "cisterna",
+ "name": "Cisterna — 23-25 mai 1944",
+ "source": "Mémoire 44 — Audie Murphy (« mm_audie_murphy_fr.pdf », p. 8). Carte relevée sur une grille, comptes conformes à la légende.",
+ "board": "campagne",
+ "sides": {
+  "allies": {
+   "name": "Américains",
+   "adj": "américaine"
+  },
+  "axis": {
+   "name": "Allemands",
+   "adj": "allemande"
+  }
+ },
+ "modules": {
+  "required": [],
+  "optional": []
+ },
+ "firstPlayer": "allies",
+ "medalsToWin": 6,
+ "handSize": {
+  "axis": 5,
+  "allies": 6
+ },
+ "homeEdge": {
+  "allies": "bottom",
+  "axis": "top"
+ },
+ "objectives": [
+  {
+   "id": "eglise",
+   "name": "Église de Cisterna",
+   "side": "allies",
+   "x": 8,
+   "y": 2,
+   "medals": 1,
+   "permanent": false
+  }
+ ],
+ "zoneObjectives": [],
+ "rules": {
+  "fordableRivers": true,
+  "airRaids": "allies",
+  "mines": "axis"
+ },
+ "briefing": {
+  "axis": [
+   "Tenez la voie ferrée et la ville : derrière vous, la route de Rome est libre.",
+   "Vous prenez 5 cartes de Commandement.",
+   "L'église rapporte 1 médaille aux Alliés tant qu'ils l'occupent.",
+   "Vos champs de mines arrêtent vos unités sans exploser ; ils piègent l'adversaire.",
+   "La rivière se traverse à gué : on s'arrête en y entrant et on y combat avec 1 dé de moins."
+  ],
+  "allies": [
+   "Sortez de la tête de pont d'Anzio et prenez Cisterna.",
+   "Vous prenez 6 cartes de Commandement. Vous jouez en premier.",
+   "L'église : 1 médaille tant que vous l'occupez.",
+   "Les champs de mines sont à l'adversaire : une unité qui y entre s'arrête et révèle le jeton. Il peut être un leurre.",
+   "Raids aériens : une Reconnaissance peut se jouer en Attaque aérienne dans sa section.",
+   "La rivière se traverse à gué : on s'arrête en y entrant et on y combat avec 1 dé de moins.",
+   "Génie (écusson) : il ignore les protections au corps à corps et retire les mines."
+  ]
+ },
+ "victory": "6 médailles. L'église : 1 médaille pour les Alliés tant qu'ils l'occupent.",
+ "front": "mediterranee",
+ "year": 1944,
+ "hexes": [
+  {
+   "x": 2,
+   "y": 0,
+   "terrain": "forest",
+   "obstacles": [
+    "sandbags"
+   ]
+  },
+  {
+   "x": 12,
+   "y": 0,
+   "terrain": "forest"
+  },
+  {
+   "x": 14,
+   "y": 0,
+   "terrain": "forest"
+  },
+  {
+   "x": 18,
+   "y": 0,
+   "terrain": "forest"
+  },
+  {
+   "x": 20,
+   "y": 0,
+   "terrain": "village",
+   "obstacles": [
+    "sandbags"
+   ]
+  },
+  {
+   "x": 24,
+   "y": 0,
+   "terrain": "river"
+  },
+  {
+   "x": 9,
+   "y": 1,
+   "terrain": "village"
+  },
+  {
+   "x": 11,
+   "y": 1,
+   "obstacles": [
+    "sandbags"
+   ]
+  },
+  {
+   "x": 23,
+   "y": 1,
+   "terrain": "river"
+  },
+  {
+   "x": 2,
+   "y": 2,
+   "obstacles": [
+    "casemate"
+   ]
+  },
+  {
+   "x": 6,
+   "y": 2,
+   "terrain": "village",
+   "obstacles": [
+    "sandbags"
+   ]
+  },
+  {
+   "x": 8,
+   "y": 2,
+   "terrain": "church"
+  },
+  {
+   "x": 10,
+   "y": 2,
+   "terrain": "village",
+   "obstacles": [
+    "sandbags"
+   ]
+  },
+  {
+   "x": 16,
+   "y": 2,
+   "obstacles": [
+    "casemate"
+   ]
+  },
+  {
+   "x": 22,
+   "y": 2,
+   "terrain": "river"
+  },
+  {
+   "x": 1,
+   "y": 3,
+   "terrain": "rail"
+  },
+  {
+   "x": 3,
+   "y": 3,
+   "terrain": "rail"
+  },
+  {
+   "x": 5,
+   "y": 3,
+   "terrain": "rail"
+  },
+  {
+   "x": 7,
+   "y": 3,
+   "terrain": "rail"
+  },
+  {
+   "x": 9,
+   "y": 3,
+   "terrain": "station",
+   "rail": true
+  },
+  {
+   "x": 11,
+   "y": 3,
+   "terrain": "rail"
+  },
+  {
+   "x": 13,
+   "y": 3,
+   "terrain": "rail"
+  },
+  {
+   "x": 15,
+   "y": 3,
+   "terrain": "rail"
+  },
+  {
+   "x": 17,
+   "y": 3,
+   "terrain": "rail"
+  },
+  {
+   "x": 19,
+   "y": 3,
+   "terrain": "rail",
+   "obstacles": [
+    "mines"
+   ]
+  },
+  {
+   "x": 21,
+   "y": 3,
+   "terrain": "river",
+   "obstacles": [
+    "bridge"
+   ],
+   "railBridge": true,
+   "rail": true
+  },
+  {
+   "x": 23,
+   "y": 3,
+   "terrain": "rail"
+  },
+  {
+   "x": 0,
+   "y": 4,
+   "obstacles": [
+    "barbed"
+   ]
+  },
+  {
+   "x": 2,
+   "y": 4,
+   "obstacles": [
+    "mines"
+   ]
+  },
+  {
+   "x": 4,
+   "y": 4,
+   "obstacles": [
+    "mines"
+   ]
+  },
+  {
+   "x": 6,
+   "y": 4,
+   "obstacles": [
+    "barbed"
+   ]
+  },
+  {
+   "x": 8,
+   "y": 4,
+   "terrain": "village",
+   "obstacles": [
+    "sandbags"
+   ]
+  },
+  {
+   "x": 10,
+   "y": 4,
+   "terrain": "village",
+   "obstacles": [
+    "sandbags"
+   ]
+  },
+  {
+   "x": 12,
+   "y": 4,
+   "obstacles": [
+    "barbed"
+   ]
+  },
+  {
+   "x": 14,
+   "y": 4,
+   "obstacles": [
+    "mines"
+   ]
+  },
+  {
+   "x": 16,
+   "y": 4,
+   "obstacles": [
+    "mines"
+   ]
+  },
+  {
+   "x": 18,
+   "y": 4,
+   "obstacles": [
+    "barbed"
+   ]
+  },
+  {
+   "x": 20,
+   "y": 4,
+   "terrain": "river"
+  },
+  {
+   "x": 7,
+   "y": 5,
+   "obstacles": [
+    "mines"
+   ]
+  },
+  {
+   "x": 9,
+   "y": 5,
+   "obstacles": [
+    "mines"
+   ]
+  },
+  {
+   "x": 11,
+   "y": 5,
+   "obstacles": [
+    "mines"
+   ]
+  },
+  {
+   "x": 19,
+   "y": 5,
+   "terrain": "river"
+  },
+  {
+   "x": 2,
+   "y": 6,
+   "terrain": "forest"
+  },
+  {
+   "x": 18,
+   "y": 6,
+   "terrain": "river"
+  },
+  {
+   "x": 24,
+   "y": 6,
+   "terrain": "forest"
+  },
+  {
+   "x": 7,
+   "y": 7,
+   "terrain": "village"
+  },
+  {
+   "x": 13,
+   "y": 7,
+   "terrain": "village"
+  },
+  {
+   "x": 17,
+   "y": 7,
+   "terrain": "river"
+  },
+  {
+   "x": 23,
+   "y": 7,
+   "terrain": "forest"
+  },
+  {
+   "x": 16,
+   "y": 8,
+   "terrain": "river"
+  }
+ ],
+ "units": [
+  {
+   "id": "g1",
+   "side": "axis",
+   "type": "armor",
+   "x": 2,
+   "y": 0
+  },
+  {
+   "id": "g2",
+   "side": "axis",
+   "type": "armor",
+   "x": 18,
+   "y": 0
+  },
+  {
+   "id": "g3",
+   "side": "axis",
+   "type": "infantry",
+   "x": 20,
+   "y": 0
+  },
+  {
+   "id": "g4",
+   "side": "axis",
+   "type": "infantry",
+   "x": 2,
+   "y": 2
+  },
+  {
+   "id": "g5",
+   "side": "axis",
+   "type": "infantry",
+   "x": 6,
+   "y": 2
+  },
+  {
+   "id": "g6",
+   "side": "axis",
+   "type": "infantry",
+   "x": 10,
+   "y": 2
+  },
+  {
+   "id": "g7",
+   "side": "axis",
+   "type": "infantry",
+   "x": 16,
+   "y": 2
+  },
+  {
+   "id": "g8",
+   "side": "axis",
+   "type": "infantry",
+   "x": 8,
+   "y": 4
+  },
+  {
+   "id": "g9",
+   "side": "axis",
+   "type": "infantry",
+   "x": 10,
+   "y": 4
+  },
+  {
+   "id": "g10",
+   "side": "axis",
+   "type": "artillery",
+   "x": 11,
+   "y": 1
+  },
+  {
+   "id": "a1",
+   "side": "allies",
+   "type": "infantry",
+   "x": 1,
+   "y": 7
+  },
+  {
+   "id": "a2",
+   "side": "allies",
+   "type": "infantry",
+   "x": 16,
+   "y": 6
+  },
+  {
+   "id": "a3",
+   "side": "allies",
+   "type": "infantry",
+   "x": 24,
+   "y": 6
+  },
+  {
+   "id": "a4",
+   "side": "allies",
+   "type": "infantry",
+   "x": 7,
+   "y": 7
+  },
+  {
+   "id": "a5",
+   "side": "allies",
+   "type": "infantry",
+   "x": 13,
+   "y": 7
+  },
+  {
+   "id": "a6",
+   "side": "allies",
+   "type": "infantry",
+   "x": 21,
+   "y": 7
+  },
+  {
+   "id": "a7",
+   "side": "allies",
+   "type": "infantry",
+   "x": 8,
+   "y": 8
+  },
+  {
+   "id": "a8",
+   "side": "allies",
+   "type": "infantry",
+   "x": 20,
+   "y": 8
+  },
+  {
+   "id": "a9",
+   "side": "allies",
+   "type": "infantry",
+   "x": 3,
+   "y": 7,
+   "badge": "engineer"
+  },
+  {
+   "id": "a10",
+   "side": "allies",
+   "type": "infantry",
+   "x": 10,
+   "y": 8,
+   "badge": "engineer"
+  },
+  {
+   "id": "a11",
+   "side": "allies",
+   "type": "artillery",
+   "x": 2,
+   "y": 8
+  },
+  {
+   "id": "a12",
+   "side": "allies",
+   "type": "artillery",
+   "x": 23,
+   "y": 7
+  },
+  {
+   "id": "a13",
+   "side": "allies",
+   "type": "armor",
+   "x": 4,
+   "y": 8
+  },
+  {
+   "id": "a14",
+   "side": "allies",
+   "type": "armor",
+   "x": 12,
+   "y": 8
+  },
+  {
+   "id": "a15",
+   "side": "allies",
+   "type": "armor",
+   "x": 18,
+   "y": 8
+  }
+ ]
+}

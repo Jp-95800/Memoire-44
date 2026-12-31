@@ -1,0 +1,582 @@
+{
+ "id": "bouvignes",
+ "name": "Tête de pont de Bouvignes — 13-14 mai 1940",
+ "source": "Mémoire 44 — Campaign Book vol. 1 (en anglais), scénario 24 / 4322, p. 62. Carte relevée sur une grille, comptes conformes à la légende.",
+ "board": "campagne",
+ "sides": {
+  "allies": {
+   "name": "Français",
+   "adj": "française"
+  },
+  "axis": {
+   "name": "Allemands",
+   "adj": "allemande"
+  }
+ },
+ "modules": {
+  "required": [],
+  "optional": []
+ },
+ "firstPlayer": "axis",
+ "medalsToWin": 6,
+ "handSize": {
+  "axis": 6,
+  "allies": 5
+ },
+ "homeEdge": {
+  "allies": "bottom",
+  "axis": "top"
+ },
+ "objectives": [],
+ "zoneObjectives": [],
+ "rules": {
+  "blitz": true,
+  "redrawCards": {
+   "side": "allies",
+   "effects": [
+    "airstrike"
+   ]
+  },
+  "cliffFrom": [
+   [
+    8,
+    4
+   ],
+   [
+    10,
+    4
+   ],
+   [
+    12,
+    4
+   ],
+   [
+    14,
+    4
+   ],
+   [
+    16,
+    4
+   ],
+   [
+    18,
+    4
+   ],
+   [
+    20,
+    4
+   ],
+   [
+    22,
+    4
+   ]
+  ],
+  "floatBridge": {
+   "side": "axis",
+   "when": [
+    20,
+    4
+   ]
+  },
+  "riverBreaks": [
+   [
+    14,
+    2,
+    13,
+    3
+   ]
+  ]
+ },
+ "briefing": {
+  "axis": [
+   "Traversez la Meuse en canots et grimpez sur les hauteurs.",
+   "Vous prenez 6 cartes de Commandement. Vous jouez en premier.",
+   "Les deux écluses, à gauche : l'infanterie seule peut les traverser.",
+   "Vous ne pouvez poser un pont flottant que lorsqu'une de vos unités occupe Dinant, juste derrière la rivière.",
+   "Ciel allemand : l'adversaire défausse l'Attaque aérienne s'il la pioche.",
+   "Blitz : une Reconnaissance peut se jouer en Attaque aérienne dans sa section (1 dé par hexagone).",
+   "Pont flottant : une carte « Attaque », jouée sans activer d'unité, pose un pont dans sa section.",
+   "Canots : l'unité traverse la rivière (elle s'y arrête, y combat avec 1 dé de moins) et les abandonne sur l'autre rive."
+  ],
+  "allies": [
+   "Gardez les falaises de la Meuse.",
+   "Vous prenez 5 cartes de Commandement.",
+   "Les deux écluses, à gauche : l'infanterie seule peut les traverser.",
+   "Depuis la rive, les collines sont des falaises : 2 hexagones pour y monter, infanterie seulement.",
+   "Ciel allemand : si vous piochez l'Attaque aérienne, elle est défaussée et remplacée.",
+   "Blitz : vos blindés ne se déplacent que de 2 hexagones."
+  ]
+ },
+ "victory": "6 médailles.",
+ "front": "ouest",
+ "year": 1940,
+ "hexes": [
+  {
+   "x": 14,
+   "y": 0,
+   "terrain": "river"
+  },
+  {
+   "x": 20,
+   "y": 0,
+   "terrain": "forest"
+  },
+  {
+   "x": 3,
+   "y": 1,
+   "terrain": "forest"
+  },
+  {
+   "x": 5,
+   "y": 1,
+   "terrain": "village"
+  },
+  {
+   "x": 11,
+   "y": 1,
+   "terrain": "forest"
+  },
+  {
+   "x": 15,
+   "y": 1,
+   "terrain": "river"
+  },
+  {
+   "x": 23,
+   "y": 1,
+   "terrain": "forest"
+  },
+  {
+   "x": 4,
+   "y": 2,
+   "terrain": "river"
+  },
+  {
+   "x": 6,
+   "y": 2,
+   "terrain": "river",
+   "obstacles": [
+    "bridge"
+   ],
+   "footOnly": true
+  },
+  {
+   "x": 14,
+   "y": 2,
+   "terrain": "river"
+  },
+  {
+   "x": 18,
+   "y": 2,
+   "terrain": "village"
+  },
+  {
+   "x": 20,
+   "y": 2,
+   "terrain": "village"
+  },
+  {
+   "x": 1,
+   "y": 3,
+   "terrain": "river"
+  },
+  {
+   "x": 3,
+   "y": 3,
+   "terrain": "river"
+  },
+  {
+   "x": 5,
+   "y": 3,
+   "terrain": "forest"
+  },
+  {
+   "x": 7,
+   "y": 3,
+   "terrain": "river"
+  },
+  {
+   "x": 9,
+   "y": 3,
+   "terrain": "river"
+  },
+  {
+   "x": 11,
+   "y": 3,
+   "terrain": "river"
+  },
+  {
+   "x": 13,
+   "y": 3,
+   "terrain": "river"
+  },
+  {
+   "x": 15,
+   "y": 3,
+   "terrain": "river"
+  },
+  {
+   "x": 17,
+   "y": 3,
+   "terrain": "river"
+  },
+  {
+   "x": 19,
+   "y": 3,
+   "terrain": "river"
+  },
+  {
+   "x": 21,
+   "y": 3,
+   "terrain": "river"
+  },
+  {
+   "x": 23,
+   "y": 3,
+   "terrain": "river"
+  },
+  {
+   "x": 4,
+   "y": 4,
+   "terrain": "river"
+  },
+  {
+   "x": 6,
+   "y": 4,
+   "terrain": "river",
+   "obstacles": [
+    "bridge"
+   ],
+   "footOnly": true
+  },
+  {
+   "x": 12,
+   "y": 4,
+   "terrain": "village",
+   "obstacles": [
+    "sandbags"
+   ]
+  },
+  {
+   "x": 20,
+   "y": 4,
+   "terrain": "village",
+   "obstacles": [
+    "sandbags"
+   ]
+  },
+  {
+   "x": 1,
+   "y": 5,
+   "terrain": "village",
+   "obstacles": [
+    "sandbags"
+   ]
+  },
+  {
+   "x": 5,
+   "y": 5,
+   "terrain": "forest"
+  },
+  {
+   "x": 9,
+   "y": 5,
+   "terrain": "hill",
+   "cliff": true
+  },
+  {
+   "x": 11,
+   "y": 5,
+   "terrain": "hill",
+   "cliff": true
+  },
+  {
+   "x": 13,
+   "y": 5,
+   "terrain": "hill",
+   "cliff": true
+  },
+  {
+   "x": 15,
+   "y": 5,
+   "terrain": "hill",
+   "cliff": true
+  },
+  {
+   "x": 17,
+   "y": 5,
+   "terrain": "hill",
+   "cliff": true
+  },
+  {
+   "x": 19,
+   "y": 5,
+   "terrain": "hill",
+   "cliff": true
+  },
+  {
+   "x": 21,
+   "y": 5,
+   "terrain": "hill",
+   "cliff": true
+  },
+  {
+   "x": 8,
+   "y": 6,
+   "terrain": "forest"
+  },
+  {
+   "x": 22,
+   "y": 6,
+   "terrain": "village",
+   "obstacles": [
+    "sandbags"
+   ]
+  },
+  {
+   "x": 3,
+   "y": 7,
+   "terrain": "forest"
+  },
+  {
+   "x": 5,
+   "y": 7,
+   "terrain": "village",
+   "obstacles": [
+    "sandbags"
+   ]
+  },
+  {
+   "x": 11,
+   "y": 7,
+   "terrain": "village",
+   "obstacles": [
+    "sandbags"
+   ]
+  },
+  {
+   "x": 15,
+   "y": 7,
+   "terrain": "forest"
+  },
+  {
+   "x": 19,
+   "y": 7,
+   "terrain": "forest"
+  },
+  {
+   "x": 6,
+   "y": 8,
+   "terrain": "forest"
+  },
+  {
+   "x": 8,
+   "y": 8,
+   "terrain": "forest"
+  }
+ ],
+ "units": [
+  {
+   "id": "g1",
+   "side": "axis",
+   "type": "artillery",
+   "x": 4,
+   "y": 0
+  },
+  {
+   "id": "g2",
+   "side": "axis",
+   "type": "artillery",
+   "x": 10,
+   "y": 0
+  },
+  {
+   "id": "g3",
+   "side": "axis",
+   "type": "artillery",
+   "x": 20,
+   "y": 0
+  },
+  {
+   "id": "g4",
+   "side": "axis",
+   "type": "infantry",
+   "x": 6,
+   "y": 0,
+   "boat": true
+  },
+  {
+   "id": "g5",
+   "side": "axis",
+   "type": "infantry",
+   "x": 12,
+   "y": 0,
+   "boat": true
+  },
+  {
+   "id": "g6",
+   "side": "axis",
+   "type": "infantry",
+   "x": 3,
+   "y": 1,
+   "boat": true
+  },
+  {
+   "id": "g7",
+   "side": "axis",
+   "type": "infantry",
+   "x": 5,
+   "y": 1,
+   "boat": true
+  },
+  {
+   "id": "g8",
+   "side": "axis",
+   "type": "infantry",
+   "x": 11,
+   "y": 1,
+   "boat": true
+  },
+  {
+   "id": "g9",
+   "side": "axis",
+   "type": "infantry",
+   "x": 17,
+   "y": 1,
+   "boat": true
+  },
+  {
+   "id": "g10",
+   "side": "axis",
+   "type": "infantry",
+   "x": 10,
+   "y": 2,
+   "boat": true
+  },
+  {
+   "id": "g11",
+   "side": "axis",
+   "type": "infantry",
+   "x": 12,
+   "y": 2,
+   "boat": true
+  },
+  {
+   "id": "g12",
+   "side": "axis",
+   "type": "infantry",
+   "x": 18,
+   "y": 2,
+   "boat": true
+  },
+  {
+   "id": "g13",
+   "side": "axis",
+   "type": "infantry",
+   "x": 20,
+   "y": 2,
+   "boat": true
+  },
+  {
+   "id": "g14",
+   "side": "axis",
+   "type": "armor",
+   "x": 18,
+   "y": 0
+  },
+  {
+   "id": "g15",
+   "side": "axis",
+   "type": "armor",
+   "x": 22,
+   "y": 0
+  },
+  {
+   "id": "g16",
+   "side": "axis",
+   "type": "armor",
+   "x": 19,
+   "y": 1
+  },
+  {
+   "id": "a1",
+   "side": "allies",
+   "type": "infantry",
+   "x": 12,
+   "y": 4,
+   "nation": "fr"
+  },
+  {
+   "id": "a2",
+   "side": "allies",
+   "type": "infantry",
+   "x": 20,
+   "y": 4,
+   "nation": "fr"
+  },
+  {
+   "id": "a3",
+   "side": "allies",
+   "type": "infantry",
+   "x": 1,
+   "y": 5,
+   "nation": "fr"
+  },
+  {
+   "id": "a4",
+   "side": "allies",
+   "type": "infantry",
+   "x": 22,
+   "y": 6,
+   "nation": "fr"
+  },
+  {
+   "id": "a5",
+   "side": "allies",
+   "type": "infantry",
+   "x": 5,
+   "y": 7,
+   "nation": "fr"
+  },
+  {
+   "id": "a6",
+   "side": "allies",
+   "type": "infantry",
+   "x": 8,
+   "y": 8,
+   "nation": "fr"
+  },
+  {
+   "id": "a7",
+   "side": "allies",
+   "type": "infantry",
+   "x": 14,
+   "y": 8,
+   "nation": "fr"
+  },
+  {
+   "id": "a8",
+   "side": "allies",
+   "type": "artillery",
+   "x": 11,
+   "y": 7,
+   "nation": "fr"
+  },
+  {
+   "id": "a9",
+   "side": "allies",
+   "type": "armor",
+   "x": 10,
+   "y": 8,
+   "nation": "fr"
+  },
+  {
+   "id": "a10",
+   "side": "allies",
+   "type": "armor",
+   "x": 18,
+   "y": 8,
+   "nation": "fr"
+  }
+ ]
+}

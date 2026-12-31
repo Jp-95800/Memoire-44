@@ -1,0 +1,603 @@
+{
+ "id": "lutsk",
+ "name": "La bataille de Lutsk — 24 juin 1941",
+ "source": "Mémoire 44 — série Remembrance, scénario 8, de jdrommel (« 73-M44-RemembranceScenarios-24062021-8.pdf »). Carte relevée sur une grille, comptes conformes à la légende.",
+ "board": "campagne",
+ "sides": {
+  "allies": {
+   "name": "Soviétiques",
+   "adj": "soviétique"
+  },
+  "axis": {
+   "name": "Allemands",
+   "adj": "allemande"
+  }
+ },
+ "modules": {
+  "required": [],
+  "optional": []
+ },
+ "firstPlayer": "allies",
+ "medalsToWin": 5,
+ "handSize": {
+  "axis": 6,
+  "allies": 5
+ },
+ "homeEdge": {
+  "allies": "bottom",
+  "axis": "top"
+ },
+ "objectives": [],
+ "zoneObjectives": [],
+ "rules": {
+  "fordableRivers": true,
+  "armorMove": {
+   "allies": 2
+  },
+  "airCards": {
+   "axis": 3,
+   "allies": 1
+  },
+  "exit": {
+   "side": "axis",
+   "hexes": [
+    [
+     0,
+     8
+    ],
+    [
+     2,
+     8
+    ],
+    [
+     4,
+     8
+    ],
+    [
+     6,
+     8
+    ],
+    [
+     8,
+     8
+    ],
+    [
+     10,
+     8
+    ],
+    [
+     12,
+     8
+    ],
+    [
+     14,
+     8
+    ],
+    [
+     16,
+     8
+    ],
+    [
+     18,
+     8
+    ],
+    [
+     20,
+     8
+    ],
+    [
+     22,
+     8
+    ],
+    [
+     24,
+     8
+    ]
+   ],
+   "enter": true,
+   "medals": 1
+  }
+ },
+ "briefing": {
+  "axis": [
+   "Franchissez le Styr avant que les blindés soviétiques ne se regroupent.",
+   "Vous prenez 6 cartes de Commandement.",
+   "Une unité qui atteint la rangée du bas sort aussitôt et rapporte 1 médaille.",
+   "La rivière se traverse à gué : on s'arrête en y entrant et on y combat avec 1 dé de moins.",
+   "Élite (écusson) : infanterie, 2 hexagones et combat ; blindés, 4 chars.",
+   "Génie (écusson) : il ignore les protections au corps à corps et retire les mines.",
+   "Infanterie soutenue : 5 figurines, 3 dés à 2 hexagones, second combat au contact.",
+   "Artillerie mobile (écusson) : 1 hexagone et combat, ou 2 hexagones."
+  ],
+  "allies": [
+   "Vos chars sont nombreux mais dispersés : tenez les ponts.",
+   "Vous prenez 5 cartes de Commandement. Vous jouez en premier.",
+   "Chaque unité ennemie qui atteint votre ligne de départ lui rapporte 1 médaille.",
+   "Vos blindés ne se déplacent que de 1 ou 2 hexagones (et combattent).",
+   "La rivière se traverse à gué : on s'arrête en y entrant et on y combat avec 1 dé de moins."
+  ]
+ },
+ "victory": "5 médailles. Chaque unité de l'Axe qui atteint la rangée du bas sort et rapporte 1 médaille.",
+ "note": "L'automitrailleuse alliée (rangée 7, 5ᵉ hexagone depuis la gauche) est jouée comme une unité de blindés d'une seule figurine : sa règle (Troupes 31) n'est dans aucun des livrets fournis.",
+ "front": "est",
+ "year": 1941,
+ "hexes": [
+  {
+   "x": 10,
+   "y": 0,
+   "terrain": "forest"
+  },
+  {
+   "x": 18,
+   "y": 0,
+   "terrain": "road"
+  },
+  {
+   "x": 3,
+   "y": 1,
+   "terrain": "forest"
+  },
+  {
+   "x": 5,
+   "y": 1,
+   "terrain": "forest"
+  },
+  {
+   "x": 13,
+   "y": 1,
+   "terrain": "hill"
+  },
+  {
+   "x": 17,
+   "y": 1,
+   "terrain": "road"
+  },
+  {
+   "x": 19,
+   "y": 1,
+   "terrain": "forest"
+  },
+  {
+   "x": 10,
+   "y": 2,
+   "terrain": "forest"
+  },
+  {
+   "x": 16,
+   "y": 2,
+   "terrain": "road"
+  },
+  {
+   "x": 18,
+   "y": 2,
+   "terrain": "forest"
+  },
+  {
+   "x": 3,
+   "y": 3,
+   "terrain": "hill"
+  },
+  {
+   "x": 7,
+   "y": 3,
+   "terrain": "forest"
+  },
+  {
+   "x": 15,
+   "y": 3,
+   "terrain": "road"
+  },
+  {
+   "x": 17,
+   "y": 3,
+   "terrain": "forest"
+  },
+  {
+   "x": 19,
+   "y": 3,
+   "terrain": "forest"
+  },
+  {
+   "x": 23,
+   "y": 3,
+   "terrain": "hill"
+  },
+  {
+   "x": 2,
+   "y": 4,
+   "terrain": "hill"
+  },
+  {
+   "x": 4,
+   "y": 4,
+   "terrain": "hill"
+  },
+  {
+   "x": 8,
+   "y": 4,
+   "terrain": "forest"
+  },
+  {
+   "x": 14,
+   "y": 4,
+   "terrain": "road"
+  },
+  {
+   "x": 24,
+   "y": 4,
+   "terrain": "hill"
+  },
+  {
+   "x": 1,
+   "y": 5,
+   "terrain": "hill"
+  },
+  {
+   "x": 13,
+   "y": 5,
+   "terrain": "road"
+  },
+  {
+   "x": 17,
+   "y": 5,
+   "terrain": "forest"
+  },
+  {
+   "x": 19,
+   "y": 5,
+   "terrain": "road"
+  },
+  {
+   "x": 21,
+   "y": 5,
+   "terrain": "road"
+  },
+  {
+   "x": 23,
+   "y": 5,
+   "terrain": "road"
+  },
+  {
+   "x": 0,
+   "y": 6,
+   "terrain": "forest"
+  },
+  {
+   "x": 4,
+   "y": 6,
+   "terrain": "river"
+  },
+  {
+   "x": 6,
+   "y": 6,
+   "terrain": "river"
+  },
+  {
+   "x": 8,
+   "y": 6,
+   "terrain": "river"
+  },
+  {
+   "x": 10,
+   "y": 6,
+   "terrain": "river"
+  },
+  {
+   "x": 12,
+   "y": 6,
+   "terrain": "river",
+   "obstacles": [
+    "bridge"
+   ],
+   "road": true
+  },
+  {
+   "x": 14,
+   "y": 6,
+   "terrain": "river"
+  },
+  {
+   "x": 18,
+   "y": 6,
+   "terrain": "road"
+  },
+  {
+   "x": 22,
+   "y": 6,
+   "terrain": "river"
+  },
+  {
+   "x": 24,
+   "y": 6,
+   "terrain": "river"
+  },
+  {
+   "x": 1,
+   "y": 7,
+   "terrain": "road"
+  },
+  {
+   "x": 3,
+   "y": 7,
+   "terrain": "river",
+   "obstacles": [
+    "bridge"
+   ],
+   "road": true
+  },
+  {
+   "x": 5,
+   "y": 7,
+   "terrain": "road"
+  },
+  {
+   "x": 7,
+   "y": 7,
+   "terrain": "road"
+  },
+  {
+   "x": 9,
+   "y": 7,
+   "terrain": "road"
+  },
+  {
+   "x": 11,
+   "y": 7,
+   "terrain": "road"
+  },
+  {
+   "x": 13,
+   "y": 7,
+   "terrain": "village"
+  },
+  {
+   "x": 15,
+   "y": 7,
+   "terrain": "river"
+  },
+  {
+   "x": 17,
+   "y": 7,
+   "terrain": "river",
+   "obstacles": [
+    "bridge"
+   ],
+   "road": true
+  },
+  {
+   "x": 19,
+   "y": 7,
+   "terrain": "river"
+  },
+  {
+   "x": 21,
+   "y": 7,
+   "terrain": "river"
+  },
+  {
+   "x": 0,
+   "y": 8,
+   "terrain": "road"
+  },
+  {
+   "x": 2,
+   "y": 8,
+   "terrain": "river"
+  },
+  {
+   "x": 8,
+   "y": 8,
+   "terrain": "village"
+  },
+  {
+   "x": 10,
+   "y": 8,
+   "terrain": "village"
+  },
+  {
+   "x": 12,
+   "y": 8,
+   "terrain": "road"
+  },
+  {
+   "x": 14,
+   "y": 8,
+   "terrain": "road"
+  },
+  {
+   "x": 16,
+   "y": 8,
+   "terrain": "road"
+  },
+  {
+   "x": 18,
+   "y": 8,
+   "terrain": "forest"
+  },
+  {
+   "x": 22,
+   "y": 8,
+   "terrain": "hill"
+  }
+ ],
+ "units": [
+  {
+   "id": "g1",
+   "side": "axis",
+   "type": "armor",
+   "x": 12,
+   "y": 0
+  },
+  {
+   "id": "g2",
+   "side": "axis",
+   "type": "armor",
+   "x": 9,
+   "y": 1
+  },
+  {
+   "id": "g3",
+   "side": "axis",
+   "type": "armor",
+   "x": 15,
+   "y": 1
+  },
+  {
+   "id": "g4",
+   "side": "axis",
+   "type": "armor",
+   "x": 22,
+   "y": 2
+  },
+  {
+   "id": "g5",
+   "side": "axis",
+   "type": "infantry",
+   "x": 11,
+   "y": 1,
+   "badge": "elite"
+  },
+  {
+   "id": "g6",
+   "side": "axis",
+   "type": "infantry",
+   "x": 20,
+   "y": 2,
+   "badge": "elite"
+  },
+  {
+   "id": "g7",
+   "side": "axis",
+   "type": "infantry",
+   "x": 16,
+   "y": 0,
+   "badge": "engineer"
+  },
+  {
+   "id": "g8",
+   "side": "axis",
+   "type": "infantry",
+   "x": 7,
+   "y": 1,
+   "badge": "supInf",
+   "figs": 5
+  },
+  {
+   "id": "g9",
+   "side": "axis",
+   "type": "infantry",
+   "x": 17,
+   "y": 1,
+   "badge": "supInf",
+   "figs": 5
+  },
+  {
+   "id": "g10",
+   "side": "axis",
+   "type": "artillery",
+   "x": 18,
+   "y": 0,
+   "badge": "mobile"
+  },
+  {
+   "id": "g11",
+   "side": "axis",
+   "type": "artillery",
+   "x": 21,
+   "y": 1,
+   "badge": "mobile"
+  },
+  {
+   "id": "a1",
+   "side": "allies",
+   "type": "infantry",
+   "x": 7,
+   "y": 5
+  },
+  {
+   "id": "a2",
+   "side": "allies",
+   "type": "infantry",
+   "x": 17,
+   "y": 5
+  },
+  {
+   "id": "a3",
+   "side": "allies",
+   "type": "infantry",
+   "x": 2,
+   "y": 6
+  },
+  {
+   "id": "a4",
+   "side": "allies",
+   "type": "infantry",
+   "x": 13,
+   "y": 7
+  },
+  {
+   "id": "a5",
+   "side": "allies",
+   "type": "infantry",
+   "x": 17,
+   "y": 7
+  },
+  {
+   "id": "a6",
+   "side": "allies",
+   "type": "armor",
+   "x": 9,
+   "y": 5
+  },
+  {
+   "id": "a7",
+   "side": "allies",
+   "type": "armor",
+   "x": 11,
+   "y": 5
+  },
+  {
+   "id": "a8",
+   "side": "allies",
+   "type": "armor",
+   "x": 13,
+   "y": 5
+  },
+  {
+   "id": "a9",
+   "side": "allies",
+   "type": "armor",
+   "x": 12,
+   "y": 6
+  },
+  {
+   "id": "a10",
+   "side": "allies",
+   "type": "armor",
+   "x": 18,
+   "y": 6
+  },
+  {
+   "id": "a11",
+   "side": "allies",
+   "type": "armor",
+   "x": 3,
+   "y": 7
+  },
+  {
+   "id": "a12",
+   "side": "allies",
+   "type": "armor",
+   "x": 9,
+   "y": 7,
+   "figs": 1
+  },
+  {
+   "id": "a13",
+   "side": "allies",
+   "type": "artillery",
+   "x": 12,
+   "y": 8
+  }
+ ]
+}

@@ -1,0 +1,582 @@
+{
+ "id": "san-fratello",
+ "name": "Colline de San Fratello — 4 août 1943",
+ "source": "Mémoire 44 — Audie Murphy (« mm_audie_murphy_fr.pdf », p. 5). Carte relevée sur une grille, comptes conformes à la légende.",
+ "board": "campagne",
+ "sides": {
+  "allies": {
+   "name": "Américains",
+   "adj": "américaine"
+  },
+  "axis": {
+   "name": "Allemands",
+   "adj": "allemande"
+  }
+ },
+ "modules": {
+  "required": [],
+  "optional": []
+ },
+ "firstPlayer": "allies",
+ "medalsToWin": 6,
+ "handSize": {
+  "axis": 5,
+  "allies": 6
+ },
+ "homeEdge": {
+  "allies": "bottom",
+  "axis": "top"
+ },
+ "objectives": [
+  {
+   "id": "village-1",
+   "name": "Village côtier",
+   "side": "allies",
+   "x": 0,
+   "y": 0,
+   "medals": 1,
+   "permanent": false
+  },
+  {
+   "id": "san-fratello",
+   "name": "San Fratello",
+   "side": "allies",
+   "x": 17,
+   "y": 1,
+   "medals": 1,
+   "permanent": false
+  }
+ ],
+ "zoneObjectives": [],
+ "rules": {
+  "fordableRivers": true,
+  "mines": "axis",
+  "smoke": "allies"
+ },
+ "briefing": {
+  "axis": [
+   "Retranchés sur les hauteurs, barrez la route côtière.",
+   "Vous prenez 5 cartes de Commandement.",
+   "Les deux villages marqués rapportent chacun 1 médaille aux Alliés tant qu'ils les occupent.",
+   "Vos champs de mines arrêtent vos unités sans exploser ; ils piègent l'adversaire.",
+   "La rivière se traverse à gué : on s'arrête en y entrant et on y combat avec 1 dé de moins.",
+   "Élite (écusson) : infanterie, 2 hexagones et combat ; blindés, 4 chars."
+  ],
+  "allies": [
+   "Franchissez le Furiano et prenez la crête, malgré les mines.",
+   "Vous prenez 6 cartes de Commandement. Vous jouez en premier.",
+   "Les deux villages marqués, en haut : 1 médaille chacun tant que vous les occupez.",
+   "Les champs de mines sont à l'adversaire : une unité qui y entre s'arrête et révèle le jeton. Il peut être un leurre.",
+   "Écran de fumée : au lieu de combattre, une artillerie peut couvrir 3 hexagones voisins ; la fumée bloque la vue pendant deux tours.",
+   "La rivière se traverse à gué : on s'arrête en y entrant et on y combat avec 1 dé de moins."
+  ]
+ },
+ "victory": "6 médailles. Deux villages : 1 médaille chacun pour les Alliés tant qu'ils les occupent.",
+ "front": "mediterranee",
+ "year": 1943,
+ "hexes": [
+  {
+   "x": 0,
+   "y": 0,
+   "terrain": "village",
+   "obstacles": [
+    "sandbags"
+   ]
+  },
+  {
+   "x": 4,
+   "y": 0,
+   "terrain": "forest"
+  },
+  {
+   "x": 8,
+   "y": 0,
+   "terrain": "hill"
+  },
+  {
+   "x": 10,
+   "y": 0,
+   "terrain": "mountain"
+  },
+  {
+   "x": 12,
+   "y": 0,
+   "terrain": "mountain"
+  },
+  {
+   "x": 14,
+   "y": 0,
+   "terrain": "mountain"
+  },
+  {
+   "x": 16,
+   "y": 0,
+   "terrain": "mountain"
+  },
+  {
+   "x": 18,
+   "y": 0,
+   "terrain": "mountain"
+  },
+  {
+   "x": 20,
+   "y": 0,
+   "terrain": "mountain"
+  },
+  {
+   "x": 22,
+   "y": 0,
+   "terrain": "hill"
+  },
+  {
+   "x": 3,
+   "y": 1,
+   "terrain": "forest"
+  },
+  {
+   "x": 9,
+   "y": 1,
+   "terrain": "hill"
+  },
+  {
+   "x": 11,
+   "y": 1,
+   "terrain": "hill",
+   "obstacles": [
+    "sandbags"
+   ]
+  },
+  {
+   "x": 13,
+   "y": 1,
+   "terrain": "hill"
+  },
+  {
+   "x": 15,
+   "y": 1,
+   "terrain": "hill"
+  },
+  {
+   "x": 17,
+   "y": 1,
+   "terrain": "village",
+   "obstacles": [
+    "sandbags"
+   ]
+  },
+  {
+   "x": 19,
+   "y": 1,
+   "terrain": "hill"
+  },
+  {
+   "x": 21,
+   "y": 1,
+   "terrain": "hill",
+   "obstacles": [
+    "bunker"
+   ]
+  },
+  {
+   "x": 8,
+   "y": 2,
+   "terrain": "village",
+   "obstacles": [
+    "sandbags"
+   ]
+  },
+  {
+   "x": 12,
+   "y": 2,
+   "terrain": "hill"
+  },
+  {
+   "x": 14,
+   "y": 2,
+   "terrain": "hill",
+   "obstacles": [
+    "bunker"
+   ]
+  },
+  {
+   "x": 16,
+   "y": 2,
+   "terrain": "hill"
+  },
+  {
+   "x": 18,
+   "y": 2,
+   "terrain": "hill"
+  },
+  {
+   "x": 1,
+   "y": 3,
+   "terrain": "village",
+   "obstacles": [
+    "sandbags"
+   ]
+  },
+  {
+   "x": 3,
+   "y": 3,
+   "obstacles": [
+    "mines"
+   ]
+  },
+  {
+   "x": 5,
+   "y": 3,
+   "obstacles": [
+    "mines"
+   ]
+  },
+  {
+   "x": 7,
+   "y": 3,
+   "obstacles": [
+    "barbed"
+   ]
+  },
+  {
+   "x": 19,
+   "y": 3,
+   "obstacles": [
+    "barbed"
+   ]
+  },
+  {
+   "x": 21,
+   "y": 3,
+   "obstacles": [
+    "mines"
+   ]
+  },
+  {
+   "x": 23,
+   "y": 3,
+   "obstacles": [
+    "barbed"
+   ]
+  },
+  {
+   "x": 0,
+   "y": 4,
+   "terrain": "pond"
+  },
+  {
+   "x": 2,
+   "y": 4,
+   "terrain": "river"
+  },
+  {
+   "x": 4,
+   "y": 4,
+   "terrain": "river"
+  },
+  {
+   "x": 6,
+   "y": 4,
+   "terrain": "river"
+  },
+  {
+   "x": 8,
+   "y": 4,
+   "obstacles": [
+    "barbed"
+   ]
+  },
+  {
+   "x": 10,
+   "y": 4,
+   "obstacles": [
+    "mines"
+   ]
+  },
+  {
+   "x": 12,
+   "y": 4,
+   "obstacles": [
+    "mines"
+   ]
+  },
+  {
+   "x": 14,
+   "y": 4,
+   "obstacles": [
+    "mines"
+   ]
+  },
+  {
+   "x": 16,
+   "y": 4,
+   "obstacles": [
+    "mines"
+   ]
+  },
+  {
+   "x": 18,
+   "y": 4,
+   "obstacles": [
+    "mines"
+   ]
+  },
+  {
+   "x": 20,
+   "y": 4,
+   "terrain": "river"
+  },
+  {
+   "x": 22,
+   "y": 4,
+   "terrain": "river"
+  },
+  {
+   "x": 24,
+   "y": 4,
+   "terrain": "river"
+  },
+  {
+   "x": 7,
+   "y": 5,
+   "terrain": "river"
+  },
+  {
+   "x": 9,
+   "y": 5,
+   "terrain": "river"
+  },
+  {
+   "x": 11,
+   "y": 5,
+   "terrain": "river"
+  },
+  {
+   "x": 13,
+   "y": 5,
+   "terrain": "river"
+  },
+  {
+   "x": 15,
+   "y": 5,
+   "terrain": "river"
+  },
+  {
+   "x": 17,
+   "y": 5,
+   "terrain": "river"
+  },
+  {
+   "x": 19,
+   "y": 5,
+   "terrain": "river"
+  },
+  {
+   "x": 22,
+   "y": 6,
+   "terrain": "forest"
+  },
+  {
+   "x": 3,
+   "y": 7,
+   "terrain": "forest"
+  },
+  {
+   "x": 5,
+   "y": 7,
+   "terrain": "forest"
+  },
+  {
+   "x": 11,
+   "y": 7,
+   "terrain": "hill"
+  },
+  {
+   "x": 17,
+   "y": 7,
+   "terrain": "forest"
+  },
+  {
+   "x": 21,
+   "y": 7,
+   "terrain": "forest"
+  },
+  {
+   "x": 0,
+   "y": 8,
+   "terrain": "village"
+  },
+  {
+   "x": 10,
+   "y": 8,
+   "terrain": "hill"
+  },
+  {
+   "x": 12,
+   "y": 8,
+   "terrain": "hill"
+  },
+  {
+   "x": 14,
+   "y": 8,
+   "terrain": "hill"
+  }
+ ],
+ "units": [
+  {
+   "id": "g1",
+   "side": "axis",
+   "type": "infantry",
+   "x": 0,
+   "y": 0,
+   "badge": "elite"
+  },
+  {
+   "id": "g2",
+   "side": "axis",
+   "type": "infantry",
+   "x": 17,
+   "y": 1,
+   "badge": "elite"
+  },
+  {
+   "id": "g3",
+   "side": "axis",
+   "type": "armor",
+   "x": 4,
+   "y": 0
+  },
+  {
+   "id": "g4",
+   "side": "axis",
+   "type": "artillery",
+   "x": 11,
+   "y": 1
+  },
+  {
+   "id": "g5",
+   "side": "axis",
+   "type": "infantry",
+   "x": 8,
+   "y": 2
+  },
+  {
+   "id": "g6",
+   "side": "axis",
+   "type": "infantry",
+   "x": 1,
+   "y": 3
+  },
+  {
+   "id": "g7",
+   "side": "axis",
+   "type": "infantry",
+   "x": 21,
+   "y": 1
+  },
+  {
+   "id": "g8",
+   "side": "axis",
+   "type": "infantry",
+   "x": 14,
+   "y": 2
+  },
+  {
+   "id": "a1",
+   "side": "allies",
+   "type": "infantry",
+   "x": 3,
+   "y": 7
+  },
+  {
+   "id": "a2",
+   "side": "allies",
+   "type": "infantry",
+   "x": 5,
+   "y": 7
+  },
+  {
+   "id": "a3",
+   "side": "allies",
+   "type": "infantry",
+   "x": 11,
+   "y": 7
+  },
+  {
+   "id": "a4",
+   "side": "allies",
+   "type": "infantry",
+   "x": 15,
+   "y": 7
+  },
+  {
+   "id": "a5",
+   "side": "allies",
+   "type": "infantry",
+   "x": 17,
+   "y": 7
+  },
+  {
+   "id": "a6",
+   "side": "allies",
+   "type": "infantry",
+   "x": 21,
+   "y": 7
+  },
+  {
+   "id": "a7",
+   "side": "allies",
+   "type": "infantry",
+   "x": 23,
+   "y": 7
+  },
+  {
+   "id": "a8",
+   "side": "allies",
+   "type": "infantry",
+   "x": 0,
+   "y": 8
+  },
+  {
+   "id": "a9",
+   "side": "allies",
+   "type": "infantry",
+   "x": 8,
+   "y": 8
+  },
+  {
+   "id": "a10",
+   "side": "allies",
+   "type": "infantry",
+   "x": 14,
+   "y": 8
+  },
+  {
+   "id": "a11",
+   "side": "allies",
+   "type": "armor",
+   "x": 4,
+   "y": 8
+  },
+  {
+   "id": "a12",
+   "side": "allies",
+   "type": "armor",
+   "x": 20,
+   "y": 8
+  },
+  {
+   "id": "a13",
+   "side": "allies",
+   "type": "artillery",
+   "x": 10,
+   "y": 8
+  },
+  {
+   "id": "a14",
+   "side": "allies",
+   "type": "artillery",
+   "x": 22,
+   "y": 8
+  }
+ ]
+}

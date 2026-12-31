@@ -1,0 +1,463 @@
+{
+ "id": "yelnya-timochenko",
+ "name": "Ielnia : l'assaut de Timochenko — juillet 1941",
+ "source": "Mémoire 44 — Campaign Book vol. 1 (en anglais), scénario 38 / 1774, p. 90. Carte relevée sur une grille, comptes conformes à la légende.",
+ "board": "campagne",
+ "sides": {
+  "allies": {
+   "name": "Soviétiques",
+   "adj": "soviétique"
+  },
+  "axis": {
+   "name": "Allemands",
+   "adj": "allemande"
+  }
+ },
+ "modules": {
+  "required": [],
+  "optional": []
+ },
+ "firstPlayer": "allies",
+ "medalsToWin": 6,
+ "handSize": {
+  "axis": 4,
+  "allies": 5
+ },
+ "homeEdge": {
+  "allies": "bottom",
+  "axis": "top"
+ },
+ "objectives": [
+  {
+   "id": "yelnya",
+   "name": "Ielnia",
+   "side": "allies",
+   "x": 12,
+   "y": 4,
+   "medals": 1,
+   "permanent": false
+  }
+ ],
+ "zoneObjectives": [],
+ "rules": {
+  "commissar": "allies",
+  "riverLinks": [
+   [
+    10,
+    4,
+    12,
+    4
+   ],
+   [
+    14,
+    4,
+    12,
+    4
+   ]
+  ],
+  "train": {
+   "side": "axis",
+   "line": [
+    [
+     13,
+     3
+    ],
+    [
+     14,
+     2
+    ],
+    [
+     15,
+     1
+    ],
+    [
+     17,
+     1
+    ],
+    [
+     19,
+     1
+    ],
+    [
+     20,
+     0
+    ]
+   ],
+   "station": [
+    13,
+    3
+   ],
+   "cargo": [
+    {
+     "type": "infantry"
+    },
+    {
+     "type": "infantry"
+    }
+   ]
+  }
+ },
+ "briefing": {
+  "axis": [
+   "Votre saillant avance loin vers Moscou : gardez Ielnia.",
+   "Vous prenez 4 cartes de Commandement.",
+   "Ielnia : 1 médaille pour l'ennemi tant qu'il l'occupe.",
+   "Votre train de ravitaillement roule de 1 à 3 hexagones sur la voie ; à la gare, les unités transportées descendent.",
+   "Élite (écusson) : infanterie, 2 hexagones et combat ; blindés, 4 chars."
+  ],
+  "allies": [
+   "Écrasez le saillant allemand.",
+   "Vous prenez 5 cartes de Commandement. Vous jouez en premier.",
+   "Ielnia : 1 médaille tant que vous l'occupez.",
+   "Commissaire politique : la carte jouée passe d'abord sous le commissaire et ne sert qu'au tour suivant (sauf Reconnaissance et Contre-attaque)."
+  ]
+ },
+ "victory": "6 médailles. Ielnia : 1 médaille pour les Alliés tant qu'ils l'occupent.",
+ "front": "est",
+ "year": 1941,
+ "hexes": [
+  {
+   "x": 0,
+   "y": 0,
+   "terrain": "river"
+  },
+  {
+   "x": 20,
+   "y": 0,
+   "terrain": "rail"
+  },
+  {
+   "x": 1,
+   "y": 1,
+   "terrain": "river"
+  },
+  {
+   "x": 5,
+   "y": 1,
+   "terrain": "hill"
+  },
+  {
+   "x": 7,
+   "y": 1,
+   "terrain": "hill"
+  },
+  {
+   "x": 15,
+   "y": 1,
+   "terrain": "rail"
+  },
+  {
+   "x": 17,
+   "y": 1,
+   "terrain": "rail"
+  },
+  {
+   "x": 19,
+   "y": 1,
+   "terrain": "rail"
+  },
+  {
+   "x": 2,
+   "y": 2,
+   "terrain": "river"
+  },
+  {
+   "x": 4,
+   "y": 2,
+   "terrain": "river",
+   "ford": true
+  },
+  {
+   "x": 6,
+   "y": 2,
+   "terrain": "river"
+  },
+  {
+   "x": 8,
+   "y": 2,
+   "terrain": "river"
+  },
+  {
+   "x": 14,
+   "y": 2,
+   "terrain": "rail"
+  },
+  {
+   "x": 20,
+   "y": 2,
+   "obstacles": [
+    "sandbags"
+   ]
+  },
+  {
+   "x": 22,
+   "y": 2,
+   "terrain": "hill"
+  },
+  {
+   "x": 3,
+   "y": 3,
+   "obstacles": [
+    "sandbags"
+   ]
+  },
+  {
+   "x": 7,
+   "y": 3,
+   "terrain": "hill"
+  },
+  {
+   "x": 9,
+   "y": 3,
+   "terrain": "river",
+   "ford": true
+  },
+  {
+   "x": 13,
+   "y": 3,
+   "terrain": "station",
+   "rail": true
+  },
+  {
+   "x": 17,
+   "y": 3,
+   "terrain": "hill"
+  },
+  {
+   "x": 6,
+   "y": 4,
+   "obstacles": [
+    "sandbags"
+   ]
+  },
+  {
+   "x": 10,
+   "y": 4,
+   "terrain": "river"
+  },
+  {
+   "x": 12,
+   "y": 4,
+   "terrain": "village"
+  },
+  {
+   "x": 14,
+   "y": 4,
+   "terrain": "river"
+  },
+  {
+   "x": 16,
+   "y": 4,
+   "terrain": "river"
+  },
+  {
+   "x": 18,
+   "y": 4,
+   "terrain": "hill"
+  },
+  {
+   "x": 9,
+   "y": 5,
+   "terrain": "hill",
+   "obstacles": [
+    "sandbags"
+   ]
+  },
+  {
+   "x": 13,
+   "y": 5,
+   "obstacles": [
+    "sandbags"
+   ]
+  },
+  {
+   "x": 15,
+   "y": 5,
+   "terrain": "hill"
+  },
+  {
+   "x": 17,
+   "y": 5,
+   "terrain": "hill"
+  }
+ ],
+ "units": [
+  {
+   "id": "g1",
+   "side": "axis",
+   "type": "infantry",
+   "x": 6,
+   "y": 0
+  },
+  {
+   "id": "g2",
+   "side": "axis",
+   "type": "infantry",
+   "x": 22,
+   "y": 0
+  },
+  {
+   "id": "g3",
+   "side": "axis",
+   "type": "infantry",
+   "x": 20,
+   "y": 2
+  },
+  {
+   "id": "g4",
+   "side": "axis",
+   "type": "infantry",
+   "x": 3,
+   "y": 3
+  },
+  {
+   "id": "g5",
+   "side": "axis",
+   "type": "infantry",
+   "x": 9,
+   "y": 5
+  },
+  {
+   "id": "g6",
+   "side": "axis",
+   "type": "infantry",
+   "x": 13,
+   "y": 5
+  },
+  {
+   "id": "g7",
+   "side": "axis",
+   "type": "infantry",
+   "x": 6,
+   "y": 4,
+   "badge": "elite"
+  },
+  {
+   "id": "g8",
+   "side": "axis",
+   "type": "artillery",
+   "x": 12,
+   "y": 2
+  },
+  {
+   "id": "g9",
+   "side": "axis",
+   "type": "armor",
+   "x": 18,
+   "y": 4
+  },
+  {
+   "id": "a1",
+   "side": "allies",
+   "type": "infantry",
+   "x": 0,
+   "y": 6,
+   "nation": "ru"
+  },
+  {
+   "id": "a2",
+   "side": "allies",
+   "type": "infantry",
+   "x": 24,
+   "y": 6,
+   "nation": "ru"
+  },
+  {
+   "id": "a3",
+   "side": "allies",
+   "type": "infantry",
+   "x": 1,
+   "y": 7,
+   "nation": "ru"
+  },
+  {
+   "id": "a4",
+   "side": "allies",
+   "type": "infantry",
+   "x": 23,
+   "y": 7,
+   "nation": "ru"
+  },
+  {
+   "id": "a5",
+   "side": "allies",
+   "type": "infantry",
+   "x": 2,
+   "y": 8,
+   "nation": "ru"
+  },
+  {
+   "id": "a6",
+   "side": "allies",
+   "type": "infantry",
+   "x": 6,
+   "y": 8,
+   "nation": "ru"
+  },
+  {
+   "id": "a7",
+   "side": "allies",
+   "type": "infantry",
+   "x": 12,
+   "y": 8,
+   "nation": "ru"
+  },
+  {
+   "id": "a8",
+   "side": "allies",
+   "type": "infantry",
+   "x": 18,
+   "y": 8,
+   "nation": "ru"
+  },
+  {
+   "id": "a9",
+   "side": "allies",
+   "type": "infantry",
+   "x": 22,
+   "y": 8,
+   "nation": "ru"
+  },
+  {
+   "id": "a10",
+   "side": "allies",
+   "type": "armor",
+   "x": 0,
+   "y": 8,
+   "nation": "ru"
+  },
+  {
+   "id": "a11",
+   "side": "allies",
+   "type": "armor",
+   "x": 10,
+   "y": 8,
+   "nation": "ru"
+  },
+  {
+   "id": "a12",
+   "side": "allies",
+   "type": "armor",
+   "x": 14,
+   "y": 8,
+   "nation": "ru"
+  },
+  {
+   "id": "a13",
+   "side": "allies",
+   "type": "armor",
+   "x": 24,
+   "y": 8,
+   "nation": "ru"
+  },
+  {
+   "id": "train",
+   "side": "axis",
+   "type": "artillery",
+   "x": 19,
+   "y": 1,
+   "badge": "train"
+  }
+ ],
+ "note": "Si le wagon est détruit avant la gare, l'unité qu'il transporte est perdue, sans médaille (le livret ne le précise pas)."
+}

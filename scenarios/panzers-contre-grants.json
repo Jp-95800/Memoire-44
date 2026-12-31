@@ -1,0 +1,275 @@
+{
+ "id": "panzers-contre-grants",
+ "name": "Panzers contre Grants — 27 mai 1942",
+ "source": "Mémoire 44 — Théâtre méditerranéen, scénario 05 / 4231 (« 96-memoire-44-mediterranean-theater-regle.pdf », p. 20-21). Carte relevée sur une grille, comptes conformes à la légende.",
+ "board": "desert",
+ "sides": {
+  "allies": {
+   "name": "Britanniques",
+   "adj": "britannique"
+  },
+  "axis": {
+   "name": "Allemands",
+   "adj": "allemande"
+  }
+ },
+ "modules": {
+  "required": [],
+  "optional": []
+ },
+ "firstPlayer": "axis",
+ "medalsToWin": 5,
+ "handSize": {
+  "axis": 6,
+  "allies": 4
+ },
+ "homeEdge": {
+  "allies": "bottom",
+  "axis": "top"
+ },
+ "objectives": [],
+ "zoneObjectives": [
+  {
+   "id": "qg",
+   "name": "QG britannique",
+   "side": "axis",
+   "hexes": [
+    {
+     "x": 14,
+     "y": 8
+    }
+   ],
+   "medals": 1,
+   "permanent": true,
+   "turnStart": true
+  }
+ ],
+ "rules": {
+  "desert": true,
+  "armorMove": {
+   "allies": 2
+  },
+  "bcf": "allies",
+  "hq": {
+   "allies": [
+    14,
+    8
+   ]
+  }
+ },
+ "briefing": {
+  "axis": [
+   "Deux divisions blindées convergent : écrasez la brigade de Grants avant qu'elle ne se replie.",
+   "Vous prenez 6 cartes de Commandement. Vous jouez en premier.",
+   "Le QG britannique rapporte une médaille définitive si vous l'occupez encore au début de votre tour suivant.",
+   "Règles du désert : après une prise de terrain, un blindé peut avancer d'un hexagone de plus puis combattre de nouveau.",
+   "Quartier général ennemi : si vous le prenez, l'adversaire perd une carte et joue avec une carte de moins."
+  ],
+  "allies": [
+   "Vos nouveaux chars Grant frappent fort : tenez le temps que la brigade se rassemble.",
+   "Vous prenez 4 cartes de Commandement.",
+   "Vos deux unités de Grants (écusson) ont 4 chars.",
+   "Protégez votre QG.",
+   "Vos blindés ne se déplacent que de 1 ou 2 hexagones (et combattent).",
+   "Flegme britannique : une de vos unités réduite à 1 figurine au corps à corps, sans reculer, riposte aussitôt avec 1 dé.",
+   "Règles du désert : après une prise de terrain, un blindé peut avancer d'un hexagone de plus puis combattre de nouveau.",
+   "Quartier général : le camp qui perd le sien rend une carte au hasard et joue avec une carte de moins tant qu'il ne l'a pas repris.",
+   "Élite (écusson) : infanterie, 2 hexagones et combat ; blindés, 4 chars."
+  ]
+ },
+ "victory": "5 médailles. Le QG britannique, tenu par l'Axe jusqu'au début de son tour suivant : 1 médaille définitive.",
+ "note": "Le livret retire la tuile du QG une fois la médaille gagnée ; le jeu la laisse en place, sans autre effet que de rendre la carte perdue s'il est repris.",
+ "front": "mediterranee",
+ "year": 1942,
+ "hexes": [
+  {
+   "x": 0,
+   "y": 2,
+   "terrain": "hill"
+  },
+  {
+   "x": 18,
+   "y": 2,
+   "terrain": "hill"
+  },
+  {
+   "x": 20,
+   "y": 2,
+   "terrain": "palmGrove"
+  },
+  {
+   "x": 1,
+   "y": 3,
+   "terrain": "hill"
+  },
+  {
+   "x": 21,
+   "y": 3,
+   "terrain": "palmGrove"
+  },
+  {
+   "x": 18,
+   "y": 4,
+   "terrain": "hill"
+  },
+  {
+   "x": 22,
+   "y": 4,
+   "terrain": "palmGrove"
+  },
+  {
+   "x": 19,
+   "y": 5,
+   "terrain": "hill"
+  },
+  {
+   "x": 21,
+   "y": 7,
+   "terrain": "hill"
+  },
+  {
+   "x": 14,
+   "y": 8,
+   "terrain": "hq"
+  }
+ ],
+ "units": [
+  {
+   "id": "g1",
+   "side": "axis",
+   "type": "infantry",
+   "x": 3,
+   "y": 1
+  },
+  {
+   "id": "g2",
+   "side": "axis",
+   "type": "infantry",
+   "x": 13,
+   "y": 1
+  },
+  {
+   "id": "g3",
+   "side": "axis",
+   "type": "armor",
+   "x": 4,
+   "y": 2
+  },
+  {
+   "id": "g4",
+   "side": "axis",
+   "type": "armor",
+   "x": 6,
+   "y": 2
+  },
+  {
+   "id": "g5",
+   "side": "axis",
+   "type": "armor",
+   "x": 12,
+   "y": 2
+  },
+  {
+   "id": "g6",
+   "side": "axis",
+   "type": "armor",
+   "x": 14,
+   "y": 2
+  },
+  {
+   "id": "g7",
+   "side": "axis",
+   "type": "armor",
+   "x": 22,
+   "y": 2
+  },
+  {
+   "id": "g8",
+   "side": "axis",
+   "type": "armor",
+   "x": 24,
+   "y": 2
+  },
+  {
+   "id": "g9",
+   "side": "axis",
+   "type": "armor",
+   "x": 23,
+   "y": 3
+  },
+  {
+   "id": "a1",
+   "side": "allies",
+   "type": "armor",
+   "x": 1,
+   "y": 7
+  },
+  {
+   "id": "a2",
+   "side": "allies",
+   "type": "armor",
+   "x": 9,
+   "y": 7
+  },
+  {
+   "id": "a3",
+   "side": "allies",
+   "type": "armor",
+   "x": 20,
+   "y": 8
+  },
+  {
+   "id": "a4",
+   "side": "allies",
+   "type": "armor",
+   "x": 14,
+   "y": 6,
+   "badge": "elite",
+   "figs": 4
+  },
+  {
+   "id": "a5",
+   "side": "allies",
+   "type": "armor",
+   "x": 5,
+   "y": 7,
+   "badge": "elite",
+   "figs": 4
+  },
+  {
+   "id": "a6",
+   "side": "allies",
+   "type": "infantry",
+   "x": 3,
+   "y": 7
+  },
+  {
+   "id": "a7",
+   "side": "allies",
+   "type": "infantry",
+   "x": 17,
+   "y": 7
+  },
+  {
+   "id": "a8",
+   "side": "allies",
+   "type": "infantry",
+   "x": 8,
+   "y": 8
+  },
+  {
+   "id": "a9",
+   "side": "allies",
+   "type": "infantry",
+   "x": 10,
+   "y": 8
+  },
+  {
+   "id": "a10",
+   "side": "allies",
+   "type": "infantry",
+   "x": 14,
+   "y": 8
+  }
+ ]
+}

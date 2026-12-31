@@ -1,0 +1,476 @@
+{
+ "id": "wn21-trout",
+ "name": "Wn21 « Trout » — 6 juin 1944",
+ "source": "Mémoire 44 — livret bonus New Flight Plan (« mm_new flight plan_bonus_fr.pdf »), scénario 3, p. 4. Carte relevée sur une grille, comptes conformes à la légende.",
+ "board": "campagne",
+ "sides": {
+  "allies": {
+   "name": "Britanniques",
+   "adj": "britannique"
+  },
+  "axis": {
+   "name": "Allemands",
+   "adj": "allemande"
+  }
+ },
+ "modules": {
+  "required": [],
+  "optional": []
+ },
+ "firstPlayer": "allies",
+ "medalsToWin": 7,
+ "handSize": {
+  "axis": 5,
+  "allies": 6
+ },
+ "homeEdge": {
+  "allies": "bottom",
+  "axis": "top"
+ },
+ "objectives": [
+  {
+   "id": "chateau",
+   "name": "Château",
+   "side": "allies",
+   "x": 6,
+   "y": 0,
+   "medals": 1,
+   "permanent": false
+  },
+  {
+   "id": "bunker",
+   "name": "Bunker éloigné",
+   "side": "allies",
+   "x": 20,
+   "y": 0,
+   "medals": 1,
+   "permanent": false
+  }
+ ],
+ "zoneObjectives": [],
+ "rules": {
+  "bcf": "allies"
+ },
+ "briefing": {
+  "axis": [
+   "Vos nids de résistance de Lion-sur-Mer doivent coûter cher aux commandos.",
+   "Vous prenez 5 cartes de Commandement.",
+   "Votre unité de blindés n'a que 2 chars ; elle vaut quand même 1 médaille.",
+   "Mortier : sans bouger, il tire jusqu'à 4 hexagones, sans ligne de mire.",
+   "Tireur d'élite (écusson) : 1 dé jusqu'à 5 hexagones, sans tenir compte des protections ; jamais contre des blindés.",
+   "Mitrailleuse : sans bouger, une étoile touche aussi l'infanterie.",
+   "Arme antichar : sans bouger, une étoile touche aussi les blindés."
+  ],
+  "allies": [
+   "Remontez la côte et faites taire la position fortifiée.",
+   "Vous prenez 6 cartes de Commandement. Vous jouez en premier.",
+   "Le château et le bunker le plus éloigné : 1 médaille chacun tant que vous les occupez.",
+   "Flegme britannique : une de vos unités réduite à 1 figurine au corps à corps, sans reculer, riposte aussitôt avec 1 dé.",
+   "Élite (écusson) : infanterie, 2 hexagones et combat ; blindés, 4 chars."
+  ]
+ },
+ "victory": "7 médailles. Château et bunker du haut : 1 médaille chacun pour les Alliés tant qu'ils les occupent.",
+ "front": "ouest",
+ "year": 1944,
+ "hexes": [
+  {
+   "x": 6,
+   "y": 0,
+   "terrain": "chateau"
+  },
+  {
+   "x": 10,
+   "y": 0,
+   "terrain": "village"
+  },
+  {
+   "x": 14,
+   "y": 0,
+   "obstacles": [
+    "barbed"
+   ]
+  },
+  {
+   "x": 20,
+   "y": 0,
+   "obstacles": [
+    "bunker"
+   ]
+  },
+  {
+   "x": 24,
+   "y": 0,
+   "terrain": "beach"
+  },
+  {
+   "x": 1,
+   "y": 1,
+   "terrain": "forest"
+  },
+  {
+   "x": 13,
+   "y": 1,
+   "obstacles": [
+    "barbed"
+   ]
+  },
+  {
+   "x": 15,
+   "y": 1,
+   "obstacles": [
+    "bunker"
+   ]
+  },
+  {
+   "x": 23,
+   "y": 1,
+   "terrain": "beach",
+   "obstacles": [
+    "antitank"
+   ]
+  },
+  {
+   "x": 4,
+   "y": 2,
+   "terrain": "forest"
+  },
+  {
+   "x": 8,
+   "y": 2,
+   "terrain": "village",
+   "obstacles": [
+    "sandbags"
+   ]
+  },
+  {
+   "x": 12,
+   "y": 2,
+   "terrain": "village"
+  },
+  {
+   "x": 14,
+   "y": 2,
+   "obstacles": [
+    "barbed"
+   ]
+  },
+  {
+   "x": 20,
+   "y": 2,
+   "obstacles": [
+    "bunker"
+   ]
+  },
+  {
+   "x": 24,
+   "y": 2,
+   "terrain": "beach"
+  },
+  {
+   "x": 15,
+   "y": 3,
+   "obstacles": [
+    "barbed"
+   ]
+  },
+  {
+   "x": 17,
+   "y": 3,
+   "obstacles": [
+    "bunker"
+   ]
+  },
+  {
+   "x": 23,
+   "y": 3,
+   "terrain": "beach",
+   "obstacles": [
+    "antitank"
+   ]
+  },
+  {
+   "x": 2,
+   "y": 4,
+   "terrain": "forest"
+  },
+  {
+   "x": 8,
+   "y": 4,
+   "terrain": "village"
+  },
+  {
+   "x": 12,
+   "y": 4,
+   "terrain": "village"
+  },
+  {
+   "x": 16,
+   "y": 4,
+   "obstacles": [
+    "barbed"
+   ]
+  },
+  {
+   "x": 18,
+   "y": 4,
+   "obstacles": [
+    "barbed"
+   ]
+  },
+  {
+   "x": 20,
+   "y": 4,
+   "obstacles": [
+    "barbed"
+   ]
+  },
+  {
+   "x": 22,
+   "y": 4,
+   "obstacles": [
+    "barbed"
+   ]
+  },
+  {
+   "x": 24,
+   "y": 4,
+   "terrain": "beach"
+  },
+  {
+   "x": 5,
+   "y": 5,
+   "terrain": "forest"
+  },
+  {
+   "x": 15,
+   "y": 5,
+   "terrain": "village"
+  },
+  {
+   "x": 23,
+   "y": 5,
+   "terrain": "beach",
+   "obstacles": [
+    "antitank"
+   ]
+  },
+  {
+   "x": 10,
+   "y": 6,
+   "terrain": "church"
+  },
+  {
+   "x": 20,
+   "y": 6,
+   "terrain": "village"
+  },
+  {
+   "x": 24,
+   "y": 6,
+   "terrain": "beach"
+  },
+  {
+   "x": 1,
+   "y": 7,
+   "terrain": "cemetery"
+  },
+  {
+   "x": 7,
+   "y": 7,
+   "terrain": "village"
+  },
+  {
+   "x": 13,
+   "y": 7,
+   "terrain": "village"
+  },
+  {
+   "x": 17,
+   "y": 7,
+   "terrain": "village"
+  },
+  {
+   "x": 23,
+   "y": 7,
+   "terrain": "beach",
+   "obstacles": [
+    "antitank"
+   ]
+  },
+  {
+   "x": 4,
+   "y": 8,
+   "terrain": "forest"
+  },
+  {
+   "x": 24,
+   "y": 8,
+   "terrain": "beach"
+  }
+ ],
+ "units": [
+  {
+   "id": "g1",
+   "side": "axis",
+   "type": "armor",
+   "x": 2,
+   "y": 0,
+   "figs": 2
+  },
+  {
+   "id": "g2",
+   "side": "axis",
+   "type": "infantry",
+   "x": 6,
+   "y": 0,
+   "badge": "mortar1942"
+  },
+  {
+   "id": "g3",
+   "side": "axis",
+   "type": "infantry",
+   "x": 15,
+   "y": 1,
+   "badge": "mortar1942"
+  },
+  {
+   "id": "g4",
+   "side": "axis",
+   "type": "infantry",
+   "x": 20,
+   "y": 0
+  },
+  {
+   "id": "g5",
+   "side": "axis",
+   "type": "infantry",
+   "x": 1,
+   "y": 1
+  },
+  {
+   "id": "g6",
+   "side": "axis",
+   "type": "infantry",
+   "x": 8,
+   "y": 2
+  },
+  {
+   "id": "g7",
+   "side": "axis",
+   "type": "infantry",
+   "x": 12,
+   "y": 2,
+   "badge": "sniper"
+  },
+  {
+   "id": "g8",
+   "side": "axis",
+   "type": "infantry",
+   "x": 15,
+   "y": 5,
+   "badge": "sniper"
+  },
+  {
+   "id": "g9",
+   "side": "axis",
+   "type": "infantry",
+   "x": 20,
+   "y": 2,
+   "badge": "mg1942"
+  },
+  {
+   "id": "g10",
+   "side": "axis",
+   "type": "infantry",
+   "x": 17,
+   "y": 3,
+   "badge": "at1942"
+  },
+  {
+   "id": "a1",
+   "side": "allies",
+   "type": "infantry",
+   "x": 1,
+   "y": 7,
+   "badge": "elite"
+  },
+  {
+   "id": "a2",
+   "side": "allies",
+   "type": "infantry",
+   "x": 2,
+   "y": 8,
+   "badge": "elite"
+  },
+  {
+   "id": "a3",
+   "side": "allies",
+   "type": "infantry",
+   "x": 4,
+   "y": 8,
+   "badge": "elite"
+  },
+  {
+   "id": "a4",
+   "side": "allies",
+   "type": "infantry",
+   "x": 10,
+   "y": 8,
+   "badge": "elite"
+  },
+  {
+   "id": "a5",
+   "side": "allies",
+   "type": "infantry",
+   "x": 12,
+   "y": 8,
+   "badge": "elite"
+  },
+  {
+   "id": "a6",
+   "side": "allies",
+   "type": "infantry",
+   "x": 14,
+   "y": 8,
+   "badge": "elite"
+  },
+  {
+   "id": "a7",
+   "side": "allies",
+   "type": "infantry",
+   "x": 18,
+   "y": 8,
+   "badge": "elite"
+  },
+  {
+   "id": "a8",
+   "side": "allies",
+   "type": "infantry",
+   "x": 20,
+   "y": 8,
+   "badge": "elite"
+  },
+  {
+   "id": "a9",
+   "side": "allies",
+   "type": "infantry",
+   "x": 24,
+   "y": 8,
+   "badge": "elite"
+  },
+  {
+   "id": "a10",
+   "side": "allies",
+   "type": "armor",
+   "x": 6,
+   "y": 8
+  },
+  {
+   "id": "a11",
+   "side": "allies",
+   "type": "armor",
+   "x": 22,
+   "y": 8
+  }
+ ]
+}

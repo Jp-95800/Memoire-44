@@ -1,0 +1,571 @@
+{
+ "id": "ivanovskoie",
+ "name": "Tête de pont d'Ivanovskoïe — juillet 1941",
+ "source": "Mémoire 44 — Campaign Book vol. 1 (en anglais), scénario 45 / 4100, p. 102. Carte relevée sur une grille, comptes conformes à la légende.",
+ "board": "campagne",
+ "sides": {
+  "allies": {
+   "name": "Soviétiques",
+   "adj": "soviétique"
+  },
+  "axis": {
+   "name": "Allemands",
+   "adj": "allemande"
+  }
+ },
+ "modules": {
+  "required": [],
+  "optional": []
+ },
+ "firstPlayer": "allies",
+ "medalsToWin": 5,
+ "handSize": {
+  "axis": 6,
+  "allies": 4
+ },
+ "homeEdge": {
+  "allies": "bottom",
+  "axis": "top"
+ },
+ "objectives": [
+  {
+   "id": "ivanovskoie",
+   "name": "Ivanovskoïe",
+   "side": "allies",
+   "x": 1,
+   "y": 3,
+   "medals": 1,
+   "permanent": false
+  },
+  {
+   "id": "pont-louga",
+   "name": "Pont de la Louga",
+   "side": "allies",
+   "x": 16,
+   "y": 4,
+   "medals": 1,
+   "permanent": false
+  }
+ ],
+ "zoneObjectives": [],
+ "rules": {
+  "blitz": true,
+  "commissar": "allies",
+  "artilleryLOS": true,
+  "sabotage": [
+   {
+    "side": "allies",
+    "x": 20,
+    "y": 2,
+    "name": "Dépôt de ravitaillement",
+    "slowArmor": true
+   }
+  ],
+  "riverBreaks": [
+   [
+    16,
+    2,
+    18,
+    2
+   ],
+   [
+    16,
+    2,
+    17,
+    3
+   ]
+  ]
+ },
+ "briefing": {
+  "axis": [
+   "Tenez seuls la tête de pont, attaqués de tous les côtés.",
+   "Vous prenez 6 cartes de Commandement.",
+   "Ivanovskoïe et le pont de la Louga : 1 médaille chacun pour l'ennemi tant qu'il les occupe.",
+   "Si l'ennemi détruit votre dépôt, vos blindés sont ralentis.",
+   "Toute artillerie doit voir sa cible.",
+   "Blitz : une Reconnaissance peut se jouer en Attaque aérienne dans sa section (1 dé par hexagone).",
+   "Élite (écusson) : infanterie, 2 hexagones et combat ; blindés, 4 chars."
+  ],
+  "allies": [
+   "Écrasez la tête de pont : une partie de vos troupes est déjà derrière les lignes.",
+   "Vous prenez 4 cartes de Commandement. Vous jouez en premier.",
+   "Ivanovskoïe et le pont de la Louga : 1 médaille chacun tant que vous les occupez.",
+   "Sur le dépôt ennemi, une unité peut tenter de le détruire au lieu de combattre : une étoile suffit, et les blindés ennemis sont ralentis.",
+   "Toute artillerie doit voir sa cible. Vos unités parties du bord ennemi reculent vers votre bord.",
+   "Commissaire politique : la carte jouée passe d'abord sous le commissaire et ne sert qu'au tour suivant (sauf Reconnaissance et Contre-attaque).",
+   "Blitz : vos blindés ne se déplacent que de 2 hexagones.",
+   "Élite (écusson) : infanterie, 2 hexagones et combat ; blindés, 4 chars."
+  ]
+ },
+ "victory": "5 médailles. Ivanovskoïe et le pont de la Louga : 1 médaille chacun pour les Alliés tant qu'ils les occupent.",
+ "note": "Détruire le dépôt ne rapporte pas de médaille : le livret n'en parle pas.",
+ "front": "est",
+ "year": 1941,
+ "hexes": [
+  {
+   "x": 0,
+   "y": 0,
+   "terrain": "village",
+   "road": true
+  },
+  {
+   "x": 18,
+   "y": 0,
+   "terrain": "river"
+  },
+  {
+   "x": 1,
+   "y": 1,
+   "terrain": "road"
+  },
+  {
+   "x": 3,
+   "y": 1,
+   "terrain": "forest"
+  },
+  {
+   "x": 5,
+   "y": 1,
+   "terrain": "forest"
+  },
+  {
+   "x": 11,
+   "y": 1,
+   "terrain": "forest"
+  },
+  {
+   "x": 13,
+   "y": 1,
+   "terrain": "forest"
+  },
+  {
+   "x": 15,
+   "y": 1,
+   "terrain": "forest"
+  },
+  {
+   "x": 19,
+   "y": 1,
+   "terrain": "river"
+  },
+  {
+   "x": 21,
+   "y": 1,
+   "terrain": "forest"
+  },
+  {
+   "x": 23,
+   "y": 1,
+   "terrain": "forest"
+  },
+  {
+   "x": 0,
+   "y": 2,
+   "terrain": "pond"
+  },
+  {
+   "x": 2,
+   "y": 2,
+   "terrain": "river",
+   "obstacles": [
+    "bridge"
+   ],
+   "road": true
+  },
+  {
+   "x": 4,
+   "y": 2,
+   "terrain": "river",
+   "ford": true
+  },
+  {
+   "x": 6,
+   "y": 2,
+   "terrain": "river",
+   "ford": true
+  },
+  {
+   "x": 8,
+   "y": 2,
+   "terrain": "river",
+   "ford": true
+  },
+  {
+   "x": 10,
+   "y": 2,
+   "terrain": "river",
+   "ford": true
+  },
+  {
+   "x": 12,
+   "y": 2,
+   "terrain": "river",
+   "ford": true
+  },
+  {
+   "x": 14,
+   "y": 2,
+   "terrain": "river",
+   "ford": true
+  },
+  {
+   "x": 16,
+   "y": 2,
+   "terrain": "river",
+   "ford": true
+  },
+  {
+   "x": 18,
+   "y": 2,
+   "terrain": "river"
+  },
+  {
+   "x": 20,
+   "y": 2,
+   "terrain": "depot",
+   "obstacles": [
+    "sandbags"
+   ]
+  },
+  {
+   "x": 1,
+   "y": 3,
+   "terrain": "village",
+   "obstacles": [
+    "sandbags"
+   ],
+   "road": true
+  },
+  {
+   "x": 5,
+   "y": 3,
+   "terrain": "forest"
+  },
+  {
+   "x": 9,
+   "y": 3,
+   "terrain": "forest"
+  },
+  {
+   "x": 13,
+   "y": 3,
+   "terrain": "forest"
+  },
+  {
+   "x": 17,
+   "y": 3,
+   "terrain": "river"
+  },
+  {
+   "x": 21,
+   "y": 3,
+   "obstacles": [
+    "sandbags"
+   ]
+  },
+  {
+   "x": 0,
+   "y": 4,
+   "terrain": "road"
+  },
+  {
+   "x": 16,
+   "y": 4,
+   "terrain": "river",
+   "obstacles": [
+    "bridge"
+   ]
+  },
+  {
+   "x": 18,
+   "y": 4,
+   "terrain": "village"
+  },
+  {
+   "x": 1,
+   "y": 5,
+   "terrain": "road"
+  },
+  {
+   "x": 7,
+   "y": 5,
+   "terrain": "forest",
+   "obstacles": [
+    "sandbags"
+   ]
+  },
+  {
+   "x": 11,
+   "y": 5,
+   "terrain": "forest",
+   "obstacles": [
+    "sandbags"
+   ]
+  },
+  {
+   "x": 17,
+   "y": 5,
+   "terrain": "river"
+  },
+  {
+   "x": 19,
+   "y": 5,
+   "terrain": "marsh"
+  },
+  {
+   "x": 21,
+   "y": 5,
+   "terrain": "forest"
+  },
+  {
+   "x": 2,
+   "y": 6,
+   "terrain": "road"
+  },
+  {
+   "x": 4,
+   "y": 6,
+   "terrain": "forest"
+  },
+  {
+   "x": 14,
+   "y": 6,
+   "terrain": "marsh"
+  },
+  {
+   "x": 16,
+   "y": 6,
+   "terrain": "river"
+  },
+  {
+   "x": 20,
+   "y": 6,
+   "terrain": "forest"
+  },
+  {
+   "x": 22,
+   "y": 6,
+   "terrain": "forest"
+  },
+  {
+   "x": 3,
+   "y": 7,
+   "terrain": "road"
+  },
+  {
+   "x": 5,
+   "y": 7,
+   "terrain": "forest"
+  },
+  {
+   "x": 7,
+   "y": 7,
+   "terrain": "forest"
+  },
+  {
+   "x": 9,
+   "y": 7,
+   "terrain": "forest"
+  },
+  {
+   "x": 11,
+   "y": 7,
+   "terrain": "forest"
+  },
+  {
+   "x": 13,
+   "y": 7,
+   "terrain": "marsh"
+  },
+  {
+   "x": 17,
+   "y": 7,
+   "terrain": "river"
+  },
+  {
+   "x": 4,
+   "y": 8,
+   "terrain": "road"
+  },
+  {
+   "x": 18,
+   "y": 8,
+   "terrain": "river"
+  }
+ ],
+ "units": [
+  {
+   "id": "g1",
+   "side": "axis",
+   "type": "infantry",
+   "x": 20,
+   "y": 2
+  },
+  {
+   "id": "g2",
+   "side": "axis",
+   "type": "infantry",
+   "x": 11,
+   "y": 5
+  },
+  {
+   "id": "g3",
+   "side": "axis",
+   "type": "infantry",
+   "x": 7,
+   "y": 5,
+   "badge": "elite"
+  },
+  {
+   "id": "g4",
+   "side": "axis",
+   "type": "artillery",
+   "x": 1,
+   "y": 3
+  },
+  {
+   "id": "g5",
+   "side": "axis",
+   "type": "artillery",
+   "x": 21,
+   "y": 3
+  },
+  {
+   "id": "g6",
+   "side": "axis",
+   "type": "armor",
+   "x": 5,
+   "y": 3
+  },
+  {
+   "id": "g7",
+   "side": "axis",
+   "type": "armor",
+   "x": 13,
+   "y": 3
+  },
+  {
+   "id": "g8",
+   "side": "axis",
+   "type": "armor",
+   "x": 21,
+   "y": 5
+  },
+  {
+   "id": "a1",
+   "side": "allies",
+   "type": "infantry",
+   "x": 4,
+   "y": 0,
+   "nation": "ru"
+  },
+  {
+   "id": "a2",
+   "side": "allies",
+   "type": "infantry",
+   "x": 14,
+   "y": 0,
+   "nation": "ru"
+  },
+  {
+   "id": "a3",
+   "side": "allies",
+   "type": "infantry",
+   "x": 22,
+   "y": 0,
+   "nation": "ru"
+  },
+  {
+   "id": "a4",
+   "side": "allies",
+   "type": "infantry",
+   "x": 24,
+   "y": 0,
+   "nation": "ru"
+  },
+  {
+   "id": "a5",
+   "side": "allies",
+   "type": "infantry",
+   "x": 19,
+   "y": 7,
+   "nation": "ru"
+  },
+  {
+   "id": "a6",
+   "side": "allies",
+   "type": "infantry",
+   "x": 21,
+   "y": 7,
+   "nation": "ru"
+  },
+  {
+   "id": "a7",
+   "side": "allies",
+   "type": "infantry",
+   "x": 23,
+   "y": 7,
+   "nation": "ru"
+  },
+  {
+   "id": "a8",
+   "side": "allies",
+   "type": "infantry",
+   "x": 8,
+   "y": 8,
+   "nation": "ru"
+  },
+  {
+   "id": "a9",
+   "side": "allies",
+   "type": "infantry",
+   "x": 10,
+   "y": 8,
+   "nation": "ru"
+  },
+  {
+   "id": "a10",
+   "side": "allies",
+   "type": "infantry",
+   "x": 12,
+   "y": 8,
+   "nation": "ru"
+  },
+  {
+   "id": "a11",
+   "side": "allies",
+   "type": "armor",
+   "x": 1,
+   "y": 7,
+   "nation": "ru",
+   "badge": "elite",
+   "figs": 4
+  },
+  {
+   "id": "a12",
+   "side": "allies",
+   "type": "armor",
+   "x": 3,
+   "y": 7,
+   "nation": "ru",
+   "badge": "elite",
+   "figs": 4
+  },
+  {
+   "id": "a13",
+   "side": "allies",
+   "type": "armor",
+   "x": 0,
+   "y": 8,
+   "nation": "ru"
+  },
+  {
+   "id": "a14",
+   "side": "allies",
+   "type": "armor",
+   "x": 4,
+   "y": 8,
+   "nation": "ru"
+  }
+ ]
+}

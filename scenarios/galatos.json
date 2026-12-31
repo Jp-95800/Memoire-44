@@ -1,0 +1,420 @@
+{
+ "id": "galatos",
+ "name": "La bataille de Galatos — 25 mai 1941",
+ "source": "Mémoire 44 — Invasion of Crete (« mm_crete.pdf », en anglais), scénario 6, p. 7. Carte relevée sur une grille, comptes conformes à la légende.",
+ "board": "campagne",
+ "sides": {
+  "allies": {
+   "name": "Britanniques",
+   "adj": "britannique"
+  },
+  "axis": {
+   "name": "Allemands",
+   "adj": "allemande"
+  }
+ },
+ "modules": {
+  "required": [],
+  "optional": []
+ },
+ "firstPlayer": "axis",
+ "medalsToWin": 7,
+ "handSize": {
+  "axis": 6,
+  "allies": 5
+ },
+ "homeEdge": {
+  "allies": "bottom",
+  "axis": "top"
+ },
+ "objectives": [],
+ "zoneObjectives": [
+  {
+   "id": "galatos-allies",
+   "name": "Galatos",
+   "side": "allies",
+   "hexes": [
+    {
+     "x": 14,
+     "y": 4
+    },
+    {
+     "x": 15,
+     "y": 5
+    }
+   ],
+   "medals": 2,
+   "majority": true,
+   "turnStart": true
+  },
+  {
+   "id": "galatos-axis",
+   "name": "Galatos",
+   "side": "axis",
+   "hexes": [
+    {
+     "x": 14,
+     "y": 4
+    },
+    {
+     "x": 15,
+     "y": 5
+    }
+   ],
+   "medals": 2,
+   "majority": true,
+   "turnStart": true
+  },
+  {
+   "id": "daratsos",
+   "name": "Daratsos",
+   "side": "axis",
+   "hexes": [
+    {
+     "x": 3,
+     "y": 5
+    }
+   ],
+   "medals": 1,
+   "turnStart": true
+  },
+  {
+   "id": "stalos",
+   "name": "Stalos",
+   "side": "axis",
+   "hexes": [
+    {
+     "x": 22,
+     "y": 8
+    }
+   ],
+   "medals": 1,
+   "turnStart": true
+  }
+ ],
+ "rules": {
+  "bcf": "allies",
+  "airPowerDice": {
+   "axis": 2,
+   "allies": 1
+  },
+  "armorMove": {
+   "allies": 2
+  },
+  "firmArtillery": "axis"
+ },
+ "briefing": {
+  "axis": [
+   "Vos chasseurs alpins montent à l'assaut de Galatos.",
+   "Vous prenez 6 cartes de Commandement. Vous jouez en premier.",
+   "Galatos (2 hexagones) : 2 médailles si vous en tenez la majorité au début de votre tour.",
+   "Daratsos et Stalos : 1 médaille chacun si vous les occupez au début de votre tour.",
+   "Les Alliés ne peuvent ignorer aucun drapeau de votre artillerie.",
+   "Supériorité aérienne : Attaque aérienne à 2 dés pour l'Axe, 1 dé pour les Alliés.",
+   "Élite (écusson) : infanterie, 2 hexagones et combat ; blindés, 4 chars."
+  ],
+  "allies": [
+   "Contre-attaquez à la baïonnette s'il le faut, mais gardez Galatos.",
+   "Vous prenez 5 cartes de Commandement.",
+   "Galatos (2 hexagones) : 2 médailles si vous en tenez la majorité au début de votre tour.",
+   "Vous ne pouvez ignorer aucun drapeau de l'artillerie ennemie.",
+   "Supériorité aérienne : Attaque aérienne à 2 dés pour l'Axe, 1 dé pour les Alliés.",
+   "Vos blindés ne se déplacent que de 1 ou 2 hexagones (et combattent).",
+   "Flegme britannique : une de vos unités réduite à 1 figurine au corps à corps, sans reculer, riposte aussitôt avec 1 dé."
+  ]
+ },
+ "victory": "7 médailles. Galatos : 2 médailles au camp qui en tient la majorité au début de son tour. Daratsos et Stalos : 1 médaille chacun pour l'Axe, au début de son tour.",
+ "front": "mediterranee",
+ "year": 1941,
+ "hexes": [
+  {
+   "x": 10,
+   "y": 0,
+   "terrain": "hill"
+  },
+  {
+   "x": 11,
+   "y": 1,
+   "terrain": "hill"
+  },
+  {
+   "x": 17,
+   "y": 1,
+   "terrain": "forest"
+  },
+  {
+   "x": 4,
+   "y": 2,
+   "terrain": "forest"
+  },
+  {
+   "x": 16,
+   "y": 2,
+   "terrain": "hill"
+  },
+  {
+   "x": 9,
+   "y": 3,
+   "terrain": "forest"
+  },
+  {
+   "x": 21,
+   "y": 3,
+   "terrain": "forest"
+  },
+  {
+   "x": 0,
+   "y": 4,
+   "terrain": "forest"
+  },
+  {
+   "x": 6,
+   "y": 4,
+   "terrain": "hill"
+  },
+  {
+   "x": 10,
+   "y": 4,
+   "terrain": "forest"
+  },
+  {
+   "x": 14,
+   "y": 4,
+   "terrain": "village",
+   "obstacles": [
+    "sandbags"
+   ]
+  },
+  {
+   "x": 18,
+   "y": 4,
+   "terrain": "hill"
+  },
+  {
+   "x": 3,
+   "y": 5,
+   "terrain": "village",
+   "obstacles": [
+    "sandbags"
+   ]
+  },
+  {
+   "x": 5,
+   "y": 5,
+   "terrain": "hill"
+  },
+  {
+   "x": 7,
+   "y": 5,
+   "terrain": "forest"
+  },
+  {
+   "x": 15,
+   "y": 5,
+   "terrain": "village"
+  },
+  {
+   "x": 21,
+   "y": 5,
+   "terrain": "forest"
+  },
+  {
+   "x": 8,
+   "y": 6,
+   "terrain": "forest"
+  },
+  {
+   "x": 12,
+   "y": 6,
+   "terrain": "forest"
+  },
+  {
+   "x": 14,
+   "y": 6,
+   "obstacles": [
+    "sandbags"
+   ]
+  },
+  {
+   "x": 16,
+   "y": 6,
+   "terrain": "hill"
+  },
+  {
+   "x": 18,
+   "y": 6,
+   "terrain": "hill",
+   "obstacles": [
+    "sandbags"
+   ]
+  },
+  {
+   "x": 7,
+   "y": 7,
+   "terrain": "forest"
+  },
+  {
+   "x": 17,
+   "y": 7,
+   "terrain": "forest"
+  },
+  {
+   "x": 21,
+   "y": 7,
+   "terrain": "hill",
+   "obstacles": [
+    "sandbags"
+   ]
+  },
+  {
+   "x": 22,
+   "y": 8,
+   "terrain": "village"
+  }
+ ],
+ "units": [
+  {
+   "id": "g1",
+   "side": "axis",
+   "type": "infantry",
+   "x": 4,
+   "y": 0,
+   "badge": "elite"
+  },
+  {
+   "id": "g2",
+   "side": "axis",
+   "type": "infantry",
+   "x": 6,
+   "y": 0,
+   "badge": "elite"
+  },
+  {
+   "id": "g3",
+   "side": "axis",
+   "type": "infantry",
+   "x": 22,
+   "y": 4,
+   "badge": "elite"
+  },
+  {
+   "id": "g4",
+   "side": "axis",
+   "type": "infantry",
+   "x": 14,
+   "y": 0
+  },
+  {
+   "id": "g5",
+   "side": "axis",
+   "type": "infantry",
+   "x": 7,
+   "y": 1
+  },
+  {
+   "id": "g6",
+   "side": "axis",
+   "type": "infantry",
+   "x": 9,
+   "y": 1
+  },
+  {
+   "id": "g7",
+   "side": "axis",
+   "type": "infantry",
+   "x": 13,
+   "y": 1
+  },
+  {
+   "id": "g8",
+   "side": "axis",
+   "type": "infantry",
+   "x": 15,
+   "y": 1
+  },
+  {
+   "id": "g9",
+   "side": "axis",
+   "type": "infantry",
+   "x": 20,
+   "y": 2
+  },
+  {
+   "id": "g10",
+   "side": "axis",
+   "type": "infantry",
+   "x": 24,
+   "y": 4
+  },
+  {
+   "id": "g11",
+   "side": "axis",
+   "type": "artillery",
+   "x": 22,
+   "y": 2
+  },
+  {
+   "id": "a1",
+   "side": "allies",
+   "type": "infantry",
+   "x": 0,
+   "y": 4
+  },
+  {
+   "id": "a2",
+   "side": "allies",
+   "type": "infantry",
+   "x": 14,
+   "y": 4
+  },
+  {
+   "id": "a3",
+   "side": "allies",
+   "type": "infantry",
+   "x": 3,
+   "y": 5
+  },
+  {
+   "id": "a4",
+   "side": "allies",
+   "type": "infantry",
+   "x": 18,
+   "y": 6
+  },
+  {
+   "id": "a5",
+   "side": "allies",
+   "type": "infantry",
+   "x": 11,
+   "y": 7
+  },
+  {
+   "id": "a6",
+   "side": "allies",
+   "type": "infantry",
+   "x": 21,
+   "y": 7
+  },
+  {
+   "id": "a7",
+   "side": "allies",
+   "type": "infantry",
+   "x": 14,
+   "y": 8
+  },
+  {
+   "id": "a8",
+   "side": "allies",
+   "type": "artillery",
+   "x": 14,
+   "y": 6
+  },
+  {
+   "id": "a9",
+   "side": "allies",
+   "type": "armor",
+   "x": 12,
+   "y": 8
+  }
+ ]
+}

@@ -1,0 +1,581 @@
+{
+ "id": "trappenjagd",
+ "name": "Trappenjagd — 8-10 mai 1942",
+ "source": "Mémoire 44 — série Remembrance, scénario 19, de jdrommel (« 73-M44-RemembranceScenarios-31052022-19.pdf »). Carte relevée sur une grille, comptes conformes à la légende.",
+ "board": "campagne",
+ "sides": {
+  "allies": {
+   "name": "Soviétiques",
+   "adj": "soviétique"
+  },
+  "axis": {
+   "name": "Allemands",
+   "adj": "allemande"
+  }
+ },
+ "modules": {
+  "required": [],
+  "optional": []
+ },
+ "firstPlayer": "axis",
+ "medalsToWin": 8,
+ "handSize": {
+  "axis": 6,
+  "allies": 5
+ },
+ "homeEdge": {
+  "allies": "bottom",
+  "axis": "top"
+ },
+ "objectives": [],
+ "zoneObjectives": [],
+ "rules": {
+  "airPowerDice": {
+   "axis": 2,
+   "allies": 1
+  },
+  "airCards": {
+   "axis": 4,
+   "allies": 1
+  },
+  "airBan": {
+   "allies": [
+    "fb",
+    "bomber"
+   ]
+  },
+  "exit": {
+   "side": "axis",
+   "hexes": [
+    [
+     0,
+     8
+    ],
+    [
+     2,
+     8
+    ],
+    [
+     4,
+     8
+    ],
+    [
+     6,
+     8
+    ],
+    [
+     8,
+     8
+    ],
+    [
+     10,
+     8
+    ],
+    [
+     12,
+     8
+    ],
+    [
+     14,
+     8
+    ],
+    [
+     16,
+     8
+    ],
+    [
+     18,
+     8
+    ],
+    [
+     20,
+     8
+    ],
+    [
+     22,
+     8
+    ],
+    [
+     24,
+     8
+    ]
+   ],
+   "medals": 1
+  }
+ },
+ "briefing": {
+  "axis": [
+   "Franchissez le fossé antichar et débordez toute la ligne de Kertch.",
+   "Vous prenez 6 cartes de Commandement. Vous jouez en premier.",
+   "Chaque unité qui sort par le bas rapporte 1 médaille.",
+   "Le fossé se joue comme une tranchée.",
+   "Supériorité aérienne : Attaque aérienne à 2 dés pour l'Axe, 1 dé pour les Alliés.",
+   "Chasseurs de chars (écusson) : 2 hexagones, 2 dés jusqu'à 4 ; une étoile touche les blindés.",
+   "Élite (écusson) : infanterie, 2 hexagones et combat ; blindés, 4 chars.",
+   "Génie (écusson) : il ignore les protections au corps à corps et retire les mines."
+  ],
+  "allies": [
+   "Vos forces sont massées derrière un fossé : empêchez la percée.",
+   "Vous prenez 5 cartes de Commandement.",
+   "Chaque unité ennemie qui sort par le bas lui rapporte 1 médaille.",
+   "Supériorité aérienne : Attaque aérienne à 2 dés pour l'Axe, 1 dé pour les Alliés.",
+   "Mitrailleuse : l'unité bouge ou combat ; une étoile touche aussi l'infanterie."
+  ]
+ },
+ "victory": "8 médailles. Chaque unité de l'Axe sortie par le bas : 1 médaille.",
+ "front": "est",
+ "year": 1942,
+ "hexes": [
+  {
+   "x": 2,
+   "y": 0,
+   "terrain": "village"
+  },
+  {
+   "x": 4,
+   "y": 0,
+   "terrain": "road"
+  },
+  {
+   "x": 6,
+   "y": 0,
+   "terrain": "road"
+  },
+  {
+   "x": 8,
+   "y": 0,
+   "terrain": "road"
+  },
+  {
+   "x": 10,
+   "y": 0,
+   "terrain": "road"
+  },
+  {
+   "x": 11,
+   "y": 1,
+   "terrain": "road"
+  },
+  {
+   "x": 21,
+   "y": 1,
+   "terrain": "forest"
+  },
+  {
+   "x": 4,
+   "y": 2,
+   "terrain": "forest"
+  },
+  {
+   "x": 12,
+   "y": 2,
+   "terrain": "road"
+  },
+  {
+   "x": 11,
+   "y": 3,
+   "terrain": "trench"
+  },
+  {
+   "x": 13,
+   "y": 3,
+   "terrain": "road"
+  },
+  {
+   "x": 15,
+   "y": 3,
+   "terrain": "trench"
+  },
+  {
+   "x": 19,
+   "y": 3,
+   "terrain": "trench"
+  },
+  {
+   "x": 21,
+   "y": 3,
+   "terrain": "trench"
+  },
+  {
+   "x": 23,
+   "y": 3,
+   "terrain": "trench"
+  },
+  {
+   "x": 0,
+   "y": 4,
+   "terrain": "pond"
+  },
+  {
+   "x": 2,
+   "y": 4,
+   "terrain": "pond"
+  },
+  {
+   "x": 4,
+   "y": 4,
+   "terrain": "trench"
+  },
+  {
+   "x": 6,
+   "y": 4,
+   "terrain": "trench"
+  },
+  {
+   "x": 8,
+   "y": 4,
+   "terrain": "trench"
+  },
+  {
+   "x": 12,
+   "y": 4,
+   "obstacles": [
+    "barbed"
+   ]
+  },
+  {
+   "x": 14,
+   "y": 4,
+   "terrain": "road",
+   "obstacles": [
+    "barbed"
+   ]
+  },
+  {
+   "x": 16,
+   "y": 4,
+   "obstacles": [
+    "barbed"
+   ]
+  },
+  {
+   "x": 3,
+   "y": 5,
+   "terrain": "marsh"
+  },
+  {
+   "x": 5,
+   "y": 5,
+   "obstacles": [
+    "sandbags"
+   ]
+  },
+  {
+   "x": 7,
+   "y": 5,
+   "obstacles": [
+    "sandbags"
+   ]
+  },
+  {
+   "x": 15,
+   "y": 5,
+   "terrain": "road"
+  },
+  {
+   "x": 21,
+   "y": 5,
+   "obstacles": [
+    "sandbags"
+   ]
+  },
+  {
+   "x": 23,
+   "y": 5,
+   "obstacles": [
+    "sandbags"
+   ]
+  },
+  {
+   "x": 8,
+   "y": 6,
+   "terrain": "marsh"
+  },
+  {
+   "x": 14,
+   "y": 6,
+   "terrain": "hill"
+  },
+  {
+   "x": 16,
+   "y": 6,
+   "terrain": "road"
+  },
+  {
+   "x": 18,
+   "y": 6,
+   "obstacles": [
+    "sandbags"
+   ]
+  },
+  {
+   "x": 20,
+   "y": 6,
+   "terrain": "marsh"
+  },
+  {
+   "x": 1,
+   "y": 7,
+   "terrain": "marsh"
+  },
+  {
+   "x": 5,
+   "y": 7,
+   "terrain": "forest"
+  },
+  {
+   "x": 11,
+   "y": 7,
+   "terrain": "hill"
+  },
+  {
+   "x": 13,
+   "y": 7,
+   "terrain": "hill",
+   "obstacles": [
+    "sandbags"
+   ]
+  },
+  {
+   "x": 15,
+   "y": 7,
+   "terrain": "hill"
+  },
+  {
+   "x": 17,
+   "y": 7,
+   "terrain": "road"
+  },
+  {
+   "x": 12,
+   "y": 8,
+   "terrain": "hill"
+  },
+  {
+   "x": 14,
+   "y": 8,
+   "terrain": "hill"
+  },
+  {
+   "x": 18,
+   "y": 8,
+   "terrain": "road"
+  }
+ ],
+ "units": [
+  {
+   "id": "g1",
+   "side": "axis",
+   "type": "armor",
+   "x": 4,
+   "y": 0
+  },
+  {
+   "id": "g2",
+   "side": "axis",
+   "type": "armor",
+   "x": 8,
+   "y": 0
+  },
+  {
+   "id": "g3",
+   "side": "axis",
+   "type": "armor",
+   "x": 17,
+   "y": 1
+  },
+  {
+   "id": "g4",
+   "side": "axis",
+   "type": "armor",
+   "x": 6,
+   "y": 0,
+   "badge": "hunter",
+   "figs": 4
+  },
+  {
+   "id": "g5",
+   "side": "axis",
+   "type": "artillery",
+   "x": 5,
+   "y": 1
+  },
+  {
+   "id": "g6",
+   "side": "axis",
+   "type": "artillery",
+   "x": 19,
+   "y": 1
+  },
+  {
+   "id": "g7",
+   "side": "axis",
+   "type": "infantry",
+   "x": 11,
+   "y": 1
+  },
+  {
+   "id": "g8",
+   "side": "axis",
+   "type": "infantry",
+   "x": 0,
+   "y": 6
+  },
+  {
+   "id": "g9",
+   "side": "axis",
+   "type": "infantry",
+   "x": 6,
+   "y": 2,
+   "badge": "elite"
+  },
+  {
+   "id": "g10",
+   "side": "axis",
+   "type": "infantry",
+   "x": 8,
+   "y": 2,
+   "badge": "elite"
+  },
+  {
+   "id": "g11",
+   "side": "axis",
+   "type": "infantry",
+   "x": 12,
+   "y": 2,
+   "badge": "elite"
+  },
+  {
+   "id": "g12",
+   "side": "axis",
+   "type": "infantry",
+   "x": 16,
+   "y": 2,
+   "badge": "elite"
+  },
+  {
+   "id": "g13",
+   "side": "axis",
+   "type": "infantry",
+   "x": 20,
+   "y": 2,
+   "badge": "elite"
+  },
+  {
+   "id": "g14",
+   "side": "axis",
+   "type": "infantry",
+   "x": 9,
+   "y": 3,
+   "badge": "engineer"
+  },
+  {
+   "id": "g15",
+   "side": "axis",
+   "type": "infantry",
+   "x": 17,
+   "y": 3,
+   "badge": "engineer"
+  },
+  {
+   "id": "g16",
+   "side": "axis",
+   "type": "infantry",
+   "x": 1,
+   "y": 5,
+   "badge": "engineer"
+  },
+  {
+   "id": "a1",
+   "side": "allies",
+   "type": "infantry",
+   "x": 5,
+   "y": 5
+  },
+  {
+   "id": "a2",
+   "side": "allies",
+   "type": "infantry",
+   "x": 7,
+   "y": 5
+  },
+  {
+   "id": "a3",
+   "side": "allies",
+   "type": "infantry",
+   "x": 21,
+   "y": 5
+  },
+  {
+   "id": "a4",
+   "side": "allies",
+   "type": "infantry",
+   "x": 23,
+   "y": 5
+  },
+  {
+   "id": "a5",
+   "side": "allies",
+   "type": "infantry",
+   "x": 14,
+   "y": 6
+  },
+  {
+   "id": "a6",
+   "side": "allies",
+   "type": "infantry",
+   "x": 5,
+   "y": 7
+  },
+  {
+   "id": "a7",
+   "side": "allies",
+   "type": "infantry",
+   "x": 11,
+   "y": 7
+  },
+  {
+   "id": "a8",
+   "side": "allies",
+   "type": "infantry",
+   "x": 15,
+   "y": 7
+  },
+  {
+   "id": "a9",
+   "side": "allies",
+   "type": "infantry",
+   "x": 17,
+   "y": 7
+  },
+  {
+   "id": "a10",
+   "side": "allies",
+   "type": "infantry",
+   "x": 18,
+   "y": 6,
+   "badge": "mg"
+  },
+  {
+   "id": "a11",
+   "side": "allies",
+   "type": "artillery",
+   "x": 13,
+   "y": 7
+  },
+  {
+   "id": "a12",
+   "side": "allies",
+   "type": "armor",
+   "x": 18,
+   "y": 8
+  },
+  {
+   "id": "a13",
+   "side": "allies",
+   "type": "armor",
+   "x": 20,
+   "y": 8
+  }
+ ]
+}

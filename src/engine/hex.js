@@ -74,7 +74,7 @@ export const planePos = (x, y) => ({ px: x * (SQRT3 / 2), py: y * 1.5 });
  * paires, et AU MILIEU d'un hexagone sur les rangées impaires (x = 7 et x = 17),
  * qui appartient alors aux deux sections.
  * (À vérifier sur le plateau physique, cf. synthèse étape 1.)
- * Plateau plus large : trois sections de largeur voisine, PROVISOIRE (essai Overlord, à revoir avec les vraies règles).
+ * Plateau Overlord : trois sections doubles, une par général (lignes 17 et 33 ; voir `halfSections` pour les six sections).
  */
 export function sectionLines(size = ROWS) {
   const maxX = maxXOf(size);
@@ -94,6 +94,14 @@ export function sectionsOf(x, y, size = ROWS) {
   if (x < b) return ['center'];
   if (x === b) return ['center', 'right'];
   return ['right'];
+}
+
+/** Plateau Overlord : lignes des six sections (deux par général) ; celles du milieu de chaque paire sont 7, 25 et 43. */
+export const halfLines = (size) => { const maxX = maxXOf(size); return maxX === MAX_X ? [] : [7, 17, 25, maxX - 17, maxX - 7]; };
+/** Section(s), de 0 à 5 de gauche à droite, d'un hexagone du plateau Overlord (deux s'il est à cheval sur une ligne). */
+export function halfSections(x, y, size) {
+  const lines = halfLines(size), i = lines.filter((l) => l < x).length;
+  return y % 2 && lines.includes(x) ? [i, i + 1] : [i];
 }
 
 /**

@@ -100,9 +100,22 @@
     "axis"
    ],
    "optionalModules": [],
-   "description": "Plateau inventé de 26 hexagones de large, très chargé, pour voir si l'appareil reste fluide. Les règles Overlord (équipes, généraux) n'y sont pas encore. Victoire à 10 médailles.",
+   "description": "Plateau inventé de 26 hexagones de large, très chargé, avec les règles Overlord : commandant en chef et trois généraux. Victoire à 10 médailles.",
    "collection": "essai",
    "format": "overlord"
+  },
+  {
+   "id": "essai-05",
+   "name": "Scénario d'essai : règles du Campaign Book",
+   "tag": "Essai",
+   "playableSides": [
+    "allies",
+    "axis"
+   ],
+   "optionalModules": [],
+   "description": "Plateau inventé pour essayer les règles du Campaign Book : évacuation de Dunkerque, percée de blindés, Brandebourgeois, tombée de la nuit, falaises.",
+   "collection": "essai",
+   "format": "classique"
   },
   {
    "id": "omaha-beach",
@@ -1336,6 +1349,1826 @@
    "collection": "winter-wars",
    "combat": "winter",
    "format": "breakthrough"
+  },
+  {
+   "id": "omaha-overlord",
+   "name": "Omaha Beach (Overlord)",
+   "tag": "6 juin 1944",
+   "playableSides": [
+    "allies",
+    "axis"
+   ],
+   "optionalModules": [],
+   "sides": {
+    "allies": "Américains",
+    "axis": "Allemands"
+   },
+   "description": "Toute la plage d'Omaha, de Fox à Charlie, sur deux plateaux : deux régiments américains à l'assaut des hauteurs. Victoire à 8 médailles.",
+   "collection": "base",
+   "format": "overlord"
+  },
+  {
+   "id": "prokhorovka",
+   "name": "Prokhorovka (Koursk)",
+   "tag": "12 juillet 1943",
+   "playableSides": [
+    "allies",
+    "axis"
+   ],
+   "optionalModules": [],
+   "sides": {
+    "allies": "Soviétiques",
+    "axis": "Allemands"
+   },
+   "description": "Koursk : la plus grande bataille de chars de la guerre, sur deux plateaux. Victoire à 12 médailles.",
+   "collection": "front-est",
+   "format": "overlord"
+  },
+  {
+   "id": "peleliu",
+   "name": "Peleliu – Débarquements",
+   "tag": "15 septembre 1944",
+   "playableSides": [
+    "allies",
+    "axis"
+   ],
+   "optionalModules": [],
+   "sides": {
+    "allies": "US Marines",
+    "axis": "Japonais"
+   },
+   "description": "Les trois régiments de Marines débarquent sous le feu : le « Point », l'aérodrome et l'île sans nom. Victoire à 13 médailles.",
+   "collection": "pacifique",
+   "format": "overlord"
+  },
+  {
+   "id": "seelow",
+   "name": "Hauteurs de Seelow",
+   "tag": "16-18 avril 1945",
+   "playableSides": [
+    "allies",
+    "axis"
+   ],
+   "optionalModules": [],
+   "sides": {
+    "allies": "Soviétiques",
+    "axis": "Allemands"
+   },
+   "description": "Le dernier verrou avant Berlin : marais, tranchées et collines fortifiées face aux masses soviétiques. Victoire à 18 médailles.",
+   "collection": "ve-day",
+   "format": "overlord",
+   "noAir": true
+  },
+  {
+   "id": "stalingrad-1er-assaut",
+   "name": "Stalingrad : 1er assaut",
+   "tag": "14-16 septembre 1942",
+   "playableSides": [
+    "allies",
+    "axis"
+   ],
+   "optionalModules": [],
+   "sides": {
+    "allies": "Soviétiques",
+    "axis": "Allemands"
+   },
+   "description": "La 6e armée allemande se jette sur la ville : la colline Mamaïev, la gare centrale, le silo et les usines. Victoire à 15 médailles.",
+   "collection": "remembrance",
+   "format": "overlord"
+  },
+  {
+   "id": "guam-debarquements",
+   "name": "Guam – débarquements",
+   "tag": "21 juillet 1944",
+   "playableSides": [
+    "allies",
+    "axis"
+   ],
+   "optionalModules": [],
+   "sides": {
+    "allies": "Américains",
+    "axis": "Japonais"
+   },
+   "description": "Des Marines débarquent sous des collines couvertes de jungle ; les rizières ralentissent leurs chars. Victoire à 6 médailles.",
+   "collection": "pacifique",
+   "format": "classique"
+  },
+  {
+   "id": "guam-contre-attaque",
+   "name": "Guam – contre-attaque japonaise",
+   "tag": "25 juillet 1944",
+   "playableSides": [
+    "allies",
+    "axis"
+   ],
+   "optionalModules": [],
+   "sides": {
+    "allies": "Américains",
+    "axis": "Japonais"
+   },
+   "description": "Une attaque de nuit cherche à percer le front étiré des Marines pour détruire leurs dépôts. Victoire à 6 médailles.",
+   "collection": "pacifique",
+   "format": "classique"
+  },
+  {
+   "id": "iwo-jima-hachoir",
+   "name": "Iwo Jima – le hachoir à viande",
+   "tag": "26 février - 6 mars 1945",
+   "playableSides": [
+    "allies",
+    "axis"
+   ],
+   "optionalModules": [],
+   "sides": {
+    "allies": "Américains",
+    "axis": "Japonais"
+   },
+   "description": "Cavernes, mines et bunkers : l'assaut des Marines contre le réseau défensif de la cote 382. Victoire à 7 médailles.",
+   "collection": "pacifique",
+   "format": "classique"
+  },
+  {
+   "id": "okinawa-pain-de-sucre",
+   "name": "Okinawa – Pain de sucre et Demi-lune",
+   "tag": "13-19 mai 1945",
+   "playableSides": [
+    "allies",
+    "axis"
+   ],
+   "optionalModules": [],
+   "sides": {
+    "allies": "Américains",
+    "axis": "Japonais"
+   },
+   "description": "Trois collines percées de tunnels barrent la route de Shuri. Victoire à 6 médailles.",
+   "collection": "pacifique",
+   "format": "classique"
+  },
+  {
+   "id": "bir-hakeim-debordement",
+   "name": "Débordement à Bir Hakeim",
+   "tag": "27 mai 1942",
+   "playableSides": [
+    "allies",
+    "axis"
+   ],
+   "optionalModules": [],
+   "sides": {
+    "allies": "Britanniques",
+    "axis": "Allemands"
+   },
+   "description": "Une division blindée allemande contourne la position française pendant que les Italiens attaquent ses mines. Victoire à 5 médailles.",
+   "collection": "mediterranee",
+   "format": "classique"
+  },
+  {
+   "id": "panzers-contre-grants",
+   "name": "Panzers contre Grants",
+   "tag": "27 mai 1942",
+   "playableSides": [
+    "allies",
+    "axis"
+   ],
+   "optionalModules": [],
+   "sides": {
+    "allies": "Britanniques",
+    "axis": "Allemands"
+   },
+   "description": "La 15e puis la 21e Panzerdivision tombent sur les chars Grant de la 4e brigade blindée britannique. Victoire à 5 médailles.",
+   "collection": "mediterranee",
+   "format": "classique"
+  },
+  {
+   "id": "evasion-klin",
+   "name": "Évasion à Klin",
+   "tag": "7-8 décembre 1941",
+   "playableSides": [
+    "allies",
+    "axis"
+   ],
+   "optionalModules": [],
+   "sides": {
+    "allies": "Soviétiques",
+    "axis": "Allemands"
+   },
+   "description": "Encerclées en plein hiver, des unités allemandes cherchent à s'échapper par la rivière gelée. Victoire à 6 médailles.",
+   "collection": "front-est",
+   "format": "classique"
+  },
+  {
+   "id": "stalingrad-barricades",
+   "name": "Stalingrad – les Barricades rouges",
+   "tag": "22 octobre 1942",
+   "playableSides": [
+    "allies",
+    "axis"
+   ],
+   "optionalModules": [],
+   "sides": {
+    "allies": "Soviétiques",
+    "axis": "Allemands"
+   },
+   "description": "Combat de maison en maison autour d'une usine d'armement transformée en forteresse. Victoire à 10 médailles.",
+   "collection": "front-est",
+   "format": "classique"
+  },
+  {
+   "id": "lisyanka",
+   "name": "Repli sur Lisyanka",
+   "tag": "16-17 février 1944",
+   "playableSides": [
+    "allies",
+    "axis"
+   ],
+   "optionalModules": [],
+   "sides": {
+    "allies": "Soviétiques",
+    "axis": "Allemands"
+   },
+   "description": "Des colonnes allemandes encerclées fuient à travers la neige vers la rivière Gniloï Tikitch. Victoire à 7 médailles.",
+   "collection": "front-est",
+   "format": "classique"
+  },
+  {
+   "id": "riviere-bug",
+   "name": "La rivière Bug",
+   "tag": "22 juin 1941",
+   "playableSides": [
+    "allies",
+    "axis"
+   ],
+   "optionalModules": [],
+   "sides": {
+    "allies": "Soviétiques",
+    "axis": "Allemands"
+   },
+   "description": "Le premier matin de Barbarossa : un pont à prendre, et un train de renforts soviétiques qui approche. Victoire à 5 médailles.",
+   "collection": "front-est",
+   "format": "classique"
+  },
+  {
+   "id": "ponts-nimegue",
+   "name": "Les ponts de Nimègue",
+   "tag": "20 septembre 1944",
+   "playableSides": [
+    "allies",
+    "axis"
+   ],
+   "optionalModules": [],
+   "sides": {
+    "allies": "Américains",
+    "axis": "Allemands"
+   },
+   "description": "Des parachutistes traversent le Waal en canots pour prendre deux grands ponts à revers. Victoire à 6 médailles.",
+   "collection": "terrain-pack",
+   "format": "classique"
+  },
+  {
+   "id": "schwammenauel",
+   "name": "Barrage de Schwammenauel",
+   "tag": "4-9 février 1945",
+   "playableSides": [
+    "allies",
+    "axis"
+   ],
+   "optionalModules": [],
+   "sides": {
+    "allies": "Américains",
+    "axis": "Allemands"
+   },
+   "description": "Course contre la montre vers deux barrages que les Allemands s'apprêtent à saboter. Victoire à 6 médailles.",
+   "collection": "terrain-pack",
+   "format": "classique"
+  },
+  {
+   "id": "yasnaya-polyana",
+   "name": "Yasnaya Polyana",
+   "tag": "12 août 1941",
+   "playableSides": [
+    "allies",
+    "axis"
+   ],
+   "optionalModules": [],
+   "sides": {
+    "allies": "Soviétiques",
+    "axis": "Italiens"
+   },
+   "description": "Le corps expéditionnaire italien attaque les ponts d'une petite rivière d'Ukraine. Victoire à 6 médailles.",
+   "collection": "equipement",
+   "format": "classique"
+  },
+  {
+   "id": "chebotarevsky",
+   "name": "Charge de cavalerie à Chebotarevsky",
+   "tag": "24 août 1942",
+   "playableSides": [
+    "allies",
+    "axis"
+   ],
+   "optionalModules": [],
+   "sides": {
+    "allies": "Soviétiques",
+    "axis": "Italiens"
+   },
+   "description": "Une des dernières grandes charges de cavalerie : le Savoia contre l'infanterie soviétique. Victoire à 4 médailles.",
+   "collection": "equipement",
+   "format": "classique"
+  },
+  {
+   "id": "wn21-trout",
+   "name": "Wn21 « Trout »",
+   "tag": "6 juin 1944",
+   "playableSides": [
+    "allies",
+    "axis"
+   ],
+   "optionalModules": [],
+   "sides": {
+    "allies": "Britanniques",
+    "axis": "Allemands"
+   },
+   "description": "Des commandos longent la côte de Lion-sur-Mer pour réduire un point d'appui allemand. Victoire à 7 médailles.",
+   "collection": "flight-plan",
+   "format": "classique"
+  },
+  {
+   "id": "le-dezert-2",
+   "name": "Le Dézert – acte II",
+   "tag": "11 juillet 1944",
+   "playableSides": [
+    "allies",
+    "axis"
+   ],
+   "optionalModules": [],
+   "sides": {
+    "allies": "Américains",
+    "axis": "Allemands"
+   },
+   "description": "La Panzer Lehr contre-attaque dans le bocage et surprend les GI du Dézert. Victoire à 7 médailles.",
+   "collection": "flight-plan",
+   "format": "classique"
+  },
+  {
+   "id": "ozernitsa",
+   "name": "Ozernitsa – la Zelvianka",
+   "tag": "27 juin 1941",
+   "playableSides": [
+    "allies",
+    "axis"
+   ],
+   "optionalModules": [],
+   "sides": {
+    "allies": "Soviétiques",
+    "axis": "Allemands"
+   },
+   "description": "Cavalerie et train blindé soviétiques tentent de forcer un barrage allemand pour sortir de la poche. Victoire à 7 médailles.",
+   "collection": "flight-plan",
+   "format": "classique"
+  },
+  {
+   "id": "san-fratello",
+   "name": "Colline de San Fratello",
+   "tag": "4 août 1943",
+   "playableSides": [
+    "allies",
+    "axis"
+   ],
+   "optionalModules": [],
+   "sides": {
+    "allies": "Américains",
+    "axis": "Allemands"
+   },
+   "description": "Des fantassins américains attaquent une crête sicilienne derrière une rivière minée. Victoire à 6 médailles.",
+   "collection": "audie-murphy",
+   "format": "classique"
+  },
+  {
+   "id": "volturno",
+   "name": "Le Volturno",
+   "tag": "13 octobre 1943",
+   "playableSides": [
+    "allies",
+    "axis"
+   ],
+   "optionalModules": [],
+   "sides": {
+    "allies": "Américains",
+    "axis": "Allemands"
+   },
+   "description": "Traversée de nuit d'un fleuve en crue, sous le feu, avec canots et ponts flottants. Victoire à 6 médailles.",
+   "collection": "audie-murphy",
+   "format": "classique"
+  },
+  {
+   "id": "cisterna",
+   "name": "Cisterna",
+   "tag": "23-25 mai 1944",
+   "playableSides": [
+    "allies",
+    "axis"
+   ],
+   "optionalModules": [],
+   "sides": {
+    "allies": "Américains",
+    "axis": "Allemands"
+   },
+   "description": "La sortie de la tête de pont d'Anzio passe par une ville fortifiée, derrière un champ de mines. Victoire à 6 médailles.",
+   "collection": "audie-murphy",
+   "format": "classique"
+  },
+  {
+   "id": "carriere-cleurie",
+   "name": "La carrière de Cleurie",
+   "tag": "1er-10 octobre 1944",
+   "playableSides": [
+    "allies",
+    "axis"
+   ],
+   "optionalModules": [],
+   "sides": {
+    "allies": "Américains",
+    "axis": "Allemands"
+   },
+   "description": "Dix jours de combats dans les bois des Vosges pour une carrière tenue par des tireurs d'élite. Victoire à 5 médailles.",
+   "collection": "audie-murphy",
+   "format": "classique"
+  },
+  {
+   "id": "holtzwihr",
+   "name": "Holtzwihr",
+   "tag": "26 janvier 1945",
+   "playableSides": [
+    "allies",
+    "axis"
+   ],
+   "optionalModules": [],
+   "sides": {
+    "allies": "Américains",
+    "axis": "Allemands"
+   },
+   "description": "Une compagnie américaine épuisée tient la lisière d'un bois face à des blindés. Victoire à 6 médailles.",
+   "collection": "audie-murphy",
+   "format": "classique"
+  },
+  {
+   "id": "airdrop-maleme",
+   "name": "Parachutages sur Maleme",
+   "tag": "20 mai 1941",
+   "playableSides": [
+    "allies",
+    "axis"
+   ],
+   "optionalModules": [],
+   "sides": {
+    "allies": "Britanniques",
+    "axis": "Allemands"
+   },
+   "description": "Des parachutistes allemands cherchent à prendre l'aérodrome de Maleme et la cote 107 qui le domine. Victoire à 6 médailles.",
+   "collection": "crete",
+   "format": "classique"
+  },
+  {
+   "id": "platanias",
+   "name": "Platanias",
+   "tag": "23 mai 1941",
+   "playableSides": [
+    "allies",
+    "axis"
+   ],
+   "optionalModules": [],
+   "sides": {
+    "allies": "Britanniques",
+    "axis": "Allemands"
+   },
+   "description": "Après la perte de Maleme, les Britanniques se replient de village en village vers Galatas. Victoire à 6 médailles.",
+   "collection": "crete",
+   "format": "classique"
+  },
+  {
+   "id": "galatos",
+   "name": "La bataille de Galatos",
+   "tag": "25 mai 1941",
+   "playableSides": [
+    "allies",
+    "axis"
+   ],
+   "optionalModules": [],
+   "sides": {
+    "allies": "Britanniques",
+    "axis": "Allemands"
+   },
+   "description": "Le village de Galatos change de mains au corps à corps, dernier verrou avant La Canée. Victoire à 7 médailles.",
+   "collection": "crete",
+   "format": "classique"
+  },
+  {
+   "id": "easy-company",
+   "name": "Easy Company",
+   "tag": "6 juin 1944",
+   "playableSides": [
+    "allies",
+    "axis"
+   ],
+   "optionalModules": [],
+   "sides": {
+    "allies": "Américains",
+    "axis": "Allemands"
+   },
+   "description": "Dispersés par le saut, des parachutistes américains se rassemblent pour prendre une batterie d'assaut. Victoire à 7 médailles.",
+   "collection": "anniversaire",
+   "format": "classique"
+  },
+  {
+   "id": "gold-beach",
+   "name": "Gold Beach",
+   "tag": "6 juin 1944",
+   "playableSides": [
+    "allies",
+    "axis"
+   ],
+   "optionalModules": [],
+   "sides": {
+    "allies": "Britanniques",
+    "axis": "Allemands"
+   },
+   "description": "Les Britanniques débarquent à l'est d'Arromanches, sous l'œil d'une station radar. Victoire à 6 médailles.",
+   "collection": "anniversaire",
+   "format": "classique"
+  },
+  {
+   "id": "chef-du-pont",
+   "name": "Chef-du-Pont",
+   "tag": "6 juin 1944",
+   "playableSides": [
+    "allies",
+    "axis"
+   ],
+   "optionalModules": [],
+   "sides": {
+    "allies": "Américains",
+    "axis": "Allemands"
+   },
+   "description": "Des parachutistes américains se battent pour un pont étroit au milieu des marais inondés. Victoire à 6 médailles.",
+   "collection": "anniversaire",
+   "format": "classique"
+  },
+  {
+   "id": "port-en-bessin",
+   "name": "Port-en-Bessin",
+   "tag": "6-8 juin 1944",
+   "playableSides": [
+    "allies",
+    "axis"
+   ],
+   "optionalModules": [],
+   "sides": {
+    "allies": "Britanniques",
+    "axis": "Allemands"
+   },
+   "description": "Des commandos traversent les lignes et attaquent par l'arrière un petit port entre deux falaises. Victoire à 6 médailles.",
+   "collection": "anniversaire",
+   "format": "classique"
+  },
+  {
+   "id": "longues-sur-mer",
+   "name": "Longues-sur-Mer",
+   "tag": "6 juin 1944",
+   "playableSides": [
+    "allies",
+    "axis"
+   ],
+   "optionalModules": [],
+   "sides": {
+    "allies": "Britanniques",
+    "axis": "Allemands"
+   },
+   "description": "Un duel d'artillerie entre une batterie côtière et quatre navires de guerre. Victoire à 6 médailles.",
+   "collection": "anniversaire",
+   "format": "classique"
+  },
+  {
+   "id": "himara",
+   "name": "La bataille de Himara",
+   "tag": "19 décembre 1940",
+   "playableSides": [
+    "allies",
+    "axis"
+   ],
+   "optionalModules": [],
+   "sides": {
+    "allies": "Grecs",
+    "axis": "Italiens"
+   },
+   "description": "Dans la neige d'Albanie, les Evzones grecs attaquent les cols tenus par les Italiens. Victoire à 6 médailles.",
+   "collection": "remembrance",
+   "format": "classique"
+  },
+  {
+   "id": "cavallero",
+   "name": "La contre-offensive de Cavallero",
+   "tag": "25-30 janvier 1941",
+   "playableSides": [
+    "allies",
+    "axis"
+   ],
+   "optionalModules": [],
+   "sides": {
+    "allies": "Grecs",
+    "axis": "Italiens"
+   },
+   "description": "Les Alpini italiens tentent de reprendre Klissoura aux Grecs, à deux mille mètres d'altitude. Victoire à 7 médailles.",
+   "collection": "remembrance",
+   "format": "classique"
+  },
+  {
+   "id": "keren-1",
+   "name": "La première bataille de Keren",
+   "tag": "5-6 février 1941",
+   "playableSides": [
+    "allies",
+    "axis"
+   ],
+   "optionalModules": [],
+   "sides": {
+    "allies": "Britanniques",
+    "axis": "Italiens"
+   },
+   "description": "En Érythrée, des troupes du Commonwealth montent à l'assaut de crêtes tenues par les Italiens. Victoire à 6 médailles.",
+   "collection": "remembrance",
+   "format": "classique"
+  },
+  {
+   "id": "keren-2",
+   "name": "La deuxième bataille de Keren",
+   "tag": "24-26 mars 1941",
+   "playableSides": [
+    "allies",
+    "axis"
+   ],
+   "optionalModules": [],
+   "sides": {
+    "allies": "Britanniques",
+    "axis": "Italiens"
+   },
+   "description": "Le génie britannique rouvre une gorge obstruée pour atteindre enfin Keren. Victoire à 5 médailles.",
+   "collection": "remembrance",
+   "format": "classique"
+  },
+  {
+   "id": "sfakia",
+   "name": "Repli sur Sfakiá",
+   "tag": "27 mai 1941",
+   "playableSides": [
+    "allies",
+    "axis"
+   ],
+   "optionalModules": [],
+   "sides": {
+    "allies": "Britanniques",
+    "axis": "Allemands"
+   },
+   "description": "Une arrière-garde retient l'ennemi pendant que la garnison de La Canée gagne la côte sud de la Crète. Victoire à 5 médailles.",
+   "collection": "remembrance",
+   "format": "classique"
+  },
+  {
+   "id": "lutsk",
+   "name": "La bataille de Lutsk",
+   "tag": "24 juin 1941",
+   "playableSides": [
+    "allies",
+    "axis"
+   ],
+   "optionalModules": [],
+   "sides": {
+    "allies": "Soviétiques",
+    "axis": "Allemands"
+   },
+   "description": "Un des premiers grands combats de chars à l'Est, autour des ponts du Styr. Victoire à 5 médailles.",
+   "collection": "remembrance",
+   "format": "classique"
+  },
+  {
+   "id": "toula",
+   "name": "La défense de Toula",
+   "tag": "29 octobre 1941",
+   "playableSides": [
+    "allies",
+    "axis"
+   ],
+   "optionalModules": [],
+   "sides": {
+    "allies": "Soviétiques",
+    "axis": "Allemands"
+   },
+   "description": "Une milice ouvrière et quelques canons arrêtent les colonnes allemandes aux portes de Toula. Victoire à 6 médailles.",
+   "collection": "remembrance",
+   "format": "classique"
+  },
+  {
+   "id": "dorogobouj",
+   "name": "La poche de Dorogobouj",
+   "tag": "8 janvier 1942",
+   "playableSides": [
+    "allies",
+    "axis"
+   ],
+   "optionalModules": [],
+   "sides": {
+    "allies": "Soviétiques",
+    "axis": "Allemands"
+   },
+   "description": "Des partisans et des parachutistes soviétiques harcèlent les arrières allemands en plein hiver. Victoire à 6 médailles.",
+   "collection": "remembrance",
+   "format": "classique"
+  },
+  {
+   "id": "dili",
+   "name": "Débarquement à Dili",
+   "tag": "19-20 février 1942",
+   "playableSides": [
+    "allies",
+    "axis"
+   ],
+   "optionalModules": [],
+   "sides": {
+    "allies": "Alliés",
+    "axis": "Japonais"
+   },
+   "description": "Une poignée d'Australiens et de Néerlandais affrontent un débarquement japonais de nuit sur Timor. Victoire à 6 médailles.",
+   "collection": "remembrance",
+   "format": "classique"
+  },
+  {
+   "id": "cote-693",
+   "name": "La cote 693",
+   "tag": "24 mars 1942",
+   "playableSides": [
+    "allies",
+    "axis"
+   ],
+   "optionalModules": [],
+   "sides": {
+    "allies": "Soviétiques",
+    "axis": "Allemands"
+   },
+   "description": "Une colline boisée, des mines et deux chars KV-2, dans la neige du front de Volkhov. Victoire à 6 médailles.",
+   "collection": "remembrance",
+   "format": "classique"
+  },
+  {
+   "id": "bataan",
+   "name": "La fin de Bataan",
+   "tag": "7 avril 1942",
+   "playableSides": [
+    "allies",
+    "axis"
+   ],
+   "optionalModules": [],
+   "sides": {
+    "allies": "Américains",
+    "axis": "Japonais"
+   },
+   "description": "La dernière ligne américaine de Bataan, sans ravitaillement ni avions, dans la jungle. Victoire à 7 médailles.",
+   "collection": "remembrance",
+   "format": "classique"
+  },
+  {
+   "id": "trappenjagd",
+   "name": "Trappenjagd",
+   "tag": "8-10 mai 1942",
+   "playableSides": [
+    "allies",
+    "axis"
+   ],
+   "optionalModules": [],
+   "sides": {
+    "allies": "Soviétiques",
+    "axis": "Allemands"
+   },
+   "description": "En Crimée, une attaque allemande franchit un fossé antichar et perce le front de Kertch. Victoire à 8 médailles.",
+   "collection": "remembrance",
+   "format": "classique"
+  },
+  {
+   "id": "bir-hakeim-4",
+   "name": "Bir Hakeim – acte IV",
+   "tag": "10 juin 1942",
+   "playableSides": [
+    "allies",
+    "axis"
+   ],
+   "optionalModules": [],
+   "sides": {
+    "allies": "Français libres",
+    "axis": "Allemands"
+   },
+   "description": "La brigade française libre force le blocus de nuit, camions et ambulances compris. Victoire à 6 médailles.",
+   "collection": "remembrance",
+   "format": "classique"
+  },
+  {
+   "id": "voronej",
+   "name": "La prise de Voronej",
+   "tag": "4-13 juillet 1942",
+   "playableSides": [
+    "allies",
+    "axis"
+   ],
+   "optionalModules": [],
+   "sides": {
+    "allies": "Soviétiques",
+    "axis": "Allemands"
+   },
+   "description": "La 4e armée blindée se laisse entraîner dans une longue bataille de rues à Voronej. Victoire à 7 médailles.",
+   "collection": "remembrance",
+   "format": "classique"
+  },
+  {
+   "id": "scorpions",
+   "name": "Les Scorpions",
+   "tag": "24 octobre 1942",
+   "playableSides": [
+    "allies",
+    "axis"
+   ],
+   "optionalModules": [],
+   "sides": {
+    "allies": "Britanniques",
+    "axis": "Italiens"
+   },
+   "description": "Des chars à fléaux ouvrent de nuit un passage dans les champs de mines d'El Alamein. Victoire à 6 médailles.",
+   "collection": "remembrance",
+   "format": "classique"
+  },
+  {
+   "id": "hatten-rittershofen",
+   "name": "Hatten et Rittershofen",
+   "tag": "16 janvier 1945",
+   "playableSides": [
+    "allies",
+    "axis"
+   ],
+   "optionalModules": [],
+   "sides": {
+    "allies": "Américains",
+    "axis": "Allemands"
+   },
+   "description": "Des garnisons américaines encerclées dans deux villages d'Alsace attendent leur relève. Victoire à 7 médailles.",
+   "collection": "ve-day",
+   "format": "classique"
+  },
+  {
+   "id": "reichswald",
+   "name": "Reichswald et Nütterden",
+   "tag": "8 février 1945",
+   "playableSides": [
+    "allies",
+    "axis"
+   ],
+   "optionalModules": [],
+   "sides": {
+    "allies": "Alliés",
+    "axis": "Allemands"
+   },
+   "description": "Canadiens et Britanniques s'enfoncent dans une forêt détrempée et fortifiée, à l'ouest du Rhin. Victoire à 7 médailles.",
+   "collection": "ve-day",
+   "format": "classique"
+  },
+  {
+   "id": "hitdorf",
+   "name": "Hitdorf",
+   "tag": "6 avril 1945",
+   "playableSides": [
+    "allies",
+    "axis"
+   ],
+   "optionalModules": [],
+   "sides": {
+    "allies": "Américains",
+    "axis": "Allemands"
+   },
+   "description": "Une compagnie de parachutistes passe le Rhin et attire sur elle toute une contre-attaque. Victoire à 6 médailles.",
+   "collection": "ve-day",
+   "format": "classique"
+  },
+  {
+   "id": "metaxas",
+   "name": "La ligne Metaxas",
+   "tag": "6-9 avril 1941",
+   "playableSides": [
+    "allies",
+    "axis"
+   ],
+   "optionalModules": [],
+   "sides": {
+    "allies": "Grecs",
+    "axis": "Allemands"
+   },
+   "description": "Une chaîne de forts grecs barre la frontière bulgare, sur deux plateaux. Victoire à 15 médailles.",
+   "collection": "remembrance",
+   "format": "overlord"
+  },
+  {
+   "id": "wake-debarquement",
+   "name": "Débarquement à Wake",
+   "tag": "23 décembre 1941",
+   "playableSides": [
+    "allies",
+    "axis"
+   ],
+   "optionalModules": [],
+   "sides": {
+    "allies": "US Marines",
+    "axis": "Japonais"
+   },
+   "description": "Débarquement de nuit sur les deux îles de l'atoll, sur deux plateaux sans passage entre eux. Victoire à 12 médailles.",
+   "collection": "remembrance",
+   "format": "overlord"
+  },
+  {
+   "id": "carpiquet",
+   "name": "Objectif Carpiquet",
+   "tag": "6-7 juin 1944",
+   "playableSides": [
+    "allies",
+    "axis"
+   ],
+   "optionalModules": [],
+   "sides": {
+    "allies": "Canadiens",
+    "axis": "Allemands"
+   },
+   "description": "Au lendemain de Juno, les Canadiens avancent vers Carpiquet, sur deux plateaux. Victoire à 15 médailles.",
+   "collection": "anniversaire",
+   "format": "overlord"
+  },
+  {
+   "id": "grigorevka",
+   "name": "Raid sur Grigorevka",
+   "tag": "22 septembre 1941",
+   "playableSides": [
+    "allies",
+    "axis"
+   ],
+   "optionalModules": [],
+   "sides": {
+    "allies": "Soviétiques",
+    "axis": "Roumains"
+   },
+   "description": "Raid de nuit : parachutistes et fusiliers marins contre les batteries roumaines d'Odessa. Partie longue. Victoire à 12 médailles.",
+   "collection": "remembrance",
+   "format": "breakthrough"
+  },
+  {
+   "id": "torbung",
+   "name": "Torbung",
+   "tag": "16-24 mai 1944",
+   "playableSides": [
+    "allies",
+    "axis"
+   ],
+   "optionalModules": [],
+   "sides": {
+    "allies": "Britanniques",
+    "axis": "Japonais"
+   },
+   "description": "Des Gurkhas coupent la route des Japonais en Birmanie ; les deux camps appellent des renforts. Partie longue. Victoire à 7 médailles.",
+   "collection": "equipement",
+   "format": "breakthrough"
+  },
+  {
+   "id": "passage-odon",
+   "name": "Le passage de l'Odon",
+   "tag": "26 juin 1944",
+   "playableSides": [
+    "allies",
+    "axis"
+   ],
+   "optionalModules": [],
+   "sides": {
+    "allies": "Britanniques",
+    "axis": "Allemands"
+   },
+   "description": "Les Écossais avancent village par village vers un pont sur l'Odon. Victoire à 6 médailles.",
+   "collection": "campaign-book",
+   "format": "classique"
+  },
+  {
+   "id": "repli-cote-112",
+   "name": "Repli de la cote 112",
+   "tag": "29 juin 1944",
+   "playableSides": [
+    "allies",
+    "axis"
+   ],
+   "optionalModules": [],
+   "sides": {
+    "allies": "Britanniques",
+    "axis": "Allemands"
+   },
+   "description": "Les blindés allemands attaquent des deux côtés le couloir britannique de l'Odon. Victoire à 6 médailles.",
+   "collection": "campaign-book",
+   "format": "classique"
+  },
+  {
+   "id": "cote-112",
+   "name": "La cote 112",
+   "tag": "11 juillet 1944",
+   "playableSides": [
+    "allies",
+    "axis"
+   ],
+   "optionalModules": [],
+   "sides": {
+    "allies": "Britanniques",
+    "axis": "Allemands"
+   },
+   "description": "Une pente nue, une crête bien gardée : les Britanniques reviennent à l'assaut de la cote 112. Victoire à 6 médailles.",
+   "collection": "campaign-book",
+   "format": "classique"
+  },
+  {
+   "id": "panzer-lehr",
+   "name": "La Panzer Lehr contre-attaque",
+   "tag": "11 juillet 1944",
+   "playableSides": [
+    "allies",
+    "axis"
+   ],
+   "optionalModules": [],
+   "sides": {
+    "allies": "Américains",
+    "axis": "Allemands"
+   },
+   "description": "Dans le bocage, une division blindée d'élite tente de percer jusqu'aux arrières américains. Victoire à 5 médailles.",
+   "collection": "campaign-book",
+   "format": "classique"
+  },
+  {
+   "id": "crete-martinville",
+   "name": "La crête de Martinville",
+   "tag": "16-17 juillet 1944",
+   "playableSides": [
+    "allies",
+    "axis"
+   ],
+   "optionalModules": [],
+   "sides": {
+    "allies": "Américains",
+    "axis": "Allemands"
+   },
+   "description": "Dernière crête avant Saint-Lô, défendue par des parachutistes allemands. Victoire à 5 médailles.",
+   "collection": "campaign-book",
+   "format": "classique"
+  },
+  {
+   "id": "marche-sur-caen",
+   "name": "La marche sur Caen",
+   "tag": "8-9 juillet 1944",
+   "playableSides": [
+    "allies",
+    "axis"
+   ],
+   "optionalModules": [],
+   "sides": {
+    "allies": "Britanniques et Canadiens",
+    "axis": "Allemands"
+   },
+   "description": "Britanniques et Canadiens attaquent la ceinture de villages qui protège Caen. Victoire à 5 médailles.",
+   "collection": "campaign-book",
+   "format": "classique"
+  },
+  {
+   "id": "repli-de-nuit",
+   "name": "Repli de nuit",
+   "tag": "8-9 juillet 1944",
+   "playableSides": [
+    "allies",
+    "axis"
+   ],
+   "optionalModules": [],
+   "sides": {
+    "allies": "Canadiens",
+    "axis": "Allemands"
+   },
+   "description": "La garnison allemande tente de repasser l'Orne pendant que la nuit tombe. Victoire à 5 médailles.",
+   "collection": "campaign-book",
+   "format": "classique"
+  },
+  {
+   "id": "traversee-de-caen",
+   "name": "La traversée de Caen",
+   "tag": "18-21 juillet 1944",
+   "playableSides": [
+    "allies",
+    "axis"
+   ],
+   "optionalModules": [],
+   "sides": {
+    "allies": "Canadiens",
+    "axis": "Allemands"
+   },
+   "description": "Les Canadiens franchissent l'Orne et avancent vers la crête de Verrières. Victoire à 5 médailles.",
+   "collection": "campaign-book",
+   "format": "classique"
+  },
+  {
+   "id": "pont-du-taureau",
+   "name": "Saint-Martin et le pont du Taureau",
+   "tag": "31 juillet 1944",
+   "playableSides": [
+    "allies",
+    "axis"
+   ],
+   "optionalModules": [],
+   "sides": {
+    "allies": "Britanniques",
+    "axis": "Allemands"
+   },
+   "description": "Des automitrailleuses britanniques découvrent un pont presque sans gardes. Victoire à 5 médailles.",
+   "collection": "campaign-book",
+   "format": "classique"
+  },
+  {
+   "id": "mont-pincon",
+   "name": "Le mont Pinçon",
+   "tag": "6 août 1944",
+   "playableSides": [
+    "allies",
+    "axis"
+   ],
+   "optionalModules": [],
+   "sides": {
+    "allies": "Britanniques",
+    "axis": "Allemands"
+   },
+   "description": "Le plus haut sommet de Normandie, aux pentes raides, face aux Britanniques. Victoire à 6 médailles.",
+   "collection": "campaign-book",
+   "format": "classique"
+  },
+  {
+   "id": "wittmann",
+   "name": "Le dernier combat de Wittmann",
+   "tag": "7-13 août 1944",
+   "playableSides": [
+    "allies",
+    "axis"
+   ],
+   "optionalModules": [],
+   "sides": {
+    "allies": "Canadiens",
+    "axis": "Allemands"
+   },
+   "description": "Attaque de nuit vers Falaise, face aux derniers Tigres de Michael Wittmann. Victoire à 6 médailles.",
+   "collection": "campaign-book",
+   "format": "classique"
+  },
+  {
+   "id": "devant-falaise",
+   "name": "Occasion à Falaise",
+   "tag": "14-16 août 1944",
+   "playableSides": [
+    "allies",
+    "axis"
+   ],
+   "optionalModules": [],
+   "sides": {
+    "allies": "Canadiens",
+    "axis": "Allemands"
+   },
+   "description": "Sous un écran de fumée, les Canadiens franchissent le Laizon vers Falaise. Victoire à 5 médailles.",
+   "collection": "campaign-book",
+   "format": "classique"
+  },
+  {
+   "id": "fermer-la-poche",
+   "name": "Fermer la poche",
+   "tag": "19-22 août 1944",
+   "playableSides": [
+    "allies",
+    "axis"
+   ],
+   "optionalModules": [],
+   "sides": {
+    "allies": "Alliés",
+    "axis": "Allemands"
+   },
+   "description": "Les Allemands encerclés forcent les ponts de la Dives ; des blindés surgissent dans le dos des deux camps. Victoire à 6 médailles.",
+   "collection": "campaign-book",
+   "format": "classique"
+  },
+  {
+   "id": "bodange",
+   "name": "Bodange",
+   "tag": "10 mai 1940",
+   "playableSides": [
+    "allies",
+    "axis"
+   ],
+   "optionalModules": [],
+   "sides": {
+    "allies": "Belges",
+    "axis": "Allemands"
+   },
+   "description": "Une poignée de chasseurs ardennais retient les blindés allemands devant un village belge. Victoire à 5 médailles.",
+   "collection": "campaign-book",
+   "format": "classique"
+  },
+  {
+   "id": "eben-emael",
+   "name": "Le fort d'Eben-Emael",
+   "tag": "10 mai 1940",
+   "playableSides": [
+    "allies",
+    "axis"
+   ],
+   "optionalModules": [],
+   "sides": {
+    "allies": "Belges",
+    "axis": "Allemands"
+   },
+   "description": "Des planeurs déposent le génie allemand sur le toit du fort le plus moderne d'Europe. Axe : 6 médailles ; Alliés : 5 médailles.",
+   "collection": "campaign-book",
+   "format": "classique"
+  },
+  {
+   "id": "niwi",
+   "name": "Opération Niwi",
+   "tag": "10 mai 1940",
+   "playableSides": [
+    "allies",
+    "axis"
+   ],
+   "optionalModules": [],
+   "sides": {
+    "allies": "Belges et Français",
+    "axis": "Allemands"
+   },
+   "description": "Quatre cents Allemands déposés par de petits avions sèment le trouble derrière les lignes belges. Victoire à 5 médailles.",
+   "collection": "campaign-book",
+   "format": "classique"
+  },
+  {
+   "id": "valkenburg",
+   "name": "L'aérodrome de Valkenburg",
+   "tag": "10-15 mai 1940",
+   "playableSides": [
+    "allies",
+    "axis"
+   ],
+   "optionalModules": [],
+   "sides": {
+    "allies": "Néerlandais",
+    "axis": "Allemands"
+   },
+   "description": "Les Néerlandais convergent sur des parachutistes isolés autour d'un aérodrome. Victoire à 6 médailles.",
+   "collection": "campaign-book",
+   "format": "classique"
+  },
+  {
+   "id": "moerdijk",
+   "name": "Les ponts de Moerdijk",
+   "tag": "10 mai 1940",
+   "playableSides": [
+    "allies",
+    "axis"
+   ],
+   "optionalModules": [],
+   "sides": {
+    "allies": "Néerlandais",
+    "axis": "Allemands"
+   },
+   "description": "Les parachutistes allemands ont pris intacts les ponts qui ouvrent la Hollande. Victoire à 5 médailles.",
+   "collection": "campaign-book",
+   "format": "classique"
+  },
+  {
+   "id": "hannut-merdorp",
+   "name": "Hannut et Merdorp",
+   "tag": "13 mai 1940",
+   "playableSides": [
+    "allies",
+    "axis"
+   ],
+   "optionalModules": [],
+   "sides": {
+    "allies": "Français",
+    "axis": "Allemands"
+   },
+   "description": "Première grande bataille de chars de la guerre, dans la plaine belge. Victoire à 6 médailles.",
+   "collection": "campaign-book",
+   "format": "classique"
+  },
+  {
+   "id": "gembloux",
+   "name": "Résistance à Gembloux",
+   "tag": "15 mai 1940",
+   "playableSides": [
+    "allies",
+    "axis"
+   ],
+   "optionalModules": [],
+   "sides": {
+    "allies": "Français",
+    "axis": "Allemands"
+   },
+   "description": "Dans la trouée de Gembloux, l'infanterie et l'artillerie françaises attendent les Panzer. Victoire à 7 médailles.",
+   "collection": "campaign-book",
+   "format": "classique"
+  },
+  {
+   "id": "dyle",
+   "name": "Retranchés sur la Dyle",
+   "tag": "15 mai 1940",
+   "playableSides": [
+    "allies",
+    "axis"
+   ],
+   "optionalModules": [],
+   "sides": {
+    "allies": "Français",
+    "axis": "Allemands"
+   },
+   "description": "Un combat d'infanterie autour des gués d'une petite rivière belge. Victoire à 5 médailles.",
+   "collection": "campaign-book",
+   "format": "classique"
+  },
+  {
+   "id": "la-lys",
+   "name": "La bataille de la Lys",
+   "tag": "25-27 mai 1940",
+   "playableSides": [
+    "allies",
+    "axis"
+   ],
+   "optionalModules": [],
+   "sides": {
+    "allies": "Belges",
+    "axis": "Allemands"
+   },
+   "description": "Dernière grande bataille de l'armée belge, autour du village de Vinkt. Victoire à 6 médailles.",
+   "collection": "campaign-book",
+   "format": "classique"
+  },
+  {
+   "id": "bouvignes",
+   "name": "Tête de pont de Bouvignes",
+   "tag": "13-14 mai 1940",
+   "playableSides": [
+    "allies",
+    "axis"
+   ],
+   "optionalModules": [],
+   "sides": {
+    "allies": "Français",
+    "axis": "Allemands"
+   },
+   "description": "Les fusiliers motocyclistes allemands franchissent la Meuse par une écluse oubliée. Victoire à 6 médailles.",
+   "collection": "campaign-book",
+   "format": "classique"
+  },
+  {
+   "id": "flavion",
+   "name": "La bataille de Flavion",
+   "tag": "15 mai 1940",
+   "playableSides": [
+    "allies",
+    "axis"
+   ],
+   "optionalModules": [],
+   "sides": {
+    "allies": "Français",
+    "axis": "Allemands"
+   },
+   "description": "Un duel de chars, sans infanterie : Panzer contre chars B1 français. Victoire à 5 médailles.",
+   "collection": "campaign-book",
+   "format": "classique"
+  },
+  {
+   "id": "le-cateau",
+   "name": "La défense du Cateau",
+   "tag": "19 mai 1940",
+   "playableSides": [
+    "allies",
+    "axis"
+   ],
+   "optionalModules": [],
+   "sides": {
+    "allies": "Français",
+    "axis": "Allemands"
+   },
+   "description": "Les Français s'accrochent aux ponts devant Le Cateau. Axe : 5 médailles ; Alliés : 6 médailles.",
+   "collection": "campaign-book",
+   "format": "classique"
+  },
+  {
+   "id": "wattenberg",
+   "name": "L'assaut du Wattenberg",
+   "tag": "25 mai 1940",
+   "playableSides": [
+    "allies",
+    "axis"
+   ],
+   "optionalModules": [],
+   "sides": {
+    "allies": "Français",
+    "axis": "Allemands"
+   },
+   "description": "Une colline et son abbaye en ruine commandent la route de Dunkerque. Victoire à 6 médailles.",
+   "collection": "campaign-book",
+   "format": "classique"
+  },
+  {
+   "id": "route-de-sedan",
+   "name": "La route de Sedan",
+   "tag": "12 mai 1940",
+   "playableSides": [
+    "allies",
+    "axis"
+   ],
+   "optionalModules": [],
+   "sides": {
+    "allies": "Français",
+    "axis": "Allemands"
+   },
+   "description": "Sortis de la forêt des Ardennes, les blindés allemands approchent de Sedan. Victoire à 5 médailles.",
+   "collection": "campaign-book",
+   "format": "classique"
+  },
+  {
+   "id": "montherme",
+   "name": "Camouflés à Monthermé",
+   "tag": "13-14 mai 1940",
+   "playableSides": [
+    "allies",
+    "axis"
+   ],
+   "optionalModules": [],
+   "sides": {
+    "allies": "Français",
+    "axis": "Allemands"
+   },
+   "description": "Dans une boucle de la Meuse, des mitrailleurs coloniaux bien cachés attendent les canots allemands. Axe : 5 médailles ; Alliés : 7 médailles.",
+   "collection": "campaign-book",
+   "format": "classique"
+  },
+  {
+   "id": "percee-de-sedan",
+   "name": "La percée de Sedan",
+   "tag": "13 mai 1940",
+   "playableSides": [
+    "allies",
+    "axis"
+   ],
+   "optionalModules": [],
+   "sides": {
+    "allies": "Français",
+    "axis": "Allemands"
+   },
+   "description": "Sous les sirènes des Stukas, l'infanterie allemande traverse la Meuse : c'est la percée décisive. Victoire à 6 médailles.",
+   "collection": "campaign-book",
+   "format": "classique"
+  },
+  {
+   "id": "montcornet",
+   "name": "De Gaulle à la rescousse",
+   "tag": "17 mai 1940",
+   "playableSides": [
+    "allies",
+    "axis"
+   ],
+   "optionalModules": [],
+   "sides": {
+    "allies": "Français",
+    "axis": "Allemands"
+   },
+   "description": "Une division cuirassée à peine formée contre-attaque dans le flanc des Panzer. Victoire à 4 médailles.",
+   "collection": "campaign-book",
+   "format": "classique"
+  },
+  {
+   "id": "crecy-sur-serre",
+   "name": "Vers Crécy-sur-Serre",
+   "tag": "19 mai 1940",
+   "playableSides": [
+    "allies",
+    "axis"
+   ],
+   "optionalModules": [],
+   "sides": {
+    "allies": "Français",
+    "axis": "Allemands"
+   },
+   "description": "Deuxième attaque de la division de Gaulle, vers des ponts minés. Victoire à 6 médailles.",
+   "collection": "campaign-book",
+   "format": "classique"
+  },
+  {
+   "id": "stonne",
+   "name": "Combats à Stonne",
+   "tag": "15-17 mai 1940",
+   "playableSides": [
+    "allies",
+    "axis"
+   ],
+   "optionalModules": [],
+   "sides": {
+    "allies": "Français",
+    "axis": "Allemands"
+   },
+   "description": "Un village perché, pris et repris dix-sept fois en trois jours. Victoire à 6 médailles.",
+   "collection": "campaign-book",
+   "format": "classique"
+  },
+  {
+   "id": "la-horgne",
+   "name": "Résistance à La Horgne",
+   "tag": "15 mai 1940",
+   "playableSides": [
+    "allies",
+    "axis"
+   ],
+   "optionalModules": [],
+   "sides": {
+    "allies": "Français",
+    "axis": "Allemands"
+   },
+   "description": "Spahis algériens et marocains se sacrifient dans un village des Ardennes. Victoire à 6 médailles.",
+   "collection": "campaign-book",
+   "format": "classique"
+  },
+  {
+   "id": "dunkerque",
+   "name": "Dunkerque",
+   "tag": "26 mai-4 juin 1940",
+   "playableSides": [
+    "allies",
+    "axis"
+   ],
+   "optionalModules": [],
+   "sides": {
+    "allies": "Français et Britanniques",
+    "axis": "Allemands"
+   },
+   "description": "Des centaines de petits bateaux évacuent l'armée alliée encerclée sur les plages. Victoire à 6 médailles.",
+   "collection": "campaign-book",
+   "format": "classique"
+  },
+  {
+   "id": "smolensk",
+   "name": "Smolensk",
+   "tag": "juillet 1941",
+   "playableSides": [
+    "allies",
+    "axis"
+   ],
+   "optionalModules": [],
+   "sides": {
+    "allies": "Soviétiques",
+    "axis": "Allemands"
+   },
+   "description": "Deux pinces blindées se referment autour de Smolensk, sur la route de Moscou. Axe : 7 médailles ; Alliés : 5 médailles.",
+   "collection": "campaign-book",
+   "format": "classique"
+  },
+  {
+   "id": "yelnya-timochenko",
+   "name": "Ielnia : l'assaut de Timochenko",
+   "tag": "juillet 1941",
+   "playableSides": [
+    "allies",
+    "axis"
+   ],
+   "optionalModules": [],
+   "sides": {
+    "allies": "Soviétiques",
+    "axis": "Allemands"
+   },
+   "description": "Premier assaut soviétique contre le saillant de Ielnia, porte de Moscou. Victoire à 6 médailles.",
+   "collection": "campaign-book",
+   "format": "classique"
+  },
+  {
+   "id": "yelnya-joukov",
+   "name": "Ielnia : l'assaut de Joukov",
+   "tag": "septembre 1941",
+   "playableSides": [
+    "allies",
+    "axis"
+   ],
+   "optionalModules": [],
+   "sides": {
+    "allies": "Soviétiques",
+    "axis": "Allemands"
+   },
+   "description": "Joukov attaque avec des forces doublées ; les Allemands peuvent choisir de se replier. Victoire à 6 médailles.",
+   "collection": "campaign-book",
+   "format": "classique"
+  },
+  {
+   "id": "kamenevo",
+   "name": "Kamenevo",
+   "tag": "6 octobre 1941",
+   "playableSides": [
+    "allies",
+    "axis"
+   ],
+   "optionalModules": [],
+   "sides": {
+    "allies": "Soviétiques",
+    "axis": "Allemands"
+   },
+   "description": "Une embuscade de chars T-34 surprend une division de Panzer sur la route de Toula. Victoire à 6 médailles.",
+   "collection": "campaign-book",
+   "format": "classique"
+  },
+  {
+   "id": "raseiniai",
+   "name": "Raseiniai",
+   "tag": "juin 1941",
+   "playableSides": [
+    "allies",
+    "axis"
+   ],
+   "optionalModules": [],
+   "sides": {
+    "allies": "Soviétiques",
+    "axis": "Allemands"
+   },
+   "description": "Les Panzer découvrent les chars lourds KV, presque impossibles à percer. Victoire à 7 médailles.",
+   "collection": "campaign-book",
+   "format": "classique"
+  },
+  {
+   "id": "velikaia",
+   "name": "Tête de pont sur la Velikaïa",
+   "tag": "juillet 1941",
+   "playableSides": [
+    "allies",
+    "axis"
+   ],
+   "optionalModules": [],
+   "sides": {
+    "allies": "Soviétiques",
+    "axis": "Allemands"
+   },
+   "description": "Contre-attaque de chars lourds contre une tête de pont, entre Ostrov et Pskov. Victoire à 6 médailles.",
+   "collection": "campaign-book",
+   "format": "classique"
+  },
+  {
+   "id": "ingrie",
+   "name": "L'Ingrie",
+   "tag": "13 juillet 1941",
+   "playableSides": [
+    "allies",
+    "axis"
+   ],
+   "optionalModules": [],
+   "sides": {
+    "allies": "Soviétiques",
+    "axis": "Allemands"
+   },
+   "description": "Dans les forêts devant Leningrad, chaque chemin est barré ou miné. Victoire à 5 médailles.",
+   "collection": "campaign-book",
+   "format": "classique"
+  },
+  {
+   "id": "ponts-louga",
+   "name": "Les ponts de la Louga",
+   "tag": "juillet 1941",
+   "playableSides": [
+    "allies",
+    "axis"
+   ],
+   "optionalModules": [],
+   "sides": {
+    "allies": "Soviétiques",
+    "axis": "Allemands"
+   },
+   "description": "Des commandos allemands en uniforme soviétique s'emparent d'un pont sur la Louga. Victoire à 5 médailles.",
+   "collection": "campaign-book",
+   "format": "classique"
+  },
+  {
+   "id": "ivanovskoie",
+   "name": "Tête de pont d'Ivanovskoïe",
+   "tag": "juillet 1941",
+   "playableSides": [
+    "allies",
+    "axis"
+   ],
+   "optionalModules": [],
+   "sides": {
+    "allies": "Soviétiques",
+    "axis": "Allemands"
+   },
+   "description": "Coupés de leurs renforts, les Allemands défendent leur tête de pont de la Louga de toutes parts. Victoire à 5 médailles.",
+   "collection": "campaign-book",
+   "format": "classique"
+  },
+  {
+   "id": "staraia-roussa",
+   "name": "Staraïa Roussa",
+   "tag": "septembre 1941",
+   "playableSides": [
+    "allies",
+    "axis"
+   ],
+   "optionalModules": [],
+   "sides": {
+    "allies": "Soviétiques",
+    "axis": "Allemands"
+   },
+   "description": "La cavalerie soviétique s'infiltre dans un front allemand trop étiré. Victoire à 5 médailles.",
+   "collection": "campaign-book",
+   "format": "classique"
+  },
+  {
+   "id": "iles-baltes",
+   "name": "Les îles de la Baltique",
+   "tag": "septembre 1941",
+   "playableSides": [
+    "allies",
+    "axis"
+   ],
+   "optionalModules": [],
+   "sides": {
+    "allies": "Soviétiques",
+    "axis": "Allemands"
+   },
+   "description": "Débarquement et commandos parachutés sur l'île de Saaremaa. Victoire à 5 médailles.",
+   "collection": "campaign-book",
+   "format": "classique"
+  },
+  {
+   "id": "tikhvine",
+   "name": "Tikhvine",
+   "tag": "décembre 1941",
+   "playableSides": [
+    "allies",
+    "axis"
+   ],
+   "optionalModules": [],
+   "sides": {
+    "allies": "Soviétiques",
+    "axis": "Allemands"
+   },
+   "description": "Par un froid terrible, les Allemands visent la dernière voie ferrée vers Leningrad. Victoire à 7 médailles.",
+   "collection": "campaign-book",
+   "format": "classique"
+  },
+  {
+   "id": "brody",
+   "name": "Brody",
+   "tag": "28 juin 1941",
+   "playableSides": [
+    "allies",
+    "axis"
+   ],
+   "optionalModules": [],
+   "sides": {
+    "allies": "Soviétiques",
+    "axis": "Allemands"
+   },
+   "description": "L'une des plus grandes batailles de chars de la guerre, en Ukraine. Victoire à 5 médailles.",
+   "collection": "campaign-book",
+   "format": "classique"
+  },
+  {
+   "id": "marais-pripet",
+   "name": "Les marais du Pripet",
+   "tag": "16 juillet 1941",
+   "playableSides": [
+    "allies",
+    "axis"
+   ],
+   "optionalModules": [],
+   "sides": {
+    "allies": "Soviétiques",
+    "axis": "Allemands"
+   },
+   "description": "Des marais immenses que les Allemands croyaient vides cachent une armée soviétique. Victoire à 4 médailles.",
+   "collection": "campaign-book",
+   "format": "classique"
+  },
+  {
+   "id": "kiev",
+   "name": "Kiev",
+   "tag": "septembre 1941",
+   "playableSides": [
+    "allies",
+    "axis"
+   ],
+   "optionalModules": [],
+   "sides": {
+    "allies": "Soviétiques",
+    "axis": "Allemands"
+   },
+   "description": "Le plus grand encerclement de la guerre commence devant les fortins de Kiev. Victoire à 5 médailles.",
+   "collection": "campaign-book",
+   "format": "classique"
   }
  ],
  "collections": [

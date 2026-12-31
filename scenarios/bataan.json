@@ -1,0 +1,542 @@
+{
+ "id": "bataan",
+ "name": "La fin de Bataan — 7 avril 1942",
+ "source": "Mémoire 44 — série Remembrance, scénario 18, de jdrommel (« 73-M44-RemembranceScenarios-26042022-18.pdf »). Carte relevée sur une grille, comptes conformes à la légende.",
+ "board": "campagne",
+ "sides": {
+  "allies": {
+   "name": "Américains",
+   "adj": "américaine"
+  },
+  "axis": {
+   "name": "Japonais",
+   "adj": "japonaise"
+  }
+ },
+ "modules": {
+  "required": [],
+  "optional": []
+ },
+ "firstPlayer": "allies",
+ "medalsToWin": 7,
+ "handSize": {
+  "axis": 6,
+  "allies": 6
+ },
+ "homeEdge": {
+  "allies": "bottom",
+  "axis": "top"
+ },
+ "objectives": [
+  {
+   "id": "ferme-centre",
+   "name": "Ferme du centre",
+   "side": "allies",
+   "x": 9,
+   "y": 1,
+   "medals": 1,
+   "permanent": false
+  },
+  {
+   "id": "ferme-gauche",
+   "name": "Ferme de gauche",
+   "side": "axis",
+   "x": 5,
+   "y": 7,
+   "medals": 1,
+   "permanent": false
+  }
+ ],
+ "zoneObjectives": [],
+ "rules": {
+  "japanese": "axis",
+  "fordableRivers": true,
+  "redrawCards": {
+   "side": "allies",
+   "effects": [
+    "airstrike"
+   ]
+  },
+  "airPowerDice": {
+   "axis": 2,
+   "allies": 1
+  },
+  "airCards": {
+   "axis": 1,
+   "allies": 0
+  },
+  "airBan": {
+   "allies": [
+    "fighter",
+    "fb",
+    "bomber"
+   ]
+  }
+ },
+ "briefing": {
+  "axis": [
+   "Brisez la dernière ligne avant Mariveles.",
+   "Vous prenez 6 cartes de Commandement.",
+   "La ferme de gauche : 1 médaille tant que vous l'occupez.",
+   "Attaque aérienne : 2 dés par hexagone.",
+   "Armée impériale : votre infanterie ignore un drapeau, lance 1 dé de plus au corps à corps tant qu'elle est complète, et peut avancer de 2 hexagones pour attaquer au contact.",
+   "La rivière se traverse à gué : on s'arrête en y entrant et on y combat avec 1 dé de moins."
+  ],
+  "allies": [
+   "Affamés et sans avions, contre-attaquez une dernière fois.",
+   "Vous prenez 6 cartes de Commandement. Vous jouez en premier.",
+   "La ferme du centre : 1 médaille tant que vous l'occupez.",
+   "Si vous piochez l'Attaque aérienne, elle est défaussée et remplacée.",
+   "La rivière se traverse à gué : on s'arrête en y entrant et on y combat avec 1 dé de moins.",
+   "Cavalerie (écusson) : 3 hexagones et combat, puis percée comme les blindés.",
+   "Artillerie lourde (écusson) : elle tire jusqu'à 8 hexagones et règle son tir sur une cible touchée."
+  ]
+ },
+ "victory": "7 médailles. Ferme du centre : 1 médaille pour les Alliés tant qu'ils l'occupent. Ferme de gauche : 1 médaille pour l'Axe tant qu'il l'occupe.",
+ "note": "Le texte donne l'artillerie lourde aux Alliés, mais l'écusson de la carte est posé sur l'artillerie japonaise : le texte est suivi.",
+ "front": "pacifique",
+ "year": 1942,
+ "hexes": [
+  {
+   "x": 12,
+   "y": 0,
+   "terrain": "jungle",
+   "obstacles": [
+    "sandbags"
+   ]
+  },
+  {
+   "x": 3,
+   "y": 1,
+   "terrain": "hill"
+  },
+  {
+   "x": 9,
+   "y": 1,
+   "terrain": "village"
+  },
+  {
+   "x": 13,
+   "y": 1,
+   "terrain": "hill"
+  },
+  {
+   "x": 15,
+   "y": 1,
+   "terrain": "jungle"
+  },
+  {
+   "x": 19,
+   "y": 1,
+   "terrain": "hill"
+  },
+  {
+   "x": 23,
+   "y": 1,
+   "terrain": "jungle"
+  },
+  {
+   "x": 0,
+   "y": 2,
+   "terrain": "hill"
+  },
+  {
+   "x": 2,
+   "y": 2,
+   "terrain": "hill"
+  },
+  {
+   "x": 6,
+   "y": 2,
+   "terrain": "jungle"
+  },
+  {
+   "x": 8,
+   "y": 2,
+   "terrain": "hill"
+  },
+  {
+   "x": 12,
+   "y": 2,
+   "terrain": "jungle"
+  },
+  {
+   "x": 14,
+   "y": 2,
+   "terrain": "hill"
+  },
+  {
+   "x": 20,
+   "y": 2,
+   "terrain": "jungle"
+  },
+  {
+   "x": 1,
+   "y": 3,
+   "terrain": "hill"
+  },
+  {
+   "x": 3,
+   "y": 3,
+   "terrain": "jungle"
+  },
+  {
+   "x": 7,
+   "y": 3,
+   "terrain": "hill"
+  },
+  {
+   "x": 9,
+   "y": 3,
+   "terrain": "hill"
+  },
+  {
+   "x": 13,
+   "y": 3,
+   "terrain": "jungle"
+  },
+  {
+   "x": 17,
+   "y": 3,
+   "terrain": "jungle"
+  },
+  {
+   "x": 19,
+   "y": 3,
+   "terrain": "jungle"
+  },
+  {
+   "x": 23,
+   "y": 3,
+   "terrain": "jungle"
+  },
+  {
+   "x": 0,
+   "y": 4,
+   "terrain": "jungle"
+  },
+  {
+   "x": 6,
+   "y": 4,
+   "terrain": "jungle"
+  },
+  {
+   "x": 10,
+   "y": 4,
+   "terrain": "jungle"
+  },
+  {
+   "x": 18,
+   "y": 4,
+   "terrain": "jungle"
+  },
+  {
+   "x": 22,
+   "y": 4,
+   "terrain": "jungle"
+  },
+  {
+   "x": 13,
+   "y": 5,
+   "terrain": "jungle"
+  },
+  {
+   "x": 2,
+   "y": 6,
+   "terrain": "marsh"
+  },
+  {
+   "x": 4,
+   "y": 6,
+   "terrain": "river"
+  },
+  {
+   "x": 6,
+   "y": 6,
+   "terrain": "river"
+  },
+  {
+   "x": 8,
+   "y": 6,
+   "terrain": "river"
+  },
+  {
+   "x": 10,
+   "y": 6,
+   "terrain": "river"
+  },
+  {
+   "x": 12,
+   "y": 6,
+   "terrain": "river"
+  },
+  {
+   "x": 14,
+   "y": 6,
+   "terrain": "river"
+  },
+  {
+   "x": 16,
+   "y": 6,
+   "terrain": "marsh"
+  },
+  {
+   "x": 20,
+   "y": 6,
+   "terrain": "jungle"
+  },
+  {
+   "x": 24,
+   "y": 6,
+   "terrain": "marsh"
+  },
+  {
+   "x": 1,
+   "y": 7,
+   "terrain": "river"
+  },
+  {
+   "x": 3,
+   "y": 7,
+   "terrain": "river"
+  },
+  {
+   "x": 5,
+   "y": 7,
+   "terrain": "village"
+  },
+  {
+   "x": 7,
+   "y": 7,
+   "terrain": "jungle"
+  },
+  {
+   "x": 13,
+   "y": 7,
+   "terrain": "jungle",
+   "obstacles": [
+    "sandbags"
+   ]
+  },
+  {
+   "x": 15,
+   "y": 7,
+   "terrain": "river"
+  },
+  {
+   "x": 17,
+   "y": 7,
+   "terrain": "river"
+  },
+  {
+   "x": 19,
+   "y": 7,
+   "terrain": "river"
+  },
+  {
+   "x": 21,
+   "y": 7,
+   "terrain": "river"
+  },
+  {
+   "x": 23,
+   "y": 7,
+   "terrain": "river"
+  },
+  {
+   "x": 2,
+   "y": 8,
+   "terrain": "jungle"
+  },
+  {
+   "x": 14,
+   "y": 8,
+   "terrain": "marsh"
+  },
+  {
+   "x": 18,
+   "y": 8,
+   "terrain": "jungle"
+  }
+ ],
+ "units": [
+  {
+   "id": "g1",
+   "side": "axis",
+   "type": "infantry",
+   "x": 0,
+   "y": 0
+  },
+  {
+   "id": "g2",
+   "side": "axis",
+   "type": "infantry",
+   "x": 4,
+   "y": 0
+  },
+  {
+   "id": "g3",
+   "side": "axis",
+   "type": "infantry",
+   "x": 20,
+   "y": 0
+  },
+  {
+   "id": "g4",
+   "side": "axis",
+   "type": "infantry",
+   "x": 22,
+   "y": 0
+  },
+  {
+   "id": "g5",
+   "side": "axis",
+   "type": "infantry",
+   "x": 3,
+   "y": 1
+  },
+  {
+   "id": "g6",
+   "side": "axis",
+   "type": "infantry",
+   "x": 9,
+   "y": 1
+  },
+  {
+   "id": "g7",
+   "side": "axis",
+   "type": "infantry",
+   "x": 15,
+   "y": 1
+  },
+  {
+   "id": "g8",
+   "side": "axis",
+   "type": "infantry",
+   "x": 17,
+   "y": 1
+  },
+  {
+   "id": "g9",
+   "side": "axis",
+   "type": "infantry",
+   "x": 6,
+   "y": 2
+  },
+  {
+   "id": "g10",
+   "side": "axis",
+   "type": "armor",
+   "x": 2,
+   "y": 0
+  },
+  {
+   "id": "g11",
+   "side": "axis",
+   "type": "armor",
+   "x": 14,
+   "y": 0
+  },
+  {
+   "id": "g12",
+   "side": "axis",
+   "type": "artillery",
+   "x": 12,
+   "y": 0
+  },
+  {
+   "id": "a1",
+   "side": "allies",
+   "type": "infantry",
+   "x": 12,
+   "y": 6
+  },
+  {
+   "id": "a2",
+   "side": "allies",
+   "type": "infantry",
+   "x": 20,
+   "y": 6
+  },
+  {
+   "id": "a3",
+   "side": "allies",
+   "type": "infantry",
+   "x": 5,
+   "y": 7
+  },
+  {
+   "id": "a4",
+   "side": "allies",
+   "type": "infantry",
+   "x": 7,
+   "y": 7
+  },
+  {
+   "id": "a5",
+   "side": "allies",
+   "type": "infantry",
+   "x": 17,
+   "y": 7
+  },
+  {
+   "id": "a6",
+   "side": "allies",
+   "type": "infantry",
+   "x": 2,
+   "y": 8
+  },
+  {
+   "id": "a7",
+   "side": "allies",
+   "type": "infantry",
+   "x": 10,
+   "y": 8
+  },
+  {
+   "id": "a8",
+   "side": "allies",
+   "type": "infantry",
+   "x": 18,
+   "y": 8
+  },
+  {
+   "id": "a9",
+   "side": "allies",
+   "type": "infantry",
+   "x": 22,
+   "y": 8
+  },
+  {
+   "id": "a10",
+   "side": "allies",
+   "type": "infantry",
+   "x": 8,
+   "y": 6,
+   "badge": "cavalry",
+   "figs": 4
+  },
+  {
+   "id": "a11",
+   "side": "allies",
+   "type": "armor",
+   "x": 9,
+   "y": 7
+  },
+  {
+   "id": "a12",
+   "side": "allies",
+   "type": "armor",
+   "x": 12,
+   "y": 8
+  },
+  {
+   "id": "a13",
+   "side": "allies",
+   "type": "artillery",
+   "x": 13,
+   "y": 7,
+   "badge": "heavyArt"
+  }
+ ]
+}

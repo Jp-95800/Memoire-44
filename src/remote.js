@@ -13,7 +13,9 @@ export const ACTIONS = [
   'overrunMove', 'declineBreakthrough', 'strike', 'chooseMedic', 'skipMedics', 'endTurn', 'chooseDraw',
   'placeReinforcement', 'callReinforcement', 'flagMove', 'resupply', 'equipUnit', 'layBridge', 'attackBunker',
   'playCombat', 'respondCombat', 'placeCombat', 'skipCombatPlace', 'demine',
-  'heal', 'demolish', 'playBridgeCard',
+  'heal', 'demolish', 'playBridgeCard', 'fireSmoke', 'announceAir', 'callDrop', 'callBreakReinforcement', 'chooseReinforcement',
+  'armorBreak',
+  'giveOrders', 'initiative', 'initiativeUnit',
   'placeSetup', 'airWithdraw', 'airDeploy', 'airActivate', 'airCancel', 'airMoveOrder', 'airPlay', 'airCardEffect', 'airMove', 'airRespond', 'airAttack', 'airDuel', 'attackPlane',
 ];
 

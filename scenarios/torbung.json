@@ -1,0 +1,765 @@
+{
+ "id": "torbung",
+ "name": "Torbung — 16-24 mai 1944",
+ "source": "Mémoire 44 — Equipment Pack, scénario 7 (livret p. 8-9). Carte relevée sur une grille, comptes conformes à la légende.",
+ "board": "campagne",
+ "sides": {
+  "allies": {
+   "name": "Britanniques",
+   "adj": "britannique"
+  },
+  "axis": {
+   "name": "Japonais",
+   "adj": "japonaise"
+  }
+ },
+ "modules": {
+  "required": [],
+  "optional": []
+ },
+ "firstPlayer": "axis",
+ "medalsToWin": 7,
+ "handSize": {
+  "axis": 4,
+  "allies": 6
+ },
+ "homeEdge": {
+  "allies": "bottom",
+  "axis": "top"
+ },
+ "objectives": [
+  {
+   "id": "casemate",
+   "name": "Casemate japonaise",
+   "side": "allies",
+   "x": 4,
+   "y": 2,
+   "medals": 1,
+   "permanent": false
+  },
+  {
+   "id": "route",
+   "name": "Route de Tiddim",
+   "side": "axis",
+   "x": 17,
+   "y": 7,
+   "medals": 1,
+   "permanent": false
+  }
+ ],
+ "zoneObjectives": [],
+ "rules": {
+  "bcf": "allies",
+  "japanese": "axis",
+  "closeBonus": {
+   "side": "allies",
+   "nation": "gb"
+  },
+  "mines": "allies",
+  "airPowerDice": {
+   "axis": 1,
+   "allies": 1
+  },
+  "breakReinforce": {
+   "allies": {
+    "airfield": [
+     [
+      1,
+      7
+     ],
+     [
+      3,
+      7
+     ],
+     [
+      2,
+      8
+     ]
+    ]
+   },
+   "axis": {
+    "anyEdge": true
+   }
+  }
+ },
+ "briefing": {
+  "axis": [
+   "Des Gurkhas coupent votre route de ravitaillement : attaquez-les des deux côtés.",
+   "Vous prenez 4 cartes de Commandement. Vous jouez en premier.",
+   "L'hexagone de route marqué, au centre : 1 médaille tant que vous l'occupez.",
+   "Vos camions peuvent rendre 1 figurine à une unité voisine.",
+   "Au lieu des déplacements d'une carte, lancez autant de dés pour appeler un renfort : il arrive sur un bord du plateau, en haut ou en bas.",
+   "Armée impériale : votre infanterie ignore un drapeau, lance 1 dé de plus au corps à corps tant qu'elle est complète, et peut avancer de 2 hexagones pour attaquer au contact.",
+   "Les champs de mines sont à l'adversaire : une unité qui y entre s'arrête et révèle le jeton. Il peut être un leurre.",
+   "Camions : ils ne combattent pas ; 2 hexagones de plus sur route."
+  ],
+  "allies": [
+   "Vos Gurkhas barrent la route de Tiddim : tenez.",
+   "Vous prenez 6 cartes de Commandement.",
+   "La casemate japonaise, en haut à gauche : 1 médaille tant que vous l'occupez.",
+   "Gurkhas : 1 dé de plus au corps à corps, riposte comprise.",
+   "Au lieu des déplacements d'une carte, lancez autant de dés pour appeler un renfort : il arrive sur votre bord ou sur l'aérodrome.",
+   "Flegme britannique : une de vos unités réduite à 1 figurine au corps à corps, sans reculer, riposte aussitôt avec 1 dé.",
+   "Vos champs de mines arrêtent vos unités sans exploser ; ils piègent l'adversaire."
+  ]
+ },
+ "victory": "7 médailles. Casemate japonaise : 1 médaille pour les Alliés tant qu'ils l'occupent. Hexagone de route marqué : 1 médaille pour l'Axe tant qu'il l'occupe.",
+ "front": "pacifique",
+ "year": 1944,
+ "noAir": true,
+ "hexes": [
+  {
+   "x": 10,
+   "y": 0,
+   "terrain": "river"
+  },
+  {
+   "x": 18,
+   "y": 0,
+   "terrain": "road"
+  },
+  {
+   "x": 7,
+   "y": 1,
+   "terrain": "hill"
+  },
+  {
+   "x": 9,
+   "y": 1,
+   "terrain": "river"
+  },
+  {
+   "x": 17,
+   "y": 1,
+   "terrain": "road"
+  },
+  {
+   "x": 4,
+   "y": 2,
+   "obstacles": [
+    "casemate"
+   ]
+  },
+  {
+   "x": 8,
+   "y": 2,
+   "terrain": "river"
+  },
+  {
+   "x": 18,
+   "y": 2,
+   "terrain": "road"
+  },
+  {
+   "x": 7,
+   "y": 3,
+   "terrain": "jungle"
+  },
+  {
+   "x": 9,
+   "y": 3,
+   "terrain": "river"
+  },
+  {
+   "x": 17,
+   "y": 3,
+   "terrain": "road"
+  },
+  {
+   "x": 23,
+   "y": 3,
+   "terrain": "jungle"
+  },
+  {
+   "x": 2,
+   "y": 4,
+   "terrain": "jungle"
+  },
+  {
+   "x": 8,
+   "y": 4,
+   "terrain": "river"
+  },
+  {
+   "x": 12,
+   "y": 4,
+   "terrain": "jungle"
+  },
+  {
+   "x": 16,
+   "y": 4,
+   "terrain": "road"
+  },
+  {
+   "x": 24,
+   "y": 4,
+   "terrain": "jungle"
+  },
+  {
+   "x": 3,
+   "y": 5,
+   "terrain": "jungle"
+  },
+  {
+   "x": 9,
+   "y": 5,
+   "terrain": "river"
+  },
+  {
+   "x": 17,
+   "y": 5,
+   "terrain": "road"
+  },
+  {
+   "x": 23,
+   "y": 5,
+   "terrain": "jungle"
+  },
+  {
+   "x": 2,
+   "y": 6,
+   "terrain": "jungle"
+  },
+  {
+   "x": 6,
+   "y": 6,
+   "terrain": "hill",
+   "obstacles": [
+    "sandbags"
+   ]
+  },
+  {
+   "x": 8,
+   "y": 6,
+   "terrain": "hill",
+   "obstacles": [
+    "sandbags"
+   ]
+  },
+  {
+   "x": 10,
+   "y": 6,
+   "terrain": "river"
+  },
+  {
+   "x": 16,
+   "y": 6,
+   "obstacles": [
+    "mines"
+   ]
+  },
+  {
+   "x": 18,
+   "y": 6,
+   "terrain": "road",
+   "obstacles": [
+    "mines"
+   ]
+  },
+  {
+   "x": 20,
+   "y": 6,
+   "obstacles": [
+    "mines"
+   ]
+  },
+  {
+   "x": 1,
+   "y": 7,
+   "terrain": "airfield",
+   "runways": [
+    0
+   ]
+  },
+  {
+   "x": 3,
+   "y": 7,
+   "terrain": "airfield",
+   "runways": [
+    0,
+    120
+   ]
+  },
+  {
+   "x": 7,
+   "y": 7,
+   "terrain": "hill"
+  },
+  {
+   "x": 9,
+   "y": 7,
+   "terrain": "hill"
+  },
+  {
+   "x": 11,
+   "y": 7,
+   "terrain": "river"
+  },
+  {
+   "x": 13,
+   "y": 7,
+   "obstacles": [
+    "sandbags"
+   ]
+  },
+  {
+   "x": 15,
+   "y": 7,
+   "obstacles": [
+    "sandbags"
+   ]
+  },
+  {
+   "x": 17,
+   "y": 7,
+   "terrain": "road",
+   "obstacles": [
+    "sandbags"
+   ]
+  },
+  {
+   "x": 19,
+   "y": 7,
+   "obstacles": [
+    "sandbags"
+   ]
+  },
+  {
+   "x": 21,
+   "y": 7,
+   "obstacles": [
+    "sandbags"
+   ]
+  },
+  {
+   "x": 23,
+   "y": 7,
+   "terrain": "hill"
+  },
+  {
+   "x": 2,
+   "y": 8,
+   "terrain": "airfield",
+   "runways": [
+    120
+   ]
+  },
+  {
+   "x": 6,
+   "y": 8,
+   "terrain": "hill"
+  },
+  {
+   "x": 8,
+   "y": 8,
+   "terrain": "hill"
+  },
+  {
+   "x": 10,
+   "y": 8,
+   "terrain": "river"
+  },
+  {
+   "x": 16,
+   "y": 8,
+   "terrain": "road",
+   "obstacles": [
+    "mines"
+   ]
+  },
+  {
+   "x": 22,
+   "y": 8,
+   "terrain": "hill"
+  },
+  {
+   "x": 24,
+   "y": 8,
+   "terrain": "hill"
+  },
+  {
+   "x": 7,
+   "y": 9,
+   "terrain": "hill",
+   "obstacles": [
+    "sandbags"
+   ]
+  },
+  {
+   "x": 9,
+   "y": 9,
+   "terrain": "river"
+  },
+  {
+   "x": 11,
+   "y": 9,
+   "terrain": "jungle"
+  },
+  {
+   "x": 17,
+   "y": 9,
+   "terrain": "road"
+  },
+  {
+   "x": 23,
+   "y": 9,
+   "terrain": "hill"
+  },
+  {
+   "x": 6,
+   "y": 10,
+   "terrain": "hill"
+  },
+  {
+   "x": 8,
+   "y": 10,
+   "terrain": "hill"
+  },
+  {
+   "x": 10,
+   "y": 10,
+   "terrain": "river"
+  },
+  {
+   "x": 12,
+   "y": 10,
+   "terrain": "jungle"
+  },
+  {
+   "x": 18,
+   "y": 10,
+   "terrain": "road"
+  },
+  {
+   "x": 5,
+   "y": 11,
+   "terrain": "hill",
+   "obstacles": [
+    "sandbags"
+   ]
+  },
+  {
+   "x": 7,
+   "y": 11,
+   "terrain": "hill"
+  },
+  {
+   "x": 11,
+   "y": 11,
+   "terrain": "river"
+  },
+  {
+   "x": 17,
+   "y": 11,
+   "terrain": "road"
+  },
+  {
+   "x": 23,
+   "y": 11,
+   "terrain": "hill"
+  },
+  {
+   "x": 2,
+   "y": 12,
+   "terrain": "hill"
+  },
+  {
+   "x": 8,
+   "y": 12,
+   "terrain": "hill",
+   "obstacles": [
+    "sandbags"
+   ]
+  },
+  {
+   "x": 10,
+   "y": 12,
+   "terrain": "river"
+  },
+  {
+   "x": 12,
+   "y": 12,
+   "terrain": "jungle"
+  },
+  {
+   "x": 16,
+   "y": 12,
+   "terrain": "road"
+  },
+  {
+   "x": 22,
+   "y": 12,
+   "terrain": "hill"
+  },
+  {
+   "x": 3,
+   "y": 13,
+   "terrain": "hill"
+  },
+  {
+   "x": 9,
+   "y": 13,
+   "terrain": "river"
+  },
+  {
+   "x": 11,
+   "y": 13,
+   "terrain": "jungle"
+  },
+  {
+   "x": 15,
+   "y": 13,
+   "terrain": "road"
+  },
+  {
+   "x": 6,
+   "y": 14,
+   "terrain": "jungle"
+  },
+  {
+   "x": 8,
+   "y": 14,
+   "terrain": "river"
+  },
+  {
+   "x": 14,
+   "y": 14,
+   "terrain": "road"
+  },
+  {
+   "x": 20,
+   "y": 14,
+   "terrain": "jungle"
+  },
+  {
+   "x": 7,
+   "y": 15,
+   "terrain": "river"
+  },
+  {
+   "x": 9,
+   "y": 15,
+   "terrain": "jungle"
+  },
+  {
+   "x": 13,
+   "y": 15,
+   "terrain": "road"
+  },
+  {
+   "x": 19,
+   "y": 15,
+   "terrain": "jungle"
+  },
+  {
+   "x": 6,
+   "y": 16,
+   "terrain": "river"
+  },
+  {
+   "x": 10,
+   "y": 16,
+   "terrain": "jungle"
+  },
+  {
+   "x": 14,
+   "y": 16,
+   "terrain": "road"
+  }
+ ],
+ "units": [
+  {
+   "id": "g1",
+   "side": "axis",
+   "type": "artillery",
+   "x": 7,
+   "y": 1
+  },
+  {
+   "id": "g2",
+   "side": "axis",
+   "type": "artillery",
+   "x": 18,
+   "y": 2
+  },
+  {
+   "id": "g3",
+   "side": "axis",
+   "type": "infantry",
+   "x": 15,
+   "y": 1,
+   "badge": "truck",
+   "figs": 1
+  },
+  {
+   "id": "g4",
+   "side": "axis",
+   "type": "infantry",
+   "x": 17,
+   "y": 1,
+   "badge": "truck",
+   "figs": 1
+  },
+  {
+   "id": "g5",
+   "side": "axis",
+   "type": "infantry",
+   "x": 19,
+   "y": 1,
+   "badge": "truck",
+   "figs": 1
+  },
+  {
+   "id": "g6",
+   "side": "axis",
+   "type": "infantry",
+   "x": 4,
+   "y": 2
+  },
+  {
+   "id": "g7",
+   "side": "axis",
+   "type": "infantry",
+   "x": 14,
+   "y": 2
+  },
+  {
+   "id": "g8",
+   "side": "axis",
+   "type": "infantry",
+   "x": 16,
+   "y": 2
+  },
+  {
+   "id": "g9",
+   "side": "axis",
+   "type": "infantry",
+   "x": 20,
+   "y": 2
+  },
+  {
+   "id": "g10",
+   "side": "axis",
+   "type": "infantry",
+   "x": 22,
+   "y": 2
+  },
+  {
+   "id": "g11",
+   "side": "axis",
+   "type": "infantry",
+   "x": 1,
+   "y": 3
+  },
+  {
+   "id": "g12",
+   "side": "axis",
+   "type": "infantry",
+   "x": 3,
+   "y": 3
+  },
+  {
+   "id": "g13",
+   "side": "axis",
+   "type": "infantry",
+   "x": 5,
+   "y": 3
+  },
+  {
+   "id": "g14",
+   "side": "axis",
+   "type": "infantry",
+   "x": 7,
+   "y": 3
+  },
+  {
+   "id": "g15",
+   "side": "axis",
+   "type": "armor",
+   "x": 14,
+   "y": 16
+  },
+  {
+   "id": "a1",
+   "side": "allies",
+   "type": "infantry",
+   "x": 6,
+   "y": 6,
+   "nation": "gb"
+  },
+  {
+   "id": "a2",
+   "side": "allies",
+   "type": "infantry",
+   "x": 8,
+   "y": 6,
+   "nation": "gb"
+  },
+  {
+   "id": "a3",
+   "side": "allies",
+   "type": "infantry",
+   "x": 13,
+   "y": 7,
+   "nation": "gb"
+  },
+  {
+   "id": "a4",
+   "side": "allies",
+   "type": "infantry",
+   "x": 15,
+   "y": 7,
+   "nation": "gb"
+  },
+  {
+   "id": "a5",
+   "side": "allies",
+   "type": "infantry",
+   "x": 17,
+   "y": 7,
+   "nation": "gb"
+  },
+  {
+   "id": "a6",
+   "side": "allies",
+   "type": "infantry",
+   "x": 19,
+   "y": 7,
+   "nation": "gb"
+  },
+  {
+   "id": "a7",
+   "side": "allies",
+   "type": "infantry",
+   "x": 21,
+   "y": 7,
+   "nation": "gb"
+  },
+  {
+   "id": "a8",
+   "side": "allies",
+   "type": "infantry",
+   "x": 5,
+   "y": 11,
+   "nation": "gb"
+  },
+  {
+   "id": "a9",
+   "side": "allies",
+   "type": "infantry",
+   "x": 8,
+   "y": 12,
+   "nation": "gb"
+  },
+  {
+   "id": "a10",
+   "side": "allies",
+   "type": "artillery",
+   "x": 7,
+   "y": 9,
+   "nation": "gb"
+  }
+ ],
+ "rows": 17,
+ "deck": "breakthrough"
+}

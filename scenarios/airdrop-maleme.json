@@ -1,0 +1,508 @@
+{
+ "id": "airdrop-maleme",
+ "name": "Parachutages sur Maleme — 20 mai 1941",
+ "source": "Mémoire 44 — Invasion of Crete (« mm_crete.pdf », en anglais), scénario 1, p. 2. Carte relevée sur une grille, comptes conformes à la légende.",
+ "board": "campagne",
+ "sides": {
+  "allies": {
+   "name": "Britanniques",
+   "adj": "britannique"
+  },
+  "axis": {
+   "name": "Allemands",
+   "adj": "allemande"
+  }
+ },
+ "modules": {
+  "required": [],
+  "optional": []
+ },
+ "firstPlayer": "axis",
+ "medalsToWin": 6,
+ "handSize": {
+  "axis": 5,
+  "allies": 5
+ },
+ "homeEdge": {
+  "allies": "bottom",
+  "axis": "top"
+ },
+ "objectives": [
+  {
+   "id": "aerodrome",
+   "name": "Aérodrome",
+   "side": "axis",
+   "x": 21,
+   "y": 5,
+   "medals": 1,
+   "permanent": false
+  }
+ ],
+ "zoneObjectives": [
+  {
+   "id": "cote107-allies",
+   "name": "Cote 107",
+   "side": "allies",
+   "hexes": [
+    {
+     "x": 15,
+     "y": 5
+    },
+    {
+     "x": 8,
+     "y": 6
+    },
+    {
+     "x": 10,
+     "y": 6
+    },
+    {
+     "x": 12,
+     "y": 6
+    },
+    {
+     "x": 14,
+     "y": 6
+    }
+   ],
+   "medals": 1,
+   "majority": true
+  },
+  {
+   "id": "cote107-axis",
+   "name": "Cote 107",
+   "side": "axis",
+   "hexes": [
+    {
+     "x": 15,
+     "y": 5
+    },
+    {
+     "x": 8,
+     "y": 6
+    },
+    {
+     "x": 10,
+     "y": 6
+    },
+    {
+     "x": 12,
+     "y": 6
+    },
+    {
+     "x": 14,
+     "y": 6
+    }
+   ],
+   "medals": 1,
+   "majority": true
+  }
+ ],
+ "rules": {
+  "bcf": "allies",
+  "airPowerDice": {
+   "axis": 2,
+   "allies": 1
+  },
+  "armorMove": {
+   "allies": 2
+  },
+  "exit": {
+   "side": "axis",
+   "hexes": [
+    [
+     22,
+     8
+    ]
+   ],
+   "medals": 1
+  }
+ },
+ "briefing": {
+  "axis": [
+   "Posés de part et d'autre du lit asséché, emparez-vous de l'aérodrome.",
+   "Vous prenez 5 cartes de Commandement. Vous jouez en premier.",
+   "L'aérodrome : 1 médaille tant que vous l'occupez. Chaque unité sortie par la route du bas : 1 médaille.",
+   "La cote 107 (5 collines) : 1 médaille au camp qui en tient la majorité.",
+   "Supériorité aérienne : Attaque aérienne à 2 dés pour l'Axe, 1 dé pour les Alliés.",
+   "Élite (écusson) : infanterie, 2 hexagones et combat ; blindés, 4 chars."
+  ],
+  "allies": [
+   "Sans l'aérodrome, les parachutistes seront seuls : gardez-le.",
+   "Vous prenez 5 cartes de Commandement.",
+   "La cote 107 (5 collines) : 1 médaille au camp qui en tient la majorité.",
+   "Votre unité de chars n'en compte que 2.",
+   "Supériorité aérienne : Attaque aérienne à 2 dés pour l'Axe, 1 dé pour les Alliés.",
+   "Vos blindés ne se déplacent que de 1 ou 2 hexagones (et combattent).",
+   "Flegme britannique : une de vos unités réduite à 1 figurine au corps à corps, sans reculer, riposte aussitôt avec 1 dé."
+  ]
+ },
+ "victory": "6 médailles. Aérodrome : 1 médaille pour l'Axe tant qu'il l'occupe. Cote 107 : 1 médaille au camp qui en tient la majorité. Unités de l'Axe sorties par la route du bas : 1 médaille chacune.",
+ "front": "mediterranee",
+ "year": 1941,
+ "hexes": [
+  {
+   "x": 14,
+   "y": 0,
+   "terrain": "road"
+  },
+  {
+   "x": 1,
+   "y": 1,
+   "terrain": "ravine"
+  },
+  {
+   "x": 3,
+   "y": 1,
+   "terrain": "ravine"
+  },
+  {
+   "x": 5,
+   "y": 1,
+   "terrain": "ravine"
+  },
+  {
+   "x": 7,
+   "y": 1,
+   "terrain": "ravine"
+  },
+  {
+   "x": 9,
+   "y": 1,
+   "terrain": "ravine"
+  },
+  {
+   "x": 11,
+   "y": 1,
+   "terrain": "ravine"
+  },
+  {
+   "x": 13,
+   "y": 1,
+   "terrain": "ravine"
+  },
+  {
+   "x": 15,
+   "y": 1,
+   "terrain": "ravine",
+   "obstacles": [
+    "bridge"
+   ],
+   "road": true
+  },
+  {
+   "x": 17,
+   "y": 1,
+   "terrain": "ravine"
+  },
+  {
+   "x": 19,
+   "y": 1,
+   "terrain": "ravine"
+  },
+  {
+   "x": 21,
+   "y": 1,
+   "terrain": "ravine"
+  },
+  {
+   "x": 23,
+   "y": 1,
+   "terrain": "ravine"
+  },
+  {
+   "x": 2,
+   "y": 2,
+   "terrain": "forest"
+  },
+  {
+   "x": 16,
+   "y": 2,
+   "terrain": "road"
+  },
+  {
+   "x": 5,
+   "y": 3,
+   "terrain": "hill",
+   "obstacles": [
+    "sandbags"
+   ]
+  },
+  {
+   "x": 7,
+   "y": 3,
+   "terrain": "hill"
+  },
+  {
+   "x": 9,
+   "y": 3,
+   "terrain": "hill",
+   "obstacles": [
+    "sandbags"
+   ]
+  },
+  {
+   "x": 15,
+   "y": 3,
+   "terrain": "forest"
+  },
+  {
+   "x": 17,
+   "y": 3,
+   "terrain": "road"
+  },
+  {
+   "x": 21,
+   "y": 3,
+   "terrain": "forest"
+  },
+  {
+   "x": 4,
+   "y": 4,
+   "terrain": "forest"
+  },
+  {
+   "x": 18,
+   "y": 4,
+   "terrain": "road"
+  },
+  {
+   "x": 15,
+   "y": 5,
+   "terrain": "hill",
+   "obstacles": [
+    "sandbags"
+   ]
+  },
+  {
+   "x": 17,
+   "y": 5,
+   "terrain": "village"
+  },
+  {
+   "x": 19,
+   "y": 5,
+   "terrain": "road"
+  },
+  {
+   "x": 21,
+   "y": 5,
+   "terrain": "airfield"
+  },
+  {
+   "x": 2,
+   "y": 6,
+   "terrain": "forest"
+  },
+  {
+   "x": 8,
+   "y": 6,
+   "terrain": "hill"
+  },
+  {
+   "x": 10,
+   "y": 6,
+   "terrain": "hill"
+  },
+  {
+   "x": 12,
+   "y": 6,
+   "terrain": "hill"
+  },
+  {
+   "x": 14,
+   "y": 6,
+   "terrain": "hill"
+  },
+  {
+   "x": 20,
+   "y": 6,
+   "terrain": "road"
+  },
+  {
+   "x": 22,
+   "y": 6,
+   "obstacles": [
+    "sandbags"
+   ]
+  },
+  {
+   "x": 21,
+   "y": 7,
+   "terrain": "road"
+  },
+  {
+   "x": 8,
+   "y": 8,
+   "terrain": "forest"
+  },
+  {
+   "x": 16,
+   "y": 8,
+   "terrain": "village"
+  },
+  {
+   "x": 18,
+   "y": 8,
+   "terrain": "village"
+  },
+  {
+   "x": 22,
+   "y": 8,
+   "terrain": "road"
+  }
+ ],
+ "units": [
+  {
+   "id": "g1",
+   "side": "axis",
+   "type": "infantry",
+   "x": 6,
+   "y": 0,
+   "badge": "elite"
+  },
+  {
+   "id": "g2",
+   "side": "axis",
+   "type": "infantry",
+   "x": 14,
+   "y": 0,
+   "badge": "elite"
+  },
+  {
+   "id": "g3",
+   "side": "axis",
+   "type": "infantry",
+   "x": 16,
+   "y": 0,
+   "badge": "elite"
+  },
+  {
+   "id": "g4",
+   "side": "axis",
+   "type": "infantry",
+   "x": 3,
+   "y": 1,
+   "badge": "elite"
+  },
+  {
+   "id": "g5",
+   "side": "axis",
+   "type": "infantry",
+   "x": 9,
+   "y": 1,
+   "badge": "elite"
+  },
+  {
+   "id": "g6",
+   "side": "axis",
+   "type": "infantry",
+   "x": 11,
+   "y": 1,
+   "badge": "elite"
+  },
+  {
+   "id": "g7",
+   "side": "axis",
+   "type": "infantry",
+   "x": 17,
+   "y": 1,
+   "badge": "elite"
+  },
+  {
+   "id": "g8",
+   "side": "axis",
+   "type": "infantry",
+   "x": 21,
+   "y": 1,
+   "badge": "elite"
+  },
+  {
+   "id": "g9",
+   "side": "axis",
+   "type": "infantry",
+   "x": 22,
+   "y": 2,
+   "badge": "elite"
+  },
+  {
+   "id": "g10",
+   "side": "axis",
+   "type": "infantry",
+   "x": 1,
+   "y": 5,
+   "badge": "elite"
+  },
+  {
+   "id": "a1",
+   "side": "allies",
+   "type": "infantry",
+   "x": 5,
+   "y": 3
+  },
+  {
+   "id": "a2",
+   "side": "allies",
+   "type": "infantry",
+   "x": 9,
+   "y": 3
+  },
+  {
+   "id": "a3",
+   "side": "allies",
+   "type": "infantry",
+   "x": 10,
+   "y": 6
+  },
+  {
+   "id": "a4",
+   "side": "allies",
+   "type": "infantry",
+   "x": 14,
+   "y": 6
+  },
+  {
+   "id": "a5",
+   "side": "allies",
+   "type": "infantry",
+   "x": 19,
+   "y": 5
+  },
+  {
+   "id": "a6",
+   "side": "allies",
+   "type": "infantry",
+   "x": 22,
+   "y": 6
+  },
+  {
+   "id": "a7",
+   "side": "allies",
+   "type": "infantry",
+   "x": 7,
+   "y": 7
+  },
+  {
+   "id": "a8",
+   "side": "allies",
+   "type": "infantry",
+   "x": 6,
+   "y": 8
+  },
+  {
+   "id": "a9",
+   "side": "allies",
+   "type": "artillery",
+   "x": 15,
+   "y": 5
+  },
+  {
+   "id": "a10",
+   "side": "allies",
+   "type": "armor",
+   "x": 20,
+   "y": 8,
+   "figs": 2
+  }
+ ]
+}

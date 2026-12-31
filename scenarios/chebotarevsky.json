@@ -1,0 +1,411 @@
+{
+ "id": "chebotarevsky",
+ "name": "Charge de cavalerie à Chebotarevsky — 24 août 1942",
+ "source": "Mémoire 44 — livret bonus Equipment Pack, scénario 5 (« mm_equipement pack_bonus.pdf », p. 6). Carte relevée sur une grille, comptes conformes à la légende.",
+ "board": "campagne",
+ "sides": {
+  "allies": {
+   "name": "Soviétiques",
+   "adj": "soviétique"
+  },
+  "axis": {
+   "name": "Italiens",
+   "adj": "italienne"
+  }
+ },
+ "modules": {
+  "required": [],
+  "optional": []
+ },
+ "firstPlayer": "allies",
+ "medalsToWin": 4,
+ "handSize": {
+  "axis": 6,
+  "allies": 4
+ },
+ "homeEdge": {
+  "allies": "bottom",
+  "axis": "top"
+ },
+ "objectives": [
+  {
+   "id": "route",
+   "name": "Route",
+   "side": "allies",
+   "x": 12,
+   "y": 0,
+   "medals": 1,
+   "permanent": false
+  }
+ ],
+ "zoneObjectives": [],
+ "rules": {
+  "commissar": "allies",
+  "italianArmy": "axis",
+  "airPowerDice": {
+   "axis": 1,
+   "allies": 1
+  }
+ },
+ "briefing": {
+  "axis": [
+   "Vos cavaliers peuvent tourner la position avant que l'ennemi ne soit prêt.",
+   "Vous prenez 6 cartes de Commandement.",
+   "L'hexagone de route de votre ligne de départ rapporte 1 médaille aux Alliés tant qu'ils l'occupent.",
+   "Attaque aérienne : 1 dé par hexagone pour les deux camps.",
+   "Armée italienne : par drapeau, vous choisissez de reculer de 1, 2 ou 3 hexagones ; votre artillerie ignore un drapeau.",
+   "Cavalerie (écusson) : 3 hexagones et combat, puis percée comme les blindés.",
+   "Artillerie mobile (écusson) : 1 hexagone et combat, ou 2 hexagones."
+  ],
+  "allies": [
+   "Avancez en force, mais surveillez votre flanc gauche : la cavalerie rôde.",
+   "Vous prenez 4 cartes de Commandement. Vous jouez en premier.",
+   "L'hexagone de route de la ligne de départ italienne : 1 médaille tant que vous l'occupez.",
+   "Attaque aérienne : 1 dé par hexagone pour les deux camps.",
+   "Commissaire politique : la carte jouée passe d'abord sous le commissaire et ne sert qu'au tour suivant (sauf Reconnaissance et Contre-attaque).",
+   "Mortier : l'unité bouge ou tire, jusqu'à 3 hexagones, sans ligne de mire.",
+   "Mitrailleuse : l'unité bouge ou combat ; une étoile touche aussi l'infanterie."
+  ]
+ },
+ "victory": "4 médailles. Hexagone de route de la ligne de départ de l'Axe : 1 médaille pour les Alliés tant qu'ils l'occupent.",
+ "front": "est",
+ "year": 1942,
+ "noAir": true,
+ "hexes": [
+  {
+   "x": 12,
+   "y": 0,
+   "terrain": "road"
+  },
+  {
+   "x": 13,
+   "y": 1,
+   "terrain": "road"
+  },
+  {
+   "x": 15,
+   "y": 1,
+   "terrain": "village",
+   "obstacles": [
+    "sandbags"
+   ]
+  },
+  {
+   "x": 17,
+   "y": 1,
+   "terrain": "village",
+   "obstacles": [
+    "sandbags"
+   ]
+  },
+  {
+   "x": 21,
+   "y": 1,
+   "terrain": "hill"
+  },
+  {
+   "x": 2,
+   "y": 2,
+   "terrain": "forest"
+  },
+  {
+   "x": 10,
+   "y": 2,
+   "obstacles": [
+    "sandbags"
+   ]
+  },
+  {
+   "x": 14,
+   "y": 2,
+   "terrain": "road"
+  },
+  {
+   "x": 20,
+   "y": 2,
+   "terrain": "hill"
+  },
+  {
+   "x": 22,
+   "y": 2,
+   "terrain": "hill"
+  },
+  {
+   "x": 3,
+   "y": 3,
+   "obstacles": [
+    "sandbags"
+   ]
+  },
+  {
+   "x": 5,
+   "y": 3,
+   "obstacles": [
+    "sandbags"
+   ]
+  },
+  {
+   "x": 7,
+   "y": 3,
+   "obstacles": [
+    "sandbags"
+   ]
+  },
+  {
+   "x": 11,
+   "y": 3,
+   "terrain": "forest"
+  },
+  {
+   "x": 15,
+   "y": 3,
+   "terrain": "road"
+  },
+  {
+   "x": 21,
+   "y": 3,
+   "terrain": "hill"
+  },
+  {
+   "x": 0,
+   "y": 4,
+   "terrain": "forest"
+  },
+  {
+   "x": 2,
+   "y": 4,
+   "obstacles": [
+    "sandbags"
+   ]
+  },
+  {
+   "x": 12,
+   "y": 4,
+   "terrain": "forest"
+  },
+  {
+   "x": 16,
+   "y": 4,
+   "terrain": "road"
+  },
+  {
+   "x": 5,
+   "y": 5,
+   "terrain": "hill"
+  },
+  {
+   "x": 7,
+   "y": 5,
+   "terrain": "hill"
+  },
+  {
+   "x": 13,
+   "y": 5,
+   "terrain": "forest"
+  },
+  {
+   "x": 17,
+   "y": 5,
+   "terrain": "road"
+  },
+  {
+   "x": 19,
+   "y": 5,
+   "terrain": "hill"
+  },
+  {
+   "x": 23,
+   "y": 5,
+   "terrain": "forest"
+  },
+  {
+   "x": 0,
+   "y": 6,
+   "terrain": "forest"
+  },
+  {
+   "x": 6,
+   "y": 6,
+   "terrain": "hill"
+  },
+  {
+   "x": 18,
+   "y": 6,
+   "terrain": "road"
+  },
+  {
+   "x": 20,
+   "y": 6,
+   "terrain": "hill"
+  },
+  {
+   "x": 22,
+   "y": 6,
+   "terrain": "forest"
+  },
+  {
+   "x": 11,
+   "y": 7,
+   "terrain": "forest"
+  },
+  {
+   "x": 19,
+   "y": 7,
+   "terrain": "road"
+  },
+  {
+   "x": 23,
+   "y": 7,
+   "terrain": "forest"
+  },
+  {
+   "x": 10,
+   "y": 8,
+   "terrain": "forest"
+  },
+  {
+   "x": 20,
+   "y": 8,
+   "terrain": "road"
+  }
+ ],
+ "units": [
+  {
+   "id": "g1",
+   "side": "axis",
+   "type": "infantry",
+   "x": 15,
+   "y": 1
+  },
+  {
+   "id": "g2",
+   "side": "axis",
+   "type": "artillery",
+   "x": 17,
+   "y": 1
+  },
+  {
+   "id": "g3",
+   "side": "axis",
+   "type": "infantry",
+   "x": 10,
+   "y": 2,
+   "badge": "cavalry",
+   "figs": 4
+  },
+  {
+   "id": "g4",
+   "side": "axis",
+   "type": "infantry",
+   "x": 3,
+   "y": 3,
+   "badge": "cavalry",
+   "figs": 4
+  },
+  {
+   "id": "g5",
+   "side": "axis",
+   "type": "infantry",
+   "x": 5,
+   "y": 3,
+   "badge": "cavalry",
+   "figs": 4
+  },
+  {
+   "id": "g6",
+   "side": "axis",
+   "type": "infantry",
+   "x": 7,
+   "y": 3,
+   "badge": "cavalry",
+   "figs": 4
+  },
+  {
+   "id": "g7",
+   "side": "axis",
+   "type": "artillery",
+   "x": 2,
+   "y": 4,
+   "badge": "mobile"
+  },
+  {
+   "id": "a1",
+   "side": "allies",
+   "type": "infantry",
+   "x": 17,
+   "y": 5
+  },
+  {
+   "id": "a2",
+   "side": "allies",
+   "type": "infantry",
+   "x": 19,
+   "y": 5
+  },
+  {
+   "id": "a3",
+   "side": "allies",
+   "type": "infantry",
+   "x": 10,
+   "y": 6
+  },
+  {
+   "id": "a4",
+   "side": "allies",
+   "type": "infantry",
+   "x": 14,
+   "y": 6
+  },
+  {
+   "id": "a5",
+   "side": "allies",
+   "type": "infantry",
+   "x": 1,
+   "y": 7
+  },
+  {
+   "id": "a6",
+   "side": "allies",
+   "type": "infantry",
+   "x": 3,
+   "y": 7
+  },
+  {
+   "id": "a7",
+   "side": "allies",
+   "type": "infantry",
+   "x": 5,
+   "y": 7
+  },
+  {
+   "id": "a8",
+   "side": "allies",
+   "type": "infantry",
+   "x": 13,
+   "y": 7
+  },
+  {
+   "id": "a9",
+   "side": "allies",
+   "type": "infantry",
+   "x": 21,
+   "y": 5,
+   "badge": "mortar"
+  },
+  {
+   "id": "a10",
+   "side": "allies",
+   "type": "infantry",
+   "x": 12,
+   "y": 6,
+   "badge": "mg"
+  },
+  {
+   "id": "a11",
+   "side": "allies",
+   "type": "artillery",
+   "x": 19,
+   "y": 7
+  }
+ ]
+}

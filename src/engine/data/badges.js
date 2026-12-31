@@ -75,6 +75,7 @@ export const BADGES = {
   // même chose pour une armée quelconque (New Flight Plan : Vierville, djébel Djaffa)
   eliteMortar: { model: 'mortar', name: "Forces d'élite avec mortier", moveAndFight: true, noTakeGround: true, still: { dice: [0, 3, 2, 1, 1], ignoreTerrain: true, noLOS: true } },
   eliteMg: { model: 'mg', name: "Forces d'élite avec mitrailleuse", moveAndFight: true, starHits: ['infantry'], starStill: true, noTakeGround: true },
+  eliteAt: { model: 'at', name: "Forces d'élite avec arme antichar", moveAndFight: true, starHits: ['armor'], starStill: true, noTakeGround: true }, // VE-Day, Hitdorf
   engineer: { name: 'Troupes du Génie', closeDefense: 0, clearsMines: true },
   eliteEngineer: { model: 'engineer', name: "Troupes du Génie d'élite", moveAndFight: true, closeDefense: 0, clearsMines: true }, // Winter Wars, scénario 6
   supInf: { name: 'Infanterie soutenue', figures: 5, dice: [0, 3, 3, 2], support: 3, overrun: true },
@@ -92,6 +93,10 @@ export const BADGES = {
   funPetard: { name: 'Funnies : mortier « pétard »', funnies: true, petard: true },
   // destroyer (Jour J p. 6-7) : unité de type artillerie, mais navale
   destroyer: { name: 'Destroyer', figures: 3, naval: true, move: 2, dice: [0, 3, 3, 2, 2, 1, 1, 1, 1], targetMarker: true, noTakeGround: true },
+  // Campaign Book p. 77 (Dunkerque) : embarcation d'évacuation, activée comme une unité, en mer seulement
+  craft: { name: "Embarcation d'évacuation", figures: 1, naval: true, craft: true, move: 2, noFight: true, noTakeGround: true, noBadge: true },
+  // Campaign Book p. 11 (Troupes 21) : 3 commandos et 1 soldat ennemi qui les couvre tant qu'ils n'ont pas combattu
+  brandenburg: { model: 'commando', name: 'Brandebourgeois', figures: 4, moveAndFight: true, disguise: true },
   flame: { name: 'Blindés lance-flammes', closeDefense: 1 },
   hunter: { // chasseurs de chars : 2 hexagones, 2 dés jusqu'à 4 ; à l'arrêt, ignorent les protections
     name: 'Chasseurs de chars', figures: 4, move: 2, dice: [0, 2, 2, 2, 2], starHits: ['armor'], starVulnerable: true,
@@ -104,6 +109,8 @@ export const BADGES = {
   nebel: { name: 'Nebelwerfer', noCover: true, flagsNotIgnored: true },
   truck: { name: 'Camion de transport', figures: 1, vehicle: true, onWheels: true, noFight: true, noTakeGround: true, roadBonus: 2, resupply: true },
   halftrack: { name: 'Half-track', figures: 1, vehicle: true, onWheels: true, move: 2, dice: [0, 2, 2], noOverrun: true, resupply: true },
+  // Trains (Terrain Pack p. 12-13) : locomotive et wagon activés ensemble, 1 à 3 hexagones sur la voie ; la grenade seule les touche
+  train: { name: 'Train', figures: 4, noTakeGround: true, noBadge: true }, // pas d'écusson : le modèle suffit (le wagon n'est qu'un dessin)
   jeep: { name: 'Voitures tout-terrain', figures: 1, onWheels: true, move: 4, dice: [0, 3, 2, 1], moveAndFight: true, tough: true }, // Equipment Pack p. 7 : 1 à 3 figurines
   car: { name: 'Voiture de commandement', figures: 1, onWheels: true, move: 3, noFight: true, noTakeGround: true, tough: true, command: true },
 };

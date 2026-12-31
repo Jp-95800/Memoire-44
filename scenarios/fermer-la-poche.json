@@ -1,0 +1,510 @@
+{
+ "id": "fermer-la-poche",
+ "name": "Fermer la poche — 19-22 août 1944",
+ "source": "Mémoire 44 — Campaign Book vol. 1 (en anglais), scénario 14 / 4090, p. 42. Carte relevée sur une grille, comptes conformes à la légende.",
+ "board": "campagne",
+ "sides": {
+  "allies": {
+   "name": "Alliés",
+   "adj": "alliée"
+  },
+  "axis": {
+   "name": "Allemands",
+   "adj": "allemande"
+  }
+ },
+ "modules": {
+  "required": [],
+  "optional": []
+ },
+ "firstPlayer": "axis",
+ "medalsToWin": 6,
+ "handSize": {
+  "axis": 5,
+  "allies": 5
+ },
+ "homeEdge": {
+  "allies": "bottom",
+  "axis": "top"
+ },
+ "objectives": [
+  {
+   "id": "moisy",
+   "name": "Moisy",
+   "side": "allies",
+   "x": 6,
+   "y": 6,
+   "medals": 1,
+   "permanent": false
+  }
+ ],
+ "zoneObjectives": [],
+ "rules": {
+  "exit": {
+   "side": "axis",
+   "hexes": [
+    [
+     0,
+     8
+    ],
+    [
+     2,
+     8
+    ],
+    [
+     4,
+     8
+    ],
+    [
+     6,
+     8
+    ],
+    [
+     8,
+     8
+    ],
+    [
+     10,
+     8
+    ],
+    [
+     12,
+     8
+    ],
+    [
+     14,
+     8
+    ],
+    [
+     16,
+     8
+    ],
+    [
+     18,
+     8
+    ],
+    [
+     20,
+     8
+    ],
+    [
+     22,
+     8
+    ],
+    [
+     24,
+     8
+    ]
+   ],
+   "medals": 1
+  },
+  "armorBreak": {
+   "axis": {
+    "count": 2,
+    "badge": "elite",
+    "figs": 4,
+    "noExit": true
+   },
+   "allies": {
+    "count": 2
+   }
+  }
+ },
+ "briefing": {
+  "axis": [
+   "Sortez de la poche avant qu'elle ne se referme.",
+   "Vous prenez 5 cartes de Commandement. Vous jouez en premier.",
+   "Chaque unité qui sort par le bord allié rapporte 1 médaille.",
+   "Percée : pendant un seul de vos tours, vous pouvez utiliser des ordres pour faire surgir jusqu'à 2 blindés d'élite sur la ligne alliée. Ils combattent aussitôt, mais ne peuvent pas sortir du plateau.",
+   "Moisy : 1 médaille pour l'ennemi tant qu'il l'occupe.",
+   "Élite (écusson) : infanterie, 2 hexagones et combat ; blindés, 4 chars."
+  ],
+  "allies": [
+   "Quatre armées alliées referment la poche de Falaise : ne laissez passer personne.",
+   "Vous prenez 5 cartes de Commandement.",
+   "Chaque unité ennemie qui sort par votre bord lui rapporte 1 médaille.",
+   "Percée : pendant un seul de vos tours, vous pouvez utiliser des ordres pour faire surgir jusqu'à 2 blindés sur la ligne allemande.",
+   "Moisy : 1 médaille tant que vous l'occupez."
+  ]
+ },
+ "victory": "6 médailles. Chaque unité de l'Axe sortie par le bord allié : 1 médaille. Moisy : 1 médaille pour les Alliés tant qu'ils l'occupent.",
+ "front": "ouest",
+ "year": 1944,
+ "hexes": [
+  {
+   "x": 12,
+   "y": 0,
+   "terrain": "hill"
+  },
+  {
+   "x": 1,
+   "y": 1,
+   "terrain": "forest"
+  },
+  {
+   "x": 5,
+   "y": 1,
+   "terrain": "hill"
+  },
+  {
+   "x": 21,
+   "y": 1,
+   "terrain": "hill"
+  },
+  {
+   "x": 10,
+   "y": 2,
+   "terrain": "hill"
+  },
+  {
+   "x": 18,
+   "y": 2,
+   "terrain": "forest"
+  },
+  {
+   "x": 5,
+   "y": 3,
+   "terrain": "hill"
+  },
+  {
+   "x": 13,
+   "y": 3,
+   "terrain": "forest"
+  },
+  {
+   "x": 23,
+   "y": 3,
+   "terrain": "hill"
+  },
+  {
+   "x": 4,
+   "y": 4,
+   "terrain": "hill"
+  },
+  {
+   "x": 1,
+   "y": 5,
+   "terrain": "river"
+  },
+  {
+   "x": 3,
+   "y": 5,
+   "terrain": "river"
+  },
+  {
+   "x": 5,
+   "y": 5,
+   "terrain": "river"
+  },
+  {
+   "x": 7,
+   "y": 5,
+   "terrain": "river",
+   "obstacles": [
+    "bridge"
+   ]
+  },
+  {
+   "x": 9,
+   "y": 5,
+   "terrain": "river"
+  },
+  {
+   "x": 11,
+   "y": 5,
+   "terrain": "river"
+  },
+  {
+   "x": 13,
+   "y": 5,
+   "terrain": "river"
+  },
+  {
+   "x": 15,
+   "y": 5,
+   "terrain": "river",
+   "obstacles": [
+    "bridge"
+   ]
+  },
+  {
+   "x": 17,
+   "y": 5,
+   "terrain": "river"
+  },
+  {
+   "x": 19,
+   "y": 5,
+   "terrain": "river"
+  },
+  {
+   "x": 21,
+   "y": 5,
+   "terrain": "river"
+  },
+  {
+   "x": 23,
+   "y": 5,
+   "terrain": "river",
+   "obstacles": [
+    "bridge"
+   ]
+  },
+  {
+   "x": 0,
+   "y": 6,
+   "terrain": "village"
+  },
+  {
+   "x": 6,
+   "y": 6,
+   "terrain": "village"
+  },
+  {
+   "x": 14,
+   "y": 6,
+   "terrain": "village"
+  },
+  {
+   "x": 22,
+   "y": 6,
+   "terrain": "village"
+  },
+  {
+   "x": 1,
+   "y": 7,
+   "terrain": "forest"
+  },
+  {
+   "x": 13,
+   "y": 7,
+   "terrain": "hill"
+  },
+  {
+   "x": 15,
+   "y": 7,
+   "terrain": "hill"
+  },
+  {
+   "x": 17,
+   "y": 7,
+   "terrain": "forest"
+  },
+  {
+   "x": 21,
+   "y": 7,
+   "terrain": "forest"
+  },
+  {
+   "x": 23,
+   "y": 7,
+   "terrain": "village"
+  },
+  {
+   "x": 2,
+   "y": 8,
+   "terrain": "forest"
+  },
+  {
+   "x": 6,
+   "y": 8,
+   "terrain": "forest"
+  },
+  {
+   "x": 8,
+   "y": 8,
+   "terrain": "forest"
+  },
+  {
+   "x": 12,
+   "y": 8,
+   "terrain": "forest"
+  },
+  {
+   "x": 16,
+   "y": 8,
+   "terrain": "forest"
+  },
+  {
+   "x": 22,
+   "y": 8,
+   "terrain": "forest"
+  }
+ ],
+ "units": [
+  {
+   "id": "g1",
+   "side": "axis",
+   "type": "infantry",
+   "x": 5,
+   "y": 1,
+   "badge": "elite"
+  },
+  {
+   "id": "g2",
+   "side": "axis",
+   "type": "infantry",
+   "x": 21,
+   "y": 1,
+   "badge": "elite"
+  },
+  {
+   "id": "g3",
+   "side": "axis",
+   "type": "infantry",
+   "x": 2,
+   "y": 2
+  },
+  {
+   "id": "g4",
+   "side": "axis",
+   "type": "infantry",
+   "x": 18,
+   "y": 2
+  },
+  {
+   "id": "g5",
+   "side": "axis",
+   "type": "infantry",
+   "x": 24,
+   "y": 2
+  },
+  {
+   "id": "g6",
+   "side": "axis",
+   "type": "infantry",
+   "x": 5,
+   "y": 3
+  },
+  {
+   "id": "g7",
+   "side": "axis",
+   "type": "infantry",
+   "x": 11,
+   "y": 3
+  },
+  {
+   "id": "g8",
+   "side": "axis",
+   "type": "infantry",
+   "x": 6,
+   "y": 4
+  },
+  {
+   "id": "g9",
+   "side": "axis",
+   "type": "infantry",
+   "x": 14,
+   "y": 4
+  },
+  {
+   "id": "g10",
+   "side": "axis",
+   "type": "infantry",
+   "x": 24,
+   "y": 4
+  },
+  {
+   "id": "g11",
+   "side": "axis",
+   "type": "armor",
+   "x": 10,
+   "y": 2
+  },
+  {
+   "id": "g12",
+   "side": "axis",
+   "type": "armor",
+   "x": 13,
+   "y": 3
+  },
+  {
+   "id": "a1",
+   "side": "allies",
+   "type": "infantry",
+   "x": 0,
+   "y": 6,
+   "nation": "gb"
+  },
+  {
+   "id": "a2",
+   "side": "allies",
+   "type": "infantry",
+   "x": 22,
+   "y": 6,
+   "nation": "gb"
+  },
+  {
+   "id": "a3",
+   "side": "allies",
+   "type": "infantry",
+   "x": 1,
+   "y": 7,
+   "nation": "gb"
+  },
+  {
+   "id": "a4",
+   "side": "allies",
+   "type": "infantry",
+   "x": 23,
+   "y": 7,
+   "nation": "gb"
+  },
+  {
+   "id": "a5",
+   "side": "allies",
+   "type": "infantry",
+   "x": 0,
+   "y": 8,
+   "nation": "gb"
+  },
+  {
+   "id": "a6",
+   "side": "allies",
+   "type": "infantry",
+   "x": 2,
+   "y": 8,
+   "nation": "gb"
+  },
+  {
+   "id": "a7",
+   "side": "allies",
+   "type": "infantry",
+   "x": 16,
+   "y": 8,
+   "nation": "gb"
+  },
+  {
+   "id": "a8",
+   "side": "allies",
+   "type": "infantry",
+   "x": 22,
+   "y": 8,
+   "nation": "gb"
+  },
+  {
+   "id": "a9",
+   "side": "allies",
+   "type": "armor",
+   "x": 13,
+   "y": 7,
+   "nation": "gb"
+  },
+  {
+   "id": "a10",
+   "side": "allies",
+   "type": "armor",
+   "x": 15,
+   "y": 7,
+   "nation": "gb"
+  },
+  {
+   "id": "a11",
+   "side": "allies",
+   "type": "armor",
+   "x": 24,
+   "y": 8,
+   "nation": "gb"
+  }
+ ]
+}

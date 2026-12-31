@@ -15,6 +15,7 @@ import { BADGES } from '../engine/data/badges.js';
 import { MINE_TOKENS } from '../engine/game.js';
 import { installCombatAi } from './combat-cards-ai.js';
 import { installAirAi } from './air-ai.js';
+import { installOverlordAi } from './overlord-ai.js';
 
 const TYPE_VALUE = { infantry: 1, armor: 1.3, artillery: 1.1 };
 const other = (s) => (s === 'allies' ? 'axis' : 'allies');
@@ -31,7 +32,7 @@ function hitProbOn(g, u, t) {
 }
 /** Une unité qui ne combat pas (camion, voiture de commandement). */
 /** Objectif à plusieurs hexagones (majorité, nombre à tenir) : chacun compte comme un but, pour sa part de médaille. */
-const goalHexes = (o) => (o.hexes?.length > 1 && (o.majority || o.most || o.count > 1) ? o.hexes.map((h) => ({ x: h.x, y: h.y, side: o.side, medals: (o.medals ?? 1) / 2 })) : [o]);
+const goalHexes = (o) => (o.hexes?.length > 1 && (o.majority || o.most || o.clear || o.count > 1) ? o.hexes.map((h) => ({ x: h.x, y: h.y, side: o.side, medals: (o.medals ?? 1) / 2 })) : [o]);
 const unarmed = (u) => !!BADGES[u.badge]?.noFight;
 
 /** P(Binomiale(n, p) >= k). */
@@ -66,12 +67,14 @@ export class Ai {
     if (g.combat && ['activate', 'move', 'combat', 'takeGround'].includes(g.phase) && this.tryCombatCard()) return true;
     if (g.air && this.tryAir()) return true;
     switch (g.phase) {
-      case 'play': return this.playCard();
+      case 'play': return g.ov ? this.giveOrders() : this.playCard();
+      case 'initiative': return this.doInitiative();
+      case 'initiativeHit': return this.doInitiativeUnit();
       case 'equip': { const u = this.bestForEquip(); g.equipUnit(u.id, this.bestAccessory()); return true; }
       case 'setupPlace': { // campagne : obstacles devant ses troupes, renfort près de l'ennemi
-        const kind = g.scenario.setup[g.pending.i].kind, foes = g.units.filter((u) => u.side !== this.side), mine = g.units.filter((u) => u.side === this.side);
+        const kind = g.setupItem().kind, foes = g.units.filter((u) => u.side !== this.side), mine = g.units.filter((u) => u.side === this.side);
         const near = (h, list) => Math.min(...list.map((u) => distance(h, u)));
-        const val = (h) => (kind === 'unit' ? -near(h, foes) : -Math.abs(near(h, mine) - 1) * 2 - Math.abs(near(h, foes) - 2)) + this.rand() * 0.5;
+        const val = (h) => (kind === 'hero' || kind === 'sandbags' ? -near(h, foes) : kind === 'unit' || kind === 'cargo' ? -near(h, foes) : -Math.abs(near(h, mine) - 1) * 2 - Math.abs(near(h, foes) - 2)) + this.rand() * 0.5;
         const h = g.setupHexes().map((q) => ({ q, v: val(q) })).sort((a, b) => b.v - a.v)[0].q;
         g.placeSetup(h.x, h.y); return true;
       }
@@ -136,6 +139,7 @@ export class Ai {
   specialGoals(g) {
     const r = g.scenario.rules ?? {}, me = this.side, out = [];
     if (!g.special && !r.spotting) return out;
+    if (r.radarAlert && r.radarAlert.side !== me) out.push({ x: r.radarAlert.x, y: r.radarAlert.y });
     for (const s of r.sabotage ?? []) if (s.side === me && !g.special.razed[`${s.x},${s.y}`]) out.push({ x: s.x, y: s.y });
     if (r.damSabotage?.side === me && g.special.dam < (r.damSabotage.stars ?? 4)) for (const [x, y] of r.damSabotage.hexes) out.push({ x, y });
     if (r.spotting?.side === me) out.push({ x: r.spotting.x, y: r.spotting.y });
@@ -205,7 +209,9 @@ export class Ai {
       pot = Math.max(pot, d <= 6 ? 0.9 : 0.35);
     }
     const ex = g.scenario.rules?.exit; // sortie par le bord : avancer rapporte des médailles
-    if (this.exitGoals(g).length && u.type !== 'artillery' && (!ex.fullStrengthOnly || u.figs >= u.maxFigs)) pot = Math.max(pot, 0.4);
+    if (g.isCraft(u)) return (g._canEvacuate({ ...u, moved: 0 }) ? 4 : u.cargo ? 0.1 : 0.7) + this.rand() * 0.05;
+    if (g._boardHexes(u).length) return 3.5 + this.rand() * 0.05; // une embarcation l'attend
+    if (this.exitGoals(g).length && g._exitAllowed(u) && u.type !== 'artillery' && (!ex.fullStrengthOnly || u.figs >= u.maxFigs)) pot = Math.max(pot, 0.4);
     if (near <= 1) pot += 0.5; // au contact : il faut agir
     if (!g.isNaval(u) && TERRAINS[g.cell(u.x, u.y).terrain].isSea) pot += 0.5; // encore en mer : débarquer
     return pot + this.rand() * 0.05;
@@ -293,6 +299,7 @@ export class Ai {
 
   playCard() {
     const g = this.g;
+    if (g.dropsLeft()) { g.callDrop(); return true; }
     if (!g.canPlayAny()) { g.passTurn(); return true; }
     if (this.tryBlowBridge() || this.tryFloatBridge()) return true;
     const playable = g.hands[this.side].filter((c) => g.canPlayCard(c, this.side));
@@ -406,6 +413,12 @@ export class Ai {
 
   // ------------------------------------------------------------------ activation, déplacement, combat
   doActivate() {
+    const spots = this.g.armorBreakHexes(); // percée de blindés : dès qu'un ennemi est à portée du point d'arrivée
+    if (spots.length) {
+      const foes = this.g.units.filter((u) => u.side !== this.side), d = (h) => Math.min(...foes.map((e) => distance(h, e)));
+      const h = spots.reduce((b, q) => (d(q) < d(b) ? q : b));
+      if (d(h) <= 3) { this.g.armorBreak(h.x, h.y); return true; }
+    }
     const { ids } = this.planActivation(this.g);
     this.g.activate(ids);
     return true;
@@ -433,6 +446,10 @@ export class Ai {
       threat += dice * hitProb(u.type) * TYPE_VALUE[u.type] * 0.4;
     }
     v -= Math.min(threat, 3) * (0.5 + 0.1 * u.figs);
+    if (sim.isCraft(u)) { // embarcation : attendre à côté de la plage, près de ceux qu'on peut sauver
+      const men = u.cargo ? [] : sim.units.filter((q) => q.side === u.side && q.type === 'infantry' && q.figs <= 2);
+      return v + (men.length ? -0.6 * Math.min(...men.map((q) => distance(q, u))) : 0) + (neighbors(u.x, u.y, sim.dims).some((n) => TERRAINS[sim.cell(n.x, n.y).terrain].isBeach) ? 0.8 : 0);
+    }
     if (sim.isNaval(u)) return v; // destroyer : il tire de loin, rien à atteindre
     if (T.isSea) v -= 0.6;         // en mer : ne combat pas, ne tient rien
     // progression vers l'objectif
@@ -440,7 +457,8 @@ export class Ai {
     for (const o of this.myObjectives(sim)) if (sim.unitAt(o.x, o.y)?.side !== this.side || (o.x === u.x && o.y === u.y)) goals.push(o);
     const ex = sim.scenario.rules?.exit; // hexagones de sortie : des objectifs comme les autres
     const exits = this.exitGoals(sim);
-    const exitGoal = exits.length > 0 && u.type !== 'artillery' && (!ex.fullStrengthOnly || u.figs >= u.maxFigs);
+    if (u.type === 'infantry' && u.figs <= 2) for (const c of sim.units) if (sim.isCraft(c) && c.side === u.side && !c.cargo) goals.push({ x: c.x, y: c.y }); // Dunkerque : rejoindre une embarcation
+    const exitGoal = exits.length > 0 && sim._exitAllowed(u) && u.type !== 'artillery' && (!ex.fullStrengthOnly || u.figs >= u.maxFigs);
     const bm = sim.scenario.rules?.bridgeMedal; // premier pont posé par les Funnies : approcher de la rivière désignée
     if (bm?.side === this.side && !sim.bridgeBuilt && !u.bridgeLaid && BADGES[u.badge]?.layBridge) { goals.length = 0; for (const [x, y] of bm.hexes) goals.push({ x, y }); }
     if (exitGoal) for (const [x, y] of exits) if (!sim.unitAt(x, y) || (x === u.x && y === u.y)) goals.push({ x, y });
@@ -463,6 +481,7 @@ export class Ai {
   }
 
   evalPosition(base, u, dest) {
+    if (dest?.board) return 8; // monter dans l'embarcation : une médaille au prochain tour
     const sim = new base.constructor(base.scenario, {});
     sim.restore(base.state);
     sim.quiet = true;
@@ -549,6 +568,9 @@ export class Ai {
       if (h) { g.layBridge(u.id, h.x, h.y); return true; }
       if (u.bridgeStep) { const [m] = g.legalMoves(u.id); if (m) { g.move(u.id, m.x, m.y); return true; } }
     }
+    if (g.pending?.type === 'reinforceType') { g.chooseReinforcement(['armor', 'artillery', 'infantry'].find((t) => g.pending.types.includes(t))); return true; }
+    const zone = g.breakReinforceHexes();
+    if (zone.length && g.units.filter((u) => u.side === this.side).length < 14) { const foes = g.units.filter((u) => u.side !== this.side), d = (h) => Math.min(99, ...foes.map((e) => distance(h, e))); const h = zone.reduce((b, q) => (d(q) < d(b) ? q : b)); g.callBreakReinforcement(h.x, h.y); return true; }
     const call = g.reinf && this.bestReinforcement();
     if (call) { g.callReinforcement(call.id, call.x, call.y); return true; }
     const todo = g.units.filter((u) => u.side === this.side && u.activated && u.moved === 0 && !u.noMove
@@ -618,6 +640,7 @@ export class Ai {
         try { g.removeBarbed(u.id); return true; } catch { /* pas possible */ }
       }
     }
+    if (g.announceCard()) g.announceAir();
     g.endTurn();
     return true;
   }
@@ -671,3 +694,4 @@ export class Ai {
 
 installCombatAi(Ai);
 installAirAi(Ai);
+installOverlordAi(Ai);

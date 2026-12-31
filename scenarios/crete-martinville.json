@@ -1,0 +1,467 @@
+{
+ "id": "crete-martinville",
+ "name": "La crête de Martinville — 16-17 juillet 1944",
+ "source": "Mémoire 44 — Campaign Book vol. 1 (en anglais), scénario 6 / 4172, p. 27. Carte relevée sur une grille, comptes conformes à la légende.",
+ "board": "campagne",
+ "sides": {
+  "allies": {
+   "name": "Américains",
+   "adj": "américaine"
+  },
+  "axis": {
+   "name": "Allemands",
+   "adj": "allemande"
+  }
+ },
+ "modules": {
+  "required": [],
+  "optional": []
+ },
+ "firstPlayer": "allies",
+ "medalsToWin": 5,
+ "handSize": {
+  "axis": 5,
+  "allies": 5
+ },
+ "homeEdge": {
+  "allies": "bottom",
+  "axis": "top"
+ },
+ "objectives": [
+  {
+   "id": "saint-lo",
+   "name": "Saint-Lô",
+   "side": "allies",
+   "x": 16,
+   "y": 0,
+   "medals": 1,
+   "permanent": false
+  },
+  {
+   "id": "crete",
+   "name": "Crête de Martinville",
+   "side": "allies",
+   "x": 12,
+   "y": 2,
+   "medals": 1,
+   "permanent": false
+  },
+  {
+   "id": "cote-122",
+   "name": "Cote 122",
+   "side": "axis",
+   "x": 17,
+   "y": 5,
+   "medals": 1,
+   "permanent": false
+  }
+ ],
+ "zoneObjectives": [],
+ "rules": {},
+ "briefing": {
+  "axis": [
+   "Vos parachutistes tiennent les hauteurs devant Saint-Lô.",
+   "Vous prenez 5 cartes de Commandement.",
+   "La cote 122 : 1 médaille tant que vous l'occupez.",
+   "Élite (écusson) : infanterie, 2 hexagones et combat ; blindés, 4 chars."
+  ],
+  "allies": [
+   "Suivez la crête et entrez dans Saint-Lô.",
+   "Vous prenez 5 cartes de Commandement. Vous jouez en premier.",
+   "La ville de Saint-Lô et la colline marquée : 1 médaille chacune tant que vous les occupez."
+  ]
+ },
+ "victory": "5 médailles. Saint-Lô et la crête de Martinville : 1 médaille chacune pour les Alliés ; cote 122 : 1 médaille pour l'Axe ; tant qu'ils les occupent.",
+ "front": "ouest",
+ "year": 1944,
+ "hexes": [
+  {
+   "x": 2,
+   "y": 0,
+   "terrain": "forest"
+  },
+  {
+   "x": 8,
+   "y": 0,
+   "terrain": "village"
+  },
+  {
+   "x": 14,
+   "y": 0,
+   "terrain": "village"
+  },
+  {
+   "x": 16,
+   "y": 0,
+   "terrain": "village"
+  },
+  {
+   "x": 18,
+   "y": 0,
+   "terrain": "village"
+  },
+  {
+   "x": 20,
+   "y": 0,
+   "terrain": "river"
+  },
+  {
+   "x": 22,
+   "y": 0,
+   "terrain": "bocage",
+   "obstacles": [
+    "sandbags"
+   ]
+  },
+  {
+   "x": 1,
+   "y": 1,
+   "terrain": "forest",
+   "obstacles": [
+    "sandbags"
+   ]
+  },
+  {
+   "x": 5,
+   "y": 1,
+   "terrain": "hill"
+  },
+  {
+   "x": 7,
+   "y": 1,
+   "terrain": "hill",
+   "obstacles": [
+    "sandbags"
+   ]
+  },
+  {
+   "x": 17,
+   "y": 1,
+   "terrain": "village",
+   "obstacles": [
+    "sandbags"
+   ]
+  },
+  {
+   "x": 21,
+   "y": 1,
+   "terrain": "river"
+  },
+  {
+   "x": 23,
+   "y": 1,
+   "terrain": "river"
+  },
+  {
+   "x": 4,
+   "y": 2,
+   "terrain": "hill"
+  },
+  {
+   "x": 10,
+   "y": 2,
+   "terrain": "village"
+  },
+  {
+   "x": 12,
+   "y": 2,
+   "terrain": "hill",
+   "obstacles": [
+    "sandbags"
+   ]
+  },
+  {
+   "x": 20,
+   "y": 2,
+   "terrain": "bocage",
+   "obstacles": [
+    "sandbags"
+   ]
+  },
+  {
+   "x": 24,
+   "y": 2,
+   "terrain": "river"
+  },
+  {
+   "x": 5,
+   "y": 3,
+   "terrain": "bocage"
+  },
+  {
+   "x": 9,
+   "y": 3,
+   "terrain": "hill"
+  },
+  {
+   "x": 11,
+   "y": 3,
+   "terrain": "bocage"
+  },
+  {
+   "x": 15,
+   "y": 3,
+   "terrain": "bocage"
+  },
+  {
+   "x": 17,
+   "y": 3,
+   "terrain": "hill"
+  },
+  {
+   "x": 0,
+   "y": 4,
+   "terrain": "hill"
+  },
+  {
+   "x": 2,
+   "y": 4,
+   "terrain": "bocage"
+  },
+  {
+   "x": 10,
+   "y": 4,
+   "terrain": "hill"
+  },
+  {
+   "x": 16,
+   "y": 4,
+   "terrain": "hill"
+  },
+  {
+   "x": 20,
+   "y": 4,
+   "terrain": "forest"
+  },
+  {
+   "x": 7,
+   "y": 5,
+   "terrain": "bocage"
+  },
+  {
+   "x": 15,
+   "y": 5,
+   "terrain": "village"
+  },
+  {
+   "x": 17,
+   "y": 5,
+   "terrain": "hill"
+  },
+  {
+   "x": 23,
+   "y": 5,
+   "terrain": "bocage",
+   "obstacles": [
+    "sandbags"
+   ]
+  },
+  {
+   "x": 4,
+   "y": 6,
+   "terrain": "bocage"
+  },
+  {
+   "x": 10,
+   "y": 6,
+   "terrain": "bocage"
+  },
+  {
+   "x": 14,
+   "y": 6,
+   "terrain": "forest"
+  },
+  {
+   "x": 18,
+   "y": 6,
+   "terrain": "hill"
+  },
+  {
+   "x": 7,
+   "y": 7,
+   "terrain": "forest"
+  },
+  {
+   "x": 23,
+   "y": 7,
+   "terrain": "village"
+  }
+ ],
+ "units": [
+  {
+   "id": "g1",
+   "side": "axis",
+   "type": "infantry",
+   "x": 0,
+   "y": 0,
+   "badge": "elite"
+  },
+  {
+   "id": "g2",
+   "side": "axis",
+   "type": "infantry",
+   "x": 2,
+   "y": 0,
+   "badge": "elite"
+  },
+  {
+   "id": "g3",
+   "side": "axis",
+   "type": "infantry",
+   "x": 14,
+   "y": 0,
+   "badge": "elite"
+  },
+  {
+   "id": "g4",
+   "side": "axis",
+   "type": "infantry",
+   "x": 1,
+   "y": 1,
+   "badge": "elite"
+  },
+  {
+   "id": "g5",
+   "side": "axis",
+   "type": "infantry",
+   "x": 17,
+   "y": 1,
+   "badge": "elite"
+  },
+  {
+   "id": "g6",
+   "side": "axis",
+   "type": "infantry",
+   "x": 12,
+   "y": 2,
+   "badge": "elite"
+  },
+  {
+   "id": "g7",
+   "side": "axis",
+   "type": "infantry",
+   "x": 20,
+   "y": 2,
+   "badge": "elite"
+  },
+  {
+   "id": "g8",
+   "side": "axis",
+   "type": "armor",
+   "x": 16,
+   "y": 0
+  },
+  {
+   "id": "g9",
+   "side": "axis",
+   "type": "armor",
+   "x": 18,
+   "y": 0
+  },
+  {
+   "id": "g10",
+   "side": "axis",
+   "type": "artillery",
+   "x": 22,
+   "y": 0
+  },
+  {
+   "id": "a1",
+   "side": "allies",
+   "type": "infantry",
+   "x": 7,
+   "y": 1
+  },
+  {
+   "id": "a2",
+   "side": "allies",
+   "type": "infantry",
+   "x": 2,
+   "y": 4
+  },
+  {
+   "id": "a3",
+   "side": "allies",
+   "type": "infantry",
+   "x": 1,
+   "y": 5
+  },
+  {
+   "id": "a4",
+   "side": "allies",
+   "type": "infantry",
+   "x": 9,
+   "y": 5
+  },
+  {
+   "id": "a5",
+   "side": "allies",
+   "type": "infantry",
+   "x": 23,
+   "y": 5
+  },
+  {
+   "id": "a6",
+   "side": "allies",
+   "type": "infantry",
+   "x": 8,
+   "y": 6
+  },
+  {
+   "id": "a7",
+   "side": "allies",
+   "type": "infantry",
+   "x": 16,
+   "y": 6
+  },
+  {
+   "id": "a8",
+   "side": "allies",
+   "type": "infantry",
+   "x": 18,
+   "y": 6
+  },
+  {
+   "id": "a9",
+   "side": "allies",
+   "type": "infantry",
+   "x": 3,
+   "y": 7
+  },
+  {
+   "id": "a10",
+   "side": "allies",
+   "type": "infantry",
+   "x": 23,
+   "y": 7
+  },
+  {
+   "id": "a11",
+   "side": "allies",
+   "type": "armor",
+   "x": 6,
+   "y": 8
+  },
+  {
+   "id": "a12",
+   "side": "allies",
+   "type": "armor",
+   "x": 14,
+   "y": 8
+  },
+  {
+   "id": "a13",
+   "side": "allies",
+   "type": "armor",
+   "x": 16,
+   "y": 8
+  },
+  {
+   "id": "a14",
+   "side": "allies",
+   "type": "armor",
+   "x": 24,
+   "y": 8
+  }
+ ]
+}

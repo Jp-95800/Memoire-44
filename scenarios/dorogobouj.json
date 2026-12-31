@@ -1,0 +1,459 @@
+{
+ "id": "dorogobouj",
+ "name": "La poche de Dorogobouj — 8 janvier 1942",
+ "source": "Mémoire 44 — série Remembrance, scénario 15, de jdrommel (« 73-M44-RemembranceScenarios-14012022-15.pdf »). Carte relevée sur une grille, comptes conformes à la légende.",
+ "board": "hiver",
+ "sides": {
+  "allies": {
+   "name": "Soviétiques",
+   "adj": "soviétique"
+  },
+  "axis": {
+   "name": "Allemands",
+   "adj": "allemande"
+  }
+ },
+ "modules": {
+  "required": [],
+  "optional": []
+ },
+ "firstPlayer": "allies",
+ "medalsToWin": 6,
+ "handSize": {
+  "axis": 5,
+  "allies": 5
+ },
+ "homeEdge": {
+  "allies": "bottom",
+  "axis": "top"
+ },
+ "objectives": [
+  {
+   "id": "aerodrome",
+   "name": "Aérodrome",
+   "side": "allies",
+   "x": 9,
+   "y": 5,
+   "medals": 1,
+   "permanent": false
+  }
+ ],
+ "zoneObjectives": [],
+ "rules": {
+  "dropOnCall": {
+   "side": "allies",
+   "count": 5,
+   "badge": "elite",
+   "figures": 4
+  },
+  "cardsAs": {
+   "allies": {
+    "barrage": "order"
+   }
+  },
+  "blowBridges": {
+   "side": "allies",
+   "hexes": [
+    [
+     13,
+     3
+    ]
+   ],
+   "option": 2,
+   "adjacent": true,
+   "medals": 1
+  },
+  "removeCards": [
+   "airstrike"
+  ]
+ },
+ "briefing": {
+  "axis": [
+   "Partisans et parachutistes surgissent sur vos arrières : gardez l'aérodrome et le pont.",
+   "Vous prenez 5 cartes de Commandement.",
+   "Rivière gelée : 2 dés pour l'unité qui y entre, une perte par étoile. Les ponts sont sûrs.",
+   "Pas d'aviation : la carte Attaque aérienne est retirée du paquet."
+  ],
+  "allies": [
+   "Vos partisans attendent les parachutistes pour couper la route de Viazma.",
+   "Vous prenez 5 cartes de Commandement. Vous jouez en premier.",
+   "Avant de jouer votre carte, vous pouvez larguer jusqu'à 5 infanteries d'élite dans la partie : elles tombent au hasard.",
+   "L'aérodrome : 1 médaille tant que vous l'occupez.",
+   "Le pont : à côté de lui, une carte Section de son côté permet de le faire sauter (2 dés, une étoile). C'est 1 médaille définitive.",
+   "Votre carte Tir de barrage n'active qu'une unité de votre choix.",
+   "Rivière gelée : 2 dés pour l'unité qui y entre, une perte par étoile. Les ponts sont sûrs.",
+   "Pas d'aviation : la carte Attaque aérienne est retirée du paquet.",
+   "Résistance (écusson) : 3 soldats, combat en entrant dans un bois ou un village, retraite souple."
+  ]
+ },
+ "victory": "6 médailles. Aérodrome : 1 médaille pour les Alliés tant qu'ils l'occupent. Pont détruit : 1 médaille définitive.",
+ "front": "est",
+ "year": 1942,
+ "noAir": true,
+ "hexes": [
+  {
+   "x": 6,
+   "y": 0,
+   "terrain": "hill"
+  },
+  {
+   "x": 16,
+   "y": 0,
+   "terrain": "forest"
+  },
+  {
+   "x": 1,
+   "y": 1,
+   "terrain": "hill"
+  },
+  {
+   "x": 3,
+   "y": 1,
+   "terrain": "village"
+  },
+  {
+   "x": 11,
+   "y": 1,
+   "terrain": "village"
+  },
+  {
+   "x": 15,
+   "y": 1,
+   "terrain": "forest",
+   "obstacles": [
+    "sandbags"
+   ]
+  },
+  {
+   "x": 21,
+   "y": 1,
+   "terrain": "village"
+  },
+  {
+   "x": 0,
+   "y": 2,
+   "terrain": "forestHill"
+  },
+  {
+   "x": 2,
+   "y": 2,
+   "terrain": "forestHill"
+  },
+  {
+   "x": 4,
+   "y": 2,
+   "terrain": "hill"
+  },
+  {
+   "x": 8,
+   "y": 2,
+   "terrain": "forest"
+  },
+  {
+   "x": 24,
+   "y": 2,
+   "terrain": "forest"
+  },
+  {
+   "x": 1,
+   "y": 3,
+   "terrain": "forest"
+  },
+  {
+   "x": 3,
+   "y": 3,
+   "terrain": "hill"
+  },
+  {
+   "x": 7,
+   "y": 3,
+   "terrain": "frozenRiver"
+  },
+  {
+   "x": 9,
+   "y": 3,
+   "terrain": "frozenRiver"
+  },
+  {
+   "x": 11,
+   "y": 3,
+   "terrain": "frozenRiver"
+  },
+  {
+   "x": 13,
+   "y": 3,
+   "terrain": "frozenRiver",
+   "obstacles": [
+    "bridge"
+   ]
+  },
+  {
+   "x": 15,
+   "y": 3,
+   "terrain": "frozenRiver"
+  },
+  {
+   "x": 17,
+   "y": 3,
+   "terrain": "frozenRiver"
+  },
+  {
+   "x": 19,
+   "y": 3,
+   "terrain": "frozenRiver"
+  },
+  {
+   "x": 0,
+   "y": 4,
+   "terrain": "forest"
+  },
+  {
+   "x": 2,
+   "y": 4,
+   "terrain": "forest"
+  },
+  {
+   "x": 6,
+   "y": 4,
+   "terrain": "frozenRiver"
+  },
+  {
+   "x": 10,
+   "y": 4,
+   "terrain": "village"
+  },
+  {
+   "x": 20,
+   "y": 4,
+   "terrain": "frozenRiver"
+  },
+  {
+   "x": 22,
+   "y": 4,
+   "terrain": "frozenRiver"
+  },
+  {
+   "x": 24,
+   "y": 4,
+   "terrain": "frozenRiver"
+  },
+  {
+   "x": 1,
+   "y": 5,
+   "terrain": "frozenRiver"
+  },
+  {
+   "x": 3,
+   "y": 5,
+   "terrain": "frozenRiver"
+  },
+  {
+   "x": 5,
+   "y": 5,
+   "terrain": "frozenRiver"
+  },
+  {
+   "x": 9,
+   "y": 5,
+   "terrain": "airfield",
+   "obstacles": [
+    "sandbags"
+   ]
+  },
+  {
+   "x": 15,
+   "y": 5,
+   "terrain": "village"
+  },
+  {
+   "x": 4,
+   "y": 6,
+   "terrain": "village"
+  },
+  {
+   "x": 16,
+   "y": 6,
+   "terrain": "forest"
+  },
+  {
+   "x": 22,
+   "y": 6,
+   "terrain": "forest"
+  },
+  {
+   "x": 24,
+   "y": 6,
+   "terrain": "forest"
+  },
+  {
+   "x": 1,
+   "y": 7,
+   "terrain": "forest"
+  },
+  {
+   "x": 9,
+   "y": 7,
+   "terrain": "forest"
+  },
+  {
+   "x": 11,
+   "y": 7,
+   "terrain": "forest"
+  },
+  {
+   "x": 17,
+   "y": 7,
+   "terrain": "forest"
+  },
+  {
+   "x": 21,
+   "y": 7,
+   "terrain": "forest"
+  },
+  {
+   "x": 23,
+   "y": 7,
+   "terrain": "forest"
+  },
+  {
+   "x": 2,
+   "y": 8,
+   "terrain": "forest"
+  },
+  {
+   "x": 8,
+   "y": 8,
+   "terrain": "forest"
+  },
+  {
+   "x": 10,
+   "y": 8,
+   "terrain": "forest"
+  },
+  {
+   "x": 20,
+   "y": 8,
+   "terrain": "forest"
+  },
+  {
+   "x": 22,
+   "y": 8,
+   "terrain": "forest"
+  },
+  {
+   "x": 24,
+   "y": 8,
+   "terrain": "forest"
+  }
+ ],
+ "units": [
+  {
+   "id": "g1",
+   "side": "axis",
+   "type": "infantry",
+   "x": 3,
+   "y": 1
+  },
+  {
+   "id": "g2",
+   "side": "axis",
+   "type": "infantry",
+   "x": 11,
+   "y": 1
+  },
+  {
+   "id": "g3",
+   "side": "axis",
+   "type": "infantry",
+   "x": 21,
+   "y": 1
+  },
+  {
+   "id": "g4",
+   "side": "axis",
+   "type": "infantry",
+   "x": 10,
+   "y": 4
+  },
+  {
+   "id": "g5",
+   "side": "axis",
+   "type": "infantry",
+   "x": 9,
+   "y": 5
+  },
+  {
+   "id": "g6",
+   "side": "axis",
+   "type": "infantry",
+   "x": 15,
+   "y": 5
+  },
+  {
+   "id": "g7",
+   "side": "axis",
+   "type": "infantry",
+   "x": 4,
+   "y": 6
+  },
+  {
+   "id": "g8",
+   "side": "axis",
+   "type": "armor",
+   "x": 22,
+   "y": 0
+  },
+  {
+   "id": "g9",
+   "side": "axis",
+   "type": "artillery",
+   "x": 15,
+   "y": 1
+  },
+  {
+   "id": "a1",
+   "side": "allies",
+   "type": "infantry",
+   "x": 1,
+   "y": 3,
+   "badge": "resistance",
+   "figs": 3
+  },
+  {
+   "id": "a2",
+   "side": "allies",
+   "type": "infantry",
+   "x": 0,
+   "y": 4,
+   "badge": "resistance",
+   "figs": 3
+  },
+  {
+   "id": "a3",
+   "side": "allies",
+   "type": "infantry",
+   "x": 23,
+   "y": 7,
+   "badge": "resistance",
+   "figs": 3
+  },
+  {
+   "id": "a4",
+   "side": "allies",
+   "type": "infantry",
+   "x": 10,
+   "y": 8,
+   "badge": "resistance",
+   "figs": 3
+  },
+  {
+   "id": "a5",
+   "side": "allies",
+   "type": "infantry",
+   "x": 22,
+   "y": 8,
+   "badge": "resistance",
+   "figs": 3
+  }
+ ]
+}

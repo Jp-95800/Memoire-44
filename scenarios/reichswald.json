@@ -1,0 +1,683 @@
+{
+ "id": "reichswald",
+ "name": "Reichswald et Nütterden — 8 février 1945",
+ "source": "Mémoire 44 — VE-Day, scénario 2 (« mm_ve-day_v2_fr.pdf », livret p. 3). Carte relevée sur une grille, comptes conformes à la légende.",
+ "board": "campagne",
+ "sides": {
+  "allies": {
+   "name": "Alliés",
+   "adj": "alliée"
+  },
+  "axis": {
+   "name": "Allemands",
+   "adj": "allemande"
+  }
+ },
+ "modules": {
+  "required": [],
+  "optional": []
+ },
+ "firstPlayer": "axis",
+ "medalsToWin": 7,
+ "handSize": {
+  "axis": 5,
+  "allies": 5
+ },
+ "homeEdge": {
+  "allies": "bottom",
+  "axis": "top"
+ },
+ "objectives": [],
+ "zoneObjectives": [
+  {
+   "id": "village-1",
+   "name": "Village",
+   "side": "allies",
+   "hexes": [
+    {
+     "x": 3,
+     "y": 1
+    }
+   ],
+   "medals": 1,
+   "turnStart": true
+  },
+  {
+   "id": "village-2",
+   "name": "Village",
+   "side": "allies",
+   "hexes": [
+    {
+     "x": 4,
+     "y": 2
+    }
+   ],
+   "medals": 1,
+   "turnStart": true
+  },
+  {
+   "id": "village-3",
+   "name": "Village",
+   "side": "allies",
+   "hexes": [
+    {
+     "x": 4,
+     "y": 4
+    }
+   ],
+   "medals": 1,
+   "turnStart": true
+  },
+  {
+   "id": "village-4",
+   "name": "Village",
+   "side": "allies",
+   "hexes": [
+    {
+     "x": 10,
+     "y": 4
+    }
+   ],
+   "medals": 1,
+   "turnStart": true
+  }
+ ],
+ "rules": {
+  "bcf": "allies",
+  "mines": "axis",
+  "exit": {
+   "side": "allies",
+   "hexes": [
+    [
+     0,
+     0
+    ],
+    [
+     2,
+     0
+    ],
+    [
+     4,
+     0
+    ],
+    [
+     6,
+     0
+    ],
+    [
+     8,
+     0
+    ],
+    [
+     10,
+     0
+    ],
+    [
+     12,
+     0
+    ],
+    [
+     14,
+     0
+    ],
+    [
+     16,
+     0
+    ],
+    [
+     18,
+     0
+    ],
+    [
+     20,
+     0
+    ],
+    [
+     22,
+     0
+    ],
+    [
+     24,
+     0
+    ]
+   ],
+   "medals": 1
+  }
+ },
+ "briefing": {
+  "axis": [
+   "Forêt, boue et bunkers : retenez l'offensive devant le Rhin.",
+   "Vous prenez 5 cartes de Commandement. Vous jouez en premier.",
+   "Chaque unité alliée qui sort par le haut rapporte 1 médaille à l'adversaire.",
+   "Vos champs de mines arrêtent vos unités sans exploser ; ils piègent l'adversaire.",
+   "Chasseurs de chars (écusson) : 2 hexagones, 2 dés jusqu'à 4 ; une étoile touche les blindés.",
+   "Élite (écusson) : infanterie, 2 hexagones et combat ; blindés, 4 chars.",
+   "Arme antichar : sans bouger, une étoile touche aussi les blindés.",
+   "Mitrailleuse : sans bouger, une étoile touche aussi l'infanterie."
+  ],
+  "allies": [
+   "Après un barrage massif, percez la forêt et marchez vers le Rhin.",
+   "Vous prenez 5 cartes de Commandement.",
+   "Chaque hexagone de village occupé au début de votre tour : 1 médaille.",
+   "Chaque unité qui sort par le haut : 1 médaille.",
+   "Flegme britannique : une de vos unités réduite à 1 figurine au corps à corps, sans reculer, riposte aussitôt avec 1 dé.",
+   "Les champs de mines sont à l'adversaire : une unité qui y entre s'arrête et révèle le jeton. Il peut être un leurre.",
+   "Génie (écusson) : il ignore les protections au corps à corps et retire les mines.",
+   "Élite (écusson) : infanterie, 2 hexagones et combat ; blindés, 4 chars.",
+   "Artillerie mobile (écusson) : 1 hexagone et combat, ou 2 hexagones.",
+   "Lance-flammes (écusson) : au corps à corps, les protections ne retirent jamais plus d'1 dé."
+  ]
+ },
+ "victory": "7 médailles. Chaque village : 1 médaille pour les Alliés au début de leur tour. Chaque unité alliée sortie par le haut : 1 médaille.",
+ "front": "ouest",
+ "year": 1945,
+ "noAir": true,
+ "hexes": [
+  {
+   "x": 2,
+   "y": 0,
+   "terrain": "road"
+  },
+  {
+   "x": 8,
+   "y": 0,
+   "terrain": "forest"
+  },
+  {
+   "x": 14,
+   "y": 0,
+   "terrain": "forest"
+  },
+  {
+   "x": 22,
+   "y": 0,
+   "terrain": "hill"
+  },
+  {
+   "x": 24,
+   "y": 0,
+   "terrain": "hill"
+  },
+  {
+   "x": 1,
+   "y": 1,
+   "terrain": "road"
+  },
+  {
+   "x": 3,
+   "y": 1,
+   "terrain": "village",
+   "obstacles": [
+    "sandbags"
+   ]
+  },
+  {
+   "x": 9,
+   "y": 1,
+   "obstacles": [
+    "bunker"
+   ]
+  },
+  {
+   "x": 13,
+   "y": 1,
+   "terrain": "forest"
+  },
+  {
+   "x": 15,
+   "y": 1,
+   "terrain": "forest"
+  },
+  {
+   "x": 19,
+   "y": 1,
+   "obstacles": [
+    "bunker"
+   ]
+  },
+  {
+   "x": 21,
+   "y": 1,
+   "terrain": "forest"
+  },
+  {
+   "x": 23,
+   "y": 1,
+   "terrain": "hill"
+  },
+  {
+   "x": 2,
+   "y": 2,
+   "terrain": "road"
+  },
+  {
+   "x": 4,
+   "y": 2,
+   "terrain": "village",
+   "obstacles": [
+    "sandbags"
+   ]
+  },
+  {
+   "x": 8,
+   "y": 2,
+   "terrain": "forest"
+  },
+  {
+   "x": 10,
+   "y": 2,
+   "terrain": "forest"
+  },
+  {
+   "x": 18,
+   "y": 2,
+   "terrain": "forest"
+  },
+  {
+   "x": 22,
+   "y": 2,
+   "terrain": "forest"
+  },
+  {
+   "x": 1,
+   "y": 3,
+   "obstacles": [
+    "barbed"
+   ]
+  },
+  {
+   "x": 3,
+   "y": 3,
+   "terrain": "road",
+   "obstacles": [
+    "barbed"
+   ]
+  },
+  {
+   "x": 5,
+   "y": 3,
+   "obstacles": [
+    "barbed"
+   ]
+  },
+  {
+   "x": 11,
+   "y": 3,
+   "terrain": "forest"
+  },
+  {
+   "x": 13,
+   "y": 3,
+   "terrain": "forest"
+  },
+  {
+   "x": 17,
+   "y": 3,
+   "terrain": "forest",
+   "obstacles": [
+    "sandbags"
+   ]
+  },
+  {
+   "x": 19,
+   "y": 3,
+   "terrain": "forest",
+   "obstacles": [
+    "sandbags"
+   ]
+  },
+  {
+   "x": 23,
+   "y": 3,
+   "terrain": "forest"
+  },
+  {
+   "x": 0,
+   "y": 4,
+   "terrain": "marsh"
+  },
+  {
+   "x": 2,
+   "y": 4,
+   "terrain": "road",
+   "obstacles": [
+    "roadblock"
+   ]
+  },
+  {
+   "x": 4,
+   "y": 4,
+   "terrain": "village"
+  },
+  {
+   "x": 10,
+   "y": 4,
+   "terrain": "village"
+  },
+  {
+   "x": 14,
+   "y": 4,
+   "terrain": "forest"
+  },
+  {
+   "x": 22,
+   "y": 4,
+   "terrain": "hill"
+  },
+  {
+   "x": 1,
+   "y": 5,
+   "terrain": "marsh"
+  },
+  {
+   "x": 3,
+   "y": 5,
+   "terrain": "road",
+   "obstacles": [
+    "mines"
+   ]
+  },
+  {
+   "x": 5,
+   "y": 5,
+   "obstacles": [
+    "mines"
+   ]
+  },
+  {
+   "x": 7,
+   "y": 5,
+   "obstacles": [
+    "mines"
+   ]
+  },
+  {
+   "x": 9,
+   "y": 5,
+   "obstacles": [
+    "mines"
+   ]
+  },
+  {
+   "x": 11,
+   "y": 5,
+   "terrain": "hill"
+  },
+  {
+   "x": 15,
+   "y": 5,
+   "terrain": "forest"
+  },
+  {
+   "x": 19,
+   "y": 5,
+   "terrain": "forest"
+  },
+  {
+   "x": 23,
+   "y": 5,
+   "terrain": "hill"
+  },
+  {
+   "x": 0,
+   "y": 6,
+   "terrain": "marsh"
+  },
+  {
+   "x": 4,
+   "y": 6,
+   "terrain": "road"
+  },
+  {
+   "x": 18,
+   "y": 6,
+   "terrain": "forest"
+  },
+  {
+   "x": 22,
+   "y": 6,
+   "terrain": "forest"
+  },
+  {
+   "x": 24,
+   "y": 6,
+   "terrain": "forest"
+  },
+  {
+   "x": 1,
+   "y": 7,
+   "terrain": "marsh"
+  },
+  {
+   "x": 5,
+   "y": 7,
+   "terrain": "road"
+  },
+  {
+   "x": 21,
+   "y": 7,
+   "terrain": "forest"
+  },
+  {
+   "x": 0,
+   "y": 8,
+   "terrain": "marsh"
+  },
+  {
+   "x": 6,
+   "y": 8,
+   "terrain": "road"
+  }
+ ],
+ "units": [
+  {
+   "id": "g1",
+   "side": "axis",
+   "type": "armor",
+   "x": 2,
+   "y": 0,
+   "badge": "hunter",
+   "figs": 4
+  },
+  {
+   "id": "g2",
+   "side": "axis",
+   "type": "armor",
+   "x": 20,
+   "y": 0,
+   "badge": "hunter",
+   "figs": 4
+  },
+  {
+   "id": "g3",
+   "side": "axis",
+   "type": "infantry",
+   "x": 3,
+   "y": 1,
+   "badge": "elite"
+  },
+  {
+   "id": "g4",
+   "side": "axis",
+   "type": "infantry",
+   "x": 15,
+   "y": 1,
+   "badge": "elite"
+  },
+  {
+   "id": "g5",
+   "side": "axis",
+   "type": "infantry",
+   "x": 17,
+   "y": 3,
+   "badge": "elite"
+  },
+  {
+   "id": "g6",
+   "side": "axis",
+   "type": "infantry",
+   "x": 4,
+   "y": 2,
+   "badge": "at1942"
+  },
+  {
+   "id": "g7",
+   "side": "axis",
+   "type": "infantry",
+   "x": 19,
+   "y": 3,
+   "badge": "mg1942"
+  },
+  {
+   "id": "g8",
+   "side": "axis",
+   "type": "infantry",
+   "x": 4,
+   "y": 4
+  },
+  {
+   "id": "g9",
+   "side": "axis",
+   "type": "infantry",
+   "x": 10,
+   "y": 4
+  },
+  {
+   "id": "g10",
+   "side": "axis",
+   "type": "artillery",
+   "x": 9,
+   "y": 1
+  },
+  {
+   "id": "g11",
+   "side": "axis",
+   "type": "artillery",
+   "x": 19,
+   "y": 1
+  },
+  {
+   "id": "a1",
+   "side": "allies",
+   "type": "infantry",
+   "x": 4,
+   "y": 6
+  },
+  {
+   "id": "a2",
+   "side": "allies",
+   "type": "infantry",
+   "x": 6,
+   "y": 6
+  },
+  {
+   "id": "a3",
+   "side": "allies",
+   "type": "infantry",
+   "x": 8,
+   "y": 6
+  },
+  {
+   "id": "a4",
+   "side": "allies",
+   "type": "infantry",
+   "x": 16,
+   "y": 6
+  },
+  {
+   "id": "a5",
+   "side": "allies",
+   "type": "infantry",
+   "x": 18,
+   "y": 6
+  },
+  {
+   "id": "a6",
+   "side": "allies",
+   "type": "infantry",
+   "x": 20,
+   "y": 6
+  },
+  {
+   "id": "a7",
+   "side": "allies",
+   "type": "infantry",
+   "x": 22,
+   "y": 6
+  },
+  {
+   "id": "a8",
+   "side": "allies",
+   "type": "infantry",
+   "x": 9,
+   "y": 7,
+   "badge": "engineer"
+  },
+  {
+   "id": "a9",
+   "side": "allies",
+   "type": "infantry",
+   "x": 11,
+   "y": 7,
+   "badge": "elite"
+  },
+  {
+   "id": "a10",
+   "side": "allies",
+   "type": "infantry",
+   "x": 13,
+   "y": 7,
+   "badge": "elite"
+  },
+  {
+   "id": "a11",
+   "side": "allies",
+   "type": "armor",
+   "x": 5,
+   "y": 7
+  },
+  {
+   "id": "a12",
+   "side": "allies",
+   "type": "artillery",
+   "x": 6,
+   "y": 8,
+   "badge": "mobile"
+  },
+  {
+   "id": "a13",
+   "side": "allies",
+   "type": "armor",
+   "x": 8,
+   "y": 8,
+   "badge": "flame"
+  },
+  {
+   "id": "a14",
+   "side": "allies",
+   "type": "armor",
+   "x": 10,
+   "y": 8,
+   "badge": "elite",
+   "figs": 4
+  },
+  {
+   "id": "a15",
+   "side": "allies",
+   "type": "armor",
+   "x": 12,
+   "y": 8,
+   "badge": "elite",
+   "figs": 4
+  },
+  {
+   "id": "a16",
+   "side": "allies",
+   "type": "armor",
+   "x": 22,
+   "y": 8,
+   "badge": "elite",
+   "figs": 4
+  }
+ ]
+}

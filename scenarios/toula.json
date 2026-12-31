@@ -1,0 +1,510 @@
+{
+ "id": "toula",
+ "name": "La défense de Toula — 29 octobre 1941",
+ "source": "Mémoire 44 — série Remembrance, scénario 12, de jdrommel (« 73-M44-RemembranceScenarios-14102021-12.pdf »). Carte relevée sur une grille, comptes conformes à la légende.",
+ "board": "campagne",
+ "sides": {
+  "allies": {
+   "name": "Soviétiques",
+   "adj": "soviétique"
+  },
+  "axis": {
+   "name": "Allemands",
+   "adj": "allemande"
+  }
+ },
+ "modules": {
+  "required": [],
+  "optional": []
+ },
+ "firstPlayer": "axis",
+ "medalsToWin": 6,
+ "handSize": {
+  "axis": 6,
+  "allies": 5
+ },
+ "homeEdge": {
+  "allies": "bottom",
+  "axis": "top"
+ },
+ "objectives": [],
+ "zoneObjectives": [],
+ "rules": {
+  "commissar": "allies",
+  "exit": {
+   "side": "axis",
+   "hexes": [
+    [
+     10,
+     8
+    ]
+   ],
+   "startOnly": true,
+   "medals": 1
+  },
+  "roadBreaks": [
+   [
+    8,
+    6,
+    9,
+    7
+   ],
+   [
+    11,
+    5,
+    12,
+    6
+   ]
+  ],
+  "removeCards": [
+   "airstrike"
+  ]
+ },
+ "briefing": {
+  "axis": [
+   "Toula est la dernière ville sur la route de Moscou : passez.",
+   "Vous prenez 6 cartes de Commandement. Vous jouez en premier.",
+   "Une unité qui commence son tour sur l'hexagone de route marqué, en bas, peut sortir : 1 médaille.",
+   "L'obstacle routier arrête les véhicules.",
+   "Pas d'aviation : la carte Attaque aérienne est retirée du paquet.",
+   "Mortier : l'unité bouge ou tire, jusqu'à 3 hexagones, sans ligne de mire.",
+   "Mitrailleuse : l'unité bouge ou combat ; une étoile touche aussi l'infanterie."
+  ],
+  "allies": [
+   "Ouvriers et soldats défendent la ville derrière un barrage routier.",
+   "Vous prenez 5 cartes de Commandement.",
+   "Bloquez la route de Moscou, en bas.",
+   "Commissaire politique : la carte jouée passe d'abord sous le commissaire et ne sert qu'au tour suivant (sauf Reconnaissance et Contre-attaque).",
+   "Pas d'aviation : la carte Attaque aérienne est retirée du paquet.",
+   "Mitrailleuse : l'unité bouge ou combat ; une étoile touche aussi l'infanterie.",
+   "Arme antichar : une étoile touche aussi les blindés.",
+   "Tireur d'élite (écusson) : 1 dé jusqu'à 5 hexagones, sans tenir compte des protections ; jamais contre des blindés."
+  ]
+ },
+ "victory": "6 médailles. Chaque unité de l'Axe qui commence son tour sur l'hexagone de route du bas et sort : 1 médaille.",
+ "front": "est",
+ "year": 1941,
+ "noAir": true,
+ "hexes": [
+  {
+   "x": 0,
+   "y": 0,
+   "terrain": "road"
+  },
+  {
+   "x": 1,
+   "y": 1,
+   "terrain": "road"
+  },
+  {
+   "x": 3,
+   "y": 1,
+   "terrain": "forest"
+  },
+  {
+   "x": 5,
+   "y": 1,
+   "terrain": "forest"
+  },
+  {
+   "x": 7,
+   "y": 1,
+   "terrain": "forest"
+  },
+  {
+   "x": 23,
+   "y": 1,
+   "terrain": "forest"
+  },
+  {
+   "x": 2,
+   "y": 2,
+   "terrain": "road"
+  },
+  {
+   "x": 4,
+   "y": 2,
+   "terrain": "road"
+  },
+  {
+   "x": 6,
+   "y": 2,
+   "terrain": "road"
+  },
+  {
+   "x": 8,
+   "y": 2,
+   "terrain": "road"
+  },
+  {
+   "x": 10,
+   "y": 2,
+   "terrain": "road"
+  },
+  {
+   "x": 14,
+   "y": 2,
+   "terrain": "forest"
+  },
+  {
+   "x": 1,
+   "y": 3,
+   "terrain": "hill"
+  },
+  {
+   "x": 3,
+   "y": 3,
+   "terrain": "hill"
+  },
+  {
+   "x": 5,
+   "y": 3,
+   "terrain": "hill"
+  },
+  {
+   "x": 7,
+   "y": 3,
+   "terrain": "hill"
+  },
+  {
+   "x": 11,
+   "y": 3,
+   "terrain": "road"
+  },
+  {
+   "x": 13,
+   "y": 3,
+   "terrain": "forest"
+  },
+  {
+   "x": 17,
+   "y": 3,
+   "terrain": "forest"
+  },
+  {
+   "x": 19,
+   "y": 3,
+   "terrain": "forest"
+  },
+  {
+   "x": 21,
+   "y": 3,
+   "terrain": "forest"
+  },
+  {
+   "x": 12,
+   "y": 4,
+   "terrain": "road"
+  },
+  {
+   "x": 3,
+   "y": 5,
+   "terrain": "village"
+  },
+  {
+   "x": 5,
+   "y": 5,
+   "terrain": "village"
+  },
+  {
+   "x": 11,
+   "y": 5,
+   "terrain": "road",
+   "obstacles": [
+    "roadblock"
+   ]
+  },
+  {
+   "x": 13,
+   "y": 5,
+   "terrain": "forest"
+  },
+  {
+   "x": 21,
+   "y": 5,
+   "terrain": "road"
+  },
+  {
+   "x": 23,
+   "y": 5,
+   "terrain": "road"
+  },
+  {
+   "x": 0,
+   "y": 6,
+   "terrain": "road"
+  },
+  {
+   "x": 2,
+   "y": 6,
+   "terrain": "road"
+  },
+  {
+   "x": 4,
+   "y": 6,
+   "terrain": "road"
+  },
+  {
+   "x": 6,
+   "y": 6,
+   "terrain": "road"
+  },
+  {
+   "x": 8,
+   "y": 6,
+   "terrain": "road"
+  },
+  {
+   "x": 10,
+   "y": 6,
+   "terrain": "road"
+  },
+  {
+   "x": 12,
+   "y": 6,
+   "terrain": "road"
+  },
+  {
+   "x": 14,
+   "y": 6,
+   "terrain": "road"
+  },
+  {
+   "x": 16,
+   "y": 6,
+   "terrain": "road"
+  },
+  {
+   "x": 18,
+   "y": 6,
+   "terrain": "road"
+  },
+  {
+   "x": 20,
+   "y": 6,
+   "terrain": "road"
+  },
+  {
+   "x": 22,
+   "y": 6,
+   "terrain": "forest"
+  },
+  {
+   "x": 5,
+   "y": 7,
+   "terrain": "village"
+  },
+  {
+   "x": 7,
+   "y": 7,
+   "terrain": "village",
+   "obstacles": [
+    "sandbags"
+   ]
+  },
+  {
+   "x": 9,
+   "y": 7,
+   "terrain": "road"
+  },
+  {
+   "x": 11,
+   "y": 7,
+   "obstacles": [
+    "sandbags"
+   ]
+  },
+  {
+   "x": 13,
+   "y": 7,
+   "terrain": "village"
+  },
+  {
+   "x": 15,
+   "y": 7,
+   "terrain": "village"
+  },
+  {
+   "x": 17,
+   "y": 7,
+   "terrain": "village"
+  },
+  {
+   "x": 21,
+   "y": 7,
+   "terrain": "forest"
+  },
+  {
+   "x": 2,
+   "y": 8,
+   "terrain": "forest"
+  },
+  {
+   "x": 10,
+   "y": 8,
+   "terrain": "road"
+  }
+ ],
+ "units": [
+  {
+   "id": "g1",
+   "side": "axis",
+   "type": "infantry",
+   "x": 2,
+   "y": 2
+  },
+  {
+   "id": "g2",
+   "side": "axis",
+   "type": "infantry",
+   "x": 4,
+   "y": 2
+  },
+  {
+   "id": "g3",
+   "side": "axis",
+   "type": "infantry",
+   "x": 8,
+   "y": 2
+  },
+  {
+   "id": "g4",
+   "side": "axis",
+   "type": "infantry",
+   "x": 17,
+   "y": 1
+  },
+  {
+   "id": "g5",
+   "side": "axis",
+   "type": "infantry",
+   "x": 19,
+   "y": 1
+  },
+  {
+   "id": "g6",
+   "side": "axis",
+   "type": "infantry",
+   "x": 21,
+   "y": 1
+  },
+  {
+   "id": "g7",
+   "side": "axis",
+   "type": "infantry",
+   "x": 20,
+   "y": 2
+  },
+  {
+   "id": "g8",
+   "side": "axis",
+   "type": "infantry",
+   "x": 6,
+   "y": 2,
+   "badge": "mortar"
+  },
+  {
+   "id": "g9",
+   "side": "axis",
+   "type": "infantry",
+   "x": 15,
+   "y": 1,
+   "badge": "mg"
+  },
+  {
+   "id": "g10",
+   "side": "axis",
+   "type": "armor",
+   "x": 12,
+   "y": 0
+  },
+  {
+   "id": "g11",
+   "side": "axis",
+   "type": "artillery",
+   "x": 14,
+   "y": 0
+  },
+  {
+   "id": "g12",
+   "side": "axis",
+   "type": "artillery",
+   "x": 16,
+   "y": 0
+  },
+  {
+   "id": "a1",
+   "side": "allies",
+   "type": "infantry",
+   "x": 3,
+   "y": 5
+  },
+  {
+   "id": "a2",
+   "side": "allies",
+   "type": "infantry",
+   "x": 5,
+   "y": 7
+  },
+  {
+   "id": "a3",
+   "side": "allies",
+   "type": "infantry",
+   "x": 15,
+   "y": 7
+  },
+  {
+   "id": "a4",
+   "side": "allies",
+   "type": "infantry",
+   "x": 21,
+   "y": 7
+  },
+  {
+   "id": "a5",
+   "side": "allies",
+   "type": "infantry",
+   "x": 22,
+   "y": 6
+  },
+  {
+   "id": "a6",
+   "side": "allies",
+   "type": "infantry",
+   "x": 5,
+   "y": 5,
+   "badge": "mg"
+  },
+  {
+   "id": "a7",
+   "side": "allies",
+   "type": "infantry",
+   "x": 17,
+   "y": 7,
+   "badge": "mg"
+  },
+  {
+   "id": "a8",
+   "side": "allies",
+   "type": "infantry",
+   "x": 7,
+   "y": 7,
+   "badge": "at"
+  },
+  {
+   "id": "a9",
+   "side": "allies",
+   "type": "infantry",
+   "x": 13,
+   "y": 5,
+   "badge": "sniper"
+  },
+  {
+   "id": "a10",
+   "side": "allies",
+   "type": "artillery",
+   "x": 11,
+   "y": 7
+  }
+ ]
+}

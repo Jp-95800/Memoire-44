@@ -1,0 +1,560 @@
+{
+ "id": "ozernitsa",
+ "name": "Ozernitsa – la Zelvianka — 27 juin 1941",
+ "source": "Mémoire 44 — livret bonus New Flight Plan (« mm_new flight plan_bonus_fr.pdf »), scénario 9, p. 10. Carte relevée sur une grille, comptes conformes à la légende.",
+ "board": "campagne",
+ "sides": {
+  "allies": {
+   "name": "Soviétiques",
+   "adj": "soviétique"
+  },
+  "axis": {
+   "name": "Allemands",
+   "adj": "allemande"
+  }
+ },
+ "modules": {
+  "required": [],
+  "optional": []
+ },
+ "firstPlayer": "allies",
+ "medalsToWin": 7,
+ "handSize": {
+  "axis": 6,
+  "allies": 5
+ },
+ "homeEdge": {
+  "allies": "bottom",
+  "axis": "top"
+ },
+ "objectives": [],
+ "zoneObjectives": [],
+ "rules": {
+  "commissar": "allies",
+  "fordableRivers": true,
+  "airCards": {
+   "axis": 3,
+   "allies": 1
+  },
+  "airBan": {
+   "allies": [
+    "bomber"
+   ]
+  },
+  "exit": {
+   "side": "allies",
+   "hexes": [
+    [
+     0,
+     0
+    ],
+    [
+     2,
+     0
+    ],
+    [
+     4,
+     0
+    ],
+    [
+     6,
+     0
+    ],
+    [
+     8,
+     0
+    ],
+    [
+     10,
+     0
+    ],
+    [
+     12,
+     0
+    ],
+    [
+     14,
+     0
+    ],
+    [
+     16,
+     0
+    ],
+    [
+     18,
+     0
+    ],
+    [
+     20,
+     0
+    ],
+    [
+     22,
+     0
+    ],
+    [
+     24,
+     0
+    ]
+   ],
+   "medals": 1
+  },
+  "train": {
+   "side": "allies",
+   "line": [
+    [
+     6,
+     0
+    ],
+    [
+     7,
+     1
+    ],
+    [
+     8,
+     2
+    ],
+    [
+     9,
+     3
+    ],
+    [
+     8,
+     4
+    ],
+    [
+     7,
+     5
+    ],
+    [
+     6,
+     6
+    ],
+    [
+     5,
+     7
+    ],
+    [
+     6,
+     8
+    ]
+   ],
+   "gun": true
+  }
+ },
+ "briefing": {
+  "axis": [
+   "Barrez la route aux troupes encerclées qui veulent regagner leurs lignes.",
+   "Vous prenez 6 cartes de Commandement.",
+   "Chaque unité soviétique qui sort par votre bord lui rapporte 1 médaille.",
+   "La rivière se traverse à gué : on s'arrête en y entrant et on y combat avec 1 dé de moins.",
+   "Arme antichar : une étoile touche aussi les blindés.",
+   "Mitrailleuse : l'unité bouge ou combat ; une étoile touche aussi l'infanterie."
+  ],
+  "allies": [
+   "Percez le barrage allemand et sortez de la poche.",
+   "Vous prenez 5 cartes de Commandement. Vous jouez en premier.",
+   "Chaque unité qui sort par le bord allemand (en haut) rapporte 1 médaille.",
+   "Votre train blindé roule de 1 à 3 hexagones sur la voie et son canon tire comme une artillerie.",
+   "Commissaire politique : la carte jouée passe d'abord sous le commissaire et ne sert qu'au tour suivant (sauf Reconnaissance et Contre-attaque).",
+   "La rivière se traverse à gué : on s'arrête en y entrant et on y combat avec 1 dé de moins.",
+   "Cavalerie (écusson) : 3 hexagones et combat, puis percée comme les blindés."
+  ]
+ },
+ "victory": "7 médailles. Chaque unité alliée sortie par le bord de l'Axe : 1 médaille.",
+ "note": "Le canon du train tire depuis le wagon.",
+ "front": "est",
+ "year": 1941,
+ "hexes": [
+  {
+   "x": 6,
+   "y": 0,
+   "terrain": "rail"
+  },
+  {
+   "x": 1,
+   "y": 1,
+   "terrain": "forest",
+   "obstacles": [
+    "sandbags"
+   ]
+  },
+  {
+   "x": 7,
+   "y": 1,
+   "terrain": "rail"
+  },
+  {
+   "x": 15,
+   "y": 1,
+   "terrain": "forest",
+   "obstacles": [
+    "sandbags"
+   ]
+  },
+  {
+   "x": 4,
+   "y": 2,
+   "terrain": "forest",
+   "obstacles": [
+    "sandbags"
+   ]
+  },
+  {
+   "x": 8,
+   "y": 2,
+   "terrain": "station",
+   "obstacles": [
+    "sandbags"
+   ],
+   "rail": true
+  },
+  {
+   "x": 12,
+   "y": 2,
+   "terrain": "village",
+   "obstacles": [
+    "sandbags"
+   ]
+  },
+  {
+   "x": 22,
+   "y": 2,
+   "terrain": "forest",
+   "obstacles": [
+    "sandbags"
+   ]
+  },
+  {
+   "x": 24,
+   "y": 2,
+   "terrain": "forest"
+  },
+  {
+   "x": 1,
+   "y": 3,
+   "terrain": "forest",
+   "obstacles": [
+    "sandbags"
+   ]
+  },
+  {
+   "x": 9,
+   "y": 3,
+   "terrain": "rail"
+  },
+  {
+   "x": 15,
+   "y": 3,
+   "terrain": "forest"
+  },
+  {
+   "x": 17,
+   "y": 3,
+   "terrain": "forest",
+   "obstacles": [
+    "sandbags"
+   ]
+  },
+  {
+   "x": 23,
+   "y": 3,
+   "terrain": "forest",
+   "obstacles": [
+    "sandbags"
+   ]
+  },
+  {
+   "x": 8,
+   "y": 4,
+   "terrain": "rail"
+  },
+  {
+   "x": 14,
+   "y": 4,
+   "terrain": "village",
+   "obstacles": [
+    "sandbags"
+   ]
+  },
+  {
+   "x": 5,
+   "y": 5,
+   "terrain": "forest"
+  },
+  {
+   "x": 7,
+   "y": 5,
+   "terrain": "rail"
+  },
+  {
+   "x": 9,
+   "y": 5,
+   "terrain": "forest"
+  },
+  {
+   "x": 21,
+   "y": 5,
+   "terrain": "village"
+  },
+  {
+   "x": 0,
+   "y": 6,
+   "terrain": "forest"
+  },
+  {
+   "x": 6,
+   "y": 6,
+   "terrain": "rail"
+  },
+  {
+   "x": 8,
+   "y": 6,
+   "terrain": "forest"
+  },
+  {
+   "x": 10,
+   "y": 6,
+   "terrain": "forest"
+  },
+  {
+   "x": 3,
+   "y": 7,
+   "terrain": "forest"
+  },
+  {
+   "x": 5,
+   "y": 7,
+   "terrain": "rail"
+  },
+  {
+   "x": 11,
+   "y": 7,
+   "terrain": "pond"
+  },
+  {
+   "x": 13,
+   "y": 7,
+   "terrain": "pond"
+  },
+  {
+   "x": 15,
+   "y": 7,
+   "terrain": "river"
+  },
+  {
+   "x": 17,
+   "y": 7,
+   "terrain": "river"
+  },
+  {
+   "x": 19,
+   "y": 7,
+   "terrain": "river"
+  },
+  {
+   "x": 23,
+   "y": 7,
+   "terrain": "forest"
+  },
+  {
+   "x": 6,
+   "y": 8,
+   "terrain": "rail"
+  },
+  {
+   "x": 8,
+   "y": 8,
+   "terrain": "village"
+  },
+  {
+   "x": 10,
+   "y": 8,
+   "terrain": "village"
+  },
+  {
+   "x": 16,
+   "y": 8,
+   "terrain": "village"
+  },
+  {
+   "x": 20,
+   "y": 8,
+   "terrain": "river"
+  }
+ ],
+ "units": [
+  {
+   "id": "g1",
+   "side": "axis",
+   "type": "infantry",
+   "x": 1,
+   "y": 1
+  },
+  {
+   "id": "g2",
+   "side": "axis",
+   "type": "infantry",
+   "x": 12,
+   "y": 2
+  },
+  {
+   "id": "g3",
+   "side": "axis",
+   "type": "infantry",
+   "x": 22,
+   "y": 2
+  },
+  {
+   "id": "g4",
+   "side": "axis",
+   "type": "infantry",
+   "x": 1,
+   "y": 3
+  },
+  {
+   "id": "g5",
+   "side": "axis",
+   "type": "infantry",
+   "x": 17,
+   "y": 3
+  },
+  {
+   "id": "g6",
+   "side": "axis",
+   "type": "infantry",
+   "x": 4,
+   "y": 2,
+   "badge": "at"
+  },
+  {
+   "id": "g7",
+   "side": "axis",
+   "type": "infantry",
+   "x": 8,
+   "y": 2,
+   "badge": "mg"
+  },
+  {
+   "id": "g8",
+   "side": "axis",
+   "type": "infantry",
+   "x": 23,
+   "y": 3,
+   "badge": "mg"
+  },
+  {
+   "id": "g9",
+   "side": "axis",
+   "type": "infantry",
+   "x": 14,
+   "y": 4,
+   "badge": "mg"
+  },
+  {
+   "id": "g10",
+   "side": "axis",
+   "type": "artillery",
+   "x": 15,
+   "y": 1
+  },
+  {
+   "id": "a1",
+   "side": "allies",
+   "type": "infantry",
+   "x": 3,
+   "y": 7
+  },
+  {
+   "id": "a2",
+   "side": "allies",
+   "type": "infantry",
+   "x": 21,
+   "y": 7
+  },
+  {
+   "id": "a3",
+   "side": "allies",
+   "type": "infantry",
+   "x": 23,
+   "y": 7
+  },
+  {
+   "id": "a4",
+   "side": "allies",
+   "type": "infantry",
+   "x": 14,
+   "y": 8
+  },
+  {
+   "id": "a5",
+   "side": "allies",
+   "type": "infantry",
+   "x": 16,
+   "y": 8
+  },
+  {
+   "id": "a6",
+   "side": "allies",
+   "type": "infantry",
+   "x": 18,
+   "y": 8
+  },
+  {
+   "id": "a7",
+   "side": "allies",
+   "type": "infantry",
+   "x": 22,
+   "y": 8
+  },
+  {
+   "id": "a8",
+   "side": "allies",
+   "type": "infantry",
+   "x": 8,
+   "y": 6,
+   "badge": "cavalry",
+   "figs": 4
+  },
+  {
+   "id": "a9",
+   "side": "allies",
+   "type": "infantry",
+   "x": 7,
+   "y": 7,
+   "badge": "cavalry",
+   "figs": 4
+  },
+  {
+   "id": "a10",
+   "side": "allies",
+   "type": "infantry",
+   "x": 10,
+   "y": 8,
+   "badge": "cavalry",
+   "figs": 4
+  },
+  {
+   "id": "a11",
+   "side": "allies",
+   "type": "armor",
+   "x": 1,
+   "y": 7
+  },
+  {
+   "id": "a12",
+   "side": "allies",
+   "type": "armor",
+   "x": 2,
+   "y": 8
+  },
+  {
+   "id": "train",
+   "side": "allies",
+   "type": "artillery",
+   "x": 5,
+   "y": 7,
+   "badge": "train"
+  }
+ ]
+}

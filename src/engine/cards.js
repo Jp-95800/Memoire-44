@@ -117,8 +117,11 @@ export function makeBreakthroughDeck() {
   return cards;
 }
 
+/** Paquet Overlord : les 60 cartes de deux boîtes, mélangées (Opération Overlord p. 3). */
+export const makeOverlordDeck = () => ['o', 'p'].flatMap((l) => makeDeck().map((c) => ({ ...c, id: l + c.id.slice(1) })));
+
 /** Paquet demandé par le scénario (`deck: "breakthrough"`) ; sinon celui du jeu de base. */
-export const deckFor = (scenario) => (scenario?.deck === 'breakthrough' ? makeBreakthroughDeck() : makeDeck());
+export const deckFor = (scenario) => ({ breakthrough: makeBreakthroughDeck, overlord: makeOverlordDeck }[scenario?.deck] ?? makeDeck)();
 
 function describeOrders(o, moves = 0) {
   const q = (n) => (n >= ALL ? 'toutes vos unités' : `${n} unité${n > 1 ? 's' : ''}`);

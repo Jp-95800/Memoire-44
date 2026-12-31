@@ -1,0 +1,428 @@
+{
+ "id": "valkenburg",
+ "name": "L'aérodrome de Valkenburg — 10-15 mai 1940",
+ "source": "Mémoire 44 — Campaign Book vol. 1 (en anglais), scénario 18 / 3358, p. 52. Carte relevée sur une grille, comptes conformes à la légende.",
+ "board": "campagne",
+ "sides": {
+  "allies": {
+   "name": "Néerlandais",
+   "adj": "néerlandaise"
+  },
+  "axis": {
+   "name": "Allemands",
+   "adj": "allemande"
+  }
+ },
+ "modules": {
+  "required": [],
+  "optional": []
+ },
+ "firstPlayer": "axis",
+ "medalsToWin": 6,
+ "handSize": {
+  "axis": 5,
+  "allies": 5
+ },
+ "homeEdge": {
+  "allies": "bottom",
+  "axis": "top"
+ },
+ "objectives": [
+  {
+   "id": "aerodrome",
+   "name": "Aérodrome de Valkenburg",
+   "side": "allies",
+   "x": 13,
+   "y": 3,
+   "medals": 1,
+   "permanent": false
+  }
+ ],
+ "zoneObjectives": [],
+ "rules": {
+  "blitz": true,
+  "redrawCards": {
+   "side": "allies",
+   "effects": [
+    "airstrike"
+   ]
+  }
+ },
+ "briefing": {
+  "axis": [
+   "Vos parachutistes sont encerclés sur l'aérodrome : tenez bon.",
+   "Vous prenez 5 cartes de Commandement. Vous jouez en premier.",
+   "L'hexagone marqué de l'aérodrome : 1 médaille pour l'ennemi tant qu'il l'occupe.",
+   "Ciel allemand : l'adversaire défausse l'Attaque aérienne s'il la pioche.",
+   "Blitz : une Reconnaissance peut se jouer en Attaque aérienne dans sa section (1 dé par hexagone).",
+   "Élite (écusson) : infanterie, 2 hexagones et combat ; blindés, 4 chars."
+  ],
+  "allies": [
+   "Reprenez l'aérodrome aux parachutistes.",
+   "Vous prenez 5 cartes de Commandement.",
+   "Son hexagone marqué : 1 médaille tant que vous l'occupez.",
+   "Ciel allemand : si vous piochez l'Attaque aérienne, elle est défaussée et remplacée.",
+   "Blitz : vos blindés ne se déplacent que de 2 hexagones."
+  ]
+ },
+ "victory": "6 médailles. Aérodrome : 1 médaille pour les Alliés tant qu'ils l'occupent.",
+ "front": "ouest",
+ "year": 1940,
+ "hexes": [
+  {
+   "x": 0,
+   "y": 0,
+   "terrain": "village"
+  },
+  {
+   "x": 2,
+   "y": 0,
+   "terrain": "village"
+  },
+  {
+   "x": 8,
+   "y": 0,
+   "terrain": "forest"
+  },
+  {
+   "x": 18,
+   "y": 0,
+   "terrain": "forest"
+  },
+  {
+   "x": 1,
+   "y": 1,
+   "terrain": "river"
+  },
+  {
+   "x": 3,
+   "y": 1,
+   "terrain": "river"
+  },
+  {
+   "x": 9,
+   "y": 1,
+   "terrain": "forest"
+  },
+  {
+   "x": 13,
+   "y": 1,
+   "terrain": "forest"
+  },
+  {
+   "x": 17,
+   "y": 1,
+   "terrain": "forest"
+  },
+  {
+   "x": 0,
+   "y": 2,
+   "terrain": "village"
+  },
+  {
+   "x": 4,
+   "y": 2,
+   "terrain": "river",
+   "obstacles": [
+    "bridge"
+   ]
+  },
+  {
+   "x": 14,
+   "y": 2,
+   "terrain": "airfield",
+   "runways": [
+    120
+   ]
+  },
+  {
+   "x": 18,
+   "y": 2,
+   "terrain": "forest"
+  },
+  {
+   "x": 22,
+   "y": 2,
+   "terrain": "village"
+  },
+  {
+   "x": 5,
+   "y": 3,
+   "terrain": "river"
+  },
+  {
+   "x": 7,
+   "y": 3,
+   "terrain": "forest"
+  },
+  {
+   "x": 13,
+   "y": 3,
+   "terrain": "airfield",
+   "runways": [
+    0,
+    120
+   ]
+  },
+  {
+   "x": 15,
+   "y": 3,
+   "terrain": "airfield",
+   "runways": [
+    0
+   ]
+  },
+  {
+   "x": 23,
+   "y": 3,
+   "terrain": "village"
+  },
+  {
+   "x": 2,
+   "y": 4,
+   "terrain": "forest"
+  },
+  {
+   "x": 6,
+   "y": 4,
+   "terrain": "river"
+  },
+  {
+   "x": 8,
+   "y": 4,
+   "terrain": "village"
+  },
+  {
+   "x": 5,
+   "y": 5,
+   "terrain": "river"
+  },
+  {
+   "x": 11,
+   "y": 5,
+   "terrain": "forest"
+  },
+  {
+   "x": 17,
+   "y": 5,
+   "terrain": "forest"
+  },
+  {
+   "x": 4,
+   "y": 6,
+   "terrain": "river",
+   "obstacles": [
+    "bridge"
+   ]
+  },
+  {
+   "x": 6,
+   "y": 6,
+   "terrain": "village"
+  },
+  {
+   "x": 14,
+   "y": 6,
+   "terrain": "forest"
+  },
+  {
+   "x": 18,
+   "y": 6,
+   "terrain": "forest"
+  },
+  {
+   "x": 20,
+   "y": 6,
+   "terrain": "forest"
+  },
+  {
+   "x": 5,
+   "y": 7,
+   "terrain": "river"
+  },
+  {
+   "x": 9,
+   "y": 7,
+   "obstacles": [
+    "sandbags"
+   ]
+  },
+  {
+   "x": 6,
+   "y": 8,
+   "terrain": "river"
+  },
+  {
+   "x": 8,
+   "y": 8,
+   "terrain": "village"
+  },
+  {
+   "x": 10,
+   "y": 8,
+   "terrain": "village"
+  }
+ ],
+ "units": [
+  {
+   "id": "g1",
+   "side": "axis",
+   "type": "infantry",
+   "x": 13,
+   "y": 1,
+   "badge": "elite"
+  },
+  {
+   "id": "g2",
+   "side": "axis",
+   "type": "infantry",
+   "x": 17,
+   "y": 1,
+   "badge": "elite"
+  },
+  {
+   "id": "g3",
+   "side": "axis",
+   "type": "infantry",
+   "x": 14,
+   "y": 2,
+   "badge": "elite"
+  },
+  {
+   "id": "g4",
+   "side": "axis",
+   "type": "infantry",
+   "x": 18,
+   "y": 2,
+   "badge": "elite"
+  },
+  {
+   "id": "g5",
+   "side": "axis",
+   "type": "infantry",
+   "x": 7,
+   "y": 3,
+   "badge": "elite"
+  },
+  {
+   "id": "g6",
+   "side": "axis",
+   "type": "infantry",
+   "x": 13,
+   "y": 3,
+   "badge": "elite"
+  },
+  {
+   "id": "g7",
+   "side": "axis",
+   "type": "infantry",
+   "x": 15,
+   "y": 3,
+   "badge": "elite"
+  },
+  {
+   "id": "g8",
+   "side": "axis",
+   "type": "infantry",
+   "x": 8,
+   "y": 4,
+   "badge": "elite"
+  },
+  {
+   "id": "g9",
+   "side": "axis",
+   "type": "infantry",
+   "x": 17,
+   "y": 5,
+   "badge": "elite"
+  },
+  {
+   "id": "a1",
+   "side": "allies",
+   "type": "infantry",
+   "x": 2,
+   "y": 0,
+   "nation": "nl"
+  },
+  {
+   "id": "a2",
+   "side": "allies",
+   "type": "infantry",
+   "x": 8,
+   "y": 0,
+   "nation": "nl"
+  },
+  {
+   "id": "a3",
+   "side": "allies",
+   "type": "infantry",
+   "x": 0,
+   "y": 2,
+   "nation": "nl"
+  },
+  {
+   "id": "a4",
+   "side": "allies",
+   "type": "infantry",
+   "x": 24,
+   "y": 2,
+   "nation": "nl"
+  },
+  {
+   "id": "a5",
+   "side": "allies",
+   "type": "infantry",
+   "x": 23,
+   "y": 3,
+   "nation": "nl"
+  },
+  {
+   "id": "a6",
+   "side": "allies",
+   "type": "infantry",
+   "x": 0,
+   "y": 6,
+   "nation": "nl"
+  },
+  {
+   "id": "a7",
+   "side": "allies",
+   "type": "infantry",
+   "x": 6,
+   "y": 6,
+   "nation": "nl"
+  },
+  {
+   "id": "a8",
+   "side": "allies",
+   "type": "infantry",
+   "x": 24,
+   "y": 6,
+   "nation": "nl"
+  },
+  {
+   "id": "a9",
+   "side": "allies",
+   "type": "infantry",
+   "x": 10,
+   "y": 8,
+   "nation": "nl"
+  },
+  {
+   "id": "a10",
+   "side": "allies",
+   "type": "artillery",
+   "x": 9,
+   "y": 7,
+   "nation": "nl"
+  },
+  {
+   "id": "a11",
+   "side": "allies",
+   "type": "armor",
+   "x": 24,
+   "y": 8,
+   "nation": "nl"
+  }
+ ]
+}

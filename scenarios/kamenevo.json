@@ -1,0 +1,430 @@
+{
+ "id": "kamenevo",
+ "name": "Kamenevo — 6 octobre 1941",
+ "source": "Mémoire 44 — Campaign Book vol. 1 (en anglais), scénario 40 / 4156, p. 92. Carte relevée sur une grille, comptes conformes à la légende.",
+ "board": "campagne",
+ "sides": {
+  "allies": {
+   "name": "Soviétiques",
+   "adj": "soviétique"
+  },
+  "axis": {
+   "name": "Allemands",
+   "adj": "allemande"
+  }
+ },
+ "modules": {
+  "required": [],
+  "optional": []
+ },
+ "firstPlayer": "axis",
+ "medalsToWin": 6,
+ "handSize": {
+  "axis": 6,
+  "allies": 5
+ },
+ "homeEdge": {
+  "allies": "bottom",
+  "axis": "top"
+ },
+ "objectives": [],
+ "zoneObjectives": [],
+ "rules": {
+  "blitz": true,
+  "commissar": "allies"
+ },
+ "briefing": {
+  "axis": [
+   "Poursuivez votre avance vers Toula, sans vous méfier des bois.",
+   "Vous prenez 6 cartes de Commandement. Vous jouez en premier.",
+   "Blitz : une Reconnaissance peut se jouer en Attaque aérienne dans sa section (1 dé par hexagone)."
+  ],
+  "allies": [
+   "Vos T-34 sont cachés dans les bois : tendez votre embuscade.",
+   "Vous prenez 5 cartes de Commandement.",
+   "Commissaire politique : la carte jouée passe d'abord sous le commissaire et ne sert qu'au tour suivant (sauf Reconnaissance et Contre-attaque).",
+   "Blitz : vos blindés ne se déplacent que de 2 hexagones.",
+   "Unités camouflées : tant qu'elles n'ont ni bougé ni combattu, on ne peut les attaquer qu'au contact.",
+   "Élite (écusson) : infanterie, 2 hexagones et combat ; blindés, 4 chars."
+  ]
+ },
+ "victory": "6 médailles.",
+ "front": "est",
+ "year": 1941,
+ "hexes": [
+  {
+   "x": 1,
+   "y": 1,
+   "terrain": "village"
+  },
+  {
+   "x": 5,
+   "y": 1,
+   "terrain": "hill"
+  },
+  {
+   "x": 7,
+   "y": 1,
+   "terrain": "hill"
+  },
+  {
+   "x": 9,
+   "y": 1,
+   "terrain": "hill"
+  },
+  {
+   "x": 11,
+   "y": 1,
+   "terrain": "hill"
+  },
+  {
+   "x": 13,
+   "y": 1,
+   "terrain": "hill"
+  },
+  {
+   "x": 15,
+   "y": 1,
+   "terrain": "hill"
+  },
+  {
+   "x": 17,
+   "y": 1,
+   "terrain": "forest"
+  },
+  {
+   "x": 21,
+   "y": 1,
+   "terrain": "forest"
+  },
+  {
+   "x": 22,
+   "y": 2,
+   "terrain": "forest"
+  },
+  {
+   "x": 2,
+   "y": 4,
+   "terrain": "trench"
+  },
+  {
+   "x": 4,
+   "y": 4,
+   "terrain": "trench"
+  },
+  {
+   "x": 6,
+   "y": 4,
+   "terrain": "trench"
+  },
+  {
+   "x": 20,
+   "y": 4,
+   "terrain": "forest"
+  },
+  {
+   "x": 22,
+   "y": 4,
+   "terrain": "forest"
+  },
+  {
+   "x": 11,
+   "y": 5,
+   "terrain": "forest"
+  },
+  {
+   "x": 2,
+   "y": 6,
+   "terrain": "hill"
+  },
+  {
+   "x": 6,
+   "y": 6,
+   "terrain": "forest"
+  },
+  {
+   "x": 12,
+   "y": 6,
+   "terrain": "village"
+  },
+  {
+   "x": 18,
+   "y": 6,
+   "terrain": "forest"
+  },
+  {
+   "x": 20,
+   "y": 6,
+   "terrain": "forest"
+  },
+  {
+   "x": 5,
+   "y": 7,
+   "terrain": "forest"
+  },
+  {
+   "x": 7,
+   "y": 7,
+   "terrain": "forest"
+  },
+  {
+   "x": 11,
+   "y": 7,
+   "terrain": "village"
+  },
+  {
+   "x": 17,
+   "y": 7,
+   "terrain": "forest"
+  },
+  {
+   "x": 19,
+   "y": 7,
+   "terrain": "forest"
+  }
+ ],
+ "units": [
+  {
+   "id": "g1",
+   "side": "axis",
+   "type": "infantry",
+   "x": 0,
+   "y": 0
+  },
+  {
+   "id": "g2",
+   "side": "axis",
+   "type": "infantry",
+   "x": 4,
+   "y": 0
+  },
+  {
+   "id": "g3",
+   "side": "axis",
+   "type": "infantry",
+   "x": 20,
+   "y": 0
+  },
+  {
+   "id": "g4",
+   "side": "axis",
+   "type": "infantry",
+   "x": 1,
+   "y": 1
+  },
+  {
+   "id": "g5",
+   "side": "axis",
+   "type": "infantry",
+   "x": 3,
+   "y": 1
+  },
+  {
+   "id": "g6",
+   "side": "axis",
+   "type": "infantry",
+   "x": 17,
+   "y": 1
+  },
+  {
+   "id": "g7",
+   "side": "axis",
+   "type": "infantry",
+   "x": 19,
+   "y": 1
+  },
+  {
+   "id": "g8",
+   "side": "axis",
+   "type": "artillery",
+   "x": 5,
+   "y": 1
+  },
+  {
+   "id": "g9",
+   "side": "axis",
+   "type": "artillery",
+   "x": 15,
+   "y": 1
+  },
+  {
+   "id": "g10",
+   "side": "axis",
+   "type": "armor",
+   "x": 7,
+   "y": 1
+  },
+  {
+   "id": "g11",
+   "side": "axis",
+   "type": "armor",
+   "x": 11,
+   "y": 1
+  },
+  {
+   "id": "g12",
+   "side": "axis",
+   "type": "armor",
+   "x": 8,
+   "y": 2
+  },
+  {
+   "id": "g13",
+   "side": "axis",
+   "type": "armor",
+   "x": 10,
+   "y": 2
+  },
+  {
+   "id": "g14",
+   "side": "axis",
+   "type": "armor",
+   "x": 12,
+   "y": 2
+  },
+  {
+   "id": "g15",
+   "side": "axis",
+   "type": "armor",
+   "x": 14,
+   "y": 2
+  },
+  {
+   "id": "a1",
+   "side": "allies",
+   "type": "infantry",
+   "x": 2,
+   "y": 4,
+   "nation": "ru"
+  },
+  {
+   "id": "a2",
+   "side": "allies",
+   "type": "infantry",
+   "x": 4,
+   "y": 4,
+   "nation": "ru"
+  },
+  {
+   "id": "a3",
+   "side": "allies",
+   "type": "infantry",
+   "x": 6,
+   "y": 4,
+   "nation": "ru"
+  },
+  {
+   "id": "a4",
+   "side": "allies",
+   "type": "infantry",
+   "x": 14,
+   "y": 8,
+   "nation": "ru"
+  },
+  {
+   "id": "a5",
+   "side": "allies",
+   "type": "infantry",
+   "x": 16,
+   "y": 8,
+   "nation": "ru"
+  },
+  {
+   "id": "a6",
+   "side": "allies",
+   "type": "infantry",
+   "x": 20,
+   "y": 8,
+   "nation": "ru"
+  },
+  {
+   "id": "a7",
+   "side": "allies",
+   "type": "infantry",
+   "x": 22,
+   "y": 8,
+   "nation": "ru"
+  },
+  {
+   "id": "a8",
+   "side": "allies",
+   "type": "infantry",
+   "x": 24,
+   "y": 8,
+   "nation": "ru"
+  },
+  {
+   "id": "a9",
+   "side": "allies",
+   "type": "armor",
+   "x": 6,
+   "y": 6,
+   "nation": "ru",
+   "badge": "elite",
+   "figs": 4,
+   "camo": true
+  },
+  {
+   "id": "a10",
+   "side": "allies",
+   "type": "armor",
+   "x": 18,
+   "y": 6,
+   "nation": "ru",
+   "badge": "elite",
+   "figs": 4,
+   "camo": true
+  },
+  {
+   "id": "a11",
+   "side": "allies",
+   "type": "armor",
+   "x": 20,
+   "y": 6,
+   "nation": "ru",
+   "badge": "elite",
+   "figs": 4,
+   "camo": true
+  },
+  {
+   "id": "a12",
+   "side": "allies",
+   "type": "armor",
+   "x": 7,
+   "y": 7,
+   "nation": "ru"
+  },
+  {
+   "id": "a13",
+   "side": "allies",
+   "type": "armor",
+   "x": 19,
+   "y": 7,
+   "nation": "ru"
+  },
+  {
+   "id": "a14",
+   "side": "allies",
+   "type": "armor",
+   "x": 6,
+   "y": 8,
+   "nation": "ru"
+  },
+  {
+   "id": "a15",
+   "side": "allies",
+   "type": "armor",
+   "x": 8,
+   "y": 8,
+   "nation": "ru"
+  },
+  {
+   "id": "a16",
+   "side": "allies",
+   "type": "artillery",
+   "x": 18,
+   "y": 8,
+   "nation": "ru"
+  }
+ ]
+}

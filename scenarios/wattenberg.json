@@ -1,0 +1,612 @@
+{
+ "id": "wattenberg",
+ "name": "L'assaut du Wattenberg — 25 mai 1940",
+ "source": "Mémoire 44 — Campaign Book vol. 1 (en anglais), scénario 27 / 3533, p. 65. Carte relevée sur une grille, comptes conformes à la légende.",
+ "board": "campagne",
+ "sides": {
+  "allies": {
+   "name": "Français",
+   "adj": "française"
+  },
+  "axis": {
+   "name": "Allemands",
+   "adj": "allemande"
+  }
+ },
+ "modules": {
+  "required": [],
+  "optional": []
+ },
+ "firstPlayer": "axis",
+ "medalsToWin": 6,
+ "handSize": {
+  "axis": 6,
+  "allies": 4
+ },
+ "homeEdge": {
+  "allies": "bottom",
+  "axis": "top"
+ },
+ "objectives": [
+  {
+   "id": "watten",
+   "name": "Abbaye du mont Watten",
+   "side": "axis",
+   "x": 10,
+   "y": 6,
+   "medals": 1,
+   "permanent": false
+  }
+ ],
+ "zoneObjectives": [],
+ "rules": {
+  "blitz": true,
+  "redrawCards": {
+   "side": "allies",
+   "effects": [
+    "airstrike"
+   ]
+  },
+  "plateau": [
+   [
+    10,
+    6
+   ]
+  ],
+  "mustHold": {
+   "side": "axis",
+   "id": "watten"
+  },
+  "riverBreaks": [
+   [
+    17,
+    1,
+    18,
+    2
+   ]
+  ]
+ },
+ "briefing": {
+  "axis": [
+   "Enlevez l'abbaye au sommet du mont.",
+   "Vous prenez 6 cartes de Commandement. Vous jouez en premier.",
+   "L'abbaye : 1 médaille tant que vous l'occupez, et vous ne pouvez pas gagner sans elle.",
+   "L'abbaye est à la même hauteur que les collines qui l'entourent.",
+   "Ciel allemand : l'adversaire défausse l'Attaque aérienne s'il la pioche.",
+   "Blitz : une Reconnaissance peut se jouer en Attaque aérienne dans sa section (1 dé par hexagone).",
+   "Canots : l'unité traverse la rivière (elle s'y arrête, y combat avec 1 dé de moins) et les abandonne sur l'autre rive.",
+   "Élite (écusson) : infanterie, 2 hexagones et combat ; blindés, 4 chars."
+  ],
+  "allies": [
+   "De l'abbaye, on voit jusqu'à Dunkerque : gardez-la.",
+   "Vous prenez 4 cartes de Commandement.",
+   "Sans l'abbaye (1 médaille), l'ennemi ne peut pas gagner.",
+   "L'abbaye est à la même hauteur que les collines qui l'entourent.",
+   "Ciel allemand : si vous piochez l'Attaque aérienne, elle est défaussée et remplacée.",
+   "Blitz : vos blindés ne se déplacent que de 2 hexagones."
+  ]
+ },
+ "victory": "6 médailles. Abbaye du mont Watten : 1 médaille pour l'Axe tant qu'il l'occupe, obligatoire pour gagner.",
+ "front": "ouest",
+ "year": 1940,
+ "hexes": [
+  {
+   "x": 4,
+   "y": 0,
+   "terrain": "rail"
+  },
+  {
+   "x": 8,
+   "y": 0,
+   "obstacles": [
+    "sandbags"
+   ]
+  },
+  {
+   "x": 14,
+   "y": 0,
+   "obstacles": [
+    "sandbags"
+   ]
+  },
+  {
+   "x": 16,
+   "y": 0,
+   "terrain": "forest"
+  },
+  {
+   "x": 18,
+   "y": 0,
+   "terrain": "river"
+  },
+  {
+   "x": 20,
+   "y": 0,
+   "terrain": "village"
+  },
+  {
+   "x": 3,
+   "y": 1,
+   "terrain": "rail"
+  },
+  {
+   "x": 7,
+   "y": 1,
+   "terrain": "forest"
+  },
+  {
+   "x": 11,
+   "y": 1,
+   "terrain": "village",
+   "obstacles": [
+    "sandbags"
+   ]
+  },
+  {
+   "x": 13,
+   "y": 1,
+   "terrain": "village"
+  },
+  {
+   "x": 17,
+   "y": 1,
+   "terrain": "river"
+  },
+  {
+   "x": 0,
+   "y": 2,
+   "terrain": "river"
+  },
+  {
+   "x": 2,
+   "y": 2,
+   "terrain": "river"
+  },
+  {
+   "x": 4,
+   "y": 2,
+   "terrain": "river",
+   "railBridge": true
+  },
+  {
+   "x": 6,
+   "y": 2,
+   "terrain": "river"
+  },
+  {
+   "x": 8,
+   "y": 2,
+   "terrain": "river"
+  },
+  {
+   "x": 10,
+   "y": 2,
+   "terrain": "river"
+  },
+  {
+   "x": 12,
+   "y": 2,
+   "terrain": "river",
+   "obstacles": [
+    "bridge"
+   ]
+  },
+  {
+   "x": 14,
+   "y": 2,
+   "terrain": "river"
+  },
+  {
+   "x": 16,
+   "y": 2,
+   "terrain": "river"
+  },
+  {
+   "x": 18,
+   "y": 2,
+   "terrain": "river",
+   "obstacles": [
+    "bridge"
+   ]
+  },
+  {
+   "x": 20,
+   "y": 2,
+   "terrain": "river"
+  },
+  {
+   "x": 22,
+   "y": 2,
+   "terrain": "river"
+  },
+  {
+   "x": 24,
+   "y": 2,
+   "terrain": "river"
+  },
+  {
+   "x": 3,
+   "y": 3,
+   "obstacles": [
+    "barbed"
+   ]
+  },
+  {
+   "x": 5,
+   "y": 3,
+   "terrain": "rail",
+   "obstacles": [
+    "barbed"
+   ]
+  },
+  {
+   "x": 7,
+   "y": 3,
+   "terrain": "industrial"
+  },
+  {
+   "x": 9,
+   "y": 3,
+   "terrain": "village",
+   "obstacles": [
+    "sandbags"
+   ]
+  },
+  {
+   "x": 11,
+   "y": 3,
+   "terrain": "village"
+  },
+  {
+   "x": 13,
+   "y": 3,
+   "terrain": "village",
+   "obstacles": [
+    "sandbags"
+   ]
+  },
+  {
+   "x": 15,
+   "y": 3,
+   "terrain": "village"
+  },
+  {
+   "x": 17,
+   "y": 3,
+   "terrain": "village",
+   "obstacles": [
+    "sandbags"
+   ]
+  },
+  {
+   "x": 19,
+   "y": 3,
+   "obstacles": [
+    "barbed"
+   ]
+  },
+  {
+   "x": 21,
+   "y": 3,
+   "terrain": "marsh"
+  },
+  {
+   "x": 23,
+   "y": 3,
+   "terrain": "marsh"
+  },
+  {
+   "x": 6,
+   "y": 4,
+   "terrain": "marsh"
+  },
+  {
+   "x": 22,
+   "y": 4,
+   "terrain": "marsh"
+  },
+  {
+   "x": 1,
+   "y": 5,
+   "terrain": "forest",
+   "obstacles": [
+    "sandbags"
+   ]
+  },
+  {
+   "x": 3,
+   "y": 5,
+   "terrain": "forest"
+  },
+  {
+   "x": 9,
+   "y": 5,
+   "terrain": "hill",
+   "obstacles": [
+    "sandbags"
+   ]
+  },
+  {
+   "x": 11,
+   "y": 5,
+   "terrain": "hill"
+  },
+  {
+   "x": 13,
+   "y": 5,
+   "terrain": "hill",
+   "obstacles": [
+    "sandbags"
+   ]
+  },
+  {
+   "x": 0,
+   "y": 6,
+   "terrain": "forest"
+  },
+  {
+   "x": 2,
+   "y": 6,
+   "terrain": "forest"
+  },
+  {
+   "x": 4,
+   "y": 6,
+   "terrain": "forest"
+  },
+  {
+   "x": 8,
+   "y": 6,
+   "terrain": "hill"
+  },
+  {
+   "x": 10,
+   "y": 6,
+   "terrain": "church"
+  },
+  {
+   "x": 12,
+   "y": 6,
+   "terrain": "hill"
+  },
+  {
+   "x": 18,
+   "y": 6,
+   "terrain": "forest"
+  },
+  {
+   "x": 1,
+   "y": 7,
+   "terrain": "forest"
+  },
+  {
+   "x": 3,
+   "y": 7,
+   "terrain": "forest"
+  },
+  {
+   "x": 9,
+   "y": 7,
+   "terrain": "hill"
+  },
+  {
+   "x": 11,
+   "y": 7,
+   "terrain": "hill"
+  },
+  {
+   "x": 17,
+   "y": 7,
+   "terrain": "forest",
+   "obstacles": [
+    "sandbags"
+   ]
+  },
+  {
+   "x": 19,
+   "y": 7,
+   "terrain": "forest"
+  },
+  {
+   "x": 16,
+   "y": 8,
+   "terrain": "forest"
+  },
+  {
+   "x": 18,
+   "y": 8,
+   "terrain": "forest"
+  },
+  {
+   "x": 20,
+   "y": 8,
+   "terrain": "forest"
+  }
+ ],
+ "units": [
+  {
+   "id": "g1",
+   "side": "axis",
+   "type": "infantry",
+   "x": 2,
+   "y": 0,
+   "badge": "elite",
+   "boat": true
+  },
+  {
+   "id": "g2",
+   "side": "axis",
+   "type": "infantry",
+   "x": 4,
+   "y": 0,
+   "badge": "elite",
+   "boat": true
+  },
+  {
+   "id": "g3",
+   "side": "axis",
+   "type": "infantry",
+   "x": 6,
+   "y": 0,
+   "badge": "elite",
+   "boat": true
+  },
+  {
+   "id": "g4",
+   "side": "axis",
+   "type": "infantry",
+   "x": 10,
+   "y": 0,
+   "badge": "elite",
+   "boat": true
+  },
+  {
+   "id": "g5",
+   "side": "axis",
+   "type": "infantry",
+   "x": 12,
+   "y": 0,
+   "badge": "elite",
+   "boat": true
+  },
+  {
+   "id": "g6",
+   "side": "axis",
+   "type": "infantry",
+   "x": 14,
+   "y": 0,
+   "badge": "elite",
+   "boat": true
+  },
+  {
+   "id": "g7",
+   "side": "axis",
+   "type": "infantry",
+   "x": 16,
+   "y": 0,
+   "badge": "elite",
+   "boat": true
+  },
+  {
+   "id": "g8",
+   "side": "axis",
+   "type": "infantry",
+   "x": 20,
+   "y": 0,
+   "badge": "elite",
+   "boat": true
+  },
+  {
+   "id": "g9",
+   "side": "axis",
+   "type": "infantry",
+   "x": 22,
+   "y": 0,
+   "badge": "elite",
+   "boat": true
+  },
+  {
+   "id": "g10",
+   "side": "axis",
+   "type": "infantry",
+   "x": 11,
+   "y": 1,
+   "badge": "elite",
+   "boat": true
+  },
+  {
+   "id": "g11",
+   "side": "axis",
+   "type": "artillery",
+   "x": 8,
+   "y": 0
+  },
+  {
+   "id": "g12",
+   "side": "axis",
+   "type": "artillery",
+   "x": 24,
+   "y": 0
+  },
+  {
+   "id": "a1",
+   "side": "allies",
+   "type": "infantry",
+   "x": 9,
+   "y": 3,
+   "nation": "fr"
+  },
+  {
+   "id": "a2",
+   "side": "allies",
+   "type": "infantry",
+   "x": 13,
+   "y": 3,
+   "nation": "fr"
+  },
+  {
+   "id": "a3",
+   "side": "allies",
+   "type": "infantry",
+   "x": 17,
+   "y": 3,
+   "nation": "fr"
+  },
+  {
+   "id": "a4",
+   "side": "allies",
+   "type": "infantry",
+   "x": 1,
+   "y": 5,
+   "nation": "fr"
+  },
+  {
+   "id": "a5",
+   "side": "allies",
+   "type": "infantry",
+   "x": 9,
+   "y": 5,
+   "nation": "fr"
+  },
+  {
+   "id": "a6",
+   "side": "allies",
+   "type": "infantry",
+   "x": 13,
+   "y": 5,
+   "nation": "fr"
+  },
+  {
+   "id": "a7",
+   "side": "allies",
+   "type": "infantry",
+   "x": 3,
+   "y": 7,
+   "nation": "fr"
+  },
+  {
+   "id": "a8",
+   "side": "allies",
+   "type": "infantry",
+   "x": 19,
+   "y": 7,
+   "nation": "fr"
+  },
+  {
+   "id": "a9",
+   "side": "allies",
+   "type": "artillery",
+   "x": 17,
+   "y": 7,
+   "nation": "fr"
+  },
+  {
+   "id": "a10",
+   "side": "allies",
+   "type": "armor",
+   "x": 20,
+   "y": 8,
+   "nation": "fr"
+  }
+ ]
+}

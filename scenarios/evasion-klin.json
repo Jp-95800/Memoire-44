@@ -1,0 +1,544 @@
+{
+ "id": "evasion-klin",
+ "name": "Évasion à Klin — 7-8 décembre 1941",
+ "source": "Mémoire 44 — Front de l'Est, scénario 40 (« memoire_44_front_est.pdf », p. 12-13). Carte relevée sur une grille, comptes conformes à la légende.",
+ "board": "hiver",
+ "sides": {
+  "allies": {
+   "name": "Soviétiques",
+   "adj": "soviétique"
+  },
+  "axis": {
+   "name": "Allemands",
+   "adj": "allemande"
+  }
+ },
+ "modules": {
+  "required": [],
+  "optional": []
+ },
+ "firstPlayer": "axis",
+ "medalsToWin": 6,
+ "handSize": {
+  "axis": 6,
+  "allies": 4
+ },
+ "homeEdge": {
+  "allies": "bottom",
+  "axis": "top"
+ },
+ "objectives": [
+  {
+   "id": "golyadia-1",
+   "name": "Golyadia",
+   "side": "axis",
+   "x": 2,
+   "y": 4,
+   "medals": 1,
+   "permanent": false
+  },
+  {
+   "id": "golyadia-2",
+   "name": "Golyadia",
+   "side": "axis",
+   "x": 1,
+   "y": 5,
+   "medals": 1,
+   "permanent": false
+  },
+  {
+   "id": "nekrasino-1",
+   "name": "Nekrasino",
+   "side": "axis",
+   "x": 14,
+   "y": 8,
+   "medals": 1,
+   "permanent": false
+  },
+  {
+   "id": "nekrasino-2",
+   "name": "Nekrasino",
+   "side": "axis",
+   "x": 16,
+   "y": 8,
+   "medals": 1,
+   "permanent": false
+  }
+ ],
+ "zoneObjectives": [],
+ "rules": {
+  "blitz": true,
+  "commissar": "allies",
+  "exit": {
+   "side": "axis",
+   "hexes": [
+    [
+     6,
+     8
+    ],
+    [
+     8,
+     8
+    ],
+    [
+     10,
+     8
+    ],
+    [
+     12,
+     8
+    ],
+    [
+     14,
+     8
+    ],
+    [
+     16,
+     8
+    ],
+    [
+     18,
+     8
+    ],
+    [
+     20,
+     8
+    ]
+   ],
+   "medals": 1
+  }
+ },
+ "briefing": {
+  "axis": [
+   "L'étau se referme sur Klin : ouvrez-vous un passage vers la rivière gelée.",
+   "Vous prenez 6 cartes de Commandement. Vous jouez en premier.",
+   "Golyadia et Nekrasino, 2 hexagones chacun : 1 médaille par hexagone occupé.",
+   "Chaque unité qui traverse la rivière gelée et sort par le bas rapporte 1 médaille.",
+   "Rivière gelée : 2 dés pour l'unité qui y entre, une perte par étoile. Les ponts sont sûrs.",
+   "Blitz : une Reconnaissance peut se jouer en Attaque aérienne dans sa section (1 dé par hexagone).",
+   "Élite (écusson) : infanterie, 2 hexagones et combat ; blindés, 4 chars.",
+   "Génie (écusson) : il ignore les protections au corps à corps et retire les mines."
+  ],
+  "allies": [
+   "Tenez les tranchées et gardez la poche fermée.",
+   "Vous prenez 4 cartes de Commandement.",
+   "Rivière gelée : 2 dés pour l'unité qui y entre, une perte par étoile. Les ponts sont sûrs.",
+   "Commissaire politique : la carte jouée passe d'abord sous le commissaire et ne sert qu'au tour suivant (sauf Reconnaissance et Contre-attaque).",
+   "Blitz : vos blindés ne se déplacent que de 2 hexagones."
+  ]
+ },
+ "victory": "6 médailles. Golyadia et Nekrasino : 1 médaille par hexagone occupé par l'Axe. Chaque unité de l'Axe sortie par la rivière gelée : 1 médaille.",
+ "front": "est",
+ "year": 1941,
+ "hexes": [
+  {
+   "x": 8,
+   "y": 0,
+   "obstacles": [
+    "sandbags"
+   ]
+  },
+  {
+   "x": 10,
+   "y": 0,
+   "obstacles": [
+    "sandbags"
+   ]
+  },
+  {
+   "x": 20,
+   "y": 0,
+   "terrain": "village"
+  },
+  {
+   "x": 7,
+   "y": 1,
+   "terrain": "village"
+  },
+  {
+   "x": 11,
+   "y": 1,
+   "terrain": "industrial"
+  },
+  {
+   "x": 13,
+   "y": 1,
+   "terrain": "village"
+  },
+  {
+   "x": 15,
+   "y": 1,
+   "terrain": "village"
+  },
+  {
+   "x": 19,
+   "y": 1,
+   "terrain": "village"
+  },
+  {
+   "x": 2,
+   "y": 2,
+   "obstacles": [
+    "sandbags"
+   ]
+  },
+  {
+   "x": 24,
+   "y": 2,
+   "obstacles": [
+    "sandbags"
+   ]
+  },
+  {
+   "x": 5,
+   "y": 3,
+   "obstacles": [
+    "sandbags"
+   ]
+  },
+  {
+   "x": 13,
+   "y": 3,
+   "obstacles": [
+    "barbed"
+   ]
+  },
+  {
+   "x": 15,
+   "y": 3,
+   "obstacles": [
+    "barbed"
+   ]
+  },
+  {
+   "x": 17,
+   "y": 3,
+   "obstacles": [
+    "barbed"
+   ]
+  },
+  {
+   "x": 2,
+   "y": 4,
+   "terrain": "village"
+  },
+  {
+   "x": 8,
+   "y": 4,
+   "terrain": "forest"
+  },
+  {
+   "x": 10,
+   "y": 4,
+   "terrain": "trench"
+  },
+  {
+   "x": 12,
+   "y": 4,
+   "terrain": "trench"
+  },
+  {
+   "x": 18,
+   "y": 4,
+   "terrain": "trench"
+  },
+  {
+   "x": 20,
+   "y": 4,
+   "terrain": "trench"
+  },
+  {
+   "x": 1,
+   "y": 5,
+   "terrain": "village"
+  },
+  {
+   "x": 7,
+   "y": 5,
+   "terrain": "forest"
+  },
+  {
+   "x": 9,
+   "y": 5,
+   "terrain": "forest"
+  },
+  {
+   "x": 21,
+   "y": 5,
+   "terrain": "forest"
+  },
+  {
+   "x": 16,
+   "y": 6,
+   "obstacles": [
+    "sandbags"
+   ]
+  },
+  {
+   "x": 20,
+   "y": 6,
+   "terrain": "forest"
+  },
+  {
+   "x": 22,
+   "y": 6,
+   "terrain": "forest"
+  },
+  {
+   "x": 1,
+   "y": 7,
+   "terrain": "forestHill"
+  },
+  {
+   "x": 13,
+   "y": 7,
+   "terrain": "frozenRiver",
+   "obstacles": [
+    "bridge"
+   ]
+  },
+  {
+   "x": 15,
+   "y": 7,
+   "terrain": "frozenRiver"
+  },
+  {
+   "x": 17,
+   "y": 7,
+   "terrain": "frozenRiver"
+  },
+  {
+   "x": 19,
+   "y": 7,
+   "terrain": "frozenRiver"
+  },
+  {
+   "x": 4,
+   "y": 8,
+   "terrain": "forestHill"
+  },
+  {
+   "x": 6,
+   "y": 8,
+   "terrain": "frozenRiver"
+  },
+  {
+   "x": 8,
+   "y": 8,
+   "terrain": "frozenRiver"
+  },
+  {
+   "x": 10,
+   "y": 8,
+   "terrain": "frozenRiver"
+  },
+  {
+   "x": 12,
+   "y": 8,
+   "terrain": "frozenRiver"
+  },
+  {
+   "x": 14,
+   "y": 8,
+   "terrain": "village"
+  },
+  {
+   "x": 16,
+   "y": 8,
+   "terrain": "village"
+  },
+  {
+   "x": 20,
+   "y": 8,
+   "terrain": "frozenRiver"
+  },
+  {
+   "x": 22,
+   "y": 8,
+   "terrain": "forestHill"
+  }
+ ],
+ "units": [
+  {
+   "id": "g1",
+   "side": "axis",
+   "type": "armor",
+   "x": 0,
+   "y": 0,
+   "badge": "elite",
+   "figs": 4
+  },
+  {
+   "id": "g2",
+   "side": "axis",
+   "type": "armor",
+   "x": 12,
+   "y": 0,
+   "badge": "elite",
+   "figs": 4
+  },
+  {
+   "id": "g3",
+   "side": "axis",
+   "type": "armor",
+   "x": 14,
+   "y": 0
+  },
+  {
+   "id": "g4",
+   "side": "axis",
+   "type": "armor",
+   "x": 18,
+   "y": 0
+  },
+  {
+   "id": "g5",
+   "side": "axis",
+   "type": "infantry",
+   "x": 2,
+   "y": 0
+  },
+  {
+   "id": "g6",
+   "side": "axis",
+   "type": "infantry",
+   "x": 4,
+   "y": 0
+  },
+  {
+   "id": "g7",
+   "side": "axis",
+   "type": "infantry",
+   "x": 9,
+   "y": 1
+  },
+  {
+   "id": "g8",
+   "side": "axis",
+   "type": "infantry",
+   "x": 17,
+   "y": 1
+  },
+  {
+   "id": "g9",
+   "side": "axis",
+   "type": "infantry",
+   "x": 20,
+   "y": 0
+  },
+  {
+   "id": "g10",
+   "side": "axis",
+   "type": "infantry",
+   "x": 13,
+   "y": 1,
+   "badge": "engineer"
+  },
+  {
+   "id": "g11",
+   "side": "axis",
+   "type": "infantry",
+   "x": 15,
+   "y": 1,
+   "badge": "engineer"
+  },
+  {
+   "id": "g12",
+   "side": "axis",
+   "type": "artillery",
+   "x": 8,
+   "y": 0
+  },
+  {
+   "id": "g13",
+   "side": "axis",
+   "type": "artillery",
+   "x": 10,
+   "y": 0
+  },
+  {
+   "id": "a1",
+   "side": "allies",
+   "type": "infantry",
+   "x": 2,
+   "y": 2
+  },
+  {
+   "id": "a2",
+   "side": "allies",
+   "type": "infantry",
+   "x": 24,
+   "y": 2
+  },
+  {
+   "id": "a3",
+   "side": "allies",
+   "type": "infantry",
+   "x": 5,
+   "y": 3
+  },
+  {
+   "id": "a4",
+   "side": "allies",
+   "type": "infantry",
+   "x": 10,
+   "y": 4
+  },
+  {
+   "id": "a5",
+   "side": "allies",
+   "type": "infantry",
+   "x": 12,
+   "y": 4
+  },
+  {
+   "id": "a6",
+   "side": "allies",
+   "type": "infantry",
+   "x": 18,
+   "y": 4
+  },
+  {
+   "id": "a7",
+   "side": "allies",
+   "type": "infantry",
+   "x": 20,
+   "y": 4
+  },
+  {
+   "id": "a8",
+   "side": "allies",
+   "type": "infantry",
+   "x": 8,
+   "y": 6
+  },
+  {
+   "id": "a9",
+   "side": "allies",
+   "type": "infantry",
+   "x": 14,
+   "y": 6
+  },
+  {
+   "id": "a10",
+   "side": "allies",
+   "type": "artillery",
+   "x": 16,
+   "y": 6
+  },
+  {
+   "id": "a11",
+   "side": "allies",
+   "type": "armor",
+   "x": 7,
+   "y": 7
+  },
+  {
+   "id": "a12",
+   "side": "allies",
+   "type": "armor",
+   "x": 9,
+   "y": 7
+  }
+ ]
+}

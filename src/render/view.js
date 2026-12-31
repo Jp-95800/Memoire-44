@@ -87,7 +87,7 @@ export class View {
   /** Aligne les modèles 3D sur l'état du moteur. */
   sync({ instant = false } = {}) {
     const alive = new Set();
-    for (const u of this.game.units) {
+    for (const u of this.game.drawnUnits()) {
       alive.add(u.id);
       let g = this.unitGroups.get(u.id);
       const old = g && g.userData.sig !== modelSig(u) ? g : null; // plus de figurine de soutien ni d'écusson

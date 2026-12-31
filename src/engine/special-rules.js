@@ -25,10 +25,11 @@ const methods = {
   _initSpecial() {
     const r = this.scenario.rules ?? {};
     this.special = null;
-    if (!['night', 'hq', 'sabotage', 'damSabotage', 'heroes', 'blowBridges'].some((k) => r[k]) && ![...this.board.values()].some((c) => TERRAINS[c.terrain].cave)) return;
-    this.special = { visibility: r.night ? r.night.start ?? 1 : null, hqLost: { allies: false, axis: false }, razed: {}, slow: { allies: 0, axis: 0 }, dam: 0, noDraw: false };
+    if (!['night', 'hq', 'sabotage', 'damSabotage', 'heroes', 'blowBridges', 'smoke', 'radarAlert', 'train', 'dropOnCall'].some((k) => r[k]) && !this._bookNeeds() && !this.scenario.paradrop?.redirect && ![...this.board.values()].some((c) => TERRAINS[c.terrain].cave)) return;
+    this.special = { visibility: r.night && !r.night.full && !r.night.fall ? r.night.start ?? 1 : null, ...(r.night?.full || r.night?.fall ? { nightDir: -1 } : {}), ...(r.smoke ? { smoke: [] } : {}), ...(r.dropOnCall ? { drops: r.dropOnCall.count } : {}), hqLost: { allies: false, axis: false }, razed: {}, slow: { allies: 0, axis: 0 }, dam: 0, noDraw: false };
+    this._initBook();
     for (const s of ['allies', 'axis']) if (r.heroes?.[s]) { const u = this.unit(r.heroes[s]); if (u) u.hero = true; }
-    if (r.night?.side === this.turn) this._nightRoll();
+    if (r.night?.side === this.turn && !r.night.wait) this._nightRoll(); // wait : premiers tours du camp sans jet
   },
   _restoreSpecial(st) {
     this.special = st.special ?? null;
@@ -46,26 +47,34 @@ const methods = {
   /** `scenario.setup` [{side, kind: 'mines' | 'barbed' | 'unit', n, unit}] : placés un par un par ce camp, avant le premier tour. */
   _initSetup() {
     const list = this.scenario.setup ?? [];
-    if (!list.length || this.phase !== 'play') return;
+    if (!list.length || !['play', 'commissar'].includes(this.phase)) return;
+    const resume = { phase: this.phase, pending: this.pending };
     this.phase = 'setupPlace';
-    this.pending = { type: 'setupPlace', side: list[0].side, i: 0, left: list[0].n };
+    this.pending = { type: 'setupPlace', side: list[0].side, i: 0, left: list[0].n, resume };
     if (!this.setupHexes().length) this._nextSetup();
   },
   /** Hexagones libres : ni unité, ni obstacle, ni eau ou terrain infranchissable ; ligne de départ pour une unité. */
+  setupItem() { const p = this.pending; return p?.type === 'setupPlace' ? (p.list ?? this.scenario.setup)[p.i] : null; },
   setupHexes() {
-    const p = this.pending, it = p?.type === 'setupPlace' && this.scenario.setup[p.i];
+    const it = this.setupItem();
     if (!it) return [];
+    if (it.kind === 'smoke') { const mine = this.special.smoke.filter((s) => s.side === it.side); return this.hexes.filter((h) => !this._smoky(h.x, h.y) && (!mine.length || mine.some((s) => distance(s, h) === 1))).map(({ x, y }) => ({ x, y })); }
+    if (it.kind === 'hero') return this.units.filter((u) => u.side === it.side && u.type === 'infantry' && !this._onWheels(u)).map(({ x, y }) => ({ x, y }));
+    if (it.kind === 'sandbags') return this.units.filter((u) => u.side === it.side && !this.cell(u.x, u.y).obstacles.length).map(({ x, y }) => ({ x, y }));
+    if (it.hexes) return it.hexes.filter((h) => !this.unitAt(h.x, h.y) && !this._planeBars(h.x, h.y, it.side) && !this._seaOrImpassable(h.x, h.y) && !TERRAINS[this.cell(h.x, h.y).terrain].mountain);
     const home = this.homeEdge[it.side] === 'bottom' ? this.rows - 1 : 0;
     return this.hexes.filter((h) => { const c = this.cell(h.x, h.y); return !this.unitAt(h.x, h.y) && !this._seaOrImpassable(h.x, h.y) && !TERRAINS[c.terrain].mountain && (it.kind === 'unit' ? h.y === home && !this._blocked(c, it.unit) : !c.obstacles.length); });
   },
   placeSetup(x, y) {
     this._assert(this.setupHexes().some((h) => h.x === x && h.y === y), 'Choisissez un hexagone libre (bleu)');
-    const p = this.pending, it = this.scenario.setup[p.i], c = this.cell(x, y);
-    if (it.kind === 'unit') {
-      const u = { id: `r${p.i}${p.left}${it.side[0]}`, side: it.side, badge: null, nation: null, medalValue: 1, x, y, ...it.unit };
+    const p = this.pending, it = this.setupItem(), c = this.cell(x, y);
+    if (it.kind === 'smoke') this.special.smoke.push({ x, y, side: it.side, turns: 0 });
+    else if (it.kind === 'hero') this.unitAt(x, y).hero = true;
+    else if (it.unit) {
+      const u = { id: `r${p.i}${p.left}${it.side[0]}${p.list ? `t${this.turnCount}` : ''}`, side: it.side, badge: null, nation: null, medalValue: 1, x, y, ...it.unit };
       const f = BADGES[u.badge]?.figures ?? DEFAULT_FIGURES[u.type];
       this.units.push({ ...u, figs: f, maxFigs: f, ...this._freshFlags() });
-      this._emit({ type: 'reinforcement', side: it.side, unitId: u.id, unitType: u.type, x, y, name: 'avantage de campagne' });
+      this._emit({ type: 'reinforcement', side: it.side, unitId: u.id, unitType: u.type, x, y, name: p.list ? 'descendu du train' : 'avantage de campagne' });
     } else {
       c.obstacles.push(it.kind);
       if (it.kind === 'mines') {
@@ -77,9 +86,10 @@ const methods = {
     if (--p.left <= 0 || !this.setupHexes().length) this._nextSetup();
   },
   _nextSetup() {
-    const next = this.scenario.setup[this.pending.i + 1];
-    this.pending = next ? { type: 'setupPlace', side: next.side, i: this.pending.i + 1, left: next.n } : null;
-    if (!next) this.phase = 'play';
+    const p = this.pending, next = (p.list ?? this.scenario.setup)[p.i + 1];
+    if (!next) { this.phase = p.resume?.phase ?? 'play'; this.pending = p.resume?.pending ?? null; this._updateObjectives(); return; }
+    this.pending = { ...p, side: next.side, i: p.i + 1, left: next.n };
+    if (!this.setupHexes().length) this._nextSetup();
   },
 
   // ---------------------------------------------------------------- attaque de nuit
@@ -87,8 +97,16 @@ const methods = {
   visibility() { return this.special?.visibility ?? Infinity; },
   _nightRoll() {
     const s = this.special;
-    if (!s?.visibility || this.scenario.rules.night.side !== this.turn || this.winner) return;
+    if (!(s?.visibility || s?.nightDir) || (this.scenario.rules.night?.fall && !s.nightDir) || this.scenario.rules.night.side !== this.turn || this.winner) return;
+    if (this.turnsPlayed[this.turn] < (this.scenario.rules.night.wait ?? 0)) return;
     const faces = this.rollDice(4);
+    if (s.nightDir) { // nuit complète : du jour vers la nuit, puis de la nuit vers le jour (Port-en-Bessin)
+      const v = (s.visibility ?? 6) + s.nightDir * faces.filter((f) => f === 'star').length;
+      if (s.nightDir < 0) { s.visibility = v >= 6 ? null : Math.max(1, v); if (v <= 1) s.nightDir = this.scenario.rules.night.fall ? 0 : 1; }
+      else { s.visibility = v >= 6 ? null : v; if (v >= 6) s.nightDir = 0; }
+      this._emit({ type: 'night', side: this.turn, faces, visibility: s.visibility });
+      return;
+    }
     s.visibility += faces.filter((f) => f === 'star').length;
     if (s.visibility >= 6) s.visibility = null; // jour complet
     this._emit({ type: 'night', side: this.turn, faces, visibility: s.visibility });
@@ -168,7 +186,7 @@ const methods = {
     if (!done) return { faces, done };
     if (what.kind === 'cave') { this._raze(c, TERRAINS[c.terrain].cave); return { faces, done }; }
     const s = this.scenario.rules.sabotage.find((q) => q.x === u.x && q.y === u.y);
-    this._raze(c, 'plain');
+    if (s.bunker) { this._razeBunker(c); this.special.razed[key(u.x, u.y)] = c.terrain; } else this._raze(c, 'plain'); // tourelle : seul le bunker disparaît
     if (s.slowArmor) this.special.slow[other(u.side)] = 1; // dépôt détruit : blindés ennemis ralentis d'1 hexagone
     this.medals[u.side] += s.medals ?? 1;
     this._updateObjectives();
@@ -215,8 +233,9 @@ const methods = {
     const out = { blow: [], float: [] }, r = this.scenario.rules ?? {};
     if (card.kind !== 'section' || !this.canPlayCard(card, side)) return out;
     const inSec = (x, y) => sectionsFor(x, y, this.homeEdge[side], this.dims).some((s) => (card.orders?.[s] ?? 0) > 0);
-    if (r.blowBridges?.side === side && (this.special.blown ?? 0) < (r.blowBridges.max ?? Infinity)) out.blow = r.blowBridges.hexes.filter(([x, y]) => this.hasObstacle(x, y, 'bridge') && inSec(x, y)).map(([x, y]) => ({ x, y }));
-    if (r.floatBridge?.side === side && /^Attaque \(/.test(card.name ?? '')) out.float = [...this.board.values()].filter((c) => TERRAINS[c.terrain].fordable && !c.obstacles.includes('bridge') && !c.impassable && inSec(c.x, c.y)).map((c) => ({ x: c.x, y: c.y }));
+    if (r.blowBridges?.side === side && (this.special.blown ?? 0) < (r.blowBridges.max ?? Infinity)) out.blow = r.blowBridges.hexes.filter(([x, y]) => this.hasObstacle(x, y, 'bridge') && inSec(x, y) && (!r.blowBridges.adjacent || this.units.some((u) => u.side === side && distance(u, { x, y }) <= 1))).map(([x, y]) => ({ x, y }));
+    const fb = r.floatBridge, fOk = !fb?.when || this.unitAt(...fb.when)?.side === side; // `when` : hexagone à occuper d'abord ; `sections` (vues du bas du plateau)
+    if (fb?.side === side && fOk && /^Attaque \(/.test(card.name ?? '')) out.float = [...this.board.values()].filter((c) => TERRAINS[c.terrain].fordable && !c.obstacles.includes('bridge') && !c.impassable && inSec(c.x, c.y) && (!fb.sections || sectionsFor(c.x, c.y, 'bottom', this.dims).some((s) => fb.sections.includes(s)))).map((c) => ({ x: c.x, y: c.y }));
     return out;
   },
   /** Joue une carte Section sur un pont : elle le fait sauter (`blow`) ou pose un pont flottant (`float`). Aucune unité n'est activée. */
@@ -238,10 +257,11 @@ const methods = {
     this._emit({ type: 'demolish', kind: 'bridge', name: 'Le pont', faces, done, x, y });
     if (!done) return;
     this.special.blown = (this.special.blown ?? 0) + 1;
+    this.medals[side] += this.scenario.rules.blowBridges.medals ?? 0;
     cell.obstacles.splice(cell.obstacles.indexOf('bridge'), 1);
     this._emit({ type: 'obstacleRemoved', obstacle: 'bridge', x, y, reason: 'blown' });
     const u = this.unitAt(x, y);
-    if (u && this._blocked(cell, u)) this._lose(u, u.figs, other(u.side));
+    if (u && (this._blocked(cell, u) || this.scenario.rules.blowBridges.adjacent)) this._lose(u, u.figs, other(u.side));
     this._updateObjectives();
   },
 };

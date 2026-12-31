@@ -66,16 +66,17 @@ test('scénario d\'essai : contient chaque terrain, chaque obstacle et chaque é
   const g = new Game(load('essai-01'), { rng: makeRng(3), deck: makeDeck() });
   const j = new Game(load('essai-02'), { rng: makeRng(3), deck: makeDeck() }); // unités et terrains du Jour J
   const l = new Game(load('essai-03'), { rng: makeRng(3), deck: makeDeck() }); // Terrain Pack, Front de l'Est, Pacifique
-  const cells = [g, j, l].flatMap((p) => [...p.board.values()]);
+  const c = new Game(load('essai-05'), { rng: makeRng(3), deck: makeDeck() }); // Campaign Book
+  const cells = [g, j, l, c].flatMap((p) => [...p.board.values()]);
   // une nouveauté du moteur doit aussi être ajoutée à outils/essai/generer.py (ou generer_jourj.py)
   assert.deepEqual(Object.keys(TERRAINS).filter((t) => !cells.some((c) => c.terrain === t)), []);
   assert.deepEqual(Object.keys(OBSTACLES).filter((o) => !cells.some((c) => c.obstacles.includes(o))), []);
-  assert.deepEqual(Object.keys(BADGES).filter((b) => ![...g.units, ...j.units, ...l.units].some((u) => u.badge === b)), []);
+  assert.deepEqual(Object.keys(BADGES).filter((b) => ![...g.units, ...j.units, ...l.units, ...c.units].some((u) => u.badge === b)), []);
   assert.deepEqual([...new Set(g.units.map((u) => u.nation))].filter(Boolean).sort(), ['fi', 'fr', 'gb', 'gr', 'it', 'jp', 'ru']);
-  for (const p of [g, j, l]) for (const u of p.units) { // personne ne démarre sur un hexagone interdit
-    const c = p.cell(u.x, u.y);
-    assert.ok(!p._blocked(c), u.id);
-    if (u.type !== 'infantry') assert.ok(!c.obstacles.includes('antitank'), u.id);
+  for (const p of [g, j, l, c]) for (const u of p.units) { // personne ne démarre sur un hexagone interdit
+    const q = p.cell(u.x, u.y);
+    assert.ok(p.isCraft(u) || !p._blocked(q), u.id);
+    if (u.type !== 'infantry') assert.ok(!q.obstacles.includes('antitank'), u.id);
   }
 });
 
@@ -86,7 +87,7 @@ test('infanterie japonaise limitée à une nation (japaneseNation)', () => {
 
 test('écussons : chaque modèle du manifeste existe, et chaque armée a son arme antichar', () => {
   const names = JSON.parse(readFileSync(new URL('../assets/manifest.json', import.meta.url), 'utf8'));
-  for (const [b, B] of Object.entries(BADGES)) if (B.model !== 'at' && b !== 'at') assert.ok(names.includes(`badge_${B.model ?? b}`), b);
+  for (const [b, B] of Object.entries(BADGES)) if (B.model !== 'at' && b !== 'at' && !B.noBadge) assert.ok(names.includes(`badge_${B.model ?? b}`), b);
   for (const n of ['us', 'de', 'gb', 'fr', 'ru', 'it', 'jp', 'fi', 'gr']) assert.ok(names.includes(`badge_at_${n}`), n);
   for (const n of names) for (const q of ['hi', 'lo']) assert.ok(readFileSync(new URL(`../assets/glb/${n}_${q}.glb`, import.meta.url)).length > 100, n);
 });

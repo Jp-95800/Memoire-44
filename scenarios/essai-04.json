@@ -6,9 +6,11 @@
   "year": 1944,
   "board": "campagne",
   "cols": 26,
+  "deck": "overlord",
+  "rules": {"overlord": true},
   "firstPlayer": "axis",
   "medalsToWin": 10,
-  "handSize": {"allies": 6, "axis": 6},
+  "handSize": {"allies": 8, "axis": 8},
   "homeEdge": {"allies": "bottom", "axis": "top"},
   "hexes": [
     {"x": 24, "y": 0, "terrain": "village"},
@@ -181,6 +183,6 @@
     {"id": "a36", "side": "allies", "type": "infantry", "x": 5, "y": 7},
     {"id": "a37", "side": "allies", "type": "infantry", "x": 46, "y": 6}
   ],
-  "briefing": {"allies": ["Plateau d'essai de 26 hexagones de large : il sert seulement à voir si l'appareil reste fluide.", "Les règles Overlord (équipes, généraux, cartes partagées) n'y sont pas : on joue comme d'habitude, avec trois sections plus larges.", "Déplacez la vue avec deux doigts, pincez pour zoomer."], "axis": ["Plateau d'essai de 26 hexagones de large : il sert seulement à voir si l'appareil reste fluide.", "Les règles Overlord (équipes, généraux, cartes partagées) n'y sont pas : on joue comme d'habitude, avec trois sections plus larges.", "Déplacez la vue avec deux doigts, pincez pour zoomer."]},
+  "briefing": {"allies": ["Plateau d'essai de 26 hexagones de large, très chargé, avec les règles Overlord.", "Vous êtes le commandant en chef : donnez 1 à 3 cartes à vos trois généraux, en gardant toujours une carte en main. Un général sans carte peut lancer un dé.", "Déplacez la vue avec deux doigts, pincez pour zoomer."], "axis": ["Plateau d'essai de 26 hexagones de large, très chargé, avec les règles Overlord.", "Vous êtes le commandant en chef : donnez 1 à 3 cartes à vos trois généraux, en gardant toujours une carte en main. Un général sans carte peut lancer un dé.", "Déplacez la vue avec deux doigts, pincez pour zoomer."]},
   "victory": "10 médailles"
 }

@@ -1,0 +1,557 @@
+{
+ "id": "route-de-sedan",
+ "name": "La route de Sedan — 12 mai 1940",
+ "source": "Mémoire 44 — Campaign Book vol. 1 (en anglais), scénario 28 / 3433, p. 70. Carte relevée sur une grille, comptes conformes à la légende.",
+ "board": "campagne",
+ "sides": {
+  "allies": {
+   "name": "Français",
+   "adj": "française"
+  },
+  "axis": {
+   "name": "Allemands",
+   "adj": "allemande"
+  }
+ },
+ "modules": {
+  "required": [],
+  "optional": []
+ },
+ "firstPlayer": "axis",
+ "medalsToWin": 5,
+ "handSize": {
+  "axis": 6,
+  "allies": 4
+ },
+ "homeEdge": {
+  "allies": "bottom",
+  "axis": "top"
+ },
+ "objectives": [],
+ "zoneObjectives": [],
+ "rules": {
+  "blitz": true,
+  "redrawCards": {
+   "side": "allies",
+   "effects": [
+    "airstrike"
+   ]
+  },
+  "floatBridge": {
+   "side": "axis"
+  },
+  "exit": {
+   "side": "axis",
+   "hexes": [
+    [
+     12,
+     8
+    ]
+   ],
+   "medals": 1,
+   "once": true
+  }
+ },
+ "briefing": {
+  "axis": [
+   "Passez la Semois et foncez sur Sedan.",
+   "Vous prenez 6 cartes de Commandement. Vous jouez en premier.",
+   "L'hexagone de sortie du bord allié rapporte 1 médaille, une seule fois.",
+   "Les garnisons des bunkers sont incomplètes : les éliminer ne rapporte rien.",
+   "Ciel allemand : l'adversaire défausse l'Attaque aérienne s'il la pioche.",
+   "Blitz : une Reconnaissance peut se jouer en Attaque aérienne dans sa section (1 dé par hexagone).",
+   "Pont flottant : une carte « Attaque », jouée sans activer d'unité, pose un pont dans sa section."
+  ],
+  "allies": [
+   "Votre cavalerie doit ralentir les blindés sortis des Ardennes.",
+   "Vous prenez 4 cartes de Commandement.",
+   "L'ennemi gagne 1 médaille, une seule fois, s'il sort par l'hexagone marqué.",
+   "Les garnisons des bunkers ne peuvent pas en sortir ; si elles sont éliminées, leur bunker est retiré.",
+   "Ciel allemand : si vous piochez l'Attaque aérienne, elle est défaussée et remplacée.",
+   "Blitz : vos blindés ne se déplacent que de 2 hexagones.",
+   "Cavalerie (écusson) : 3 hexagones et combat, puis percée comme les blindés."
+  ]
+ },
+ "victory": "5 médailles. Première unité de l'Axe sortie par l'hexagone marqué : 1 médaille.",
+ "front": "ouest",
+ "year": 1940,
+ "hexes": [
+  {
+   "x": 2,
+   "y": 0,
+   "terrain": "forest"
+  },
+  {
+   "x": 6,
+   "y": 0,
+   "terrain": "forest"
+  },
+  {
+   "x": 12,
+   "y": 0,
+   "terrain": "forest"
+  },
+  {
+   "x": 16,
+   "y": 0,
+   "terrain": "hill"
+  },
+  {
+   "x": 18,
+   "y": 0,
+   "terrain": "forest"
+  },
+  {
+   "x": 9,
+   "y": 1,
+   "terrain": "village"
+  },
+  {
+   "x": 23,
+   "y": 1,
+   "terrain": "hill"
+  },
+  {
+   "x": 2,
+   "y": 2,
+   "terrain": "river"
+  },
+  {
+   "x": 4,
+   "y": 2,
+   "terrain": "river",
+   "ford": true
+  },
+  {
+   "x": 6,
+   "y": 2,
+   "terrain": "river"
+  },
+  {
+   "x": 8,
+   "y": 2,
+   "terrain": "river"
+  },
+  {
+   "x": 10,
+   "y": 2,
+   "terrain": "river"
+  },
+  {
+   "x": 12,
+   "y": 2,
+   "terrain": "river"
+  },
+  {
+   "x": 14,
+   "y": 2,
+   "terrain": "river"
+  },
+  {
+   "x": 18,
+   "y": 2,
+   "terrain": "river"
+  },
+  {
+   "x": 20,
+   "y": 2,
+   "terrain": "river"
+  },
+  {
+   "x": 1,
+   "y": 3,
+   "terrain": "river"
+  },
+  {
+   "x": 5,
+   "y": 3,
+   "terrain": "village"
+  },
+  {
+   "x": 7,
+   "y": 3,
+   "terrain": "forest"
+  },
+  {
+   "x": 11,
+   "y": 3,
+   "terrain": "hill"
+  },
+  {
+   "x": 15,
+   "y": 3,
+   "terrain": "river"
+  },
+  {
+   "x": 17,
+   "y": 3,
+   "terrain": "river"
+  },
+  {
+   "x": 19,
+   "y": 3,
+   "terrain": "village",
+   "obstacles": [
+    "sandbags"
+   ]
+  },
+  {
+   "x": 21,
+   "y": 3,
+   "terrain": "river"
+  },
+  {
+   "x": 23,
+   "y": 3,
+   "terrain": "river"
+  },
+  {
+   "x": 2,
+   "y": 4,
+   "terrain": "forest"
+  },
+  {
+   "x": 10,
+   "y": 4,
+   "terrain": "hill"
+  },
+  {
+   "x": 12,
+   "y": 4,
+   "terrain": "village"
+  },
+  {
+   "x": 20,
+   "y": 4,
+   "terrain": "forest"
+  },
+  {
+   "x": 24,
+   "y": 4,
+   "terrain": "hill"
+  },
+  {
+   "x": 3,
+   "y": 5,
+   "terrain": "forest"
+  },
+  {
+   "x": 9,
+   "y": 5,
+   "terrain": "forest"
+  },
+  {
+   "x": 11,
+   "y": 5,
+   "terrain": "forest"
+  },
+  {
+   "x": 13,
+   "y": 5,
+   "terrain": "forest"
+  },
+  {
+   "x": 19,
+   "y": 5,
+   "terrain": "forest"
+  },
+  {
+   "x": 21,
+   "y": 5,
+   "terrain": "forest"
+  },
+  {
+   "x": 0,
+   "y": 6,
+   "obstacles": [
+    "bunker"
+   ]
+  },
+  {
+   "x": 2,
+   "y": 6,
+   "terrain": "hill"
+  },
+  {
+   "x": 4,
+   "y": 6,
+   "terrain": "forest"
+  },
+  {
+   "x": 6,
+   "y": 6,
+   "obstacles": [
+    "barbed"
+   ]
+  },
+  {
+   "x": 8,
+   "y": 6,
+   "obstacles": [
+    "bunker"
+   ]
+  },
+  {
+   "x": 10,
+   "y": 6,
+   "terrain": "forest"
+  },
+  {
+   "x": 12,
+   "y": 6,
+   "terrain": "hill"
+  },
+  {
+   "x": 14,
+   "y": 6,
+   "terrain": "forest"
+  },
+  {
+   "x": 16,
+   "y": 6,
+   "obstacles": [
+    "barbed"
+   ]
+  },
+  {
+   "x": 18,
+   "y": 6,
+   "obstacles": [
+    "bunker"
+   ]
+  },
+  {
+   "x": 20,
+   "y": 6,
+   "terrain": "forest"
+  },
+  {
+   "x": 22,
+   "y": 6,
+   "obstacles": [
+    "barbed"
+   ]
+  },
+  {
+   "x": 24,
+   "y": 6,
+   "obstacles": [
+    "bunker"
+   ]
+  },
+  {
+   "x": 7,
+   "y": 7,
+   "terrain": "forest"
+  },
+  {
+   "x": 10,
+   "y": 8,
+   "terrain": "hill",
+   "obstacles": [
+    "sandbags"
+   ]
+  },
+  {
+   "x": 14,
+   "y": 8,
+   "terrain": "forest"
+  },
+  {
+   "x": 18,
+   "y": 8,
+   "terrain": "forest"
+  }
+ ],
+ "units": [
+  {
+   "id": "g1",
+   "side": "axis",
+   "type": "armor",
+   "x": 0,
+   "y": 0
+  },
+  {
+   "id": "g2",
+   "side": "axis",
+   "type": "armor",
+   "x": 10,
+   "y": 0
+  },
+  {
+   "id": "g3",
+   "side": "axis",
+   "type": "armor",
+   "x": 16,
+   "y": 0
+  },
+  {
+   "id": "g4",
+   "side": "axis",
+   "type": "armor",
+   "x": 24,
+   "y": 0
+  },
+  {
+   "id": "g5",
+   "side": "axis",
+   "type": "infantry",
+   "x": 2,
+   "y": 0
+  },
+  {
+   "id": "g6",
+   "side": "axis",
+   "type": "infantry",
+   "x": 6,
+   "y": 0
+  },
+  {
+   "id": "g7",
+   "side": "axis",
+   "type": "infantry",
+   "x": 14,
+   "y": 0
+  },
+  {
+   "id": "g8",
+   "side": "axis",
+   "type": "infantry",
+   "x": 18,
+   "y": 0
+  },
+  {
+   "id": "g9",
+   "side": "axis",
+   "type": "infantry",
+   "x": 20,
+   "y": 0
+  },
+  {
+   "id": "g10",
+   "side": "axis",
+   "type": "infantry",
+   "x": 9,
+   "y": 1
+  },
+  {
+   "id": "g11",
+   "side": "axis",
+   "type": "artillery",
+   "x": 12,
+   "y": 0
+  },
+  {
+   "id": "a1",
+   "side": "allies",
+   "type": "infantry",
+   "x": 19,
+   "y": 3,
+   "nation": "fr"
+  },
+  {
+   "id": "a2",
+   "side": "allies",
+   "type": "infantry",
+   "x": 0,
+   "y": 6,
+   "nation": "fr",
+   "figs": 2,
+   "medalValue": 0,
+   "fixed": true,
+   "bunkerFalls": true
+  },
+  {
+   "id": "a3",
+   "side": "allies",
+   "type": "infantry",
+   "x": 8,
+   "y": 6,
+   "nation": "fr",
+   "figs": 2,
+   "medalValue": 0,
+   "fixed": true,
+   "bunkerFalls": true
+  },
+  {
+   "id": "a4",
+   "side": "allies",
+   "type": "infantry",
+   "x": 18,
+   "y": 6,
+   "nation": "fr",
+   "figs": 2,
+   "medalValue": 0,
+   "fixed": true,
+   "bunkerFalls": true
+  },
+  {
+   "id": "a5",
+   "side": "allies",
+   "type": "infantry",
+   "x": 24,
+   "y": 6,
+   "nation": "fr",
+   "figs": 2,
+   "medalValue": 0,
+   "fixed": true,
+   "bunkerFalls": true
+  },
+  {
+   "id": "a6",
+   "side": "allies",
+   "type": "infantry",
+   "x": 4,
+   "y": 6,
+   "nation": "fr",
+   "badge": "cavalry",
+   "figs": 4
+  },
+  {
+   "id": "a7",
+   "side": "allies",
+   "type": "infantry",
+   "x": 14,
+   "y": 6,
+   "nation": "fr",
+   "badge": "cavalry",
+   "figs": 4
+  },
+  {
+   "id": "a8",
+   "side": "allies",
+   "type": "infantry",
+   "x": 7,
+   "y": 7,
+   "nation": "fr",
+   "badge": "cavalry",
+   "figs": 4
+  },
+  {
+   "id": "a9",
+   "side": "allies",
+   "type": "infantry",
+   "x": 18,
+   "y": 8,
+   "nation": "fr",
+   "badge": "cavalry",
+   "figs": 4
+  },
+  {
+   "id": "a10",
+   "side": "allies",
+   "type": "artillery",
+   "x": 10,
+   "y": 8,
+   "nation": "fr"
+  },
+  {
+   "id": "a11",
+   "side": "allies",
+   "type": "armor",
+   "x": 14,
+   "y": 8,
+   "nation": "fr"
+  }
+ ]
+}

@@ -1,0 +1,737 @@
+{
+ "id": "stonne",
+ "name": "Combats à Stonne — 15-17 mai 1940",
+ "source": "Mémoire 44 — Campaign Book vol. 1 (en anglais), scénario 33 / 3494, p. 75. Carte relevée sur une grille, comptes conformes à la légende.",
+ "board": "campagne",
+ "sides": {
+  "allies": {
+   "name": "Français",
+   "adj": "française"
+  },
+  "axis": {
+   "name": "Allemands",
+   "adj": "allemande"
+  }
+ },
+ "modules": {
+  "required": [],
+  "optional": []
+ },
+ "firstPlayer": "axis",
+ "medalsToWin": 6,
+ "handSize": {
+  "axis": 6,
+  "allies": 5
+ },
+ "homeEdge": {
+  "allies": "bottom",
+  "axis": "top"
+ },
+ "objectives": [
+  {
+   "id": "stonne",
+   "name": "Stonne",
+   "side": "axis",
+   "x": 9,
+   "y": 5,
+   "medals": 1,
+   "permanent": false
+  }
+ ],
+ "zoneObjectives": [],
+ "rules": {
+  "blitz": true,
+  "redrawCards": {
+   "side": "allies",
+   "effects": [
+    "airstrike"
+   ]
+  },
+  "hillWalls": [
+   {
+    "hills": [
+     [
+      8,
+      0
+     ],
+     [
+      9,
+      1
+     ],
+     [
+      10,
+      2
+     ],
+     [
+      12,
+      2
+     ],
+     [
+      14,
+      2
+     ],
+     [
+      16,
+      2
+     ],
+     [
+      18,
+      2
+     ],
+     [
+      20,
+      2
+     ],
+     [
+      24,
+      0
+     ]
+    ],
+    "from": [
+     [
+      10,
+      0
+     ],
+     [
+      11,
+      1
+     ],
+     [
+      13,
+      1
+     ],
+     [
+      15,
+      1
+     ],
+     [
+      17,
+      1
+     ],
+     [
+      19,
+      1
+     ],
+     [
+      21,
+      1
+     ],
+     [
+      22,
+      2
+     ],
+     [
+      23,
+      3
+     ],
+     [
+      22,
+      4
+     ],
+     [
+      6,
+      4
+     ],
+     [
+      8,
+      4
+     ],
+     [
+      10,
+      4
+     ],
+     [
+      12,
+      4
+     ],
+     [
+      14,
+      4
+     ],
+     [
+      16,
+      4
+     ],
+     [
+      18,
+      4
+     ],
+     [
+      20,
+      4
+     ],
+     [
+      5,
+      5
+     ],
+     [
+      11,
+      5
+     ],
+     [
+      17,
+      5
+     ],
+     [
+      6,
+      6
+     ],
+     [
+      8,
+      6
+     ],
+     [
+      10,
+      6
+     ],
+     [
+      12,
+      6
+     ],
+     [
+      14,
+      6
+     ],
+     [
+      16,
+      6
+     ],
+     [
+      5,
+      7
+     ],
+     [
+      4,
+      8
+     ],
+     [
+      17,
+      7
+     ],
+     [
+      18,
+      8
+     ]
+    ]
+   }
+  ],
+  "roadBreaks": [
+   [
+    12,
+    4,
+    11,
+    5
+   ],
+   [
+    10,
+    6,
+    11,
+    5
+   ],
+   [
+    16,
+    4,
+    17,
+    5
+   ]
+  ]
+ },
+ "briefing": {
+  "axis": [
+   "Prenez Stonne, le « Verdun de 1940 ».",
+   "Vous prenez 6 cartes de Commandement. Vous jouez en premier.",
+   "L'hexagone marqué de Stonne : 1 médaille tant que vous l'occupez.",
+   "Les collines sont un escarpement : on n'y monte pas depuis la route.",
+   "Ciel allemand : l'adversaire défausse l'Attaque aérienne s'il la pioche.",
+   "Blitz : une Reconnaissance peut se jouer en Attaque aérienne dans sa section (1 dé par hexagone)."
+  ],
+  "allies": [
+   "Le village change de mains sans cesse : gardez-le.",
+   "Vous prenez 5 cartes de Commandement.",
+   "L'hexagone marqué de Stonne : 1 médaille pour l'ennemi tant qu'il l'occupe.",
+   "Votre char lourd d'élite, en bas à gauche, ne peut être activé qu'après avoir éliminé 2 unités allemandes.",
+   "Les collines sont un escarpement : on n'y monte pas depuis la route.",
+   "Ciel allemand : si vous piochez l'Attaque aérienne, elle est défaussée et remplacée.",
+   "Blitz : vos blindés ne se déplacent que de 2 hexagones.",
+   "Arme antichar : l'unité bouge ou combat, et une étoile touche aussi les blindés.",
+   "Élite (écusson) : infanterie, 2 hexagones et combat ; blindés, 4 chars."
+  ]
+ },
+ "victory": "6 médailles. Stonne : 1 médaille pour l'Axe tant qu'il l'occupe.",
+ "front": "ouest",
+ "year": 1940,
+ "hexes": [
+  {
+   "x": 8,
+   "y": 0,
+   "terrain": "hill"
+  },
+  {
+   "x": 10,
+   "y": 0,
+   "terrain": "road"
+  },
+  {
+   "x": 22,
+   "y": 0,
+   "terrain": "forest"
+  },
+  {
+   "x": 24,
+   "y": 0,
+   "terrain": "hill"
+  },
+  {
+   "x": 7,
+   "y": 1,
+   "terrain": "forest"
+  },
+  {
+   "x": 9,
+   "y": 1,
+   "terrain": "hill"
+  },
+  {
+   "x": 11,
+   "y": 1,
+   "terrain": "road"
+  },
+  {
+   "x": 13,
+   "y": 1,
+   "terrain": "road"
+  },
+  {
+   "x": 15,
+   "y": 1,
+   "terrain": "road"
+  },
+  {
+   "x": 17,
+   "y": 1,
+   "terrain": "road"
+  },
+  {
+   "x": 19,
+   "y": 1,
+   "terrain": "road"
+  },
+  {
+   "x": 21,
+   "y": 1,
+   "terrain": "road"
+  },
+  {
+   "x": 23,
+   "y": 1,
+   "terrain": "forest"
+  },
+  {
+   "x": 2,
+   "y": 2,
+   "terrain": "forest"
+  },
+  {
+   "x": 10,
+   "y": 2,
+   "terrain": "hill"
+  },
+  {
+   "x": 12,
+   "y": 2,
+   "terrain": "hill"
+  },
+  {
+   "x": 14,
+   "y": 2,
+   "terrain": "hill"
+  },
+  {
+   "x": 16,
+   "y": 2,
+   "terrain": "hill"
+  },
+  {
+   "x": 18,
+   "y": 2,
+   "terrain": "hill"
+  },
+  {
+   "x": 20,
+   "y": 2,
+   "terrain": "hill"
+  },
+  {
+   "x": 22,
+   "y": 2,
+   "terrain": "road"
+  },
+  {
+   "x": 24,
+   "y": 2,
+   "terrain": "forest"
+  },
+  {
+   "x": 7,
+   "y": 3,
+   "terrain": "village"
+  },
+  {
+   "x": 11,
+   "y": 3,
+   "terrain": "village"
+  },
+  {
+   "x": 13,
+   "y": 3,
+   "obstacles": [
+    "sandbags"
+   ]
+  },
+  {
+   "x": 23,
+   "y": 3,
+   "terrain": "road"
+  },
+  {
+   "x": 4,
+   "y": 4,
+   "terrain": "village"
+  },
+  {
+   "x": 6,
+   "y": 4,
+   "terrain": "road"
+  },
+  {
+   "x": 8,
+   "y": 4,
+   "terrain": "road"
+  },
+  {
+   "x": 10,
+   "y": 4,
+   "terrain": "road"
+  },
+  {
+   "x": 12,
+   "y": 4,
+   "terrain": "road"
+  },
+  {
+   "x": 14,
+   "y": 4,
+   "terrain": "road"
+  },
+  {
+   "x": 16,
+   "y": 4,
+   "terrain": "road"
+  },
+  {
+   "x": 18,
+   "y": 4,
+   "terrain": "road"
+  },
+  {
+   "x": 20,
+   "y": 4,
+   "terrain": "road"
+  },
+  {
+   "x": 22,
+   "y": 4,
+   "terrain": "road"
+  },
+  {
+   "x": 24,
+   "y": 4,
+   "terrain": "forest"
+  },
+  {
+   "x": 5,
+   "y": 5,
+   "terrain": "road"
+  },
+  {
+   "x": 7,
+   "y": 5,
+   "terrain": "village"
+  },
+  {
+   "x": 9,
+   "y": 5,
+   "terrain": "village"
+  },
+  {
+   "x": 11,
+   "y": 5,
+   "terrain": "road"
+  },
+  {
+   "x": 13,
+   "y": 5,
+   "terrain": "village"
+  },
+  {
+   "x": 15,
+   "y": 5,
+   "obstacles": [
+    "sandbags"
+   ]
+  },
+  {
+   "x": 17,
+   "y": 5,
+   "terrain": "road"
+  },
+  {
+   "x": 23,
+   "y": 5,
+   "terrain": "forest"
+  },
+  {
+   "x": 0,
+   "y": 6,
+   "terrain": "forest"
+  },
+  {
+   "x": 4,
+   "y": 6,
+   "obstacles": [
+    "sandbags"
+   ]
+  },
+  {
+   "x": 6,
+   "y": 6,
+   "terrain": "road"
+  },
+  {
+   "x": 8,
+   "y": 6,
+   "terrain": "road"
+  },
+  {
+   "x": 10,
+   "y": 6,
+   "terrain": "road"
+  },
+  {
+   "x": 12,
+   "y": 6,
+   "terrain": "road"
+  },
+  {
+   "x": 14,
+   "y": 6,
+   "terrain": "road"
+  },
+  {
+   "x": 16,
+   "y": 6,
+   "terrain": "road"
+  },
+  {
+   "x": 18,
+   "y": 6,
+   "terrain": "village"
+  },
+  {
+   "x": 1,
+   "y": 7,
+   "terrain": "forest"
+  },
+  {
+   "x": 5,
+   "y": 7,
+   "terrain": "road"
+  },
+  {
+   "x": 7,
+   "y": 7,
+   "terrain": "village"
+  },
+  {
+   "x": 11,
+   "y": 7,
+   "terrain": "village"
+  },
+  {
+   "x": 17,
+   "y": 7,
+   "terrain": "road"
+  },
+  {
+   "x": 4,
+   "y": 8,
+   "terrain": "road"
+  },
+  {
+   "x": 14,
+   "y": 8,
+   "terrain": "forest"
+  },
+  {
+   "x": 18,
+   "y": 8,
+   "terrain": "road"
+  },
+  {
+   "x": 22,
+   "y": 8,
+   "terrain": "forest"
+  }
+ ],
+ "units": [
+  {
+   "id": "g1",
+   "side": "axis",
+   "type": "infantry",
+   "x": 10,
+   "y": 0
+  },
+  {
+   "id": "g2",
+   "side": "axis",
+   "type": "infantry",
+   "x": 12,
+   "y": 0
+  },
+  {
+   "id": "g3",
+   "side": "axis",
+   "type": "infantry",
+   "x": 14,
+   "y": 0
+  },
+  {
+   "id": "g4",
+   "side": "axis",
+   "type": "infantry",
+   "x": 11,
+   "y": 1
+  },
+  {
+   "id": "g5",
+   "side": "axis",
+   "type": "infantry",
+   "x": 15,
+   "y": 1
+  },
+  {
+   "id": "g6",
+   "side": "axis",
+   "type": "infantry",
+   "x": 19,
+   "y": 1
+  },
+  {
+   "id": "g7",
+   "side": "axis",
+   "type": "armor",
+   "x": 13,
+   "y": 1
+  },
+  {
+   "id": "g8",
+   "side": "axis",
+   "type": "armor",
+   "x": 17,
+   "y": 1
+  },
+  {
+   "id": "g9",
+   "side": "axis",
+   "type": "armor",
+   "x": 21,
+   "y": 1
+  },
+  {
+   "id": "a1",
+   "side": "allies",
+   "type": "infantry",
+   "x": 11,
+   "y": 3,
+   "nation": "fr"
+  },
+  {
+   "id": "a2",
+   "side": "allies",
+   "type": "infantry",
+   "x": 9,
+   "y": 5,
+   "nation": "fr"
+  },
+  {
+   "id": "a3",
+   "side": "allies",
+   "type": "infantry",
+   "x": 13,
+   "y": 5,
+   "nation": "fr"
+  },
+  {
+   "id": "a4",
+   "side": "allies",
+   "type": "infantry",
+   "x": 18,
+   "y": 6,
+   "nation": "fr"
+  },
+  {
+   "id": "a5",
+   "side": "allies",
+   "type": "infantry",
+   "x": 14,
+   "y": 8,
+   "nation": "fr"
+  },
+  {
+   "id": "a6",
+   "side": "allies",
+   "type": "infantry",
+   "x": 22,
+   "y": 8,
+   "nation": "fr"
+  },
+  {
+   "id": "a7",
+   "side": "allies",
+   "type": "armor",
+   "x": 13,
+   "y": 3,
+   "nation": "fr",
+   "figs": 2
+  },
+  {
+   "id": "a8",
+   "side": "allies",
+   "type": "infantry",
+   "x": 15,
+   "y": 5,
+   "nation": "fr",
+   "badge": "at1941"
+  },
+  {
+   "id": "a9",
+   "side": "allies",
+   "type": "infantry",
+   "x": 4,
+   "y": 6,
+   "nation": "fr",
+   "badge": "at1941"
+  },
+  {
+   "id": "a10",
+   "side": "allies",
+   "type": "armor",
+   "x": 0,
+   "y": 8,
+   "nation": "fr",
+   "badge": "elite",
+   "figs": 4,
+   "waitKills": 2
+  }
+ ]
+}

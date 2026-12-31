@@ -8,7 +8,9 @@ import { hexSheet, badgeSheet } from './rules-text.js';
 import { installCombatUi } from './combat-cards-ui.js';
 import { installSpecialUi } from './special-rules-ui.js';
 import { installAirUi } from './air-ui.js';
+import { installOverlordUi } from './overlord-ui.js';
 import { BADGES } from '../engine/data/badges.js';
+import { OBSTACLES } from '../engine/data/terrains.js';
 
 const other = (s) => (s === 'allies' ? 'axis' : 'allies');
 const TYPE_FR = { infantry: 'Infanterie', armor: 'Blindés', artillery: 'Artillerie' };
@@ -19,7 +21,7 @@ const BADGE_FR = {
   airborne: 'parachutistes', at1942: 'avec arme antichar', mortar1942: 'avec mortier', mg1942: 'avec mitrailleuse', engineer: 'du Génie', airborneMortar: 'parachutistes avec mortier', airborneMg: 'parachutistes avec mitrailleuse',
   eliteMortar: "d'élite avec mortier", eliteMg: "d'élite avec mitrailleuse", eliteEngineer: "du Génie d'élite",
   commandoAt: 'Commandos avec arme antichar', commandoMortar: 'Commandos avec mortier', commandoMg: 'Commandos avec mitrailleuse',
-  supInf: 'soutenue', supArm: 'soutenus', flame: 'lance-flammes', heavyArt: 'lourde', mobile: 'mobile',
+  craft: "(embarcation d'évacuation)", brandenburg: 'Brandebourgeois', supInf: 'soutenue', supArm: 'soutenus', flame: 'lance-flammes', heavyArt: 'lourde', mobile: 'mobile',
 };
 const FACE = { infantry: '🪖', armor: '🛡️', grenade: '💣', flag: '🚩', star: '⭐' };
 const FACE_FR = { infantry: 'soldat', armor: 'char', grenade: 'grenade', flag: 'drapeau', star: 'étoile' };
@@ -51,6 +53,7 @@ export class Controller {
     this.combatSel = null;         // carte Combat en cours : unités à choisir
     this.combatType = 0;           // renfort d'une carte Combat : type d'unité choisi
     this.cardSel = null;           // carte touchée dans la main (en attente de confirmation)
+    this.ovPlays = [];             // Overlord : cartes déjà données aux généraux, avant « Donner les ordres »
     this.moveUndo = [];            // états avant chaque déplacement du tour (annulation)
     this.inspecting = false;       // mode « Règles d'un hexagone » (Paramètres)
     this.inspected = null;         // hexagone consulté
@@ -94,13 +97,13 @@ export class Controller {
     try {
       switch (g.phase) {
         case 'setupPlace':
-          if (!hit.unitId && g.setupHexes().some((h) => h.x === hit.x && h.y === hit.y)) { g.placeSetup(hit.x, hit.y); return this.after(); }
+          if ((!hit.unitId || g.unitAt(hit.x, hit.y)) && g.setupHexes().some((h) => h.x === hit.x && h.y === hit.y)) { g.placeSetup(hit.x, hit.y); return this.after(); }
           this.ui.toast('Choisissez un hexagone libre (bleu)'); return undefined;
         case 'combatPlace': return this._tapCombatPlace(hit);
         case 'play': return this._tapBridge(hit);
-        case 'activate': return this._tapActivate(unitAtHit);
-        case 'move': return this._tapMove(hit, unitAtHit);
-        case 'combat': return this._tapCombat(hit, unitAtHit);
+        case 'combat': return this.smokeSel ? this._tapSmoke(hit) : this._tapCombat(hit, unitAtHit);
+        case 'activate': return this.armorSel ? this._tapArmorBreak(hit) : this._tapActivate(unitAtHit);
+        case 'move': return this.breakCall ? this._tapDropZone(hit) : this._tapMove(hit, unitAtHit);
         case 'retreat': return this._tapRetreat(hit);
         case 'reinforce':
           if (g.reinforceHexes().some((h) => h.x === hit.x && h.y === hit.y)) { g.placeReinforcement(hit.x, hit.y); return this.after(); }
@@ -110,6 +113,7 @@ export class Controller {
           return undefined;
         case 'strike': return this._tapStrike(unitAtHit);
         case 'medics': return this._tapMedics(unitAtHit);
+        case 'initiativeHit': return this._tapInitiative(unitAtHit);
         case 'equip':
           if (!g.canEquip(unitAtHit)) return undefined;
           if (g.pending.choose) { this.selected = unitAtHit.id; return this.render(); } // l'accessoire se choisit ensuite, avec les boutons
@@ -192,7 +196,7 @@ export class Controller {
     }
     this.bridging = false;
     if (this.selected) {
-      const dest = hit.unitId ? null : this._moves(this.selected).find((m) => m.x === hit.x && m.y === hit.y);
+      const dest = this._moves(this.selected).find((m) => m.x === hit.x && m.y === hit.y && (!hit.unitId || m.board)); // `board` : monter dans une embarcation
       if (dest) {
         const snap = g.serialize(); // pour « Annuler le déplacement » (aucun dé n'est lancé pendant les déplacements)
         if (g.unit(this.selected).activated) g.move(this.selected, dest.x, dest.y);
@@ -304,7 +308,7 @@ export class Controller {
       return;
     }
     try {
-      if (!this._actSpecial(name)) switch (name) {
+      if (!this._actSpecial(name) && !this._actOverlord(name)) switch (name) {
         case 'playCard': break;
         case 'layBridge': this.bridging = !this.bridging; break;
         case 'validate':
@@ -423,8 +427,9 @@ export class Controller {
       this._combatEvent(e, L, FACE, FACE_FR);
       this._specialEvent(e, L, FACE, FACE_FR);
       this._airEvent(e, L, FACE, FACE_FR);
+      this._overlordEvent(e, L, FACE, FACE_FR);
       switch (e.type) {
-        case 'cardPlayed': L(`${this.camp[e.side]} jouent « ${e.card.name} »`); break;
+        case 'cardPlayed': L(`${this.camp[e.side]} jouent « ${e.card.name} »${this._overlordTo(e)}`); break;
         case 'activated': L(`${e.unitIds.length} unité(s) activée(s)`); break;
         case 'move': L(`${this.label(e.unitId)} se déplace`); this.focus = [{ id: e.unitId, kind: 'selected' }, { x: e.from.x, y: e.from.y, kind: 'activated' }]; break;
         case 'attack': {
@@ -442,7 +447,7 @@ export class Controller {
         case 'retreat': L(`${this.label(e.unitId)} bat en retraite`); break;
         case 'takeGround': L(`${this.label(e.unitId)} prend le terrain`); break;
         case 'paradrop': L(`Parachutage des ${this.camp[e.side]} : ${e.created} unité(s) posée(s), ${e.lost} figurine(s) perdue(s)`); break;
-        case 'heroicRoll': L(`Action héroïque : ${e.byType.infantry} infanterie, ${e.byType.armor} blindés, ${e.byType.artillery} artillerie, ${e.star} étoile(s)`); break;
+        case 'heroicRoll': L(`Action héroïque${this._overlordTo(e)} : ${e.byType.infantry} infanterie, ${e.byType.armor} blindés, ${e.byType.artillery} artillerie, ${e.star} étoile(s)`); break;
         case 'equipped': this.labels.set(e.unitId, this._makeLabel(this.game.unit(e.unitId))); L(`${this.label(e.unitId)} : matériel attribué`); break;
         case 'medicsRoll': L(`Médecins & Mécaniciens : ${e.faces.map((f) => FACE[f]).join(' ')}`); this.ui.showDice(e.faces, 0, 0, FACE, FACE_FR, this.view.rollDice?.(e.faces), 'Médecins & Mécaniciens'); break;
         case 'heal': L(`${this.label(e.unitId)} : +${e.gain} figurine(s) (${e.figs})`); if (e.faces) this.ui.showDice(e.faces, e.gain, 0, FACE, FACE_FR, this.view.rollDice?.(e.faces)); break;
@@ -466,7 +471,7 @@ export class Controller {
         case 'resupply': L(`${this.label(e.unitId)} est renforcée : ${e.figs} figurines`); break;
         case 'supportLost': this.labels.set(e.unitId, this._makeLabel(this.game.unit(e.unitId) ?? {})); L(`   ${this.label(e.unitId)} : la figurine de soutien est perdue`); break;
         case 'marked': L(`🎯 ${this.label(e.unitId)} est repérée par l'artillerie lourde (+1 dé)`); break;
-        case 'obstacleRemoved': if (e.reason !== 'blown') L(e.reason === 'petard' ? '💥 Le bunker est détruit' : `Obstacle retiré (${e.obstacle})`); break;
+        case 'obstacleRemoved': if (e.reason !== 'blown') L(e.reason === 'petard' ? '💥 Le bunker est détruit' : `Obstacle retiré (${(OBSTACLES[e.obstacle]?.name ?? e.obstacle).toLowerCase()})`); break;
         case 'victory': L(`🏆 Victoire des ${this.camp[e.side]} !`); break;
         default: break;
       }
@@ -545,6 +550,7 @@ export class Controller {
     this._combatHighlights(hl);
     this._specialHighlights(hl);
     this._airHighlights(hl);
+    this._overlordHighlights(hl);
     if (this.aiBusy()) { // montre où l'IA vient d'agir
       for (const f of this.focus ?? []) {
         const u = f.id ? g.unit(f.id) : f;
@@ -562,6 +568,8 @@ export class Controller {
   /** Texte des ordres de la carte jouée (phase d'activation). */
   orderText() {
     const g = this.game, o = g.orders, r = g.rule ?? {};
+    const ov = this._overlordOrder();
+    if (ov) return ov;
     if (r.byType) {
       const parts = [];
       if (r.byType.infantry) parts.push(`${r.byType.infantry} infanterie`);
@@ -627,6 +635,8 @@ export class Controller {
 
     if (this._describeCombat(d) || this._describeAir(d)) return d;
     if (['play', 'activate', 'move', 'combat', 'takeGround'].includes(g.phase) && !this.calling) this._combatButton(d);
+    if (this._describeOverlord(d)) return d;
+    if (this._describeSpecial(d)) return d;
     switch (g.phase) {
       case 'equip': {
         if (g.pending.choose) { // Funnies : un accessoire au choix par unité
@@ -641,7 +651,9 @@ export class Controller {
         break;
       }
       case 'setupPlace': {
-        const it = g.scenario.setup[g.pending.i], n = g.pending.left;
+        const it = g.setupItem(), n = g.pending.left;
+        const own = { hero: 'Touchez l\'unité d\'infanterie qui reçoit le commandant héroïque.', sandbags: `Avant la bataille : touchez une de vos unités pour lui donner des sacs de sable (${n} restant${n > 1 ? 's' : ''}).`, smoke: `Avant la bataille : touchez des hexagones voisins (bleus) à couvrir de fumée (encore ${n}).`, cargo: 'Le train est en gare : touchez l\'hexagone (bleu) où descend l\'unité transportée.' }[it.kind];
+        if (own) { d.message = own; break; }
         d.message = `Avantage de campagne : touchez un hexagone libre (bleu)${it.kind === 'unit' ? ' de votre ligne de départ' : ''} pour y placer ${{ mines: 'un champ de mines', barbed: 'des barbelés', unit: `votre renfort (${BADGES[it.unit?.badge]?.name ?? TYPE_FR[it.unit?.type]})` }[it.kind]}${n > 1 ? ` (encore ${n})` : ''}.`;
         break;
       }
@@ -683,10 +695,10 @@ export class Controller {
             ? { id: 'none', label: 'Se joue en réaction à l\'adversaire', disabled: true }
             : g.canPlayCard(c) ? { id: 'playSelected', label: 'Jouer cette carte', primary: true }
               : { id: 'none', label: 'Pas jouable maintenant', disabled: true });
-          if (g.canReconAirstrike(g.turn, c)) d.buttons.push({ id: 'playAir', label: g.scenario.rules?.blitz ? 'Jouer en Attaque aérienne (règles de Blitz : 1 dé par hexagone, dans cette section)' : 'Jouer en Attaque aérienne (colline tenue)' });
+          if (g.canReconAirstrike(g.turn, c)) d.buttons.push({ id: 'playAir', label: g.scenario.rules?.airRaids === g.turn ? 'Jouer en Attaque aérienne (raid aérien, dans cette section)' : g.scenario.rules?.blitz ? 'Jouer en Attaque aérienne (règles de Blitz : 1 dé par hexagone, dans cette section)' : 'Jouer en Attaque aérienne (colline tenue)' });
           if (g.canReconBarrage(g.turn, c)) d.buttons.push({ id: 'playBarrage', label: 'Jouer en Tir de barrage (soutien d\'artillerie hors-carte)' });
           this._bridgeButtons(d, c);
-        } else d.message = 'Touchez une carte de Commandement pour la lire, puis « Jouer cette carte ».' + this._specialStatus();
+        } else { d.message = 'Touchez une carte de Commandement pour la lire, puis « Jouer cette carte ».' + this._specialStatus(); this._dropButton(d); }
         if (!g.canPlayAny()) {
           d.message = 'Aucune de vos cartes ne peut être jouée maintenant (Embuscade, ou Contre-attaque sans ordre à copier) : passez votre tour.';
           d.buttons.push({ id: 'passTurn', label: 'Passer le tour', primary: true });
@@ -739,13 +751,14 @@ export class Controller {
         break;
       }
       case 'activate': {
+        if (this._describeArmorBreak(d)) break;
         const must = this.mustChooseUnit();
         if (!must && !this.chosen.size) { // aucune unité activable avec cette carte : on laisse continuer
-          d.message = `« ${g.playedCard.name} » : aucune unité ne peut recevoir d'ordre avec cette carte.`;
+          d.message = `${this._overlordWho()}« ${g.playedCard.name} » : aucune unité ne peut recevoir d'ordre avec cette carte.`;
           d.buttons.push({ id: 'validate', label: 'Continuer sans activer d\'unité', primary: true });
           break;
         }
-        d.message = `« ${g.playedCard.name} » : ${this.orderText()}. Touchez les unités à activer (${this.chosen.size} choisie(s)).`;
+        d.message = `${this._overlordWho()}« ${g.playedCard.name} » : ${this.orderText()}. Touchez les unités à activer (${this.chosen.size} choisie(s)).`;
         d.buttons.push({ id: 'validate', label: must ? 'Choisissez au moins une unité' : `Valider l'activation (${this.chosen.size})`, primary: true, disabled: must });
         d.buttons.push({ id: 'selectAll', label: 'Tout sélectionner' });
         break;
@@ -772,7 +785,7 @@ export class Controller {
           if (this.bridging) d.message = 'Pont : touchez l\'hexagone de rivière (vert) où le poser. L\'unité ne combattra pas ce tour-ci.';
           d.buttons.push({ id: 'layBridge', label: this.bridging ? 'Ne pas poser le pont' : 'Poser le pont', primary: !this.bridging });
         }
-        if (this.selected && g.canExit(g.unit(this.selected))) { const pays = g.exitScores(g.unit(this.selected)); d.buttons.push({ id: 'exitBoard', label: `Quitter le plateau par ce bord (${pays ? 'médaille' : 'sans médaille'})`, primary: pays }); }
+        if (this.selected && g.canExit(g.unit(this.selected))) { const pays = g.exitScores(g.unit(this.selected)); d.buttons.push({ id: 'exitBoard', label: g.isCraft(g.unit(this.selected)) ? 'Évacuer les soldats à bord (médaille)' : `Quitter le plateau par ce bord (${pays ? 'médaille' : 'sans médaille'})`, primary: pays }); }
         this._specialButtons(d);
         if (this.moveUndo.length) d.buttons.push({ id: 'undoMove', label: 'Annuler le dernier déplacement' });
         d.buttons.push({ id: 'endMove', label: 'Fin des déplacements → Combat', primary: true });
@@ -848,3 +861,4 @@ export class Controller {
 installCombatUi(Controller);
 installSpecialUi(Controller);
 installAirUi(Controller);
+installOverlordUi(Controller);

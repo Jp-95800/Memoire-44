@@ -1,0 +1,380 @@
+{
+ "id": "wittmann",
+ "name": "Le dernier combat de Wittmann — 7-13 août 1944",
+ "source": "Mémoire 44 — Campaign Book vol. 1 (en anglais), scénario 12 / 4085, p. 40. Carte relevée sur une grille, comptes conformes à la légende.",
+ "board": "campagne",
+ "sides": {
+  "allies": {
+   "name": "Canadiens",
+   "adj": "canadienne"
+  },
+  "axis": {
+   "name": "Allemands",
+   "adj": "allemande"
+  }
+ },
+ "modules": {
+  "required": [],
+  "optional": []
+ },
+ "firstPlayer": "allies",
+ "medalsToWin": 6,
+ "handSize": {
+  "axis": 5,
+  "allies": 5
+ },
+ "homeEdge": {
+  "allies": "bottom",
+  "axis": "top"
+ },
+ "objectives": [
+  {
+   "id": "cote-195",
+   "name": "Cote 195",
+   "side": "allies",
+   "x": 23,
+   "y": 1,
+   "medals": 1,
+   "permanent": false
+  },
+  {
+   "id": "potigny",
+   "name": "Potigny",
+   "side": "allies",
+   "x": 20,
+   "y": 0,
+   "medals": 1,
+   "permanent": false
+  }
+ ],
+ "zoneObjectives": [],
+ "rules": {
+  "night": {
+   "side": "allies"
+  }
+ },
+ "briefing": {
+  "axis": [
+   "Vos dernières réserves barrent la route de Falaise.",
+   "Vous prenez 5 cartes de Commandement.",
+   "Les Tigres de Wittmann (4 chars, en haut à gauche) ignorent le premier drapeau.",
+   "Potigny et la cote 195 : 1 médaille chacun pour l'ennemi tant qu'il les occupe.",
+   "Bataille de nuit : on ne voit d'abord que l'hexagone voisin ; à chaque tour de l'adversaire, 4 dés sont lancés et chaque étoile ajoute 1 hexagone de vue.",
+   "Élite (écusson) : infanterie, 2 hexagones et combat ; blindés, 4 chars.",
+   "Arme antichar : l'unité bouge ou combat, et une étoile touche aussi les blindés."
+  ],
+  "allies": [
+   "Attaquez de nuit, l'infanterie portée par des blindés.",
+   "Vous prenez 5 cartes de Commandement. Vous jouez en premier.",
+   "Potigny et la cote 195 : 1 médaille chacun tant que vous les occupez.",
+   "Bataille de nuit : on ne voit d'abord que l'hexagone voisin ; à chacun de vos tours, 4 dés sont lancés et chaque étoile ajoute 1 hexagone de vue.",
+   "Élite (écusson) : infanterie, 2 hexagones et combat ; blindés, 4 chars."
+  ]
+ },
+ "victory": "6 médailles. Cote 195 et Potigny : 1 médaille chacun pour les Alliés tant qu'ils les occupent.",
+ "front": "ouest",
+ "year": 1944,
+ "hexes": [
+  {
+   "x": 20,
+   "y": 0,
+   "terrain": "village"
+  },
+  {
+   "x": 7,
+   "y": 1,
+   "terrain": "hill"
+  },
+  {
+   "x": 13,
+   "y": 1,
+   "terrain": "forest"
+  },
+  {
+   "x": 23,
+   "y": 1,
+   "terrain": "hill"
+  },
+  {
+   "x": 16,
+   "y": 2,
+   "terrain": "village"
+  },
+  {
+   "x": 24,
+   "y": 2,
+   "obstacles": [
+    "sandbags"
+   ]
+  },
+  {
+   "x": 9,
+   "y": 3,
+   "terrain": "forest"
+  },
+  {
+   "x": 17,
+   "y": 3,
+   "obstacles": [
+    "sandbags"
+   ]
+  },
+  {
+   "x": 2,
+   "y": 4,
+   "terrain": "forest"
+  },
+  {
+   "x": 4,
+   "y": 4,
+   "terrain": "forest"
+  },
+  {
+   "x": 10,
+   "y": 4,
+   "terrain": "village",
+   "obstacles": [
+    "sandbags"
+   ]
+  },
+  {
+   "x": 20,
+   "y": 4,
+   "terrain": "village",
+   "obstacles": [
+    "sandbags"
+   ]
+  },
+  {
+   "x": 24,
+   "y": 4,
+   "terrain": "river"
+  },
+  {
+   "x": 1,
+   "y": 5,
+   "terrain": "forest",
+   "obstacles": [
+    "sandbags"
+   ]
+  },
+  {
+   "x": 5,
+   "y": 5,
+   "terrain": "village",
+   "obstacles": [
+    "sandbags"
+   ]
+  },
+  {
+   "x": 15,
+   "y": 5,
+   "terrain": "village",
+   "obstacles": [
+    "sandbags"
+   ]
+  },
+  {
+   "x": 23,
+   "y": 5,
+   "terrain": "river"
+  },
+  {
+   "x": 24,
+   "y": 6,
+   "terrain": "river"
+  }
+ ],
+ "units": [
+  {
+   "id": "g1",
+   "side": "axis",
+   "type": "armor",
+   "x": 2,
+   "y": 0,
+   "badge": "elite",
+   "figs": 4,
+   "ignoreFlag": true
+  },
+  {
+   "id": "g2",
+   "side": "axis",
+   "type": "armor",
+   "x": 10,
+   "y": 0
+  },
+  {
+   "id": "g3",
+   "side": "axis",
+   "type": "infantry",
+   "x": 13,
+   "y": 1,
+   "badge": "at1941"
+  },
+  {
+   "id": "g4",
+   "side": "axis",
+   "type": "infantry",
+   "x": 17,
+   "y": 3,
+   "badge": "at1941"
+  },
+  {
+   "id": "g5",
+   "side": "axis",
+   "type": "artillery",
+   "x": 23,
+   "y": 1
+  },
+  {
+   "id": "g6",
+   "side": "axis",
+   "type": "infantry",
+   "x": 24,
+   "y": 2
+  },
+  {
+   "id": "g7",
+   "side": "axis",
+   "type": "infantry",
+   "x": 10,
+   "y": 4
+  },
+  {
+   "id": "g8",
+   "side": "axis",
+   "type": "infantry",
+   "x": 20,
+   "y": 4
+  },
+  {
+   "id": "g9",
+   "side": "axis",
+   "type": "infantry",
+   "x": 1,
+   "y": 5
+  },
+  {
+   "id": "g10",
+   "side": "axis",
+   "type": "infantry",
+   "x": 5,
+   "y": 5
+  },
+  {
+   "id": "g11",
+   "side": "axis",
+   "type": "infantry",
+   "x": 15,
+   "y": 5
+  },
+  {
+   "id": "a1",
+   "side": "allies",
+   "type": "infantry",
+   "x": 1,
+   "y": 7,
+   "nation": "gb"
+  },
+  {
+   "id": "a2",
+   "side": "allies",
+   "type": "infantry",
+   "x": 3,
+   "y": 7,
+   "nation": "gb"
+  },
+  {
+   "id": "a3",
+   "side": "allies",
+   "type": "infantry",
+   "x": 5,
+   "y": 7,
+   "nation": "gb"
+  },
+  {
+   "id": "a4",
+   "side": "allies",
+   "type": "infantry",
+   "x": 14,
+   "y": 8,
+   "nation": "gb"
+  },
+  {
+   "id": "a5",
+   "side": "allies",
+   "type": "infantry",
+   "x": 18,
+   "y": 8,
+   "nation": "gb"
+  },
+  {
+   "id": "a6",
+   "side": "allies",
+   "type": "infantry",
+   "x": 11,
+   "y": 7,
+   "nation": "gb",
+   "badge": "elite"
+  },
+  {
+   "id": "a7",
+   "side": "allies",
+   "type": "infantry",
+   "x": 13,
+   "y": 7,
+   "nation": "gb",
+   "badge": "elite"
+  },
+  {
+   "id": "a8",
+   "side": "allies",
+   "type": "infantry",
+   "x": 19,
+   "y": 7,
+   "nation": "gb",
+   "badge": "elite"
+  },
+  {
+   "id": "a9",
+   "side": "allies",
+   "type": "infantry",
+   "x": 21,
+   "y": 7,
+   "nation": "gb",
+   "badge": "elite"
+  },
+  {
+   "id": "a10",
+   "side": "allies",
+   "type": "armor",
+   "x": 0,
+   "y": 8,
+   "nation": "gb"
+  },
+  {
+   "id": "a11",
+   "side": "allies",
+   "type": "armor",
+   "x": 6,
+   "y": 8,
+   "nation": "gb"
+  },
+  {
+   "id": "a12",
+   "side": "allies",
+   "type": "armor",
+   "x": 12,
+   "y": 8,
+   "nation": "gb"
+  },
+  {
+   "id": "a13",
+   "side": "allies",
+   "type": "armor",
+   "x": 22,
+   "y": 8,
+   "nation": "gb"
+  }
+ ]
+}

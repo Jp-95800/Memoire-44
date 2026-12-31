@@ -1,0 +1,543 @@
+{
+ "id": "ponts-louga",
+ "name": "Les ponts de la Louga — juillet 1941",
+ "source": "Mémoire 44 — Campaign Book vol. 1 (en anglais), scénario 44 / 4081, p. 101. Carte relevée sur une grille, comptes conformes à la légende.",
+ "board": "campagne",
+ "sides": {
+  "allies": {
+   "name": "Soviétiques",
+   "adj": "soviétique"
+  },
+  "axis": {
+   "name": "Allemands",
+   "adj": "allemande"
+  }
+ },
+ "modules": {
+  "required": [],
+  "optional": []
+ },
+ "firstPlayer": "axis",
+ "medalsToWin": 5,
+ "handSize": {
+  "axis": 5,
+  "allies": 4
+ },
+ "homeEdge": {
+  "allies": "bottom",
+  "axis": "top"
+ },
+ "objectives": [
+  {
+   "id": "base",
+   "name": "Base aérienne",
+   "side": "axis",
+   "x": 19,
+   "y": 5,
+   "medals": 1,
+   "permanent": false
+  },
+  {
+   "id": "pont-1",
+   "name": "Pont de Sabsk",
+   "side": "allies",
+   "x": 2,
+   "y": 2,
+   "medals": 1,
+   "permanent": false
+  },
+  {
+   "id": "pont-2",
+   "name": "Pont d'Ivanovskoïe",
+   "side": "allies",
+   "x": 13,
+   "y": 1,
+   "medals": 1,
+   "permanent": false
+  }
+ ],
+ "zoneObjectives": [],
+ "rules": {
+  "blitz": true,
+  "commissar": "allies",
+  "riverLinks": [
+   [
+    22,
+    2,
+    24,
+    2
+   ]
+  ],
+  "train": {
+   "side": "allies",
+   "line": [
+    [
+     23,
+     3
+    ],
+    [
+     22,
+     4
+    ],
+    [
+     21,
+     5
+    ],
+    [
+     20,
+     6
+    ],
+    [
+     18,
+     6
+    ],
+    [
+     16,
+     6
+    ],
+    [
+     15,
+     7
+    ],
+    [
+     14,
+     8
+    ]
+   ],
+   "station": [
+    21,
+    5
+   ],
+   "cargo": [
+    {
+     "type": "infantry"
+    },
+    {
+     "type": "infantry"
+    }
+   ]
+  }
+ },
+ "briefing": {
+  "axis": [
+   "Vos Brandebourgeois ont surpris le pont d'Ivanovskoïe : passez la Louga.",
+   "Vous prenez 5 cartes de Commandement. Vous jouez en premier.",
+   "La base aérienne : 1 médaille tant que vous l'occupez.",
+   "Les deux ponts : 1 médaille chacun pour l'ennemi tant qu'il les occupe.",
+   "Blitz : une Reconnaissance peut se jouer en Attaque aérienne dans sa section (1 dé par hexagone).",
+   "Élite (écusson) : infanterie, 2 hexagones et combat ; blindés, 4 chars."
+  ],
+  "allies": [
+   "Reprenez les ponts de la Louga.",
+   "Vous prenez 4 cartes de Commandement.",
+   "Les deux ponts : 1 médaille chacun tant que vous les occupez.",
+   "La base aérienne : 1 médaille pour l'ennemi tant qu'il l'occupe.",
+   "Votre train de ravitaillement roule de 1 à 3 hexagones sur la voie ; à la gare, les unités transportées descendent.",
+   "Commissaire politique : la carte jouée passe d'abord sous le commissaire et ne sert qu'au tour suivant (sauf Reconnaissance et Contre-attaque).",
+   "Blitz : vos blindés ne se déplacent que de 2 hexagones."
+  ]
+ },
+ "victory": "5 médailles. Base aérienne : 1 médaille pour l'Axe ; chaque pont : 1 médaille pour les Alliés ; tant qu'ils les occupent.",
+ "front": "est",
+ "year": 1941,
+ "hexes": [
+  {
+   "x": 7,
+   "y": 1,
+   "terrain": "river"
+  },
+  {
+   "x": 9,
+   "y": 1,
+   "terrain": "river"
+  },
+  {
+   "x": 11,
+   "y": 1,
+   "terrain": "river"
+  },
+  {
+   "x": 13,
+   "y": 1,
+   "terrain": "river",
+   "obstacles": [
+    "bridge"
+   ]
+  },
+  {
+   "x": 15,
+   "y": 1,
+   "terrain": "river"
+  },
+  {
+   "x": 17,
+   "y": 1,
+   "terrain": "river"
+  },
+  {
+   "x": 0,
+   "y": 2,
+   "terrain": "river"
+  },
+  {
+   "x": 2,
+   "y": 2,
+   "terrain": "river",
+   "obstacles": [
+    "bridge"
+   ]
+  },
+  {
+   "x": 4,
+   "y": 2,
+   "terrain": "river"
+  },
+  {
+   "x": 6,
+   "y": 2,
+   "terrain": "river"
+  },
+  {
+   "x": 10,
+   "y": 2,
+   "terrain": "forest"
+  },
+  {
+   "x": 14,
+   "y": 2,
+   "terrain": "village"
+  },
+  {
+   "x": 18,
+   "y": 2,
+   "terrain": "river"
+  },
+  {
+   "x": 20,
+   "y": 2,
+   "terrain": "river"
+  },
+  {
+   "x": 22,
+   "y": 2,
+   "terrain": "river"
+  },
+  {
+   "x": 24,
+   "y": 2,
+   "terrain": "village",
+   "obstacles": [
+    "sandbags"
+   ]
+  },
+  {
+   "x": 1,
+   "y": 3,
+   "terrain": "village"
+  },
+  {
+   "x": 17,
+   "y": 3,
+   "terrain": "marsh"
+  },
+  {
+   "x": 21,
+   "y": 3,
+   "terrain": "forest"
+  },
+  {
+   "x": 23,
+   "y": 3,
+   "terrain": "rail"
+  },
+  {
+   "x": 4,
+   "y": 4,
+   "terrain": "marsh"
+  },
+  {
+   "x": 6,
+   "y": 4,
+   "terrain": "marsh"
+  },
+  {
+   "x": 8,
+   "y": 4,
+   "terrain": "forest"
+  },
+  {
+   "x": 14,
+   "y": 4,
+   "terrain": "marsh"
+  },
+  {
+   "x": 16,
+   "y": 4,
+   "terrain": "forest"
+  },
+  {
+   "x": 18,
+   "y": 4,
+   "terrain": "forest"
+  },
+  {
+   "x": 22,
+   "y": 4,
+   "terrain": "rail"
+  },
+  {
+   "x": 24,
+   "y": 4,
+   "terrain": "rail"
+  },
+  {
+   "x": 1,
+   "y": 5,
+   "terrain": "forest"
+  },
+  {
+   "x": 7,
+   "y": 5,
+   "terrain": "forest"
+  },
+  {
+   "x": 19,
+   "y": 5,
+   "terrain": "airfield"
+  },
+  {
+   "x": 21,
+   "y": 5,
+   "terrain": "station",
+   "rail": true
+  },
+  {
+   "x": 23,
+   "y": 5,
+   "terrain": "forest"
+  },
+  {
+   "x": 4,
+   "y": 6,
+   "terrain": "forest"
+  },
+  {
+   "x": 10,
+   "y": 6,
+   "terrain": "forest"
+  },
+  {
+   "x": 12,
+   "y": 6,
+   "terrain": "forest"
+  },
+  {
+   "x": 16,
+   "y": 6,
+   "terrain": "rail"
+  },
+  {
+   "x": 18,
+   "y": 6,
+   "terrain": "rail"
+  },
+  {
+   "x": 20,
+   "y": 6,
+   "terrain": "rail"
+  },
+  {
+   "x": 15,
+   "y": 7,
+   "terrain": "rail"
+  },
+  {
+   "x": 14,
+   "y": 8,
+   "terrain": "rail"
+  }
+ ],
+ "units": [
+  {
+   "id": "g1",
+   "side": "axis",
+   "type": "infantry",
+   "x": 10,
+   "y": 0,
+   "badge": "elite"
+  },
+  {
+   "id": "g2",
+   "side": "axis",
+   "type": "infantry",
+   "x": 20,
+   "y": 0,
+   "badge": "elite"
+  },
+  {
+   "id": "g3",
+   "side": "axis",
+   "type": "infantry",
+   "x": 3,
+   "y": 1,
+   "badge": "elite"
+  },
+  {
+   "id": "g4",
+   "side": "axis",
+   "type": "infantry",
+   "x": 5,
+   "y": 1,
+   "badge": "elite"
+  },
+  {
+   "id": "g5",
+   "side": "axis",
+   "type": "infantry",
+   "x": 19,
+   "y": 1,
+   "badge": "elite"
+  },
+  {
+   "id": "g6",
+   "side": "axis",
+   "type": "infantry",
+   "x": 14,
+   "y": 0,
+   "badge": "brandenburg"
+  },
+  {
+   "id": "g7",
+   "side": "axis",
+   "type": "armor",
+   "x": 2,
+   "y": 0
+  },
+  {
+   "id": "g8",
+   "side": "axis",
+   "type": "armor",
+   "x": 8,
+   "y": 0
+  },
+  {
+   "id": "g9",
+   "side": "axis",
+   "type": "armor",
+   "x": 12,
+   "y": 0
+  },
+  {
+   "id": "g10",
+   "side": "axis",
+   "type": "armor",
+   "x": 18,
+   "y": 0
+  },
+  {
+   "id": "a1",
+   "side": "allies",
+   "type": "infantry",
+   "x": 24,
+   "y": 2,
+   "nation": "ru"
+  },
+  {
+   "id": "a2",
+   "side": "allies",
+   "type": "infantry",
+   "x": 10,
+   "y": 6,
+   "nation": "ru"
+  },
+  {
+   "id": "a3",
+   "side": "allies",
+   "type": "infantry",
+   "x": 12,
+   "y": 6,
+   "nation": "ru"
+  },
+  {
+   "id": "a4",
+   "side": "allies",
+   "type": "infantry",
+   "x": 1,
+   "y": 7,
+   "nation": "ru"
+  },
+  {
+   "id": "a5",
+   "side": "allies",
+   "type": "infantry",
+   "x": 3,
+   "y": 7,
+   "nation": "ru"
+  },
+  {
+   "id": "a6",
+   "side": "allies",
+   "type": "infantry",
+   "x": 8,
+   "y": 8,
+   "nation": "ru"
+  },
+  {
+   "id": "a7",
+   "side": "allies",
+   "type": "infantry",
+   "x": 10,
+   "y": 8,
+   "nation": "ru"
+  },
+  {
+   "id": "a8",
+   "side": "allies",
+   "type": "infantry",
+   "x": 22,
+   "y": 8,
+   "nation": "ru"
+  },
+  {
+   "id": "a9",
+   "side": "allies",
+   "type": "armor",
+   "x": 13,
+   "y": 7,
+   "nation": "ru"
+  },
+  {
+   "id": "a10",
+   "side": "allies",
+   "type": "armor",
+   "x": 0,
+   "y": 8,
+   "nation": "ru"
+  },
+  {
+   "id": "a11",
+   "side": "allies",
+   "type": "armor",
+   "x": 24,
+   "y": 8,
+   "nation": "ru"
+  },
+  {
+   "id": "a12",
+   "side": "allies",
+   "type": "artillery",
+   "x": 6,
+   "y": 8,
+   "nation": "ru"
+  },
+  {
+   "id": "train",
+   "side": "allies",
+   "type": "artillery",
+   "x": 15,
+   "y": 7,
+   "badge": "train"
+  }
+ ],
+ "note": "Si le wagon est détruit avant la gare, l'unité qu'il transporte est perdue, sans médaille (le livret ne le précise pas)."
+}

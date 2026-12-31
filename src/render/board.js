@@ -104,7 +104,7 @@ export class BoardView {
         s.rotation.y = r() * 3; s.raycast = () => {}; g.add(s);
       }
     }
-    const flat = (w, l, color, ang, off = 0, y = 0.012) => {
+    const flat = (w, l, color, ang, off = 0, y = 0.012 + groundY(t === 'hill' ? t : '')) => {
       const m = new THREE.Mesh(new THREE.BoxGeometry(w, 0.02, l), this.mat(color));
       m.rotation.y = -rad(ang) + Math.PI / 2;
       m.position.set(Math.cos(rad(ang)) * off, y, Math.sin(rad(ang)) * off);
@@ -115,18 +115,19 @@ export class BoardView {
     if (isRail(h.x, h.y)) { // voie ferrée : ballast, traverses et deux rails
       const angs = DIRS.filter(([dx, dy]) => isRail(h.x + dx, h.y + dy)).map((d) => d[2]);
       if (angs.length === 1) { const out = this._wayOut(h, angs[0]); if (out !== undefined) angs.push(out); }
+      const up = cell.railBridge ? 0.13 : 0; // la voie passe sur le tablier du pont
       for (const a of angs.length ? angs : [90, 270]) {
-        flat(0.3, 0.9, '#8c8577', a, 0.43, 0.014);
-        for (let i = 0; i < 4; i++) flat(0.36, 0.06, '#5a4630', a, 0.12 + i * 0.22, 0.03);
+        flat(0.3, 0.9, '#8c8577', a, 0.43, 0.014 + up);
+        for (let i = 0; i < 4; i++) flat(0.36, 0.06, '#5a4630', a, 0.12 + i * 0.22, 0.03 + up);
         for (const off of [-0.08, 0.08]) {
           const r = new THREE.Mesh(new THREE.BoxGeometry(0.025, 0.03, 0.9), this.mat('#3a3a3a'));
           r.rotation.y = -rad(a) + Math.PI / 2;
-          r.position.set(Math.cos(rad(a)) * 0.43 - Math.sin(rad(a)) * off, 0.045, Math.sin(rad(a)) * 0.43 + Math.cos(rad(a)) * off);
+          r.position.set(Math.cos(rad(a)) * 0.43 - Math.sin(rad(a)) * off, 0.045 + up, Math.sin(rad(a)) * 0.43 + Math.cos(rad(a)) * off);
           r.raycast = () => {}; g.add(r);
         }
       }
     }
-    if (t === 'road' || t === 'railRoad') {
+    if (t === 'road' || t === 'railRoad' || (t === 'hill' && cell.road)) {
       const col = this.winter ? '#b9c3c9' : this.desert ? '#a77f4c' : '#9b7d55';
       // seulement vers les hexagones de la même route, ponts compris (voir Game._roadLinked)
       const angs = DIRS.filter(([dx, dy]) => this.game._roadLinked(h, { x: h.x + dx, y: h.y + dy })).map((d) => d[2]);
@@ -139,7 +140,7 @@ export class BoardView {
       for (const [x, y, ox, oy] of this.game.scenario.rules?.roadExits ?? []) if (x === h.x && y === h.y) angs.push(DIRS.find(([dx, dy]) => dx === ox - x && dy === oy - y)[2]);
       for (const a of angs.length ? angs : [0, 180]) flat(0.34, 0.9, col, a, 0.43);
       const hub = new THREE.Mesh(new THREE.CylinderGeometry(0.19, 0.19, 0.02, 12), this.mat(col));
-      hub.position.y = 0.013; hub.raycast = () => {}; g.add(hub);
+      hub.position.y = 0.013 + groundY(t); hub.raycast = () => {}; g.add(hub);
     } else if (t === 'airfield') {
       const col = this.desert ? '#b39c74' : '#8d8b82';
       const strips = cell.runways ?? [0, 60];
@@ -355,9 +356,11 @@ export class BoardView {
     if (t === 'estuary') return this._waterTile(h, 'tile_sea_shore', { stream: mouth.length ? mouth : null, openEdge: true, bank: 'SAND', side: 'SAND_DARK' }) ?? tile('tile_pond');
     if (t === 'beach' || t === 'coast') return tile('tile_beach', Math.floor(hash(h.x, h.y) * 6) * 60);
     if (t === 'river' || t === 'frozenRiver') {
-      // `rules.riverBreaks` : hexagones de rivière voisins que le cours d'eau dessiné ne relie pas
-      const cut = (x, y) => this.game.scenario.rules?.riverBreaks?.some(([a, b, c, d]) => (a === h.x && b === h.y && c === x && d === y) || (c === h.x && d === h.y && a === x && b === y));
-      const a = DIRS.filter(([dx, dy]) => WATERISH.has(this.game.board.get(key(h.x + dx, h.y + dy))?.terrain) && !cut(h.x + dx, h.y + dy)).map((d) => d[2]);
+      // `rules.riverBreaks` : hexagones de rivière voisins que le cours d'eau dessiné ne relie pas ;
+      // `rules.riverLinks` : hexagone sans eau (village sur la rivière) vers lequel le cours d'eau continue
+      const pair = (list, x, y) => !!list?.some(([a, b, c, d]) => (a === h.x && b === h.y && c === x && d === y) || (c === h.x && d === h.y && a === x && b === y));
+      const r = this.game.scenario.rules, cut = (x, y) => pair(r?.riverBreaks, x, y);
+      const a = DIRS.filter(([dx, dy]) => (WATERISH.has(this.game.board.get(key(h.x + dx, h.y + dy))?.terrain) && !cut(h.x + dx, h.y + dy)) || pair(r?.riverLinks, h.x + dx, h.y + dy)).map((d) => d[2]);
       const pool = () => this._waterTile(h, 'tile_pond', this.big ? { stream: a } : {}); // grand plateau : filet d'eau, pas de bassin
       if (!a.length) return tile('tile_pond');
       if (a.length === 1) { // la rivière sort du plateau (tout droit de préférence) ; sinon elle finit là, en petit bassin
@@ -507,8 +510,9 @@ export class BoardView {
 
   _sectionLines() {
     // pointillé rouge entre les sections (x = 7 et x = 17 sur le plateau habituel)
-    const mat = this.mat('#c0392b');
-    for (const x of sectionLines(this.game.dims)) {
+    const overlord = this.game.ov ? [7, 25, 43] : []; // Overlord : chaque général commande deux sections, séparées par une ligne claire
+    for (const x of [...sectionLines(this.game.dims), ...overlord]) {
+      const mat = this.mat(overlord.includes(x) ? '#e9dfc4' : '#c0392b');
       const px = x * (Math.sqrt(3) / 2);
       for (let z = -0.9; z <= (this.game.rows - 1) * 1.5 + 0.9; z += 0.45) {
         const m = new THREE.Mesh(new THREE.BoxGeometry(0.07, 0.03, 0.22), mat);
@@ -656,7 +660,8 @@ export class BoardView {
   /** Angle (autour de l'axe vertical) du pont de l'hexagone x,y : perpendiculaire à la rivière voisine. */
   bridgeAngle(x, y) {
     const offs = [[2, 0], [-2, 0], [1, 1], [-1, 1], [1, -1], [-1, -1]];
-    const road = this.game.cell(x, y).road ? offs.filter(([dx, dy]) => this.game._roadLinked({ x, y }, { x: x + dx, y: y + dy })) : [];
+    const road = this.game.cell(x, y).road ? offs.filter(([dx, dy]) => this.game._roadLinked({ x, y }, { x: x + dx, y: y + dy }))
+      : this.game.cell(x, y).railBridge ? offs.filter(([dx, dy]) => { const c = this.game.cell(x + dx, y + dy); return !!c && (c.rail || ['rail', 'railRoad'].includes(c.terrain)); }) : [];
     if (road.length) { // pont d'une route : dans le sens de la route
       const [a, b = [0, 0]] = road;
       return Math.atan2((a[0] - b[0]) * Math.sqrt(3) / 2, (a[1] - b[1]) * 1.5);
@@ -690,9 +695,17 @@ export class BoardView {
     const arrow = new THREE.ConeGeometry(0.2, 0.42, 3).rotateX(Math.PI / 2);
     const mid = maxXOf(this.game.dims) / 2;
     const sideways = ex.hexes.length > 1 && new Set(ex.hexes.map(([x]) => x < mid)).size === 1 && ex.hexes.every(([x]) => x < 2 || x > 2 * mid - 2); // toutes sur le même côté
+    const rings = [], arrows = new Map(), many = !ex.once && ex.hexes.length > 4; // aucune sortie à effacer : un seul dessin
     for (const [x, y] of ex.hexes) {
       const p = hexWorld(x, y);
       const gy = groundY(this.game.cell(x, y).terrain) + 0.03;
+      if (many) {
+        const [ox, oz] = sideways ? [x < mid ? -1 : 1, 0] : y === 0 ? [0, -1] : y === this.game.rows - 1 ? [0, 1] : x < mid ? [-1, 0] : [1, 0], dir = `${ox},${oz}`;
+        rings.push([p.x, gy, p.z]);
+        if (!arrows.has(dir)) arrows.set(dir, []);
+        arrows.get(dir).push([p.x + ox * 0.6, gy + 0.02, p.z + oz * 0.6]);
+        continue;
+      }
       const r = new THREE.Mesh(ring, mat); r.position.set(p.x, gy, p.z); r.raycast = () => {}; this.group.add(r);
       const a = new THREE.Mesh(arrow, mat); // pointe vers le bord du plateau (haut, bas, sinon gauche ou droite)
       const [ox, oz] = sideways ? [x < mid ? -1 : 1, 0] : y === 0 ? [0, -1] : y === this.game.rows - 1 ? [0, 1] : x < mid ? [-1, 0] : [1, 0];
@@ -700,6 +713,16 @@ export class BoardView {
       a.position.set(p.x + ox * 0.6, gy + 0.02, p.z + oz * 0.6); a.scale.y = 0.15; a.raycast = () => {}; this.group.add(a);
       this._exitMarks.set(key(x, y), [r, a]);
     }
+    if (rings.length) this.group.add(this._instances(ring, mat, rings));
+    for (const [dir, at] of arrows) { const [ox, oz] = dir.split(',').map(Number); this.group.add(this._instances(arrow.clone().scale(1, 0.15, 1).rotateY(Math.atan2(ox, oz)), mat, at)); }
+  }
+
+  /** La même forme posée à plusieurs endroits, en un seul dessin (téléphone). */
+  _instances(geo, mat, at) {
+    const m = new THREE.InstancedMesh(geo, mat, at.length), M = new THREE.Matrix4();
+    at.forEach(([x, y, z], i) => m.setMatrixAt(i, M.makeTranslation(x, y, z)));
+    m.raycast = () => {}; m.frustumCulled = false;
+    return m;
   }
 
   /** Icônes de barge : anneau clair sur les hexagones où reviennent les barges vides. */
@@ -727,16 +750,12 @@ export class BoardView {
     const SIDE = { allies: '#5b9a35', axis: '#6d84b0' };
     this._objRing ??= new THREE.RingGeometry(0.83, 0.95, 6, 1, Math.PI / 2).rotateX(-Math.PI / 2);
     this._objMat ??= new THREE.MeshBasicMaterial({ color: '#f2c94c', transparent: true, opacity: 0.9, depthWrite: false, side: THREE.DoubleSide });
+    // tous les contours en un seul dessin (Hauteurs de Seelow : 36 hexagones)
+    const ringed = new Map(objectives.flatMap((o) => o.hexes ?? [{ x: o.x, y: o.y }]).map((h) => [key(h.x, h.y), h]));
+    if (ringed.size) this.objGroup.add(this._instances(this._objRing, this._objMat, [...ringed.values()].map((h) => { const p = hexWorld(h.x, h.y); return [p.x, groundY(this.game.cell(h.x, h.y).terrain) + 0.02, p.z]; })));
     const taken = new Set(); // deux médailles sur le même hexagone (zone disputée) : côte à côte
     for (const o of objectives) {
       const hexes = o.hexes ?? [{ x: o.x, y: o.y }];
-      for (const h of hexes) {
-        const ring = new THREE.Mesh(this._objRing, this._objMat);
-        const p = hexWorld(h.x, h.y);
-        ring.position.set(p.x, groundY(this.game.cell(h.x, h.y).terrain) + 0.02, p.z);
-        ring.raycast = () => {};
-        this.objGroup.add(ring);
-      }
       // une seule médaille par objectif : sur l'hexagone de la zone le plus proche de son centre
       const cx = hexes.reduce((n, h) => n + h.x, 0) / hexes.length, cy = hexes.reduce((n, h) => n + h.y, 0) / hexes.length;
       const h = [...hexes].sort((a, b) => Math.hypot(a.x - cx, (a.y - cy) * 1.7) - Math.hypot(b.x - cx, (b.y - cy) * 1.7))[0];
@@ -766,7 +785,8 @@ export class BoardView {
     const marks = Object.values(game.marks ?? {}), entries = game.scenario.rules?.reinforcements ?? {};
     const crew = game.units.filter((u) => u.hero || u.boat).map((u) => [u.x, u.y, !!u.hero, !!u.boat]); // commandant héroïque, canots
     const hidden = game.units.filter((u) => u.camo || u.rooted).map((u) => [u.x, u.y, !!u.rooted]); // unités camouflées, positions dissimulées
-    const sig = JSON.stringify([hidden, crew, game.villages, marks, !!entries.allies, !!entries.axis]);
+    const smoke = game.special?.smoke ?? [];
+    const sig = JSON.stringify([smoke, hidden, crew, game.villages, marks, !!entries.allies, !!entries.axis]);
     if (sig === this._ctlSig) return;
     this._ctlSig = sig;
     if (!this.ctlGroup) { this.ctlGroup = new THREE.Group(); this.group.add(this.ctlGroup); }
@@ -797,6 +817,11 @@ export class BoardView {
       const a = (i / 9) * Math.PI * 2, r = 0.62 + (i % 3) * 0.05;
       const m = add(this._ctlGeo.leaf, rooted ? '#b98a3a' : i % 2 ? '#9bbf3c' : '#5f8f24', { x, y }, Math.cos(a) * r, 0.3, Math.sin(a) * r);
       m.rotation.set(Math.sin(a) * 0.5, a, -Math.cos(a) * 0.5);
+    }
+    this._ctlGeo.puff ??= new THREE.IcosahedronGeometry(0.34, 1);
+    for (const h of smoke) for (let i = 0; i < 7; i++) { // écran de fumée ; plus clair avant de disparaître
+      const a = (i / 6) * Math.PI * 2, m = add(this._ctlGeo.puff, h.turns ? '#dfe3e6' : '#aeb5ba', h, i ? Math.cos(a) * 0.55 : 0, i ? 0.35 + (i % 2) * 0.25 : 0.8, i ? Math.sin(a) * 0.55 : 0);
+      m.scale.setScalar(h.turns ? 0.75 : 1.05);
     }
     for (const t of marks) this._ctlGeo.rings.forEach((geo, i) => add(geo, i % 2 ? '#f4f4f4' : '#c0392b', t, -0.55, 0.03, 0.4));
   }

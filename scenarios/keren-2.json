@@ -1,0 +1,529 @@
+{
+ "id": "keren-2",
+ "name": "La deuxième bataille de Keren — 24-26 mars 1941",
+ "source": "Mémoire 44 — série Remembrance, scénario 5, de jdrommel (« 73-M44-RemembranceScenarios-25022021-5.pdf »). Carte relevée sur une grille, comptes conformes à la légende.",
+ "board": "desert",
+ "sides": {
+  "allies": {
+   "name": "Britanniques",
+   "adj": "britannique"
+  },
+  "axis": {
+   "name": "Italiens",
+   "adj": "italienne"
+  }
+ },
+ "modules": {
+  "required": [],
+  "optional": []
+ },
+ "firstPlayer": "allies",
+ "medalsToWin": 5,
+ "handSize": {
+  "axis": 6,
+  "allies": 5
+ },
+ "homeEdge": {
+  "allies": "bottom",
+  "axis": "top"
+ },
+ "objectives": [
+  {
+   "id": "keren-1",
+   "name": "Keren",
+   "side": "allies",
+   "x": 18,
+   "y": 0,
+   "medals": 1,
+   "permanent": false
+  },
+  {
+   "id": "keren-2",
+   "name": "Keren",
+   "side": "allies",
+   "x": 24,
+   "y": 0,
+   "medals": 1,
+   "permanent": false
+  },
+  {
+   "id": "keren-3",
+   "name": "Keren",
+   "side": "allies",
+   "x": 21,
+   "y": 1,
+   "medals": 1,
+   "permanent": false
+  }
+ ],
+ "zoneObjectives": [],
+ "rules": {
+  "bcf": "allies",
+  "italianArmy": "axis",
+  "highHills": true,
+  "cardsAs": {
+   "axis": {
+    "airstrike": "recon"
+   }
+  }
+ },
+ "briefing": {
+  "axis": [
+   "La gorge de Dongolaas est barrée : ne laissez pas le génie la rouvrir.",
+   "Vous prenez 6 cartes de Commandement.",
+   "Collines escarpées : passer de la plaine à une colline coûte 2 hexagones de déplacement.",
+   "Votre carte Attaque aérienne se joue comme une Reconnaissance dans la section de votre choix.",
+   "Armée italienne : par drapeau, vous choisissez de reculer de 1, 2 ou 3 hexagones ; votre artillerie ignore un drapeau.",
+   "Cavalerie (écusson) : 3 hexagones et combat, puis percée comme les blindés.",
+   "Élite (écusson) : infanterie, 2 hexagones et combat ; blindés, 4 chars."
+  ],
+  "allies": [
+   "Rouvrez la gorge et entrez dans Keren.",
+   "Vous prenez 5 cartes de Commandement. Vous jouez en premier.",
+   "Les 3 hexagones de Keren : 1 médaille chacun tant que vous les occupez.",
+   "Collines escarpées : passer de la plaine à une colline coûte 2 hexagones de déplacement.",
+   "Vous seul avez des avions.",
+   "Flegme britannique : une de vos unités réduite à 1 figurine au corps à corps, sans reculer, riposte aussitôt avec 1 dé.",
+   "Génie (écusson) : il ignore les protections au corps à corps et retire les mines.",
+   "Cavalerie (écusson) : 3 hexagones et combat, puis percée comme les blindés."
+  ]
+ },
+ "victory": "5 médailles. Chaque hexagone de Keren : 1 médaille pour les Alliés tant qu'ils l'occupent.",
+ "note": "La carte Attaque aérienne suit la règle du livret sans New Flight Plan ; l'unique avion britannique de cette extension n'est pas proposé.",
+ "front": "mediterranee",
+ "year": 1941,
+ "noAir": true,
+ "hexes": [
+  {
+   "x": 2,
+   "y": 0,
+   "terrain": "rail"
+  },
+  {
+   "x": 14,
+   "y": 0,
+   "terrain": "road"
+  },
+  {
+   "x": 16,
+   "y": 0,
+   "terrain": "road"
+  },
+  {
+   "x": 18,
+   "y": 0,
+   "terrain": "village"
+  },
+  {
+   "x": 24,
+   "y": 0,
+   "terrain": "village"
+  },
+  {
+   "x": 3,
+   "y": 1,
+   "terrain": "rail"
+  },
+  {
+   "x": 5,
+   "y": 1,
+   "terrain": "hill"
+  },
+  {
+   "x": 7,
+   "y": 1,
+   "terrain": "hill"
+  },
+  {
+   "x": 9,
+   "y": 1,
+   "terrain": "hill"
+  },
+  {
+   "x": 13,
+   "y": 1,
+   "terrain": "road"
+  },
+  {
+   "x": 21,
+   "y": 1,
+   "terrain": "village"
+  },
+  {
+   "x": 2,
+   "y": 2,
+   "terrain": "hill"
+  },
+  {
+   "x": 4,
+   "y": 2,
+   "terrain": "rail"
+  },
+  {
+   "x": 8,
+   "y": 2,
+   "terrain": "road"
+  },
+  {
+   "x": 10,
+   "y": 2,
+   "terrain": "road"
+  },
+  {
+   "x": 12,
+   "y": 2,
+   "terrain": "road"
+  },
+  {
+   "x": 14,
+   "y": 2,
+   "terrain": "hill"
+  },
+  {
+   "x": 1,
+   "y": 3,
+   "terrain": "mountain"
+  },
+  {
+   "x": 3,
+   "y": 3,
+   "terrain": "mountain"
+  },
+  {
+   "x": 5,
+   "y": 3,
+   "terrain": "rail",
+   "obstacles": [
+    "sandbags"
+   ]
+  },
+  {
+   "x": 7,
+   "y": 3,
+   "terrain": "road",
+   "obstacles": [
+    "sandbags"
+   ]
+  },
+  {
+   "x": 11,
+   "y": 3,
+   "terrain": "hill"
+  },
+  {
+   "x": 17,
+   "y": 3,
+   "terrain": "hill"
+  },
+  {
+   "x": 19,
+   "y": 3,
+   "terrain": "hill"
+  },
+  {
+   "x": 2,
+   "y": 4,
+   "terrain": "mountain"
+  },
+  {
+   "x": 4,
+   "y": 4,
+   "terrain": "rail"
+  },
+  {
+   "x": 6,
+   "y": 4,
+   "terrain": "road",
+   "obstacles": [
+    "barbed"
+   ]
+  },
+  {
+   "x": 8,
+   "y": 4,
+   "obstacles": [
+    "barbed"
+   ]
+  },
+  {
+   "x": 10,
+   "y": 4,
+   "terrain": "hill"
+  },
+  {
+   "x": 12,
+   "y": 4,
+   "obstacles": [
+    "barbed"
+   ]
+  },
+  {
+   "x": 14,
+   "y": 4,
+   "terrain": "hill"
+  },
+  {
+   "x": 16,
+   "y": 4,
+   "terrain": "hill"
+  },
+  {
+   "x": 20,
+   "y": 4,
+   "terrain": "hill"
+  },
+  {
+   "x": 22,
+   "y": 4,
+   "terrain": "mountain"
+  },
+  {
+   "x": 24,
+   "y": 4,
+   "terrain": "mountain"
+  },
+  {
+   "x": 1,
+   "y": 5,
+   "terrain": "hill"
+  },
+  {
+   "x": 3,
+   "y": 5,
+   "terrain": "rail"
+  },
+  {
+   "x": 5,
+   "y": 5,
+   "terrain": "road"
+  },
+  {
+   "x": 2,
+   "y": 6,
+   "terrain": "rail"
+  },
+  {
+   "x": 4,
+   "y": 6,
+   "terrain": "road"
+  },
+  {
+   "x": 6,
+   "y": 6,
+   "terrain": "hill"
+  },
+  {
+   "x": 8,
+   "y": 6,
+   "terrain": "hill"
+  },
+  {
+   "x": 12,
+   "y": 6,
+   "terrain": "hill"
+  },
+  {
+   "x": 14,
+   "y": 6,
+   "terrain": "hill"
+  },
+  {
+   "x": 18,
+   "y": 6,
+   "terrain": "hill"
+  },
+  {
+   "x": 1,
+   "y": 7,
+   "terrain": "rail"
+  },
+  {
+   "x": 3,
+   "y": 7,
+   "terrain": "road"
+  },
+  {
+   "x": 7,
+   "y": 7,
+   "terrain": "hill"
+  },
+  {
+   "x": 11,
+   "y": 7,
+   "terrain": "hill"
+  },
+  {
+   "x": 0,
+   "y": 8,
+   "terrain": "rail"
+  },
+  {
+   "x": 2,
+   "y": 8,
+   "terrain": "road"
+  }
+ ],
+ "units": [
+  {
+   "id": "g1",
+   "side": "axis",
+   "type": "infantry",
+   "x": 18,
+   "y": 0
+  },
+  {
+   "id": "g2",
+   "side": "axis",
+   "type": "infantry",
+   "x": 12,
+   "y": 2
+  },
+  {
+   "id": "g3",
+   "side": "axis",
+   "type": "infantry",
+   "x": 5,
+   "y": 3
+  },
+  {
+   "id": "g4",
+   "side": "axis",
+   "type": "infantry",
+   "x": 7,
+   "y": 3
+  },
+  {
+   "id": "g5",
+   "side": "axis",
+   "type": "infantry",
+   "x": 15,
+   "y": 3
+  },
+  {
+   "id": "g6",
+   "side": "axis",
+   "type": "infantry",
+   "x": 19,
+   "y": 1,
+   "badge": "cavalry",
+   "figs": 4
+  },
+  {
+   "id": "g7",
+   "side": "axis",
+   "type": "infantry",
+   "x": 17,
+   "y": 3,
+   "badge": "elite"
+  },
+  {
+   "id": "g8",
+   "side": "axis",
+   "type": "artillery",
+   "x": 17,
+   "y": 1
+  },
+  {
+   "id": "g9",
+   "side": "axis",
+   "type": "artillery",
+   "x": 2,
+   "y": 2
+  },
+  {
+   "id": "a1",
+   "side": "allies",
+   "type": "infantry",
+   "x": 3,
+   "y": 7
+  },
+  {
+   "id": "a2",
+   "side": "allies",
+   "type": "infantry",
+   "x": 11,
+   "y": 7
+  },
+  {
+   "id": "a3",
+   "side": "allies",
+   "type": "infantry",
+   "x": 13,
+   "y": 7
+  },
+  {
+   "id": "a4",
+   "side": "allies",
+   "type": "infantry",
+   "x": 15,
+   "y": 7
+  },
+  {
+   "id": "a5",
+   "side": "allies",
+   "type": "infantry",
+   "x": 17,
+   "y": 7
+  },
+  {
+   "id": "a6",
+   "side": "allies",
+   "type": "infantry",
+   "x": 19,
+   "y": 7
+  },
+  {
+   "id": "a7",
+   "side": "allies",
+   "type": "infantry",
+   "x": 5,
+   "y": 7,
+   "badge": "engineer"
+  },
+  {
+   "id": "a8",
+   "side": "allies",
+   "type": "infantry",
+   "x": 7,
+   "y": 7,
+   "badge": "engineer"
+  },
+  {
+   "id": "a9",
+   "side": "allies",
+   "type": "infantry",
+   "x": 4,
+   "y": 8,
+   "badge": "cavalry",
+   "figs": 4
+  },
+  {
+   "id": "a10",
+   "side": "allies",
+   "type": "armor",
+   "x": 2,
+   "y": 8
+  },
+  {
+   "id": "a11",
+   "side": "allies",
+   "type": "artillery",
+   "x": 8,
+   "y": 8
+  },
+  {
+   "id": "a12",
+   "side": "allies",
+   "type": "artillery",
+   "x": 10,
+   "y": 8
+  },
+  {
+   "id": "a13",
+   "side": "allies",
+   "type": "artillery",
+   "x": 12,
+   "y": 8
+  }
+ ]
+}

@@ -1,0 +1,705 @@
+{
+ "id": "dunkerque",
+ "name": "Dunkerque — 26 mai-4 juin 1940",
+ "source": "Mémoire 44 — Campaign Book vol. 1 (en anglais), scénario 35 / 4525, p. 77. Carte relevée sur une grille, comptes conformes à la légende.",
+ "board": "plage",
+ "sides": {
+  "allies": {
+   "name": "Français et Britanniques",
+   "adj": "alliée"
+  },
+  "axis": {
+   "name": "Allemands",
+   "adj": "allemande"
+  }
+ },
+ "modules": {
+  "required": [],
+  "optional": []
+ },
+ "firstPlayer": "axis",
+ "medalsToWin": 6,
+ "handSize": {
+  "axis": 5,
+  "allies": 4
+ },
+ "homeEdge": {
+  "allies": "bottom",
+  "axis": "top"
+ },
+ "objectives": [],
+ "zoneObjectives": [],
+ "rules": {
+  "blitz": true,
+  "orderNation": "allies",
+  "riverLinks": [
+   [
+    4,
+    4,
+    2,
+    4
+   ],
+   [
+    4,
+    4,
+    6,
+    4
+   ],
+   [
+    8,
+    4,
+    6,
+    4
+   ],
+   [
+    11,
+    3,
+    13,
+    3
+   ],
+   [
+    15,
+    3,
+    13,
+    3
+   ],
+   [
+    15,
+    3,
+    16,
+    4
+   ],
+   [
+    1,
+    5,
+    2,
+    4
+   ]
+  ]
+ },
+ "briefing": {
+  "axis": [
+   "Fermez le port avant que l'ennemi ne s'échappe.",
+   "Vous prenez 5 cartes de Commandement. Vous jouez en premier.",
+   "Chaque embarcation coulée rapporte 1 médaille.",
+   "Chaque unité évacuée par la mer rapporte 1 médaille définitive à l'ennemi.",
+   "Blitz : une Reconnaissance peut se jouer en Attaque aérienne dans sa section (1 dé par hexagone).",
+   "Élite (écusson) : infanterie, 2 hexagones et combat ; blindés, 4 chars.",
+   "Artillerie lourde (écusson) : elle tire jusqu'à 8 hexagones et règle son tir sur une cible touchée."
+  ],
+  "allies": [
+   "Tenez le périmètre pendant que les petits bateaux évacuent les soldats.",
+   "Vous prenez 4 cartes de Commandement.",
+   "Une unité de 1 ou 2 soldats monte dans une embarcation voisine qui touche la plage ; au tour suivant, activez l'embarcation pour l'évacuer : 1 médaille définitive.",
+   "Les soldats qui attendent sur la plage (2 figurines) ne combattent pas.",
+   "Commandement partagé : à chaque tour, vos ordres vont à des unités d'une seule nation, française ou britannique ; les embarcations s'ajoutent aux deux.",
+   "Blitz : vos blindés ne se déplacent que de 2 hexagones."
+  ]
+ },
+ "victory": "6 médailles. Chaque unité alliée évacuée : 1 médaille définitive. Chaque embarcation coulée : 1 médaille pour l'Axe.",
+ "front": "ouest",
+ "year": 1940,
+ "hexes": [
+  {
+   "x": 10,
+   "y": 0,
+   "obstacles": [
+    "sandbags"
+   ]
+  },
+  {
+   "x": 24,
+   "y": 0,
+   "obstacles": [
+    "sandbags"
+   ]
+  },
+  {
+   "x": 11,
+   "y": 3,
+   "terrain": "river"
+  },
+  {
+   "x": 13,
+   "y": 3,
+   "terrain": "village",
+   "obstacles": [
+    "sandbags"
+   ]
+  },
+  {
+   "x": 15,
+   "y": 3,
+   "terrain": "river"
+  },
+  {
+   "x": 0,
+   "y": 4,
+   "terrain": "beach"
+  },
+  {
+   "x": 2,
+   "y": 4,
+   "terrain": "village",
+   "obstacles": [
+    "sandbags"
+   ]
+  },
+  {
+   "x": 4,
+   "y": 4,
+   "terrain": "river"
+  },
+  {
+   "x": 6,
+   "y": 4,
+   "terrain": "village",
+   "obstacles": [
+    "sandbags"
+   ]
+  },
+  {
+   "x": 8,
+   "y": 4,
+   "terrain": "river"
+  },
+  {
+   "x": 10,
+   "y": 4,
+   "terrain": "river"
+  },
+  {
+   "x": 12,
+   "y": 4,
+   "terrain": "marsh"
+  },
+  {
+   "x": 14,
+   "y": 4,
+   "terrain": "marsh"
+  },
+  {
+   "x": 16,
+   "y": 4,
+   "terrain": "village",
+   "obstacles": [
+    "sandbags"
+   ]
+  },
+  {
+   "x": 18,
+   "y": 4,
+   "terrain": "beach"
+  },
+  {
+   "x": 20,
+   "y": 4,
+   "terrain": "beach"
+  },
+  {
+   "x": 22,
+   "y": 4,
+   "terrain": "beach"
+  },
+  {
+   "x": 24,
+   "y": 4,
+   "terrain": "beach"
+  },
+  {
+   "x": 1,
+   "y": 5,
+   "terrain": "river"
+  },
+  {
+   "x": 3,
+   "y": 5,
+   "terrain": "beach"
+  },
+  {
+   "x": 5,
+   "y": 5,
+   "terrain": "beach"
+  },
+  {
+   "x": 7,
+   "y": 5,
+   "terrain": "beach"
+  },
+  {
+   "x": 9,
+   "y": 5,
+   "terrain": "marsh"
+  },
+  {
+   "x": 11,
+   "y": 5,
+   "terrain": "marsh"
+  },
+  {
+   "x": 13,
+   "y": 5,
+   "terrain": "beach"
+  },
+  {
+   "x": 15,
+   "y": 5,
+   "terrain": "village"
+  },
+  {
+   "x": 17,
+   "y": 5,
+   "terrain": "village",
+   "obstacles": [
+    "sandbags"
+   ]
+  },
+  {
+   "x": 19,
+   "y": 5,
+   "terrain": "beach"
+  },
+  {
+   "x": 21,
+   "y": 5,
+   "terrain": "fortress"
+  },
+  {
+   "x": 23,
+   "y": 5,
+   "terrain": "beach"
+  },
+  {
+   "x": 0,
+   "y": 6,
+   "terrain": "river"
+  },
+  {
+   "x": 2,
+   "y": 6,
+   "terrain": "beach"
+  },
+  {
+   "x": 4,
+   "y": 6,
+   "terrain": "beach"
+  },
+  {
+   "x": 6,
+   "y": 6,
+   "terrain": "beach"
+  },
+  {
+   "x": 8,
+   "y": 6,
+   "terrain": "beach"
+  },
+  {
+   "x": 10,
+   "y": 6,
+   "terrain": "beach"
+  },
+  {
+   "x": 12,
+   "y": 6,
+   "terrain": "beach"
+  },
+  {
+   "x": 14,
+   "y": 6,
+   "terrain": "beach"
+  },
+  {
+   "x": 16,
+   "y": 6,
+   "terrain": "beach"
+  },
+  {
+   "x": 18,
+   "y": 6,
+   "terrain": "beach"
+  },
+  {
+   "x": 20,
+   "y": 6,
+   "terrain": "beach"
+  },
+  {
+   "x": 22,
+   "y": 6,
+   "terrain": "beach"
+  },
+  {
+   "x": 24,
+   "y": 6,
+   "terrain": "beach"
+  },
+  {
+   "x": 1,
+   "y": 7,
+   "terrain": "sea"
+  },
+  {
+   "x": 3,
+   "y": 7,
+   "terrain": "sea"
+  },
+  {
+   "x": 5,
+   "y": 7,
+   "terrain": "sea"
+  },
+  {
+   "x": 7,
+   "y": 7,
+   "terrain": "sea"
+  },
+  {
+   "x": 9,
+   "y": 7,
+   "terrain": "sea"
+  },
+  {
+   "x": 11,
+   "y": 7,
+   "terrain": "sea"
+  },
+  {
+   "x": 13,
+   "y": 7,
+   "terrain": "sea"
+  },
+  {
+   "x": 15,
+   "y": 7,
+   "terrain": "sea"
+  },
+  {
+   "x": 17,
+   "y": 7,
+   "terrain": "sea"
+  },
+  {
+   "x": 19,
+   "y": 7,
+   "terrain": "sea"
+  },
+  {
+   "x": 21,
+   "y": 7,
+   "terrain": "sea"
+  },
+  {
+   "x": 23,
+   "y": 7,
+   "terrain": "sea"
+  },
+  {
+   "x": 0,
+   "y": 8,
+   "terrain": "sea"
+  },
+  {
+   "x": 2,
+   "y": 8,
+   "terrain": "sea"
+  },
+  {
+   "x": 4,
+   "y": 8,
+   "terrain": "sea"
+  },
+  {
+   "x": 6,
+   "y": 8,
+   "terrain": "sea"
+  },
+  {
+   "x": 8,
+   "y": 8,
+   "terrain": "sea"
+  },
+  {
+   "x": 10,
+   "y": 8,
+   "terrain": "sea"
+  },
+  {
+   "x": 12,
+   "y": 8,
+   "terrain": "sea"
+  },
+  {
+   "x": 14,
+   "y": 8,
+   "terrain": "sea"
+  },
+  {
+   "x": 16,
+   "y": 8,
+   "terrain": "sea"
+  },
+  {
+   "x": 18,
+   "y": 8,
+   "terrain": "sea"
+  },
+  {
+   "x": 20,
+   "y": 8,
+   "terrain": "sea"
+  },
+  {
+   "x": 22,
+   "y": 8,
+   "terrain": "sea"
+  },
+  {
+   "x": 24,
+   "y": 8,
+   "terrain": "sea"
+  }
+ ],
+ "units": [
+  {
+   "id": "g1",
+   "side": "axis",
+   "type": "infantry",
+   "x": 2,
+   "y": 0,
+   "badge": "elite"
+  },
+  {
+   "id": "g2",
+   "side": "axis",
+   "type": "infantry",
+   "x": 12,
+   "y": 0,
+   "badge": "elite"
+  },
+  {
+   "id": "g3",
+   "side": "axis",
+   "type": "infantry",
+   "x": 14,
+   "y": 0
+  },
+  {
+   "id": "g4",
+   "side": "axis",
+   "type": "infantry",
+   "x": 1,
+   "y": 1
+  },
+  {
+   "id": "g5",
+   "side": "axis",
+   "type": "infantry",
+   "x": 3,
+   "y": 1
+  },
+  {
+   "id": "g6",
+   "side": "axis",
+   "type": "infantry",
+   "x": 11,
+   "y": 1
+  },
+  {
+   "id": "g7",
+   "side": "axis",
+   "type": "infantry",
+   "x": 21,
+   "y": 1
+  },
+  {
+   "id": "g8",
+   "side": "axis",
+   "type": "infantry",
+   "x": 23,
+   "y": 1
+  },
+  {
+   "id": "g9",
+   "side": "axis",
+   "type": "infantry",
+   "x": 24,
+   "y": 2
+  },
+  {
+   "id": "g10",
+   "side": "axis",
+   "type": "artillery",
+   "x": 10,
+   "y": 0
+  },
+  {
+   "id": "g11",
+   "side": "axis",
+   "type": "artillery",
+   "x": 24,
+   "y": 0,
+   "badge": "heavyArt",
+   "fixed": true
+  },
+  {
+   "id": "g12",
+   "side": "axis",
+   "type": "armor",
+   "x": 22,
+   "y": 0
+  },
+  {
+   "id": "a1",
+   "side": "allies",
+   "type": "infantry",
+   "x": 13,
+   "y": 3,
+   "nation": "fr"
+  },
+  {
+   "id": "a2",
+   "side": "allies",
+   "type": "infantry",
+   "x": 2,
+   "y": 4,
+   "nation": "fr"
+  },
+  {
+   "id": "a3",
+   "side": "allies",
+   "type": "infantry",
+   "x": 6,
+   "y": 4,
+   "nation": "fr",
+   "figs": 3
+  },
+  {
+   "id": "a4",
+   "side": "allies",
+   "type": "infantry",
+   "x": 16,
+   "y": 4,
+   "nation": "fr",
+   "figs": 3
+  },
+  {
+   "id": "a5",
+   "side": "allies",
+   "type": "infantry",
+   "x": 17,
+   "y": 5,
+   "nation": "fr",
+   "figs": 3
+  },
+  {
+   "id": "a6",
+   "side": "allies",
+   "type": "infantry",
+   "x": 21,
+   "y": 5,
+   "nation": "fr",
+   "figs": 3
+  },
+  {
+   "id": "a7",
+   "side": "allies",
+   "type": "infantry",
+   "x": 14,
+   "y": 6,
+   "nation": "fr",
+   "figs": 2,
+   "noBattle": true
+  },
+  {
+   "id": "a8",
+   "side": "allies",
+   "type": "infantry",
+   "x": 4,
+   "y": 6,
+   "nation": "gb",
+   "figs": 2,
+   "noBattle": true
+  },
+  {
+   "id": "a9",
+   "side": "allies",
+   "type": "infantry",
+   "x": 6,
+   "y": 6,
+   "nation": "gb",
+   "figs": 2,
+   "noBattle": true
+  },
+  {
+   "id": "a10",
+   "side": "allies",
+   "type": "infantry",
+   "x": 10,
+   "y": 6,
+   "nation": "gb",
+   "figs": 2,
+   "noBattle": true
+  },
+  {
+   "id": "a11",
+   "side": "allies",
+   "type": "infantry",
+   "x": 16,
+   "y": 6,
+   "nation": "gb",
+   "figs": 2,
+   "noBattle": true
+  },
+  {
+   "id": "a12",
+   "side": "allies",
+   "type": "infantry",
+   "x": 24,
+   "y": 6,
+   "nation": "gb",
+   "figs": 2,
+   "noBattle": true
+  },
+  {
+   "id": "a13",
+   "side": "allies",
+   "type": "armor",
+   "x": 20,
+   "y": 6,
+   "nation": "fr"
+  },
+  {
+   "id": "a14",
+   "side": "allies",
+   "type": "armor",
+   "x": 6,
+   "y": 8,
+   "badge": "craft"
+  },
+  {
+   "id": "a15",
+   "side": "allies",
+   "type": "armor",
+   "x": 8,
+   "y": 8,
+   "badge": "craft"
+  },
+  {
+   "id": "a16",
+   "side": "allies",
+   "type": "armor",
+   "x": 16,
+   "y": 8,
+   "badge": "craft"
+  },
+  {
+   "id": "a17",
+   "side": "allies",
+   "type": "armor",
+   "x": 18,
+   "y": 8,
+   "badge": "craft"
+  }
+ ]
+}

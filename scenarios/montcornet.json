@@ -1,0 +1,371 @@
+{
+ "id": "montcornet",
+ "name": "De Gaulle à la rescousse — 17 mai 1940",
+ "source": "Mémoire 44 — Campaign Book vol. 1 (en anglais), scénario 31 / 3516, p. 73. Carte relevée sur une grille, comptes conformes à la légende.",
+ "board": "campagne",
+ "sides": {
+  "allies": {
+   "name": "Français",
+   "adj": "française"
+  },
+  "axis": {
+   "name": "Allemands",
+   "adj": "allemande"
+  }
+ },
+ "modules": {
+  "required": [],
+  "optional": []
+ },
+ "firstPlayer": "allies",
+ "medalsToWin": 4,
+ "handSize": {
+  "axis": 5,
+  "allies": 5
+ },
+ "homeEdge": {
+  "allies": "bottom",
+  "axis": "top"
+ },
+ "objectives": [
+  {
+   "id": "montcornet",
+   "name": "Montcornet",
+   "side": "allies",
+   "x": 17,
+   "y": 1,
+   "medals": 0,
+   "permanent": false
+  }
+ ],
+ "zoneObjectives": [],
+ "rules": {
+  "blitz": true,
+  "redrawCards": {
+   "side": "allies",
+   "effects": [
+    "airstrike"
+   ]
+  },
+  "instantWin": {
+   "side": "allies",
+   "count": 1,
+   "hexes": [
+    [
+     17,
+     1
+    ]
+   ],
+   "now": true
+  },
+  "mustHold": {
+   "side": "allies",
+   "id": "montcornet"
+  },
+  "riverLinks": [
+   [
+    9,
+    7,
+    10,
+    8
+   ]
+  ]
+ },
+ "briefing": {
+  "axis": [
+   "Les chars français surgissent sur vos arrières : protégez Montcornet.",
+   "Vous prenez 5 cartes de Commandement.",
+   "Si une unité alliée entre dans Montcornet, vous perdez aussitôt ; l'ennemi ne peut pas gagner autrement.",
+   "Ciel allemand : l'adversaire défausse l'Attaque aérienne s'il la pioche.",
+   "Blitz : une Reconnaissance peut se jouer en Attaque aérienne dans sa section (1 dé par hexagone).",
+   "Arme antichar : l'unité bouge ou combat, et une étoile touche aussi les blindés."
+  ],
+  "allies": [
+   "Le colonel de Gaulle attaque avec les chars qu'il a pu réunir : prenez Montcornet.",
+   "Vous prenez 5 cartes de Commandement. Vous jouez en premier.",
+   "Entrez dans Montcornet, et la bataille est gagnée. Vous ne pouvez pas gagner autrement.",
+   "Ciel allemand : si vous piochez l'Attaque aérienne, elle est défaussée et remplacée.",
+   "Blitz : vos blindés ne se déplacent que de 2 hexagones.",
+   "Élite (écusson) : infanterie, 2 hexagones et combat ; blindés, 4 chars."
+  ]
+ },
+ "victory": "4 médailles. Les Alliés gagnent dès qu'une de leurs unités occupe Montcornet, et pas autrement.",
+ "front": "ouest",
+ "year": 1940,
+ "hexes": [
+  {
+   "x": 2,
+   "y": 0,
+   "terrain": "river"
+  },
+  {
+   "x": 8,
+   "y": 0,
+   "terrain": "river"
+  },
+  {
+   "x": 10,
+   "y": 0,
+   "terrain": "river"
+  },
+  {
+   "x": 12,
+   "y": 0,
+   "terrain": "river"
+  },
+  {
+   "x": 14,
+   "y": 0,
+   "terrain": "river"
+  },
+  {
+   "x": 16,
+   "y": 0,
+   "terrain": "river"
+  },
+  {
+   "x": 3,
+   "y": 1,
+   "terrain": "river",
+   "obstacles": [
+    "bridge"
+   ]
+  },
+  {
+   "x": 17,
+   "y": 1,
+   "terrain": "village"
+  },
+  {
+   "x": 2,
+   "y": 2,
+   "terrain": "village"
+  },
+  {
+   "x": 4,
+   "y": 2,
+   "terrain": "river"
+  },
+  {
+   "x": 14,
+   "y": 2,
+   "terrain": "village"
+  },
+  {
+   "x": 20,
+   "y": 2,
+   "terrain": "village"
+  },
+  {
+   "x": 3,
+   "y": 3,
+   "terrain": "bocage"
+  },
+  {
+   "x": 5,
+   "y": 3,
+   "terrain": "river"
+  },
+  {
+   "x": 7,
+   "y": 3,
+   "terrain": "village"
+  },
+  {
+   "x": 11,
+   "y": 3,
+   "terrain": "village"
+  },
+  {
+   "x": 6,
+   "y": 4,
+   "terrain": "river",
+   "obstacles": [
+    "bridge"
+   ]
+  },
+  {
+   "x": 18,
+   "y": 4,
+   "terrain": "village"
+  },
+  {
+   "x": 7,
+   "y": 5,
+   "terrain": "river"
+  },
+  {
+   "x": 23,
+   "y": 5,
+   "terrain": "village"
+  },
+  {
+   "x": 2,
+   "y": 6,
+   "terrain": "forest"
+  },
+  {
+   "x": 8,
+   "y": 6,
+   "terrain": "river"
+  },
+  {
+   "x": 10,
+   "y": 6,
+   "terrain": "forest"
+  },
+  {
+   "x": 12,
+   "y": 6,
+   "terrain": "forest"
+  },
+  {
+   "x": 18,
+   "y": 6,
+   "terrain": "forest"
+  },
+  {
+   "x": 7,
+   "y": 7,
+   "terrain": "forest"
+  },
+  {
+   "x": 9,
+   "y": 7,
+   "terrain": "river"
+  },
+  {
+   "x": 21,
+   "y": 7,
+   "terrain": "forest"
+  },
+  {
+   "x": 4,
+   "y": 8,
+   "terrain": "village"
+  },
+  {
+   "x": 6,
+   "y": 8,
+   "terrain": "forest"
+  },
+  {
+   "x": 10,
+   "y": 8,
+   "terrain": "village"
+  },
+  {
+   "x": 12,
+   "y": 8,
+   "terrain": "forest"
+  },
+  {
+   "x": 16,
+   "y": 8,
+   "terrain": "forest"
+  },
+  {
+   "x": 18,
+   "y": 8,
+   "terrain": "forest"
+  }
+ ],
+ "units": [
+  {
+   "id": "g1",
+   "side": "axis",
+   "type": "armor",
+   "x": 4,
+   "y": 0
+  },
+  {
+   "id": "g2",
+   "side": "axis",
+   "type": "infantry",
+   "x": 17,
+   "y": 1
+  },
+  {
+   "id": "g3",
+   "side": "axis",
+   "type": "infantry",
+   "x": 7,
+   "y": 3
+  },
+  {
+   "id": "g4",
+   "side": "axis",
+   "type": "infantry",
+   "x": 18,
+   "y": 4
+  },
+  {
+   "id": "g5",
+   "side": "axis",
+   "type": "infantry",
+   "x": 14,
+   "y": 2,
+   "badge": "at1941"
+  },
+  {
+   "id": "g6",
+   "side": "axis",
+   "type": "infantry",
+   "x": 20,
+   "y": 2,
+   "badge": "at1941"
+  },
+  {
+   "id": "a1",
+   "side": "allies",
+   "type": "infantry",
+   "x": 7,
+   "y": 7,
+   "nation": "fr"
+  },
+  {
+   "id": "a2",
+   "side": "allies",
+   "type": "infantry",
+   "x": 18,
+   "y": 8,
+   "nation": "fr"
+  },
+  {
+   "id": "a3",
+   "side": "allies",
+   "type": "armor",
+   "x": 11,
+   "y": 7,
+   "nation": "fr"
+  },
+  {
+   "id": "a4",
+   "side": "allies",
+   "type": "armor",
+   "x": 12,
+   "y": 8,
+   "nation": "fr"
+  },
+  {
+   "id": "a5",
+   "side": "allies",
+   "type": "armor",
+   "x": 2,
+   "y": 8,
+   "nation": "fr",
+   "badge": "elite",
+   "figs": 4
+  },
+  {
+   "id": "a6",
+   "side": "allies",
+   "type": "armor",
+   "x": 6,
+   "y": 8,
+   "nation": "fr",
+   "badge": "elite",
+   "figs": 4
+  }
+ ]
+}

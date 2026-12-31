@@ -1,0 +1,457 @@
+{
+ "id": "crecy-sur-serre",
+ "name": "Vers Crécy-sur-Serre — 19 mai 1940",
+ "source": "Mémoire 44 — Campaign Book vol. 1 (en anglais), scénario 32 / 3521, p. 74. Carte relevée sur une grille, comptes conformes à la légende.",
+ "board": "campagne",
+ "sides": {
+  "allies": {
+   "name": "Français",
+   "adj": "française"
+  },
+  "axis": {
+   "name": "Allemands",
+   "adj": "allemande"
+  }
+ },
+ "modules": {
+  "required": [],
+  "optional": []
+ },
+ "firstPlayer": "allies",
+ "medalsToWin": 6,
+ "handSize": {
+  "axis": 5,
+  "allies": 6
+ },
+ "homeEdge": {
+  "allies": "bottom",
+  "axis": "top"
+ },
+ "objectives": [
+  {
+   "id": "chambry",
+   "name": "Chambry",
+   "side": "axis",
+   "x": 19,
+   "y": 7,
+   "medals": 1,
+   "permanent": false
+  },
+  {
+   "id": "crecy",
+   "name": "Crécy-sur-Serre",
+   "side": "allies",
+   "x": 12,
+   "y": 0,
+   "medals": 1,
+   "permanent": false
+  },
+  {
+   "id": "mortiers",
+   "name": "Mortiers",
+   "side": "allies",
+   "x": 20,
+   "y": 0,
+   "medals": 1,
+   "permanent": false
+  }
+ ],
+ "zoneObjectives": [],
+ "rules": {
+  "blitz": true,
+  "redrawCards": {
+   "side": "allies",
+   "effects": [
+    "airstrike"
+   ]
+  },
+  "mines": "axis",
+  "riverBreaks": [
+   [
+    19,
+    1,
+    20,
+    2
+   ]
+  ],
+  "riverLinks": [
+   [
+    18,
+    6,
+    19,
+    7
+   ]
+  ]
+ },
+ "briefing": {
+  "axis": [
+   "Gardez les ponts de la Serre.",
+   "Vous prenez 5 cartes de Commandement.",
+   "Chambry : 1 médaille tant que vous l'occupez.",
+   "Crécy et Mortiers, derrière la rivière : 1 médaille chacun pour l'ennemi.",
+   "Ciel allemand : l'adversaire défausse l'Attaque aérienne s'il la pioche.",
+   "Blitz : une Reconnaissance peut se jouer en Attaque aérienne dans sa section (1 dé par hexagone).",
+   "Vos champs de mines arrêtent vos unités sans exploser ; ils piègent l'adversaire.",
+   "Arme antichar : l'unité bouge ou combat, et une étoile touche aussi les blindés."
+  ],
+  "allies": [
+   "Coupez la route des Panzer en prenant les ponts de la Serre.",
+   "Vous prenez 6 cartes de Commandement. Vous jouez en premier.",
+   "Crécy et Mortiers, derrière la rivière : 1 médaille chacun tant que vous les occupez.",
+   "Chambry : 1 médaille pour l'ennemi tant qu'il l'occupe.",
+   "Ciel allemand : si vous piochez l'Attaque aérienne, elle est défaussée et remplacée.",
+   "Blitz : vos blindés ne se déplacent que de 2 hexagones.",
+   "Les champs de mines sont à l'adversaire : une unité qui y entre s'arrête et révèle le jeton. Il peut être un leurre.",
+   "Élite (écusson) : infanterie, 2 hexagones et combat ; blindés, 4 chars."
+  ]
+ },
+ "victory": "6 médailles. Crécy et Mortiers : 1 médaille chacun pour les Alliés ; Chambry : 1 médaille pour l'Axe ; tant qu'ils les occupent.",
+ "note": "La carte montre un jeton mine sur trois ponts sans l'expliquer : ils sont joués comme des mines posées par l'Axe.",
+ "front": "ouest",
+ "year": 1940,
+ "hexes": [
+  {
+   "x": 4,
+   "y": 0,
+   "terrain": "river"
+  },
+  {
+   "x": 10,
+   "y": 0,
+   "obstacles": [
+    "sandbags"
+   ]
+  },
+  {
+   "x": 12,
+   "y": 0,
+   "terrain": "village",
+   "obstacles": [
+    "sandbags"
+   ]
+  },
+  {
+   "x": 20,
+   "y": 0,
+   "terrain": "village"
+  },
+  {
+   "x": 22,
+   "y": 0,
+   "terrain": "river"
+  },
+  {
+   "x": 5,
+   "y": 1,
+   "terrain": "river"
+  },
+  {
+   "x": 7,
+   "y": 1,
+   "terrain": "river",
+   "obstacles": [
+    "bridge",
+    "mines"
+   ]
+  },
+  {
+   "x": 9,
+   "y": 1,
+   "terrain": "river"
+  },
+  {
+   "x": 11,
+   "y": 1,
+   "terrain": "river",
+   "obstacles": [
+    "bridge",
+    "mines"
+   ]
+  },
+  {
+   "x": 13,
+   "y": 1,
+   "terrain": "river"
+  },
+  {
+   "x": 15,
+   "y": 1,
+   "terrain": "river"
+  },
+  {
+   "x": 17,
+   "y": 1,
+   "terrain": "river",
+   "obstacles": [
+    "bridge",
+    "mines"
+   ]
+  },
+  {
+   "x": 19,
+   "y": 1,
+   "terrain": "river"
+  },
+  {
+   "x": 21,
+   "y": 1,
+   "terrain": "river"
+  },
+  {
+   "x": 6,
+   "y": 2,
+   "terrain": "village",
+   "obstacles": [
+    "sandbags"
+   ]
+  },
+  {
+   "x": 16,
+   "y": 2,
+   "terrain": "village",
+   "obstacles": [
+    "sandbags"
+   ]
+  },
+  {
+   "x": 20,
+   "y": 2,
+   "terrain": "river"
+  },
+  {
+   "x": 24,
+   "y": 2,
+   "terrain": "forest"
+  },
+  {
+   "x": 3,
+   "y": 3,
+   "terrain": "hill"
+  },
+  {
+   "x": 11,
+   "y": 3,
+   "terrain": "hill"
+  },
+  {
+   "x": 19,
+   "y": 3,
+   "terrain": "river"
+  },
+  {
+   "x": 8,
+   "y": 4,
+   "terrain": "hill"
+  },
+  {
+   "x": 10,
+   "y": 4,
+   "terrain": "village"
+  },
+  {
+   "x": 14,
+   "y": 4,
+   "terrain": "hill"
+  },
+  {
+   "x": 18,
+   "y": 4,
+   "terrain": "village"
+  },
+  {
+   "x": 20,
+   "y": 4,
+   "terrain": "river",
+   "obstacles": [
+    "bridge"
+   ]
+  },
+  {
+   "x": 24,
+   "y": 4,
+   "terrain": "forest"
+  },
+  {
+   "x": 5,
+   "y": 5,
+   "terrain": "forest"
+  },
+  {
+   "x": 19,
+   "y": 5,
+   "terrain": "river"
+  },
+  {
+   "x": 10,
+   "y": 6,
+   "terrain": "village"
+  },
+  {
+   "x": 14,
+   "y": 6,
+   "terrain": "forest"
+  },
+  {
+   "x": 18,
+   "y": 6,
+   "terrain": "river"
+  },
+  {
+   "x": 22,
+   "y": 6,
+   "terrain": "forest"
+  },
+  {
+   "x": 19,
+   "y": 7,
+   "terrain": "village"
+  },
+  {
+   "x": 10,
+   "y": 8,
+   "terrain": "village"
+  }
+ ],
+ "units": [
+  {
+   "id": "g1",
+   "side": "axis",
+   "type": "artillery",
+   "x": 10,
+   "y": 0
+  },
+  {
+   "id": "g2",
+   "side": "axis",
+   "type": "artillery",
+   "x": 24,
+   "y": 2
+  },
+  {
+   "id": "g3",
+   "side": "axis",
+   "type": "infantry",
+   "x": 12,
+   "y": 0
+  },
+  {
+   "id": "g4",
+   "side": "axis",
+   "type": "infantry",
+   "x": 6,
+   "y": 2
+  },
+  {
+   "id": "g5",
+   "side": "axis",
+   "type": "infantry",
+   "x": 22,
+   "y": 2
+  },
+  {
+   "id": "g6",
+   "side": "axis",
+   "type": "infantry",
+   "x": 23,
+   "y": 3
+  },
+  {
+   "id": "g7",
+   "side": "axis",
+   "type": "infantry",
+   "x": 24,
+   "y": 4
+  },
+  {
+   "id": "g8",
+   "side": "axis",
+   "type": "infantry",
+   "x": 16,
+   "y": 2,
+   "badge": "at1941"
+  },
+  {
+   "id": "g9",
+   "side": "axis",
+   "type": "armor",
+   "x": 23,
+   "y": 1
+  },
+  {
+   "id": "a1",
+   "side": "allies",
+   "type": "infantry",
+   "x": 16,
+   "y": 6,
+   "nation": "fr"
+  },
+  {
+   "id": "a2",
+   "side": "allies",
+   "type": "infantry",
+   "x": 9,
+   "y": 7,
+   "nation": "fr"
+  },
+  {
+   "id": "a3",
+   "side": "allies",
+   "type": "infantry",
+   "x": 19,
+   "y": 7,
+   "nation": "fr"
+  },
+  {
+   "id": "a4",
+   "side": "allies",
+   "type": "armor",
+   "x": 14,
+   "y": 6,
+   "nation": "fr",
+   "badge": "elite",
+   "figs": 4
+  },
+  {
+   "id": "a5",
+   "side": "allies",
+   "type": "armor",
+   "x": 8,
+   "y": 8,
+   "nation": "fr",
+   "badge": "elite",
+   "figs": 4
+  },
+  {
+   "id": "a6",
+   "side": "allies",
+   "type": "armor",
+   "x": 11,
+   "y": 7,
+   "nation": "fr"
+  },
+  {
+   "id": "a7",
+   "side": "allies",
+   "type": "armor",
+   "x": 4,
+   "y": 8,
+   "nation": "fr"
+  },
+  {
+   "id": "a8",
+   "side": "allies",
+   "type": "armor",
+   "x": 20,
+   "y": 8,
+   "nation": "fr"
+  },
+  {
+   "id": "a9",
+   "side": "allies",
+   "type": "artillery",
+   "x": 10,
+   "y": 8,
+   "nation": "fr"
+  }
+ ]
+}

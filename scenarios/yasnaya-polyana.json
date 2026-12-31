@@ -1,0 +1,458 @@
+{
+ "id": "yasnaya-polyana",
+ "name": "Yasnaya Polyana — 12 août 1941",
+ "source": "Mémoire 44 — livret bonus Equipment Pack, scénario 4 (« mm_equipement pack_bonus.pdf », p. 5). Carte relevée sur une grille, comptes conformes à la légende.",
+ "board": "campagne",
+ "sides": {
+  "allies": {
+   "name": "Soviétiques",
+   "adj": "soviétique"
+  },
+  "axis": {
+   "name": "Italiens",
+   "adj": "italienne"
+  }
+ },
+ "modules": {
+  "required": [],
+  "optional": []
+ },
+ "firstPlayer": "axis",
+ "medalsToWin": 6,
+ "handSize": {
+  "axis": 6,
+  "allies": 5
+ },
+ "homeEdge": {
+  "allies": "bottom",
+  "axis": "top"
+ },
+ "objectives": [],
+ "zoneObjectives": [],
+ "rules": {
+  "commissar": "allies",
+  "italianArmy": "axis",
+  "armorMove": {
+   "allies": 2
+  },
+  "airPowerDice": {
+   "axis": 1,
+   "allies": 1
+  },
+  "bridgeMajority": {
+   "hexes": [
+    [
+     18,
+     4
+    ],
+    [
+     14,
+     4
+    ],
+    [
+     6,
+     4
+    ],
+    [
+     1,
+     5
+    ]
+   ],
+   "medals": 1,
+   "start": "allies"
+  }
+ },
+ "briefing": {
+  "axis": [
+   "Enlevez les passages de la rivière avant que les Soviétiques ne se retranchent.",
+   "Vous prenez 6 cartes de Commandement. Vous jouez en premier.",
+   "Un pont est contrôlé quand une de vos unités est dessus ou à côté, sans ennemi dessus ni à côté. Au début de votre tour, contrôler plus de la moitié des 4 ponts rapporte 1 médaille.",
+   "Attaque aérienne : 1 dé par hexagone pour les deux camps.",
+   "Armée italienne : par drapeau, vous choisissez de reculer de 1, 2 ou 3 hexagones ; votre artillerie ignore un drapeau.",
+   "Mortier : l'unité bouge ou tire, jusqu'à 3 hexagones, sans ligne de mire.",
+   "Mitrailleuse : l'unité bouge ou combat ; une étoile touche aussi l'infanterie."
+  ],
+  "allies": [
+   "Retardez le corps italien sur la rivière. Vous contrôlez les ponts au départ.",
+   "Vous prenez 5 cartes de Commandement.",
+   "Un pont est contrôlé quand une de vos unités est dessus ou à côté, sans ennemi dessus ni à côté. Au début de votre tour, contrôler plus de la moitié des 4 ponts rapporte 1 médaille.",
+   "Attaque aérienne : 1 dé par hexagone pour les deux camps.",
+   "Commissaire politique : la carte jouée passe d'abord sous le commissaire et ne sert qu'au tour suivant (sauf Reconnaissance et Contre-attaque).",
+   "Vos blindés ne se déplacent que de 1 ou 2 hexagones (et combattent).",
+   "Mitrailleuse : l'unité bouge ou combat ; une étoile touche aussi l'infanterie.",
+   "Mortier : l'unité bouge ou tire, jusqu'à 3 hexagones, sans ligne de mire."
+  ]
+ },
+ "victory": "6 médailles. Contrôler la majorité des 4 ponts au début de son tour : 1 médaille. Les Alliés commencent avec elle.",
+ "front": "est",
+ "year": 1941,
+ "noAir": true,
+ "hexes": [
+  {
+   "x": 15,
+   "y": 1,
+   "terrain": "forest"
+  },
+  {
+   "x": 17,
+   "y": 1,
+   "terrain": "forest"
+  },
+  {
+   "x": 19,
+   "y": 1,
+   "terrain": "forest"
+  },
+  {
+   "x": 21,
+   "y": 1,
+   "terrain": "forest"
+  },
+  {
+   "x": 2,
+   "y": 2,
+   "terrain": "hill"
+  },
+  {
+   "x": 6,
+   "y": 2,
+   "terrain": "hill"
+  },
+  {
+   "x": 8,
+   "y": 2,
+   "terrain": "hill"
+  },
+  {
+   "x": 1,
+   "y": 3,
+   "terrain": "hill"
+  },
+  {
+   "x": 19,
+   "y": 3,
+   "terrain": "river"
+  },
+  {
+   "x": 21,
+   "y": 3,
+   "terrain": "river"
+  },
+  {
+   "x": 23,
+   "y": 3,
+   "terrain": "river"
+  },
+  {
+   "x": 2,
+   "y": 4,
+   "terrain": "river"
+  },
+  {
+   "x": 4,
+   "y": 4,
+   "terrain": "river"
+  },
+  {
+   "x": 6,
+   "y": 4,
+   "terrain": "river",
+   "obstacles": [
+    "bridge"
+   ]
+  },
+  {
+   "x": 8,
+   "y": 4,
+   "terrain": "river"
+  },
+  {
+   "x": 10,
+   "y": 4,
+   "terrain": "river"
+  },
+  {
+   "x": 12,
+   "y": 4,
+   "terrain": "river"
+  },
+  {
+   "x": 14,
+   "y": 4,
+   "terrain": "river",
+   "obstacles": [
+    "bridge"
+   ]
+  },
+  {
+   "x": 16,
+   "y": 4,
+   "terrain": "river"
+  },
+  {
+   "x": 18,
+   "y": 4,
+   "terrain": "river",
+   "obstacles": [
+    "bridge"
+   ]
+  },
+  {
+   "x": 20,
+   "y": 4,
+   "terrain": "forest"
+  },
+  {
+   "x": 1,
+   "y": 5,
+   "terrain": "river",
+   "obstacles": [
+    "bridge"
+   ]
+  },
+  {
+   "x": 3,
+   "y": 5,
+   "terrain": "village"
+  },
+  {
+   "x": 11,
+   "y": 5,
+   "terrain": "forest"
+  },
+  {
+   "x": 17,
+   "y": 5,
+   "terrain": "village"
+  },
+  {
+   "x": 21,
+   "y": 5,
+   "terrain": "forest"
+  },
+  {
+   "x": 0,
+   "y": 6,
+   "terrain": "river"
+  },
+  {
+   "x": 4,
+   "y": 6,
+   "terrain": "village"
+  },
+  {
+   "x": 20,
+   "y": 6,
+   "terrain": "forest"
+  },
+  {
+   "x": 22,
+   "y": 6,
+   "terrain": "forest"
+  },
+  {
+   "x": 1,
+   "y": 7,
+   "terrain": "forest"
+  },
+  {
+   "x": 9,
+   "y": 7,
+   "terrain": "hill"
+  },
+  {
+   "x": 15,
+   "y": 7,
+   "terrain": "village"
+  }
+ ],
+ "units": [
+  {
+   "id": "g1",
+   "side": "axis",
+   "type": "armor",
+   "x": 2,
+   "y": 0
+  },
+  {
+   "id": "g2",
+   "side": "axis",
+   "type": "armor",
+   "x": 3,
+   "y": 1
+  },
+  {
+   "id": "g3",
+   "side": "axis",
+   "type": "infantry",
+   "x": 4,
+   "y": 0
+  },
+  {
+   "id": "g4",
+   "side": "axis",
+   "type": "infantry",
+   "x": 6,
+   "y": 0
+  },
+  {
+   "id": "g5",
+   "side": "axis",
+   "type": "infantry",
+   "x": 9,
+   "y": 1
+  },
+  {
+   "id": "g6",
+   "side": "axis",
+   "type": "infantry",
+   "x": 11,
+   "y": 1
+  },
+  {
+   "id": "g7",
+   "side": "axis",
+   "type": "infantry",
+   "x": 15,
+   "y": 1
+  },
+  {
+   "id": "g8",
+   "side": "axis",
+   "type": "infantry",
+   "x": 19,
+   "y": 1
+  },
+  {
+   "id": "g9",
+   "side": "axis",
+   "type": "infantry",
+   "x": 21,
+   "y": 1
+  },
+  {
+   "id": "g10",
+   "side": "axis",
+   "type": "infantry",
+   "x": 23,
+   "y": 1
+  },
+  {
+   "id": "g11",
+   "side": "axis",
+   "type": "infantry",
+   "x": 7,
+   "y": 1,
+   "badge": "mortar"
+  },
+  {
+   "id": "g12",
+   "side": "axis",
+   "type": "infantry",
+   "x": 17,
+   "y": 1,
+   "badge": "mg"
+  },
+  {
+   "id": "g13",
+   "side": "axis",
+   "type": "artillery",
+   "x": 1,
+   "y": 1
+  },
+  {
+   "id": "a1",
+   "side": "allies",
+   "type": "infantry",
+   "x": 7,
+   "y": 5
+  },
+  {
+   "id": "a2",
+   "side": "allies",
+   "type": "infantry",
+   "x": 21,
+   "y": 5
+  },
+  {
+   "id": "a3",
+   "side": "allies",
+   "type": "infantry",
+   "x": 23,
+   "y": 5
+  },
+  {
+   "id": "a4",
+   "side": "allies",
+   "type": "infantry",
+   "x": 18,
+   "y": 6
+  },
+  {
+   "id": "a5",
+   "side": "allies",
+   "type": "infantry",
+   "x": 5,
+   "y": 7
+  },
+  {
+   "id": "a6",
+   "side": "allies",
+   "type": "infantry",
+   "x": 9,
+   "y": 7
+  },
+  {
+   "id": "a7",
+   "side": "allies",
+   "type": "infantry",
+   "x": 3,
+   "y": 5,
+   "badge": "mg"
+  },
+  {
+   "id": "a8",
+   "side": "allies",
+   "type": "infantry",
+   "x": 17,
+   "y": 5,
+   "badge": "mg"
+  },
+  {
+   "id": "a9",
+   "side": "allies",
+   "type": "infantry",
+   "x": 4,
+   "y": 6,
+   "badge": "mortar"
+  },
+  {
+   "id": "a10",
+   "side": "allies",
+   "type": "artillery",
+   "x": 1,
+   "y": 7
+  },
+  {
+   "id": "a11",
+   "side": "allies",
+   "type": "armor",
+   "x": 16,
+   "y": 8
+  },
+  {
+   "id": "a12",
+   "side": "allies",
+   "type": "armor",
+   "x": 18,
+   "y": 8
+  }
+ ],
+ "setup": [
+  {
+   "side": "allies",
+   "kind": "sandbags",
+   "n": 3
+  }
+ ]
+}

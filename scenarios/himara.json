@@ -1,0 +1,533 @@
+{
+ "id": "himara",
+ "name": "La bataille de Himara — 19 décembre 1940",
+ "source": "Mémoire 44 — série Remembrance, scénario 2, de jdrommel (« 73-M44-RemembranceScenarios-14122020-02.pdf »). Carte relevée sur une grille, comptes conformes à la légende.",
+ "board": "hiver",
+ "sides": {
+  "allies": {
+   "name": "Grecs",
+   "adj": "grecque"
+  },
+  "axis": {
+   "name": "Italiens",
+   "adj": "italienne"
+  }
+ },
+ "modules": {
+  "required": [],
+  "optional": []
+ },
+ "firstPlayer": "allies",
+ "medalsToWin": 6,
+ "handSize": {
+  "axis": 6,
+  "allies": 6
+ },
+ "homeEdge": {
+  "allies": "bottom",
+  "axis": "top"
+ },
+ "objectives": [
+  {
+   "id": "pilur",
+   "name": "Pilur",
+   "side": "allies",
+   "x": 9,
+   "y": 3,
+   "medals": 1,
+   "permanent": true
+  },
+  {
+   "id": "kuc",
+   "name": "Col de Kuç",
+   "side": "allies",
+   "x": 15,
+   "y": 3,
+   "medals": 1,
+   "permanent": false
+  }
+ ],
+ "zoneObjectives": [],
+ "rules": {
+  "italianArmy": "axis",
+  "removeCards": [
+   "airstrike"
+  ]
+ },
+ "briefing": {
+  "axis": [
+   "Les Evzones montent vers vos positions enneigées : gardez les cols.",
+   "Vous prenez 6 cartes de Commandement.",
+   "Pilur (définitif) et le col de Kuç (temporaire) rapportent chacun 1 médaille aux Grecs.",
+   "Montagnes : l'infanterie seule y monte, depuis une colline voisine ; l'artillerie qui s'y trouve tire plus loin.",
+   "Armée italienne : par drapeau, vous choisissez de reculer de 1, 2 ou 3 hexagones ; votre artillerie ignore un drapeau.",
+   "Pas d'aviation : la carte Attaque aérienne est retirée du paquet."
+  ],
+  "allies": [
+   "Prenez Himara par les crêtes, malgré la neige.",
+   "Vous prenez 6 cartes de Commandement. Vous jouez en premier.",
+   "Pilur : 1 médaille définitive. Le col de Kuç : 1 médaille tant que vous l'occupez.",
+   "Montagnes : l'infanterie seule y monte, depuis une colline voisine ; l'artillerie qui s'y trouve tire plus loin.",
+   "Pas d'aviation : la carte Attaque aérienne est retirée du paquet.",
+   "Élite (écusson) : infanterie, 2 hexagones et combat ; blindés, 4 chars."
+  ]
+ },
+ "victory": "6 médailles. Pilur : 1 médaille définitive pour les Alliés. Col de Kuç : 1 médaille tant qu'ils l'occupent.",
+ "front": "mediterranee",
+ "year": 1940,
+ "noAir": true,
+ "hexes": [
+  {
+   "x": 14,
+   "y": 0,
+   "terrain": "forest"
+  },
+  {
+   "x": 16,
+   "y": 0,
+   "terrain": "hill"
+  },
+  {
+   "x": 18,
+   "y": 0,
+   "terrain": "hill"
+  },
+  {
+   "x": 1,
+   "y": 1,
+   "terrain": "forest"
+  },
+  {
+   "x": 7,
+   "y": 1,
+   "terrain": "hill"
+  },
+  {
+   "x": 9,
+   "y": 1,
+   "terrain": "hill"
+  },
+  {
+   "x": 11,
+   "y": 1,
+   "terrain": "hill"
+  },
+  {
+   "x": 17,
+   "y": 1,
+   "terrain": "village"
+  },
+  {
+   "x": 4,
+   "y": 2,
+   "terrain": "village"
+  },
+  {
+   "x": 6,
+   "y": 2,
+   "terrain": "forestHill"
+  },
+  {
+   "x": 8,
+   "y": 2,
+   "terrain": "mountain"
+  },
+  {
+   "x": 10,
+   "y": 2,
+   "terrain": "mountain"
+  },
+  {
+   "x": 12,
+   "y": 2,
+   "terrain": "hill"
+  },
+  {
+   "x": 24,
+   "y": 2,
+   "terrain": "forest"
+  },
+  {
+   "x": 1,
+   "y": 3,
+   "terrain": "village"
+  },
+  {
+   "x": 3,
+   "y": 3,
+   "terrain": "trench"
+  },
+  {
+   "x": 7,
+   "y": 3,
+   "terrain": "hill",
+   "obstacles": [
+    "sandbags"
+   ]
+  },
+  {
+   "x": 9,
+   "y": 3,
+   "terrain": "village"
+  },
+  {
+   "x": 11,
+   "y": 3,
+   "terrain": "pond"
+  },
+  {
+   "x": 13,
+   "y": 3,
+   "terrain": "hill"
+  },
+  {
+   "x": 15,
+   "y": 3,
+   "terrain": "hill",
+   "obstacles": [
+    "sandbags"
+   ]
+  },
+  {
+   "x": 17,
+   "y": 3,
+   "terrain": "hill"
+  },
+  {
+   "x": 19,
+   "y": 3,
+   "terrain": "hill"
+  },
+  {
+   "x": 23,
+   "y": 3,
+   "terrain": "forest"
+  },
+  {
+   "x": 0,
+   "y": 4,
+   "terrain": "pond"
+  },
+  {
+   "x": 2,
+   "y": 4,
+   "obstacles": [
+    "barbed"
+   ]
+  },
+  {
+   "x": 4,
+   "y": 4,
+   "obstacles": [
+    "barbed"
+   ]
+  },
+  {
+   "x": 6,
+   "y": 4,
+   "terrain": "hill",
+   "obstacles": [
+    "barbed"
+   ]
+  },
+  {
+   "x": 8,
+   "y": 4,
+   "terrain": "mountain"
+  },
+  {
+   "x": 10,
+   "y": 4,
+   "terrain": "mountain"
+  },
+  {
+   "x": 12,
+   "y": 4,
+   "terrain": "hill",
+   "obstacles": [
+    "barbed"
+   ]
+  },
+  {
+   "x": 14,
+   "y": 4,
+   "obstacles": [
+    "barbed"
+   ]
+  },
+  {
+   "x": 16,
+   "y": 4,
+   "terrain": "hill",
+   "obstacles": [
+    "barbed"
+   ]
+  },
+  {
+   "x": 18,
+   "y": 4,
+   "terrain": "mountain",
+   "obstacles": [
+    "sandbags"
+   ]
+  },
+  {
+   "x": 20,
+   "y": 4,
+   "terrain": "hill"
+  },
+  {
+   "x": 22,
+   "y": 4,
+   "terrain": "trench"
+  },
+  {
+   "x": 7,
+   "y": 5,
+   "terrain": "hill"
+  },
+  {
+   "x": 9,
+   "y": 5,
+   "terrain": "mountain"
+  },
+  {
+   "x": 11,
+   "y": 5,
+   "terrain": "hill"
+  },
+  {
+   "x": 17,
+   "y": 5,
+   "terrain": "hill"
+  },
+  {
+   "x": 19,
+   "y": 5,
+   "terrain": "mountain"
+  },
+  {
+   "x": 21,
+   "y": 5,
+   "terrain": "hill",
+   "obstacles": [
+    "barbed"
+   ]
+  },
+  {
+   "x": 23,
+   "y": 5,
+   "obstacles": [
+    "barbed"
+   ]
+  },
+  {
+   "x": 8,
+   "y": 6,
+   "terrain": "forestHill"
+  },
+  {
+   "x": 10,
+   "y": 6,
+   "terrain": "hill"
+  },
+  {
+   "x": 16,
+   "y": 6,
+   "terrain": "village"
+  },
+  {
+   "x": 18,
+   "y": 6,
+   "terrain": "hill"
+  },
+  {
+   "x": 20,
+   "y": 6,
+   "terrain": "hill"
+  },
+  {
+   "x": 1,
+   "y": 7,
+   "terrain": "village"
+  },
+  {
+   "x": 13,
+   "y": 7,
+   "terrain": "forest"
+  },
+  {
+   "x": 23,
+   "y": 7,
+   "terrain": "forest"
+  },
+  {
+   "x": 0,
+   "y": 8,
+   "terrain": "pond"
+  },
+  {
+   "x": 2,
+   "y": 8,
+   "terrain": "pond"
+  },
+  {
+   "x": 18,
+   "y": 8,
+   "terrain": "forest"
+  }
+ ],
+ "units": [
+  {
+   "id": "g1",
+   "side": "axis",
+   "type": "infantry",
+   "x": 16,
+   "y": 0
+  },
+  {
+   "id": "g2",
+   "side": "axis",
+   "type": "infantry",
+   "x": 4,
+   "y": 2
+  },
+  {
+   "id": "g3",
+   "side": "axis",
+   "type": "infantry",
+   "x": 3,
+   "y": 3
+  },
+  {
+   "id": "g4",
+   "side": "axis",
+   "type": "infantry",
+   "x": 7,
+   "y": 3
+  },
+  {
+   "id": "g5",
+   "side": "axis",
+   "type": "infantry",
+   "x": 24,
+   "y": 2
+  },
+  {
+   "id": "g6",
+   "side": "axis",
+   "type": "infantry",
+   "x": 15,
+   "y": 3
+  },
+  {
+   "id": "g7",
+   "side": "axis",
+   "type": "infantry",
+   "x": 18,
+   "y": 4
+  },
+  {
+   "id": "g8",
+   "side": "axis",
+   "type": "infantry",
+   "x": 22,
+   "y": 4
+  },
+  {
+   "id": "g9",
+   "side": "axis",
+   "type": "artillery",
+   "x": 18,
+   "y": 0
+  },
+  {
+   "id": "g10",
+   "side": "axis",
+   "type": "artillery",
+   "x": 9,
+   "y": 3
+  },
+  {
+   "id": "a1",
+   "side": "allies",
+   "type": "infantry",
+   "x": 8,
+   "y": 6,
+   "badge": "elite"
+  },
+  {
+   "id": "a2",
+   "side": "allies",
+   "type": "infantry",
+   "x": 7,
+   "y": 7,
+   "badge": "elite"
+  },
+  {
+   "id": "a3",
+   "side": "allies",
+   "type": "infantry",
+   "x": 11,
+   "y": 7,
+   "badge": "elite"
+  },
+  {
+   "id": "a4",
+   "side": "allies",
+   "type": "infantry",
+   "x": 13,
+   "y": 7,
+   "badge": "elite"
+  },
+  {
+   "id": "a5",
+   "side": "allies",
+   "type": "infantry",
+   "x": 1,
+   "y": 7
+  },
+  {
+   "id": "a6",
+   "side": "allies",
+   "type": "infantry",
+   "x": 17,
+   "y": 7
+  },
+  {
+   "id": "a7",
+   "side": "allies",
+   "type": "infantry",
+   "x": 19,
+   "y": 7
+  },
+  {
+   "id": "a8",
+   "side": "allies",
+   "type": "infantry",
+   "x": 23,
+   "y": 7
+  },
+  {
+   "id": "a9",
+   "side": "allies",
+   "type": "infantry",
+   "x": 4,
+   "y": 8
+  },
+  {
+   "id": "a10",
+   "side": "allies",
+   "type": "infantry",
+   "x": 14,
+   "y": 8
+  },
+  {
+   "id": "a11",
+   "side": "allies",
+   "type": "artillery",
+   "x": 18,
+   "y": 8
+  }
+ ]
+}

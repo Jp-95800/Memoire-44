@@ -1,0 +1,493 @@
+{
+ "id": "schwammenauel",
+ "name": "Barrage de Schwammenauel — 4-9 février 1945",
+ "source": "Mémoire 44 — Terrain Pack, scénario 36 (« 98-memoire-44-terrain-pack-regle.pdf », p. 20-21). Carte relevée sur une grille, comptes conformes à la légende.",
+ "board": "campagne",
+ "sides": {
+  "allies": {
+   "name": "Américains",
+   "adj": "américaine"
+  },
+  "axis": {
+   "name": "Allemands",
+   "adj": "allemande"
+  }
+ },
+ "modules": {
+  "required": [],
+  "optional": []
+ },
+ "firstPlayer": "allies",
+ "medalsToWin": 6,
+ "handSize": {
+  "axis": 5,
+  "allies": 5
+ },
+ "homeEdge": {
+  "allies": "bottom",
+  "axis": "top"
+ },
+ "objectives": [
+  {
+   "id": "schwammenauel",
+   "name": "Barrage de Schwammenauel",
+   "side": "allies",
+   "x": 6,
+   "y": 2,
+   "medals": 1,
+   "permanent": false
+  },
+  {
+   "id": "urft",
+   "name": "Barrage de l'Urft",
+   "side": "allies",
+   "x": 22,
+   "y": 2,
+   "medals": 1,
+   "permanent": false
+  }
+ ],
+ "zoneObjectives": [],
+ "rules": {
+  "damSabotage": {
+   "side": "axis",
+   "hexes": [
+    [
+     6,
+     2
+    ],
+    [
+     22,
+     2
+    ]
+   ]
+  }
+ },
+ "briefing": {
+  "axis": [
+   "Si les barrages tombent, la route de la Roer est ouverte : gagnez du temps pour les faire sauter.",
+   "Vous prenez 5 cartes de Commandement.",
+   "Sabotage : tant que votre infanterie tient un barrage, vous lancez 2 dés à chaque tour. La 4e étoile rapporte 4 médailles. Si les Alliés occupent un barrage, tout repart de zéro."
+  ],
+  "allies": [
+   "Prenez les deux barrages avant que l'ennemi n'inonde la vallée.",
+   "Vous prenez 5 cartes de Commandement. Vous jouez en premier.",
+   "Chaque barrage : 1 médaille tant que vous l'occupez, et le sabotage allemand repart de zéro.",
+   "Troupes aéroportées (écusson) : 2 hexagones et combat."
+  ]
+ },
+ "victory": "6 médailles. Chaque barrage : 1 médaille pour les Alliés tant qu'ils l'occupent. Sabotage réussi (4 étoiles) : 4 médailles pour l'Axe.",
+ "note": "La légende compte 12 forêts, la carte en montre 15 : la carte est suivie.",
+ "front": "ouest",
+ "year": 1945,
+ "hexes": [
+  {
+   "x": 4,
+   "y": 0,
+   "terrain": "mountain"
+  },
+  {
+   "x": 8,
+   "y": 0,
+   "terrain": "river"
+  },
+  {
+   "x": 10,
+   "y": 0,
+   "terrain": "river"
+  },
+  {
+   "x": 12,
+   "y": 0,
+   "terrain": "river"
+  },
+  {
+   "x": 14,
+   "y": 0,
+   "terrain": "river"
+  },
+  {
+   "x": 18,
+   "y": 0,
+   "terrain": "mountain"
+  },
+  {
+   "x": 20,
+   "y": 0,
+   "terrain": "forest"
+  },
+  {
+   "x": 3,
+   "y": 1,
+   "terrain": "forest"
+  },
+  {
+   "x": 5,
+   "y": 1,
+   "terrain": "pond"
+  },
+  {
+   "x": 7,
+   "y": 1,
+   "terrain": "pond"
+  },
+  {
+   "x": 9,
+   "y": 1,
+   "terrain": "mountain"
+  },
+  {
+   "x": 15,
+   "y": 1,
+   "terrain": "river",
+   "ford": true
+  },
+  {
+   "x": 23,
+   "y": 1,
+   "terrain": "pond"
+  },
+  {
+   "x": 6,
+   "y": 2,
+   "terrain": "dam"
+  },
+  {
+   "x": 8,
+   "y": 2,
+   "terrain": "pond"
+  },
+  {
+   "x": 12,
+   "y": 2,
+   "terrain": "forest"
+  },
+  {
+   "x": 14,
+   "y": 2,
+   "terrain": "mountain"
+  },
+  {
+   "x": 16,
+   "y": 2,
+   "terrain": "river"
+  },
+  {
+   "x": 18,
+   "y": 2,
+   "terrain": "river"
+  },
+  {
+   "x": 20,
+   "y": 2,
+   "terrain": "river"
+  },
+  {
+   "x": 22,
+   "y": 2,
+   "terrain": "dam"
+  },
+  {
+   "x": 24,
+   "y": 2,
+   "terrain": "pond"
+  },
+  {
+   "x": 1,
+   "y": 3,
+   "terrain": "river",
+   "ford": true
+  },
+  {
+   "x": 3,
+   "y": 3,
+   "terrain": "river",
+   "ford": true
+  },
+  {
+   "x": 5,
+   "y": 3,
+   "terrain": "river"
+  },
+  {
+   "x": 9,
+   "y": 3,
+   "terrain": "village",
+   "obstacles": [
+    "sandbags"
+   ]
+  },
+  {
+   "x": 17,
+   "y": 3,
+   "terrain": "mountain"
+  },
+  {
+   "x": 23,
+   "y": 3,
+   "terrain": "pond"
+  },
+  {
+   "x": 2,
+   "y": 4,
+   "terrain": "forest"
+  },
+  {
+   "x": 6,
+   "y": 4,
+   "terrain": "forest",
+   "obstacles": [
+    "sandbags"
+   ]
+  },
+  {
+   "x": 12,
+   "y": 4,
+   "terrain": "village"
+  },
+  {
+   "x": 16,
+   "y": 4,
+   "terrain": "mountain"
+  },
+  {
+   "x": 20,
+   "y": 4,
+   "terrain": "forest"
+  },
+  {
+   "x": 22,
+   "y": 4,
+   "terrain": "forest"
+  },
+  {
+   "x": 9,
+   "y": 5,
+   "terrain": "forest"
+  },
+  {
+   "x": 17,
+   "y": 5,
+   "terrain": "mountain"
+  },
+  {
+   "x": 4,
+   "y": 6,
+   "terrain": "mountain"
+  },
+  {
+   "x": 8,
+   "y": 6,
+   "terrain": "mountain"
+  },
+  {
+   "x": 18,
+   "y": 6,
+   "terrain": "forest"
+  },
+  {
+   "x": 22,
+   "y": 6,
+   "terrain": "forest"
+  },
+  {
+   "x": 7,
+   "y": 7,
+   "terrain": "forest"
+  },
+  {
+   "x": 9,
+   "y": 7,
+   "terrain": "forest"
+  },
+  {
+   "x": 11,
+   "y": 7,
+   "terrain": "mountain"
+  },
+  {
+   "x": 13,
+   "y": 7,
+   "terrain": "mountain"
+  },
+  {
+   "x": 15,
+   "y": 7,
+   "terrain": "mountain"
+  },
+  {
+   "x": 17,
+   "y": 7,
+   "terrain": "mountain"
+  },
+  {
+   "x": 2,
+   "y": 8,
+   "terrain": "forest"
+  },
+  {
+   "x": 4,
+   "y": 8,
+   "terrain": "forest"
+  },
+  {
+   "x": 6,
+   "y": 8,
+   "terrain": "mountain"
+  },
+  {
+   "x": 10,
+   "y": 8,
+   "terrain": "forest"
+  },
+  {
+   "x": 18,
+   "y": 8,
+   "terrain": "mountain"
+  }
+ ],
+ "units": [
+  {
+   "id": "g1",
+   "side": "axis",
+   "type": "infantry",
+   "x": 2,
+   "y": 0
+  },
+  {
+   "id": "g2",
+   "side": "axis",
+   "type": "infantry",
+   "x": 13,
+   "y": 1
+  },
+  {
+   "id": "g3",
+   "side": "axis",
+   "type": "infantry",
+   "x": 6,
+   "y": 2
+  },
+  {
+   "id": "g4",
+   "side": "axis",
+   "type": "infantry",
+   "x": 9,
+   "y": 3
+  },
+  {
+   "id": "g5",
+   "side": "axis",
+   "type": "infantry",
+   "x": 6,
+   "y": 4
+  },
+  {
+   "id": "g6",
+   "side": "axis",
+   "type": "infantry",
+   "x": 12,
+   "y": 4
+  },
+  {
+   "id": "g7",
+   "side": "axis",
+   "type": "infantry",
+   "x": 20,
+   "y": 4
+  },
+  {
+   "id": "g8",
+   "side": "axis",
+   "type": "infantry",
+   "x": 22,
+   "y": 4
+  },
+  {
+   "id": "a1",
+   "side": "allies",
+   "type": "infantry",
+   "x": 3,
+   "y": 7
+  },
+  {
+   "id": "a2",
+   "side": "allies",
+   "type": "infantry",
+   "x": 5,
+   "y": 7
+  },
+  {
+   "id": "a3",
+   "side": "allies",
+   "type": "infantry",
+   "x": 7,
+   "y": 7
+  },
+  {
+   "id": "a4",
+   "side": "allies",
+   "type": "infantry",
+   "x": 9,
+   "y": 7
+  },
+  {
+   "id": "a5",
+   "side": "allies",
+   "type": "infantry",
+   "x": 18,
+   "y": 6
+  },
+  {
+   "id": "a6",
+   "side": "allies",
+   "type": "infantry",
+   "x": 19,
+   "y": 7
+  },
+  {
+   "id": "a7",
+   "side": "allies",
+   "type": "infantry",
+   "x": 21,
+   "y": 7
+  },
+  {
+   "id": "a8",
+   "side": "allies",
+   "type": "infantry",
+   "x": 23,
+   "y": 7
+  },
+  {
+   "id": "a9",
+   "side": "allies",
+   "type": "infantry",
+   "x": 14,
+   "y": 6,
+   "badge": "airborne"
+  },
+  {
+   "id": "a10",
+   "side": "allies",
+   "type": "infantry",
+   "x": 16,
+   "y": 6,
+   "badge": "airborne"
+  },
+  {
+   "id": "a11",
+   "side": "allies",
+   "type": "armor",
+   "x": 14,
+   "y": 8
+  },
+  {
+   "id": "a12",
+   "side": "allies",
+   "type": "armor",
+   "x": 16,
+   "y": 8
+  }
+ ]
+}

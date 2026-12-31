@@ -1,0 +1,477 @@
+{
+ "id": "hitdorf",
+ "name": "Hitdorf — 6 avril 1945",
+ "source": "Mémoire 44 — VE-Day, scénario 3 (« mm_ve-day_v2_fr.pdf », livret p. 4). Carte relevée sur une grille, comptes conformes à la légende.",
+ "board": "campagne",
+ "sides": {
+  "allies": {
+   "name": "Américains",
+   "adj": "américaine"
+  },
+  "axis": {
+   "name": "Allemands",
+   "adj": "allemande"
+  }
+ },
+ "modules": {
+  "required": [],
+  "optional": []
+ },
+ "firstPlayer": "axis",
+ "medalsToWin": 6,
+ "handSize": {
+  "axis": 5,
+  "allies": 5
+ },
+ "homeEdge": {
+  "allies": "bottom",
+  "axis": "top"
+ },
+ "objectives": [],
+ "zoneObjectives": [
+  {
+   "id": "villages-a",
+   "name": "Hitdorf",
+   "side": "allies",
+   "hexes": [
+    {
+     "x": 12,
+     "y": 4
+    },
+    {
+     "x": 17,
+     "y": 5
+    },
+    {
+     "x": 14,
+     "y": 6
+    },
+    {
+     "x": 18,
+     "y": 6
+    },
+    {
+     "x": 17,
+     "y": 7
+    },
+    {
+     "x": 12,
+     "y": 8
+    }
+   ],
+   "medals": 1,
+   "majority": true,
+   "turnStart": true,
+   "armedAtStart": true
+  },
+  {
+   "id": "villages-x",
+   "name": "Hitdorf",
+   "side": "axis",
+   "hexes": [
+    {
+     "x": 12,
+     "y": 4
+    },
+    {
+     "x": 17,
+     "y": 5
+    },
+    {
+     "x": 14,
+     "y": 6
+    },
+    {
+     "x": 18,
+     "y": 6
+    },
+    {
+     "x": 17,
+     "y": 7
+    },
+    {
+     "x": 12,
+     "y": 8
+    }
+   ],
+   "medals": 2,
+   "majority": true,
+   "turnStart": true
+  }
+ ],
+ "rules": {
+  "mines": "axis",
+  "startSandbags": {
+   "side": "allies",
+   "hexes": [
+    [
+     12,
+     4
+    ],
+    [
+     17,
+     5
+    ],
+    [
+     14,
+     6
+    ],
+    [
+     18,
+     6
+    ],
+    [
+     17,
+     7
+    ],
+    [
+     12,
+     8
+    ]
+   ]
+  }
+ },
+ "briefing": {
+  "axis": [
+   "Rejetez au Rhin cette compagnie trop avancée.",
+   "Vous prenez 5 cartes de Commandement. Vous jouez en premier.",
+   "Les 6 villages : 2 médailles si vous en tenez plus de la moitié au début de votre tour.",
+   "Vos champs de mines arrêtent vos unités sans exploser ; ils piègent l'adversaire.",
+   "Élite (écusson) : infanterie, 2 hexagones et combat ; blindés, 4 chars.",
+   "Génie (écusson) : il ignore les protections au corps à corps et retire les mines."
+  ],
+  "allies": [
+   "Une compagnie seule sur la mauvaise rive : tenez Hitdorf.",
+   "Vous prenez 5 cartes de Commandement.",
+   "Les 6 villages : 1 médaille si vous en tenez plus de la moitié au début de votre tour. Vous commencez avec elle.",
+   "Avant la bataille, 1 dé par village occupé : une étoile ou un soldat y pose des sacs de sable.",
+   "Les champs de mines sont à l'adversaire : une unité qui y entre s'arrête et révèle le jeton. Il peut être un leurre.",
+   "Élite (écusson) : infanterie, 2 hexagones et combat ; blindés, 4 chars.",
+   "Mitrailleuse : sans bouger, une étoile touche aussi l'infanterie.",
+   "Tireur d'élite (écusson) : 1 dé jusqu'à 5 hexagones, sans tenir compte des protections ; jamais contre des blindés."
+  ]
+ },
+ "victory": "6 médailles. Majorité des 6 villages au début de son tour : 1 médaille pour les Alliés (acquise au départ), 2 pour l'Axe.",
+ "front": "ouest",
+ "year": 1945,
+ "noAir": true,
+ "hexes": [
+  {
+   "x": 5,
+   "y": 1,
+   "terrain": "forest"
+  },
+  {
+   "x": 7,
+   "y": 1,
+   "terrain": "forest"
+  },
+  {
+   "x": 9,
+   "y": 1,
+   "terrain": "forest"
+  },
+  {
+   "x": 17,
+   "y": 1,
+   "terrain": "forest"
+  },
+  {
+   "x": 4,
+   "y": 2,
+   "terrain": "forest"
+  },
+  {
+   "x": 16,
+   "y": 2,
+   "terrain": "forest"
+  },
+  {
+   "x": 7,
+   "y": 3,
+   "obstacles": [
+    "mines"
+   ]
+  },
+  {
+   "x": 9,
+   "y": 3,
+   "obstacles": [
+    "mines"
+   ]
+  },
+  {
+   "x": 11,
+   "y": 3,
+   "obstacles": [
+    "mines"
+   ]
+  },
+  {
+   "x": 0,
+   "y": 4,
+   "terrain": "forest"
+  },
+  {
+   "x": 4,
+   "y": 4,
+   "terrain": "forest"
+  },
+  {
+   "x": 12,
+   "y": 4,
+   "terrain": "village"
+  },
+  {
+   "x": 7,
+   "y": 5,
+   "terrain": "forest"
+  },
+  {
+   "x": 9,
+   "y": 5,
+   "terrain": "forest"
+  },
+  {
+   "x": 11,
+   "y": 5,
+   "terrain": "forest"
+  },
+  {
+   "x": 17,
+   "y": 5,
+   "terrain": "village"
+  },
+  {
+   "x": 23,
+   "y": 5,
+   "terrain": "forest"
+  },
+  {
+   "x": 2,
+   "y": 6,
+   "terrain": "forest"
+  },
+  {
+   "x": 14,
+   "y": 6,
+   "terrain": "village"
+  },
+  {
+   "x": 18,
+   "y": 6,
+   "terrain": "village"
+  },
+  {
+   "x": 24,
+   "y": 6,
+   "terrain": "forest"
+  },
+  {
+   "x": 1,
+   "y": 7,
+   "terrain": "forest"
+  },
+  {
+   "x": 5,
+   "y": 7,
+   "terrain": "forest"
+  },
+  {
+   "x": 17,
+   "y": 7,
+   "terrain": "village"
+  },
+  {
+   "x": 21,
+   "y": 7,
+   "terrain": "forest"
+  },
+  {
+   "x": 6,
+   "y": 8,
+   "terrain": "forest"
+  },
+  {
+   "x": 12,
+   "y": 8,
+   "terrain": "village"
+  },
+  {
+   "x": 22,
+   "y": 8,
+   "terrain": "forest"
+  }
+ ],
+ "units": [
+  {
+   "id": "g1",
+   "side": "axis",
+   "type": "infantry",
+   "x": 10,
+   "y": 0
+  },
+  {
+   "id": "g2",
+   "side": "axis",
+   "type": "infantry",
+   "x": 14,
+   "y": 0
+  },
+  {
+   "id": "g3",
+   "side": "axis",
+   "type": "infantry",
+   "x": 16,
+   "y": 0
+  },
+  {
+   "id": "g4",
+   "side": "axis",
+   "type": "armor",
+   "x": 12,
+   "y": 0
+  },
+  {
+   "id": "g5",
+   "side": "axis",
+   "type": "armor",
+   "x": 20,
+   "y": 0
+  },
+  {
+   "id": "g6",
+   "side": "axis",
+   "type": "infantry",
+   "x": 1,
+   "y": 1,
+   "badge": "elite"
+  },
+  {
+   "id": "g7",
+   "side": "axis",
+   "type": "infantry",
+   "x": 5,
+   "y": 1,
+   "badge": "elite"
+  },
+  {
+   "id": "g8",
+   "side": "axis",
+   "type": "infantry",
+   "x": 21,
+   "y": 1,
+   "badge": "elite"
+  },
+  {
+   "id": "g9",
+   "side": "axis",
+   "type": "infantry",
+   "x": 2,
+   "y": 2,
+   "badge": "elite"
+  },
+  {
+   "id": "g10",
+   "side": "axis",
+   "type": "infantry",
+   "x": 22,
+   "y": 2,
+   "badge": "elite"
+  },
+  {
+   "id": "g11",
+   "side": "axis",
+   "type": "artillery",
+   "x": 7,
+   "y": 1
+  },
+  {
+   "id": "g12",
+   "side": "axis",
+   "type": "infantry",
+   "x": 23,
+   "y": 3,
+   "badge": "engineer"
+  },
+  {
+   "id": "a1",
+   "side": "allies",
+   "type": "infantry",
+   "x": 12,
+   "y": 4,
+   "badge": "elite"
+  },
+  {
+   "id": "a2",
+   "side": "allies",
+   "type": "infantry",
+   "x": 7,
+   "y": 5,
+   "badge": "elite"
+  },
+  {
+   "id": "a3",
+   "side": "allies",
+   "type": "infantry",
+   "x": 4,
+   "y": 6,
+   "badge": "elite"
+  },
+  {
+   "id": "a4",
+   "side": "allies",
+   "type": "infantry",
+   "x": 14,
+   "y": 6,
+   "badge": "elite"
+  },
+  {
+   "id": "a5",
+   "side": "allies",
+   "type": "infantry",
+   "x": 18,
+   "y": 6,
+   "badge": "elite"
+  },
+  {
+   "id": "a6",
+   "side": "allies",
+   "type": "infantry",
+   "x": 3,
+   "y": 7,
+   "badge": "elite"
+  },
+  {
+   "id": "a7",
+   "side": "allies",
+   "type": "infantry",
+   "x": 17,
+   "y": 5,
+   "badge": "eliteAt"
+  },
+  {
+   "id": "a8",
+   "side": "allies",
+   "type": "infantry",
+   "x": 6,
+   "y": 6,
+   "badge": "eliteMg"
+  },
+  {
+   "id": "a9",
+   "side": "allies",
+   "type": "infantry",
+   "x": 17,
+   "y": 7,
+   "badge": "sniper"
+  },
+  {
+   "id": "a10",
+   "side": "allies",
+   "type": "artillery",
+   "x": 22,
+   "y": 8
+  }
+ ]
+}

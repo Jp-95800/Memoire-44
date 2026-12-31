@@ -1,0 +1,471 @@
+{
+ "id": "bir-hakeim-debordement",
+ "name": "Débordement à Bir Hakeim — 27 mai 1942",
+ "source": "Mémoire 44 — Théâtre méditerranéen, scénario 04 / 4230 (« 96-memoire-44-mediterranean-theater-regle.pdf », p. 18-19). Carte relevée sur une grille, comptes conformes à la légende.",
+ "board": "desert",
+ "sides": {
+  "allies": {
+   "name": "Britanniques",
+   "adj": "britannique"
+  },
+  "axis": {
+   "name": "Allemands",
+   "adj": "allemande"
+  }
+ },
+ "modules": {
+  "required": [],
+  "optional": []
+ },
+ "firstPlayer": "axis",
+ "medalsToWin": 5,
+ "handSize": {
+  "axis": 6,
+  "allies": 5
+ },
+ "homeEdge": {
+  "allies": "bottom",
+  "axis": "top"
+ },
+ "objectives": [
+  {
+   "id": "bunker-1",
+   "name": "Bunker est",
+   "side": "axis",
+   "x": 23,
+   "y": 5,
+   "medals": 1,
+   "permanent": false
+  },
+  {
+   "id": "bunker-2",
+   "name": "Bunker sud",
+   "side": "axis",
+   "x": 17,
+   "y": 7,
+   "medals": 1,
+   "permanent": false
+  }
+ ],
+ "zoneObjectives": [],
+ "rules": {
+  "desert": true,
+  "armorMove": {
+   "allies": 2
+  },
+  "bcf": "allies",
+  "italianArmy": "axis",
+  "healing": [
+   "oasis"
+  ],
+  "mines": "allies",
+  "exit": {
+   "side": "axis",
+   "hexes": [
+    [
+     4,
+     8
+    ],
+    [
+     6,
+     8
+    ],
+    [
+     8,
+     8
+    ]
+   ],
+   "medals": 1
+  }
+ },
+ "briefing": {
+  "axis": [
+   "Contournez Bir Hakeim par le sud pendant que les Italiens attaquent la position de front.",
+   "Vous prenez 6 cartes de Commandement. Vous jouez en premier.",
+   "Chaque bunker : 1 médaille tant que vous l'occupez.",
+   "Chaque unité qui sort en bas, entre les deux pions de sortie, rapporte 1 médaille.",
+   "Armée italienne : par drapeau, vous choisissez de reculer de 1, 2 ou 3 hexagones ; votre artillerie ignore un drapeau.",
+   "Règles du désert : après une prise de terrain, un blindé peut avancer d'un hexagone de plus puis combattre de nouveau.",
+   "Les champs de mines sont à l'adversaire : une unité qui y entre s'arrête et révèle le jeton. Il peut être un leurre.",
+   "Arme antichar : l'unité bouge ou combat, et une étoile touche aussi les blindés.",
+   "Élite (écusson) : infanterie, 2 hexagones et combat ; blindés, 4 chars.",
+   "Génie (écusson) : il ignore les protections au corps à corps et retire les mines."
+  ],
+  "allies": [
+   "Mines et barbelés protègent la position : arrêtez les chars avant qu'ils ne passent derrière vous.",
+   "Vous prenez 5 cartes de Commandement.",
+   "Une infanterie dans l'oasis peut y reprendre des forces au lieu de combattre.",
+   "Vos blindés ne se déplacent que de 1 ou 2 hexagones (et combattent).",
+   "Flegme britannique : une de vos unités réduite à 1 figurine au corps à corps, sans reculer, riposte aussitôt avec 1 dé.",
+   "Règles du désert : après une prise de terrain, un blindé peut avancer d'un hexagone de plus puis combattre de nouveau.",
+   "Vos champs de mines arrêtent vos unités sans exploser ; ils piègent l'adversaire.",
+   "Arme antichar : l'unité bouge ou combat, et une étoile touche aussi les blindés."
+  ]
+ },
+ "victory": "5 médailles. Bunkers : 1 médaille chacun pour l'Axe tant qu'il les occupe. Chaque unité de l'Axe sortie en bas, entre les pions : 1 médaille.",
+ "front": "mediterranee",
+ "year": 1942,
+ "hexes": [
+  {
+   "x": 11,
+   "y": 1,
+   "terrain": "hill"
+  },
+  {
+   "x": 24,
+   "y": 2,
+   "terrain": "hill"
+  },
+  {
+   "x": 13,
+   "y": 3,
+   "terrain": "hill"
+  },
+  {
+   "x": 12,
+   "y": 4,
+   "terrain": "hill"
+  },
+  {
+   "x": 18,
+   "y": 4,
+   "obstacles": [
+    "mines"
+   ]
+  },
+  {
+   "x": 20,
+   "y": 4,
+   "obstacles": [
+    "mines"
+   ]
+  },
+  {
+   "x": 22,
+   "y": 4,
+   "obstacles": [
+    "mines"
+   ]
+  },
+  {
+   "x": 24,
+   "y": 4,
+   "obstacles": [
+    "mines"
+   ]
+  },
+  {
+   "x": 3,
+   "y": 5,
+   "terrain": "hill",
+   "obstacles": [
+    "sandbags"
+   ]
+  },
+  {
+   "x": 5,
+   "y": 5,
+   "obstacles": [
+    "sandbags"
+   ]
+  },
+  {
+   "x": 7,
+   "y": 5,
+   "obstacles": [
+    "sandbags"
+   ]
+  },
+  {
+   "x": 9,
+   "y": 5,
+   "obstacles": [
+    "sandbags"
+   ]
+  },
+  {
+   "x": 11,
+   "y": 5,
+   "terrain": "hill"
+  },
+  {
+   "x": 15,
+   "y": 5,
+   "obstacles": [
+    "mines"
+   ]
+  },
+  {
+   "x": 17,
+   "y": 5,
+   "obstacles": [
+    "mines"
+   ]
+  },
+  {
+   "x": 19,
+   "y": 5,
+   "obstacles": [
+    "barbed"
+   ]
+  },
+  {
+   "x": 21,
+   "y": 5,
+   "obstacles": [
+    "barbed"
+   ]
+  },
+  {
+   "x": 23,
+   "y": 5,
+   "obstacles": [
+    "bunker"
+   ]
+  },
+  {
+   "x": 2,
+   "y": 6,
+   "terrain": "hill"
+  },
+  {
+   "x": 14,
+   "y": 6,
+   "obstacles": [
+    "mines"
+   ]
+  },
+  {
+   "x": 16,
+   "y": 6,
+   "obstacles": [
+    "barbed"
+   ]
+  },
+  {
+   "x": 9,
+   "y": 7,
+   "terrain": "hill"
+  },
+  {
+   "x": 13,
+   "y": 7,
+   "obstacles": [
+    "mines"
+   ]
+  },
+  {
+   "x": 15,
+   "y": 7,
+   "obstacles": [
+    "barbed"
+   ]
+  },
+  {
+   "x": 17,
+   "y": 7,
+   "obstacles": [
+    "bunker"
+   ]
+  },
+  {
+   "x": 21,
+   "y": 7,
+   "terrain": "oasis"
+  },
+  {
+   "x": 14,
+   "y": 8,
+   "obstacles": [
+    "barbed"
+   ]
+  },
+  {
+   "x": 16,
+   "y": 8,
+   "obstacles": [
+    "sandbags"
+   ]
+  }
+ ],
+ "units": [
+  {
+   "id": "g1",
+   "side": "axis",
+   "type": "infantry",
+   "x": 2,
+   "y": 0,
+   "badge": "at1941"
+  },
+  {
+   "id": "g2",
+   "side": "axis",
+   "type": "infantry",
+   "x": 13,
+   "y": 1
+  },
+  {
+   "id": "g3",
+   "side": "axis",
+   "type": "infantry",
+   "x": 3,
+   "y": 1,
+   "badge": "elite"
+  },
+  {
+   "id": "g4",
+   "side": "axis",
+   "type": "infantry",
+   "x": 9,
+   "y": 1,
+   "badge": "elite"
+  },
+  {
+   "id": "g5",
+   "side": "axis",
+   "type": "infantry",
+   "x": 15,
+   "y": 1,
+   "badge": "engineer"
+  },
+  {
+   "id": "g6",
+   "side": "axis",
+   "type": "armor",
+   "x": 1,
+   "y": 1
+  },
+  {
+   "id": "g7",
+   "side": "axis",
+   "type": "armor",
+   "x": 5,
+   "y": 1
+  },
+  {
+   "id": "g8",
+   "side": "axis",
+   "type": "armor",
+   "x": 10,
+   "y": 0
+  },
+  {
+   "id": "g9",
+   "side": "axis",
+   "type": "artillery",
+   "x": 6,
+   "y": 0
+  },
+  {
+   "id": "g10",
+   "side": "axis",
+   "type": "infantry",
+   "x": 20,
+   "y": 0,
+   "nation": "it"
+  },
+  {
+   "id": "g11",
+   "side": "axis",
+   "type": "infantry",
+   "x": 24,
+   "y": 0,
+   "nation": "it"
+  },
+  {
+   "id": "g12",
+   "side": "axis",
+   "type": "armor",
+   "x": 19,
+   "y": 1,
+   "nation": "it"
+  },
+  {
+   "id": "g13",
+   "side": "axis",
+   "type": "armor",
+   "x": 21,
+   "y": 1,
+   "nation": "it"
+  },
+  {
+   "id": "g14",
+   "side": "axis",
+   "type": "armor",
+   "x": 23,
+   "y": 1,
+   "nation": "it"
+  },
+  {
+   "id": "a1",
+   "side": "allies",
+   "type": "infantry",
+   "x": 3,
+   "y": 5
+  },
+  {
+   "id": "a2",
+   "side": "allies",
+   "type": "infantry",
+   "x": 5,
+   "y": 5
+  },
+  {
+   "id": "a3",
+   "side": "allies",
+   "type": "infantry",
+   "x": 7,
+   "y": 5
+  },
+  {
+   "id": "a4",
+   "side": "allies",
+   "type": "infantry",
+   "x": 9,
+   "y": 5
+  },
+  {
+   "id": "a5",
+   "side": "allies",
+   "type": "infantry",
+   "x": 23,
+   "y": 5
+  },
+  {
+   "id": "a6",
+   "side": "allies",
+   "type": "infantry",
+   "x": 17,
+   "y": 7
+  },
+  {
+   "id": "a7",
+   "side": "allies",
+   "type": "infantry",
+   "x": 20,
+   "y": 6,
+   "badge": "at1941"
+  },
+  {
+   "id": "a8",
+   "side": "allies",
+   "type": "armor",
+   "x": 4,
+   "y": 6
+  },
+  {
+   "id": "a9",
+   "side": "allies",
+   "type": "armor",
+   "x": 8,
+   "y": 6
+  },
+  {
+   "id": "a10",
+   "side": "allies",
+   "type": "artillery",
+   "x": 16,
+   "y": 8
+  }
+ ]
+}

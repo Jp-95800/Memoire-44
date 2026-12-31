@@ -1,0 +1,593 @@
+{
+ "id": "voronej",
+ "name": "La prise de Voronej — 4-13 juillet 1942",
+ "source": "Mémoire 44 — série Remembrance, scénario 21, de jdrommel (« 73-M44-RemembranceScenarios-20072022-21.pdf »). Carte relevée sur une grille, comptes conformes à la légende.",
+ "board": "campagne",
+ "sides": {
+  "allies": {
+   "name": "Soviétiques",
+   "adj": "soviétique"
+  },
+  "axis": {
+   "name": "Allemands",
+   "adj": "allemande"
+  }
+ },
+ "modules": {
+  "required": [],
+  "optional": []
+ },
+ "firstPlayer": "axis",
+ "medalsToWin": 7,
+ "handSize": {
+  "axis": 6,
+  "allies": 5
+ },
+ "homeEdge": {
+  "allies": "bottom",
+  "axis": "top"
+ },
+ "objectives": [
+  {
+   "id": "aerodrome",
+   "name": "Aérodrome de Baltimor",
+   "side": "axis",
+   "x": 2,
+   "y": 8,
+   "medals": 1,
+   "permanent": false
+  },
+  {
+   "id": "gare",
+   "name": "Gare",
+   "side": "axis",
+   "x": 19,
+   "y": 5,
+   "medals": 1,
+   "permanent": false
+  }
+ ],
+ "zoneObjectives": [],
+ "rules": {
+  "commissar": "allies",
+  "blitz": true,
+  "airCards": {
+   "axis": 3,
+   "allies": 1
+  }
+ },
+ "briefing": {
+  "axis": [
+   "Passez le Don et prenez Voronej, quartier après quartier.",
+   "Vous prenez 6 cartes de Commandement. Vous jouez en premier.",
+   "L'aérodrome de Baltimor et la gare : 1 médaille chacun tant que vous les occupez.",
+   "Blitz : une Reconnaissance peut se jouer en Attaque aérienne dans sa section (1 dé par hexagone).",
+   "Génie (écusson) : il ignore les protections au corps à corps et retire les mines."
+  ],
+  "allies": [
+   "Chaque jour gagné dans la ville retarde toute l'offensive.",
+   "Vous prenez 5 cartes de Commandement.",
+   "L'aérodrome de Baltimor et la gare rapportent chacun 1 médaille à l'Axe tant qu'il les occupe.",
+   "Commissaire politique : la carte jouée passe d'abord sous le commissaire et ne sert qu'au tour suivant (sauf Reconnaissance et Contre-attaque).",
+   "Blitz : vos blindés ne se déplacent que de 2 hexagones."
+  ]
+ },
+ "victory": "7 médailles. Aérodrome et gare : 1 médaille chacun pour l'Axe tant qu'il les occupe.",
+ "front": "est",
+ "year": 1942,
+ "hexes": [
+  {
+   "x": 0,
+   "y": 0,
+   "terrain": "river"
+  },
+  {
+   "x": 12,
+   "y": 0,
+   "terrain": "forest"
+  },
+  {
+   "x": 14,
+   "y": 0,
+   "terrain": "forest"
+  },
+  {
+   "x": 16,
+   "y": 0,
+   "terrain": "forest"
+  },
+  {
+   "x": 20,
+   "y": 0,
+   "terrain": "rail"
+  },
+  {
+   "x": 22,
+   "y": 0,
+   "terrain": "village"
+  },
+  {
+   "x": 1,
+   "y": 1,
+   "terrain": "river"
+  },
+  {
+   "x": 3,
+   "y": 1,
+   "terrain": "forest"
+  },
+  {
+   "x": 5,
+   "y": 1,
+   "terrain": "river"
+  },
+  {
+   "x": 7,
+   "y": 1,
+   "terrain": "river",
+   "obstacles": [
+    "bridge"
+   ]
+  },
+  {
+   "x": 9,
+   "y": 1,
+   "terrain": "river"
+  },
+  {
+   "x": 11,
+   "y": 1,
+   "terrain": "river"
+  },
+  {
+   "x": 13,
+   "y": 1,
+   "terrain": "river"
+  },
+  {
+   "x": 17,
+   "y": 1,
+   "terrain": "river"
+  },
+  {
+   "x": 19,
+   "y": 1,
+   "terrain": "river"
+  },
+  {
+   "x": 21,
+   "y": 1,
+   "terrain": "river",
+   "obstacles": [
+    "bridge"
+   ],
+   "railBridge": true,
+   "rail": true
+  },
+  {
+   "x": 23,
+   "y": 1,
+   "terrain": "river"
+  },
+  {
+   "x": 2,
+   "y": 2,
+   "terrain": "river"
+  },
+  {
+   "x": 4,
+   "y": 2,
+   "terrain": "river"
+  },
+  {
+   "x": 10,
+   "y": 2,
+   "terrain": "forest"
+  },
+  {
+   "x": 14,
+   "y": 2,
+   "terrain": "river"
+  },
+  {
+   "x": 16,
+   "y": 2,
+   "terrain": "river"
+  },
+  {
+   "x": 18,
+   "y": 2,
+   "terrain": "forest"
+  },
+  {
+   "x": 22,
+   "y": 2,
+   "terrain": "rail"
+  },
+  {
+   "x": 1,
+   "y": 3,
+   "terrain": "forest"
+  },
+  {
+   "x": 9,
+   "y": 3,
+   "terrain": "forest"
+  },
+  {
+   "x": 13,
+   "y": 3,
+   "terrain": "forest"
+  },
+  {
+   "x": 19,
+   "y": 3,
+   "terrain": "industrial"
+  },
+  {
+   "x": 21,
+   "y": 3,
+   "terrain": "rail"
+  },
+  {
+   "x": 23,
+   "y": 3,
+   "terrain": "forest"
+  },
+  {
+   "x": 4,
+   "y": 4,
+   "terrain": "village"
+  },
+  {
+   "x": 6,
+   "y": 4,
+   "terrain": "village"
+  },
+  {
+   "x": 10,
+   "y": 4,
+   "terrain": "village"
+  },
+  {
+   "x": 12,
+   "y": 4,
+   "terrain": "village"
+  },
+  {
+   "x": 16,
+   "y": 4,
+   "terrain": "forest"
+  },
+  {
+   "x": 18,
+   "y": 4,
+   "terrain": "industrial"
+  },
+  {
+   "x": 20,
+   "y": 4,
+   "terrain": "rail"
+  },
+  {
+   "x": 1,
+   "y": 5,
+   "terrain": "forest"
+  },
+  {
+   "x": 5,
+   "y": 5,
+   "terrain": "church"
+  },
+  {
+   "x": 7,
+   "y": 5,
+   "terrain": "forest"
+  },
+  {
+   "x": 11,
+   "y": 5,
+   "terrain": "village"
+  },
+  {
+   "x": 15,
+   "y": 5,
+   "terrain": "cemetery"
+  },
+  {
+   "x": 19,
+   "y": 5,
+   "terrain": "station",
+   "rail": true
+  },
+  {
+   "x": 23,
+   "y": 5,
+   "terrain": "forest"
+  },
+  {
+   "x": 12,
+   "y": 6,
+   "terrain": "forest"
+  },
+  {
+   "x": 14,
+   "y": 6,
+   "terrain": "rail"
+  },
+  {
+   "x": 16,
+   "y": 6,
+   "terrain": "rail"
+  },
+  {
+   "x": 18,
+   "y": 6,
+   "terrain": "rail"
+  },
+  {
+   "x": 24,
+   "y": 6,
+   "terrain": "forest"
+  },
+  {
+   "x": 1,
+   "y": 7,
+   "terrain": "airfield",
+   "runways": [
+    60
+   ]
+  },
+  {
+   "x": 5,
+   "y": 7,
+   "terrain": "village"
+  },
+  {
+   "x": 9,
+   "y": 7,
+   "terrain": "village"
+  },
+  {
+   "x": 11,
+   "y": 7,
+   "terrain": "village"
+  },
+  {
+   "x": 13,
+   "y": 7,
+   "terrain": "rail"
+  },
+  {
+   "x": 15,
+   "y": 7,
+   "terrain": "forest"
+  },
+  {
+   "x": 21,
+   "y": 7,
+   "terrain": "industrial"
+  },
+  {
+   "x": 0,
+   "y": 8,
+   "terrain": "airfield",
+   "runways": [
+    0
+   ]
+  },
+  {
+   "x": 2,
+   "y": 8,
+   "terrain": "airfield",
+   "runways": [
+    0,
+    60
+   ]
+  },
+  {
+   "x": 4,
+   "y": 8,
+   "terrain": "industrial"
+  },
+  {
+   "x": 6,
+   "y": 8,
+   "terrain": "village"
+  },
+  {
+   "x": 10,
+   "y": 8,
+   "terrain": "village"
+  },
+  {
+   "x": 12,
+   "y": 8,
+   "terrain": "rail"
+  },
+  {
+   "x": 16,
+   "y": 8,
+   "terrain": "forest"
+  },
+  {
+   "x": 20,
+   "y": 8,
+   "terrain": "powerPlant"
+  }
+ ],
+ "units": [
+  {
+   "id": "g1",
+   "side": "axis",
+   "type": "infantry",
+   "x": 2,
+   "y": 0
+  },
+  {
+   "id": "g2",
+   "side": "axis",
+   "type": "infantry",
+   "x": 12,
+   "y": 0
+  },
+  {
+   "id": "g3",
+   "side": "axis",
+   "type": "infantry",
+   "x": 18,
+   "y": 0
+  },
+  {
+   "id": "g4",
+   "side": "axis",
+   "type": "infantry",
+   "x": 24,
+   "y": 0
+  },
+  {
+   "id": "g5",
+   "side": "axis",
+   "type": "infantry",
+   "x": 3,
+   "y": 1
+  },
+  {
+   "id": "g6",
+   "side": "axis",
+   "type": "infantry",
+   "x": 4,
+   "y": 0,
+   "badge": "engineer"
+  },
+  {
+   "id": "g7",
+   "side": "axis",
+   "type": "infantry",
+   "x": 8,
+   "y": 0,
+   "badge": "engineer"
+  },
+  {
+   "id": "g8",
+   "side": "axis",
+   "type": "infantry",
+   "x": 20,
+   "y": 0,
+   "badge": "engineer"
+  },
+  {
+   "id": "g9",
+   "side": "axis",
+   "type": "infantry",
+   "x": 22,
+   "y": 0,
+   "badge": "engineer"
+  },
+  {
+   "id": "g10",
+   "side": "axis",
+   "type": "armor",
+   "x": 6,
+   "y": 0
+  },
+  {
+   "id": "g11",
+   "side": "axis",
+   "type": "armor",
+   "x": 10,
+   "y": 0
+  },
+  {
+   "id": "g12",
+   "side": "axis",
+   "type": "armor",
+   "x": 16,
+   "y": 0
+  },
+  {
+   "id": "g13",
+   "side": "axis",
+   "type": "artillery",
+   "x": 14,
+   "y": 0
+  },
+  {
+   "id": "a1",
+   "side": "allies",
+   "type": "infantry",
+   "x": 6,
+   "y": 4
+  },
+  {
+   "id": "a2",
+   "side": "allies",
+   "type": "infantry",
+   "x": 10,
+   "y": 4
+  },
+  {
+   "id": "a3",
+   "side": "allies",
+   "type": "infantry",
+   "x": 19,
+   "y": 3
+  },
+  {
+   "id": "a4",
+   "side": "allies",
+   "type": "infantry",
+   "x": 19,
+   "y": 5
+  },
+  {
+   "id": "a5",
+   "side": "allies",
+   "type": "infantry",
+   "x": 5,
+   "y": 7
+  },
+  {
+   "id": "a6",
+   "side": "allies",
+   "type": "infantry",
+   "x": 9,
+   "y": 7
+  },
+  {
+   "id": "a7",
+   "side": "allies",
+   "type": "infantry",
+   "x": 21,
+   "y": 7
+  },
+  {
+   "id": "a8",
+   "side": "allies",
+   "type": "infantry",
+   "x": 4,
+   "y": 8
+  },
+  {
+   "id": "a9",
+   "side": "allies",
+   "type": "armor",
+   "x": 12,
+   "y": 6
+  },
+  {
+   "id": "a10",
+   "side": "allies",
+   "type": "armor",
+   "x": 24,
+   "y": 6
+  },
+  {
+   "id": "a11",
+   "side": "allies",
+   "type": "artillery",
+   "x": 15,
+   "y": 7
+  }
+ ]
+}

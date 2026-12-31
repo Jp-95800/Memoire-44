@@ -121,6 +121,23 @@ function vehicle(kind, side, hi) {
   return g;
 }
 
+/** Locomotive à vapeur ou wagon (Terrain Pack) : avant vers +x. */
+function railcar(unit, hi) {
+  const g = new THREE.Group(), c = SIDE_COLORS[unit.side], Q = Math.PI / 2;
+  const add = (geo, x, y, z, col, rx = 0, rz = 0) => { const m = new THREE.Mesh(geo, mat(col, hi)); m.position.set(x, y, z); m.rotation.set(rx, 0, rz); m.castShadow = hi; g.add(m); };
+  const box = (w, h, d) => new THREE.BoxGeometry(w, h, d), cyl = (r, l) => new THREE.CylinderGeometry(r, r, l, hi ? 14 : 8);
+  add(box(1.3, 0.08, 0.42), 0, 0.2, 0, '#2b2b2b');
+  for (const z of [-0.2, 0.2]) for (const x of [-0.42, -0.1, 0.22, 0.48]) add(cyl(0.12, 0.05), x, 0.12, z, '#7a2a22', Q);
+  if (unit.badge === 'train') {
+    add(cyl(0.19, 0.8), 0.2, 0.44, 0, '#30343a', 0, Q); add(box(0.4, 0.5, 0.44), -0.4, 0.48, 0, c.main); add(box(0.46, 0.05, 0.5), -0.4, 0.75, 0, c.dark);
+    add(cyl(0.065, 0.24), 0.46, 0.7, 0, '#1f2226'); add(cyl(0.05, 0.1), 0.12, 0.66, 0, '#b08a3a');
+  } else {
+    add(box(1.2, 0.2, 0.44), 0, 0.33, 0, c.main);
+    if (unit.gun) { add(cyl(0.19, 0.14), 0, 0.5, 0, c.dark); add(cyl(0.04, 0.72), 0.4, 0.6, 0, '#2b2b2b', 0, Q - 0.2); } else for (const x of [-0.38, 0, 0.38]) add(box(0.3, 0.2, 0.32), x, 0.53, 0, '#8a6a3c');
+  }
+  return g;
+}
+
 /** Destroyer (Jour J) : trois petits navires, un par figurine ; avant vers +x. */
 function ship(hi) {
   const g = new THREE.Group();
@@ -167,6 +184,8 @@ const NATION_TINT = {
   fi: { TEAM_MAIN: '#7f8f9c', TEAM_DARK: '#55636e' },   // gris finlandais
   jp: { TEAM_MAIN: '#9a8a4c', TEAM_DARK: '#675b31' },   // kaki moutarde japonais
   it: { TEAM_MAIN: '#b5a273', TEAM_DARK: '#857451' },   // kaki saharien italien
+  be: { TEAM_MAIN: '#8f8458', TEAM_DARK: '#625a3a' },   // kaki belge
+  nl: { TEAM_MAIN: '#7f8c78', TEAM_DARK: '#566052' },   // gris-vert néerlandais
 };
 function tint(model, nation) {
   const t = NATION_TINT[nation];
@@ -259,13 +278,13 @@ export function makeBadge(unit, quality) {
 }
 
 /** Ce qui change la composition du modèle (une unité soutenue redevient ordinaire à sa 3e perte). */
-export const modelSig = (u) => `${u.badge ?? ''}:${u.maxFigs}`;
+export const modelSig = (u) => `${u.badge ?? ''}:${u.maxFigs}${u.gun ? ':gun' : ''}${u.cargo ? `:c${u.cargo.figs}` : ''}`;
 
 /** Crée le groupe 3D d'une unité (figurines + blason). */
 export function makeUnitModel(unit, quality, homeEdge) {
   const hi = quality === 'high';
   const root = new THREE.Group();
-  root.userData.unitId = unit.id;
+  root.userData.unitId = unit.of ?? unit.id; // toucher le wagon = toucher le train
   root.userData.sig = modelSig(unit);
   const figs = new THREE.Group();
   const glbName = `${NATION[unit.side] ?? 'us'}_${KIND[unit.type]}`;
@@ -274,20 +293,21 @@ export function makeUnitModel(unit, quality, homeEdge) {
   root.add(figs);
   const total = unit.maxFigs;
   const naval = BADGES[unit.badge]?.naval;
-  const wheels = BADGES[unit.badge]?.onWheels;
+  const onRails = unit.badge === 'train' || unit.badge === 'wagon';
+  const wheels = BADGES[unit.badge]?.onWheels || onRails;
   const mixed = useGlb && MIXED[unit.badge];
   let slots = useGlb ? SLOTS_GLB[unit.type] : SLOTS[unit.type];
   if (naval) { slots = [[0, -0.05], [-0.52, 0.15], [0.52, 0.15]]; figs.scale.setScalar(1); }
   else if (mixed) slots = mixed.map((s) => [s[1], s[2]]);
-  else if (total === 1) slots = [[0, 0]];                          // Tigre et véhicules : une seule figurine, au centre
+  else if (total === 1 || onRails) slots = [[0, 0]];                          // Tigre et véhicules : une seule figurine, au centre
   else if (unit.type === 'armor' && total === 4 && useGlb) slots = FOUR_TANKS;
   // les unités à effectif réduit (Résistance : 3 figurines) utilisent les premiers emplacements
   for (let i = 0; i < Math.min(total, slots.length); i++) {
-    const m = naval ? ship(hi) : wheels ? vehicle(unit.badge, unit.side, hi)
+    const m = BADGES[unit.badge]?.craft ? makeBarge(quality) : naval ? ship(hi) : onRails ? railcar(unit, hi) : wheels ? vehicle(unit.badge, unit.side, hi)
       : useGlb ? getAsset(mixed ? `${NATION[unit.side] ?? 'us'}_${mixed[i][0]}` : glbName, quality) : MAKERS[unit.type](unit.side, hi);
     if (BADGES[unit.badge]?.funnies) accessory(m, unit.badge, hi);
     if (useGlb && unit.nation && (unit.side === 'allies' || unit.nation === 'it' || unit.nation === 'jp')) tint(m, unit.nation);
-    if (!hi) bake(m, [unit.side, unit.type, mixed ? mixed[i][0] : '', unit.nation ?? '', wheels || naval || BADGES[unit.badge]?.funnies ? unit.badge : ''].join());
+    if (!hi) bake(m, [unit.side, unit.type, mixed ? mixed[i][0] : '', unit.nation ?? '', wheels || naval || BADGES[unit.badge]?.funnies ? unit.badge + (unit.gun ? 'gun' : '') : ''].join());
     m.userData.glb = useGlb; m.userData.kind = wheels ? 'armor' : naval ? 'ship' : mixed ? { infantry: 'infantry', tank: 'armor' }[mixed[i][0]] : unit.type; m.userData.phase = i * 1.7 + (unit.id.length * 0.9);
     m.position.set(slots[i][0], 0, slots[i][1]);
     // chaque camp regarde vers le bord adverse : le camp parti du bas regarde vers le haut (-z), l'autre vers le bas
@@ -295,14 +315,21 @@ export function makeUnitModel(unit, quality, homeEdge) {
     // Le bord de départ vient du scénario (homeEdge ; à Wake, les Alliés partent du haut).
     const edge = homeEdge?.[unit.side] ?? (unit.side === 'allies' ? 'bottom' : 'top');
     m.rotation.y = edge === 'bottom' ? Math.PI / 2 : -Math.PI / 2;
-    if (total === 1) m.scale.setScalar(wheels ? 1.2 : 1.3);
+    if (total === 1 && BADGES[unit.badge]?.craft) m.scale.setScalar(0.95);
+    else if (total === 1) m.scale.setScalar(wheels ? 1.2 : 1.3);
     m.userData.slot = i;
     figs.add(m);
+  }
+  for (let i = 0; i < (unit.cargo?.figs ?? 0); i++) { // soldats à bord de l'embarcation (Dunkerque)
+    const glb = `${NATION[unit.side] ?? 'us'}_infantry`, m = getAsset(glb, quality) ?? soldier(unit.side, hi);
+    if (getAsset(glb, quality) && unit.cargo.nation) tint(m, unit.cargo.nation);
+    m.scale.multiplyScalar(0.8); m.position.set(0, 0.05, i ? 0.38 : -0.38); m.rotation.y = Math.PI / 2; m.userData.kind = 'infantry'; m.userData.phase = i;
+    root.add(m);
   }
   root.userData.figs = figs;
 
   // blason posé sur le socle
-  const badge = unit.badge ? makeBadge(unit, quality) : null;
+  const badge = unit.badge && !onRails ? makeBadge(unit, quality) : null;
   if (badge) {
     badge.scale.setScalar(badge.userData.glb ? 3 : 1.6);
     root.userData.badge = badge;

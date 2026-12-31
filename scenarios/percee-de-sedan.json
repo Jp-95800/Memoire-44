@@ -1,0 +1,644 @@
+{
+ "id": "percee-de-sedan",
+ "name": "La percée de Sedan — 13 mai 1940",
+ "source": "Mémoire 44 — Campaign Book vol. 1 (en anglais), scénario 30 / 4320, p. 72. Carte relevée sur une grille, comptes conformes à la légende.",
+ "board": "campagne",
+ "sides": {
+  "allies": {
+   "name": "Français",
+   "adj": "française"
+  },
+  "axis": {
+   "name": "Allemands",
+   "adj": "allemande"
+  }
+ },
+ "modules": {
+  "required": [],
+  "optional": []
+ },
+ "firstPlayer": "axis",
+ "medalsToWin": 6,
+ "handSize": {
+  "axis": 6,
+  "allies": 4
+ },
+ "homeEdge": {
+  "allies": "bottom",
+  "axis": "top"
+ },
+ "objectives": [],
+ "zoneObjectives": [],
+ "rules": {
+  "blitz": true,
+  "redrawCards": {
+   "side": "allies",
+   "effects": [
+    "airstrike"
+   ]
+  },
+  "floatBridge": {
+   "side": "axis"
+  },
+  "stukaSiren": "axis",
+  "mustExit": {
+   "side": "axis"
+  },
+  "exit": {
+   "side": "axis",
+   "hexes": [
+    [
+     18,
+     8
+    ]
+   ],
+   "medals": 1
+  },
+  "riverBreaks": [
+   [
+    8,
+    2,
+    9,
+    3
+   ],
+   [
+    5,
+    5,
+    7,
+    5
+   ]
+  ]
+ },
+ "briefing": {
+  "axis": [
+   "Passez la Meuse et percez vers Chémery.",
+   "Vous prenez 6 cartes de Commandement. Vous jouez en premier.",
+   "Une unité au moins doit sortir par l'hexagone « Vers Chémery » : sans cela, vous ne pouvez pas gagner. Chaque unité sortie rapporte 1 médaille.",
+   "Sirène des Stukas : chaque perte due à votre Attaque aérienne compte aussi comme un drapeau, impossible à ignorer.",
+   "Ciel allemand : l'adversaire défausse l'Attaque aérienne s'il la pioche.",
+   "Blitz : une Reconnaissance peut se jouer en Attaque aérienne dans sa section (1 dé par hexagone).",
+   "Pont flottant : une carte « Attaque », jouée sans activer d'unité, pose un pont dans sa section.",
+   "Canots : l'unité traverse la rivière (elle s'y arrête, y combat avec 1 dé de moins) et les abandonne sur l'autre rive.",
+   "Élite (écusson) : infanterie, 2 hexagones et combat ; blindés, 4 chars."
+  ],
+  "allies": [
+   "Tenez les bunkers de la Meuse sous les bombes.",
+   "Vous prenez 4 cartes de Commandement.",
+   "L'ennemi ne peut gagner qu'après avoir fait sortir une unité par l'hexagone « Vers Chémery ».",
+   "Le canon du bunker, en bas, ne tire que sur la section gauche du plateau ; le perdre ne coûte pas de médaille.",
+   "Sirène des Stukas : chaque perte due à une Attaque aérienne compte aussi comme un drapeau, impossible à ignorer.",
+   "Ciel allemand : si vous piochez l'Attaque aérienne, elle est défaussée et remplacée.",
+   "Blitz : vos blindés ne se déplacent que de 2 hexagones."
+  ]
+ },
+ "victory": "6 médailles. Chaque unité de l'Axe sortie vers Chémery : 1 médaille ; une sortie au moins est obligatoire.",
+ "front": "ouest",
+ "year": 1940,
+ "hexes": [
+  {
+   "x": 6,
+   "y": 0,
+   "terrain": "river"
+  },
+  {
+   "x": 10,
+   "y": 0,
+   "terrain": "forest"
+  },
+  {
+   "x": 12,
+   "y": 0,
+   "terrain": "village"
+  },
+  {
+   "x": 20,
+   "y": 0,
+   "terrain": "village"
+  },
+  {
+   "x": 22,
+   "y": 0,
+   "terrain": "village"
+  },
+  {
+   "x": 24,
+   "y": 0,
+   "terrain": "village"
+  },
+  {
+   "x": 1,
+   "y": 1,
+   "terrain": "marsh"
+  },
+  {
+   "x": 3,
+   "y": 1,
+   "terrain": "marsh"
+  },
+  {
+   "x": 7,
+   "y": 1,
+   "terrain": "river"
+  },
+  {
+   "x": 9,
+   "y": 1,
+   "terrain": "bocage"
+  },
+  {
+   "x": 13,
+   "y": 1,
+   "terrain": "forest"
+  },
+  {
+   "x": 15,
+   "y": 1,
+   "terrain": "village"
+  },
+  {
+   "x": 17,
+   "y": 1,
+   "terrain": "forest"
+  },
+  {
+   "x": 21,
+   "y": 1,
+   "terrain": "river"
+  },
+  {
+   "x": 23,
+   "y": 1,
+   "terrain": "river"
+  },
+  {
+   "x": 0,
+   "y": 2,
+   "terrain": "river"
+  },
+  {
+   "x": 4,
+   "y": 2,
+   "terrain": "forest"
+  },
+  {
+   "x": 6,
+   "y": 2,
+   "terrain": "bocage"
+  },
+  {
+   "x": 8,
+   "y": 2,
+   "terrain": "river"
+  },
+  {
+   "x": 10,
+   "y": 2,
+   "terrain": "river"
+  },
+  {
+   "x": 12,
+   "y": 2,
+   "terrain": "river"
+  },
+  {
+   "x": 14,
+   "y": 2,
+   "terrain": "river"
+  },
+  {
+   "x": 16,
+   "y": 2,
+   "terrain": "river"
+  },
+  {
+   "x": 18,
+   "y": 2,
+   "terrain": "river"
+  },
+  {
+   "x": 20,
+   "y": 2,
+   "terrain": "river"
+  },
+  {
+   "x": 22,
+   "y": 2,
+   "terrain": "village",
+   "obstacles": [
+    "sandbags"
+   ]
+  },
+  {
+   "x": 24,
+   "y": 2,
+   "terrain": "village"
+  },
+  {
+   "x": 1,
+   "y": 3,
+   "terrain": "river"
+  },
+  {
+   "x": 3,
+   "y": 3,
+   "terrain": "bocage"
+  },
+  {
+   "x": 9,
+   "y": 3,
+   "terrain": "river"
+  },
+  {
+   "x": 13,
+   "y": 3,
+   "obstacles": [
+    "bunker"
+   ]
+  },
+  {
+   "x": 15,
+   "y": 3,
+   "terrain": "forest"
+  },
+  {
+   "x": 19,
+   "y": 3,
+   "obstacles": [
+    "bunker"
+   ]
+  },
+  {
+   "x": 2,
+   "y": 4,
+   "terrain": "river"
+  },
+  {
+   "x": 6,
+   "y": 4,
+   "terrain": "church"
+  },
+  {
+   "x": 8,
+   "y": 4,
+   "terrain": "river"
+  },
+  {
+   "x": 10,
+   "y": 4,
+   "terrain": "village",
+   "obstacles": [
+    "sandbags"
+   ]
+  },
+  {
+   "x": 18,
+   "y": 4,
+   "terrain": "village",
+   "obstacles": [
+    "sandbags"
+   ]
+  },
+  {
+   "x": 3,
+   "y": 5,
+   "terrain": "river"
+  },
+  {
+   "x": 5,
+   "y": 5,
+   "terrain": "river"
+  },
+  {
+   "x": 7,
+   "y": 5,
+   "terrain": "river"
+  },
+  {
+   "x": 13,
+   "y": 5,
+   "terrain": "forest"
+  },
+  {
+   "x": 17,
+   "y": 5,
+   "terrain": "forest"
+  },
+  {
+   "x": 23,
+   "y": 5,
+   "terrain": "forest"
+  },
+  {
+   "x": 2,
+   "y": 6,
+   "terrain": "marsh"
+  },
+  {
+   "x": 6,
+   "y": 6,
+   "terrain": "river"
+  },
+  {
+   "x": 8,
+   "y": 6,
+   "obstacles": [
+    "bunker"
+   ]
+  },
+  {
+   "x": 7,
+   "y": 7,
+   "terrain": "river"
+  },
+  {
+   "x": 11,
+   "y": 7,
+   "terrain": "hill",
+   "obstacles": [
+    "casemate"
+   ]
+  },
+  {
+   "x": 15,
+   "y": 7,
+   "terrain": "village",
+   "obstacles": [
+    "sandbags"
+   ]
+  },
+  {
+   "x": 23,
+   "y": 7,
+   "terrain": "forest"
+  },
+  {
+   "x": 2,
+   "y": 8,
+   "terrain": "village"
+  },
+  {
+   "x": 4,
+   "y": 8,
+   "terrain": "forest"
+  },
+  {
+   "x": 8,
+   "y": 8,
+   "terrain": "river"
+  },
+  {
+   "x": 10,
+   "y": 8,
+   "terrain": "hill",
+   "obstacles": [
+    "bunker"
+   ]
+  },
+  {
+   "x": 12,
+   "y": 8,
+   "terrain": "hill"
+  },
+  {
+   "x": 14,
+   "y": 8,
+   "terrain": "hill"
+  },
+  {
+   "x": 16,
+   "y": 8,
+   "terrain": "hill"
+  },
+  {
+   "x": 20,
+   "y": 8,
+   "terrain": "forest",
+   "obstacles": [
+    "casemate"
+   ]
+  },
+  {
+   "x": 22,
+   "y": 8,
+   "terrain": "forest",
+   "obstacles": [
+    "sandbags"
+   ]
+  },
+  {
+   "x": 24,
+   "y": 8,
+   "terrain": "forest"
+  }
+ ],
+ "units": [
+  {
+   "id": "g1",
+   "side": "axis",
+   "type": "infantry",
+   "x": 2,
+   "y": 0,
+   "badge": "elite",
+   "boat": true
+  },
+  {
+   "id": "g2",
+   "side": "axis",
+   "type": "infantry",
+   "x": 4,
+   "y": 0,
+   "badge": "elite",
+   "boat": true
+  },
+  {
+   "id": "g3",
+   "side": "axis",
+   "type": "infantry",
+   "x": 8,
+   "y": 0,
+   "boat": true
+  },
+  {
+   "id": "g4",
+   "side": "axis",
+   "type": "infantry",
+   "x": 10,
+   "y": 0,
+   "boat": true
+  },
+  {
+   "id": "g5",
+   "side": "axis",
+   "type": "infantry",
+   "x": 16,
+   "y": 0,
+   "boat": true
+  },
+  {
+   "id": "g6",
+   "side": "axis",
+   "type": "infantry",
+   "x": 20,
+   "y": 0,
+   "boat": true
+  },
+  {
+   "id": "g7",
+   "side": "axis",
+   "type": "infantry",
+   "x": 9,
+   "y": 1,
+   "boat": true
+  },
+  {
+   "id": "g8",
+   "side": "axis",
+   "type": "infantry",
+   "x": 13,
+   "y": 1,
+   "boat": true
+  },
+  {
+   "id": "g9",
+   "side": "axis",
+   "type": "infantry",
+   "x": 17,
+   "y": 1,
+   "boat": true
+  },
+  {
+   "id": "g10",
+   "side": "axis",
+   "type": "infantry",
+   "x": 2,
+   "y": 8,
+   "boat": true
+  },
+  {
+   "id": "g11",
+   "side": "axis",
+   "type": "artillery",
+   "x": 12,
+   "y": 0
+  },
+  {
+   "id": "g12",
+   "side": "axis",
+   "type": "artillery",
+   "x": 24,
+   "y": 0
+  },
+  {
+   "id": "g13",
+   "side": "axis",
+   "type": "armor",
+   "x": 18,
+   "y": 0
+  },
+  {
+   "id": "g14",
+   "side": "axis",
+   "type": "armor",
+   "x": 22,
+   "y": 0
+  },
+  {
+   "id": "g15",
+   "side": "axis",
+   "type": "armor",
+   "x": 15,
+   "y": 1
+  },
+  {
+   "id": "a1",
+   "side": "allies",
+   "type": "infantry",
+   "x": 22,
+   "y": 2,
+   "nation": "fr"
+  },
+  {
+   "id": "a2",
+   "side": "allies",
+   "type": "infantry",
+   "x": 13,
+   "y": 3,
+   "nation": "fr"
+  },
+  {
+   "id": "a3",
+   "side": "allies",
+   "type": "infantry",
+   "x": 19,
+   "y": 3,
+   "nation": "fr"
+  },
+  {
+   "id": "a4",
+   "side": "allies",
+   "type": "infantry",
+   "x": 10,
+   "y": 4,
+   "nation": "fr"
+  },
+  {
+   "id": "a5",
+   "side": "allies",
+   "type": "infantry",
+   "x": 18,
+   "y": 4,
+   "nation": "fr"
+  },
+  {
+   "id": "a6",
+   "side": "allies",
+   "type": "infantry",
+   "x": 8,
+   "y": 6,
+   "nation": "fr"
+  },
+  {
+   "id": "a7",
+   "side": "allies",
+   "type": "infantry",
+   "x": 11,
+   "y": 7,
+   "nation": "fr"
+  },
+  {
+   "id": "a8",
+   "side": "allies",
+   "type": "infantry",
+   "x": 15,
+   "y": 7,
+   "nation": "fr"
+  },
+  {
+   "id": "a9",
+   "side": "allies",
+   "type": "infantry",
+   "x": 20,
+   "y": 8,
+   "nation": "fr"
+  },
+  {
+   "id": "a10",
+   "side": "allies",
+   "type": "artillery",
+   "x": 22,
+   "y": 8,
+   "nation": "fr"
+  },
+  {
+   "id": "a11",
+   "side": "allies",
+   "type": "artillery",
+   "x": 10,
+   "y": 8,
+   "nation": "fr",
+   "figs": 1,
+   "medalValue": 0,
+   "onlySection": "left"
+  }
+ ]
+}

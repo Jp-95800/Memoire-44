@@ -1,0 +1,337 @@
+{
+ "id": "easy-company",
+ "name": "Easy Company — 6 juin 1944",
+ "source": "Mémoire 44 — 80e anniversaire du Débarquement (« 73-M44_Anniversary_Senario_20240603-1_compressed.pdf », p. 1). Carte relevée sur une grille, comptes conformes à la légende.",
+ "board": "campagne",
+ "sides": {
+  "allies": {
+   "name": "Américains",
+   "adj": "américaine"
+  },
+  "axis": {
+   "name": "Allemands",
+   "adj": "allemande"
+  }
+ },
+ "modules": {
+  "required": [],
+  "optional": []
+ },
+ "firstPlayer": "allies",
+ "medalsToWin": 7,
+ "handSize": {
+  "axis": 5,
+  "allies": 6
+ },
+ "homeEdge": {
+  "allies": "bottom",
+  "axis": "top"
+ },
+ "objectives": [
+  {
+   "id": "sainte-marie",
+   "name": "Sainte-Marie-du-Mont",
+   "side": "allies",
+   "x": 4,
+   "y": 2,
+   "medals": 1,
+   "permanent": false
+  }
+ ],
+ "zoneObjectives": [],
+ "rules": {
+  "heroes": true,
+  "night": {
+   "side": "allies",
+   "wait": 1
+  }
+ },
+ "briefing": {
+  "axis": [
+   "Des parachutistes tombent partout dans la nuit : éliminez-les avant qu'ils ne se regroupent.",
+   "Vous prenez 5 cartes de Commandement.",
+   "Protégez vos canons du Grand Chemin.",
+   "Bataille de nuit : on ne voit d'abord que l'hexagone voisin ; à chaque tour de l'adversaire, 4 dés sont lancés et chaque étoile ajoute 1 hexagone de vue.",
+   "Élite (écusson) : infanterie, 2 hexagones et combat ; blindés, 4 chars."
+  ],
+  "allies": [
+   "Vos sections sont dispersées : regroupez-vous et faites taire les canons.",
+   "Vous prenez 6 cartes de Commandement. Vous jouez en premier.",
+   "10 unités d'élite sautent en deux groupes de 5 ; celles qui tombent hors du plateau sont perdues, sans médaille.",
+   "Après le saut, choisissez l'infanterie que commande le lieutenant Winters.",
+   "Sainte-Marie-du-Mont : 1 médaille tant que vous l'occupez.",
+   "Détruire l'artillerie du Grand Chemin rapporte 2 médailles en plus de celle de l'unité.",
+   "Bataille de nuit : on ne voit d'abord que l'hexagone voisin ; à chacun de vos tours, 4 dés sont lancés et chaque étoile ajoute 1 hexagone de vue."
+  ]
+ },
+ "victory": "7 médailles. Sainte-Marie-du-Mont : 1 médaille pour les Alliés tant qu'ils l'occupent. Artillerie du Grand Chemin détruite : 2 médailles de plus.",
+ "note": "Le livret parle d'une « double médaille-objectif » pour l'artillerie : le jeu compte 2 médailles en plus de la médaille normale de l'unité détruite.",
+ "front": "ouest",
+ "year": 1944,
+ "hexes": [
+  {
+   "x": 2,
+   "y": 0,
+   "terrain": "forest"
+  },
+  {
+   "x": 10,
+   "y": 0,
+   "terrain": "forest"
+  },
+  {
+   "x": 7,
+   "y": 1,
+   "terrain": "forest"
+  },
+  {
+   "x": 13,
+   "y": 1,
+   "terrain": "bocage"
+  },
+  {
+   "x": 15,
+   "y": 1,
+   "terrain": "forest"
+  },
+  {
+   "x": 19,
+   "y": 1,
+   "terrain": "bocage"
+  },
+  {
+   "x": 21,
+   "y": 1,
+   "terrain": "forest"
+  },
+  {
+   "x": 4,
+   "y": 2,
+   "terrain": "village"
+  },
+  {
+   "x": 10,
+   "y": 2,
+   "terrain": "bocage"
+  },
+  {
+   "x": 1,
+   "y": 3,
+   "terrain": "forest"
+  },
+  {
+   "x": 9,
+   "y": 3,
+   "terrain": "forest"
+  },
+  {
+   "x": 13,
+   "y": 3,
+   "terrain": "forest"
+  },
+  {
+   "x": 15,
+   "y": 3,
+   "terrain": "bocage"
+  },
+  {
+   "x": 19,
+   "y": 3,
+   "terrain": "village"
+  },
+  {
+   "x": 21,
+   "y": 3,
+   "terrain": "forest"
+  },
+  {
+   "x": 23,
+   "y": 3,
+   "terrain": "bocage"
+  },
+  {
+   "x": 4,
+   "y": 4,
+   "terrain": "bocage"
+  },
+  {
+   "x": 6,
+   "y": 4,
+   "terrain": "forest"
+  },
+  {
+   "x": 16,
+   "y": 4,
+   "terrain": "forest"
+  },
+  {
+   "x": 9,
+   "y": 5,
+   "terrain": "bocage"
+  },
+  {
+   "x": 11,
+   "y": 5,
+   "terrain": "forest"
+  },
+  {
+   "x": 21,
+   "y": 5,
+   "terrain": "bocage"
+  },
+  {
+   "x": 23,
+   "y": 5,
+   "terrain": "forest"
+  },
+  {
+   "x": 2,
+   "y": 6,
+   "terrain": "village"
+  },
+  {
+   "x": 12,
+   "y": 6,
+   "terrain": "forest"
+  },
+  {
+   "x": 14,
+   "y": 6,
+   "terrain": "bocage"
+  },
+  {
+   "x": 16,
+   "y": 6,
+   "terrain": "village"
+  },
+  {
+   "x": 20,
+   "y": 6,
+   "terrain": "bocage"
+  },
+  {
+   "x": 3,
+   "y": 7,
+   "terrain": "bocage"
+  },
+  {
+   "x": 5,
+   "y": 7,
+   "terrain": "bocage"
+  },
+  {
+   "x": 8,
+   "y": 8,
+   "terrain": "village"
+  },
+  {
+   "x": 12,
+   "y": 8,
+   "terrain": "forest"
+  },
+  {
+   "x": 18,
+   "y": 8,
+   "terrain": "forest"
+  },
+  {
+   "x": 22,
+   "y": 8,
+   "terrain": "village"
+  }
+ ],
+ "units": [
+  {
+   "id": "g1",
+   "side": "axis",
+   "type": "infantry",
+   "x": 0,
+   "y": 0,
+   "badge": "elite"
+  },
+  {
+   "id": "g2",
+   "side": "axis",
+   "type": "infantry",
+   "x": 10,
+   "y": 0,
+   "badge": "elite"
+  },
+  {
+   "id": "g3",
+   "side": "axis",
+   "type": "infantry",
+   "x": 16,
+   "y": 0,
+   "badge": "elite"
+  },
+  {
+   "id": "g4",
+   "side": "axis",
+   "type": "infantry",
+   "x": 4,
+   "y": 2
+  },
+  {
+   "id": "g5",
+   "side": "axis",
+   "type": "infantry",
+   "x": 19,
+   "y": 3
+  },
+  {
+   "id": "g6",
+   "side": "axis",
+   "type": "infantry",
+   "x": 2,
+   "y": 6
+  },
+  {
+   "id": "g7",
+   "side": "axis",
+   "type": "infantry",
+   "x": 16,
+   "y": 6
+  },
+  {
+   "id": "g8",
+   "side": "axis",
+   "type": "infantry",
+   "x": 22,
+   "y": 8
+  },
+  {
+   "id": "g9",
+   "side": "axis",
+   "type": "artillery",
+   "x": 5,
+   "y": 7,
+   "medalValue": 3
+  }
+ ],
+ "setup": [
+  {
+   "side": "allies",
+   "kind": "hero",
+   "n": 1
+  }
+ ],
+ "paradrop": {
+  "side": "allies",
+  "badge": "elite",
+  "figures": 4,
+  "redirect": true,
+  "groups": [
+   [
+    10,
+    4,
+    5
+   ],
+   [
+    18,
+    4,
+    5
+   ]
+  ]
+ }
+}

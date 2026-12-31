@@ -1,0 +1,876 @@
+{
+ "id": "grigorevka",
+ "name": "Raid sur Grigorevka — 22 septembre 1941",
+ "source": "Mémoire 44 — série Remembrance, scénario 11, de jdrommel (« 73-M44-RemembranceScenarios-10082021-11.pdf »). Carte relevée sur une grille, comptes conformes à la légende.",
+ "board": "plage",
+ "sides": {
+  "allies": {
+   "name": "Soviétiques",
+   "adj": "soviétique"
+  },
+  "axis": {
+   "name": "Roumains",
+   "adj": "roumaine"
+  }
+ },
+ "modules": {
+  "required": [],
+  "optional": []
+ },
+ "firstPlayer": "allies",
+ "medalsToWin": 12,
+ "handSize": {
+  "axis": 5,
+  "allies": 6
+ },
+ "homeEdge": {
+  "allies": "bottom",
+  "axis": "top"
+ },
+ "objectives": [
+  {
+   "id": "qg",
+   "name": "Quartier général roumain",
+   "side": "allies",
+   "x": 10,
+   "y": 4,
+   "medals": 1,
+   "permanent": false
+  }
+ ],
+ "zoneObjectives": [],
+ "rules": {
+  "commissar": "allies",
+  "hq": {
+   "axis": [
+    10,
+    4
+   ]
+  },
+  "night": {
+   "side": "allies"
+  }
+ },
+ "briefing": {
+  "axis": [
+   "Vos batteries bombardent Odessa : protégez-les du raid.",
+   "Vous prenez 5 cartes de Commandement.",
+   "Chaque artillerie détruite rapporte 2 médailles à l'ennemi, et votre quartier général 1 médaille tant qu'il l'occupe.",
+   "Bataille de nuit : on ne voit d'abord que l'hexagone voisin ; à chaque tour de l'adversaire, 4 dés sont lancés et chaque étoile ajoute 1 hexagone de vue.",
+   "Quartier général : le camp qui perd le sien rend une carte au hasard et joue avec une carte de moins tant qu'il ne l'a pas repris."
+  ],
+  "allies": [
+   "Six unités sautent sur les arrières, puis les fusiliers marins débarquent.",
+   "Vous prenez 6 cartes de Commandement. Vous jouez en premier.",
+   "Chaque artillerie détruite : 2 médailles.",
+   "Le quartier général roumain : 1 médaille tant que vous l'occupez.",
+   "Commissaire politique : la carte jouée passe d'abord sous le commissaire et ne sert qu'au tour suivant (sauf Reconnaissance et Contre-attaque).",
+   "Bataille de nuit : on ne voit d'abord que l'hexagone voisin ; à chacun de vos tours, 4 dés sont lancés et chaque étoile ajoute 1 hexagone de vue.",
+   "Quartier général ennemi : si vous le prenez, l'adversaire perd une carte et joue avec une carte de moins.",
+   "Élite (écusson) : infanterie, 2 hexagones et combat ; blindés, 4 chars.",
+   "Destroyers : ils tirent jusqu'à 8 hexagones et règlent leur tir sur une cible touchée."
+  ]
+ },
+ "victory": "12 médailles. Chaque artillerie détruite : 1 médaille de plus pour les Alliés. Quartier général roumain : 1 médaille tant qu'ils l'occupent.",
+ "note": "Le moulin (rangée 9, 9ᵉ hexagone depuis la gauche) est joué comme un village.",
+ "front": "est",
+ "year": 1941,
+ "hexes": [
+  {
+   "x": 2,
+   "y": 0,
+   "obstacles": [
+    "barbed"
+   ]
+  },
+  {
+   "x": 4,
+   "y": 0,
+   "terrain": "forest"
+  },
+  {
+   "x": 14,
+   "y": 0,
+   "terrain": "forest"
+  },
+  {
+   "x": 1,
+   "y": 1,
+   "obstacles": [
+    "barbed"
+   ]
+  },
+  {
+   "x": 3,
+   "y": 1,
+   "obstacles": [
+    "sandbags"
+   ]
+  },
+  {
+   "x": 23,
+   "y": 1,
+   "terrain": "village"
+  },
+  {
+   "x": 2,
+   "y": 2,
+   "obstacles": [
+    "barbed"
+   ]
+  },
+  {
+   "x": 24,
+   "y": 2,
+   "terrain": "village"
+  },
+  {
+   "x": 7,
+   "y": 3,
+   "terrain": "forest"
+  },
+  {
+   "x": 9,
+   "y": 3,
+   "terrain": "forest"
+  },
+  {
+   "x": 11,
+   "y": 3,
+   "terrain": "forest"
+  },
+  {
+   "x": 15,
+   "y": 3,
+   "terrain": "forest"
+  },
+  {
+   "x": 17,
+   "y": 3,
+   "terrain": "forest"
+  },
+  {
+   "x": 19,
+   "y": 3,
+   "terrain": "forest"
+  },
+  {
+   "x": 23,
+   "y": 3,
+   "terrain": "village"
+  },
+  {
+   "x": 6,
+   "y": 4,
+   "obstacles": [
+    "barbed"
+   ]
+  },
+  {
+   "x": 10,
+   "y": 4,
+   "terrain": "hq",
+   "obstacles": [
+    "sandbags"
+   ]
+  },
+  {
+   "x": 12,
+   "y": 4,
+   "terrain": "hill"
+  },
+  {
+   "x": 24,
+   "y": 4,
+   "terrain": "pond"
+  },
+  {
+   "x": 1,
+   "y": 5,
+   "obstacles": [
+    "barbed"
+   ]
+  },
+  {
+   "x": 7,
+   "y": 5,
+   "obstacles": [
+    "barbed"
+   ]
+  },
+  {
+   "x": 0,
+   "y": 6,
+   "obstacles": [
+    "barbed"
+   ]
+  },
+  {
+   "x": 2,
+   "y": 6,
+   "obstacles": [
+    "sandbags"
+   ]
+  },
+  {
+   "x": 6,
+   "y": 6,
+   "terrain": "forest"
+  },
+  {
+   "x": 20,
+   "y": 6,
+   "terrain": "forest"
+  },
+  {
+   "x": 24,
+   "y": 6,
+   "terrain": "pond"
+  },
+  {
+   "x": 1,
+   "y": 7,
+   "obstacles": [
+    "barbed"
+   ]
+  },
+  {
+   "x": 11,
+   "y": 7,
+   "terrain": "forest"
+  },
+  {
+   "x": 15,
+   "y": 7,
+   "obstacles": [
+    "sandbags"
+   ]
+  },
+  {
+   "x": 23,
+   "y": 7,
+   "terrain": "cemetery"
+  },
+  {
+   "x": 6,
+   "y": 8,
+   "obstacles": [
+    "sandbags"
+   ]
+  },
+  {
+   "x": 20,
+   "y": 8,
+   "terrain": "village"
+  },
+  {
+   "x": 24,
+   "y": 8,
+   "terrain": "pond"
+  },
+  {
+   "x": 1,
+   "y": 9,
+   "terrain": "village",
+   "obstacles": [
+    "sandbags"
+   ]
+  },
+  {
+   "x": 11,
+   "y": 9,
+   "obstacles": [
+    "sandbags"
+   ]
+  },
+  {
+   "x": 17,
+   "y": 9,
+   "terrain": "village"
+  },
+  {
+   "x": 23,
+   "y": 9,
+   "terrain": "village"
+  },
+  {
+   "x": 4,
+   "y": 10,
+   "terrain": "forest"
+  },
+  {
+   "x": 6,
+   "y": 10,
+   "terrain": "forest"
+  },
+  {
+   "x": 20,
+   "y": 10,
+   "terrain": "forest"
+  },
+  {
+   "x": 24,
+   "y": 10,
+   "terrain": "pond"
+  },
+  {
+   "x": 1,
+   "y": 11,
+   "terrain": "hill"
+  },
+  {
+   "x": 3,
+   "y": 11,
+   "terrain": "hill"
+  },
+  {
+   "x": 5,
+   "y": 11,
+   "terrain": "hill"
+  },
+  {
+   "x": 7,
+   "y": 11,
+   "terrain": "hill"
+  },
+  {
+   "x": 9,
+   "y": 11,
+   "terrain": "hill"
+  },
+  {
+   "x": 11,
+   "y": 11,
+   "terrain": "hill"
+  },
+  {
+   "x": 13,
+   "y": 11,
+   "terrain": "hill"
+  },
+  {
+   "x": 15,
+   "y": 11,
+   "terrain": "hill"
+  },
+  {
+   "x": 17,
+   "y": 11,
+   "terrain": "hill"
+  },
+  {
+   "x": 19,
+   "y": 11,
+   "terrain": "hill"
+  },
+  {
+   "x": 21,
+   "y": 11,
+   "terrain": "hill"
+  },
+  {
+   "x": 23,
+   "y": 11,
+   "terrain": "beach"
+  },
+  {
+   "x": 0,
+   "y": 12,
+   "terrain": "beach"
+  },
+  {
+   "x": 2,
+   "y": 12,
+   "terrain": "beach"
+  },
+  {
+   "x": 4,
+   "y": 12,
+   "terrain": "beach"
+  },
+  {
+   "x": 6,
+   "y": 12,
+   "terrain": "beach"
+  },
+  {
+   "x": 8,
+   "y": 12,
+   "terrain": "beach"
+  },
+  {
+   "x": 10,
+   "y": 12,
+   "terrain": "beach"
+  },
+  {
+   "x": 12,
+   "y": 12,
+   "terrain": "beach"
+  },
+  {
+   "x": 14,
+   "y": 12,
+   "terrain": "beach"
+  },
+  {
+   "x": 16,
+   "y": 12,
+   "terrain": "beach"
+  },
+  {
+   "x": 18,
+   "y": 12,
+   "terrain": "beach"
+  },
+  {
+   "x": 20,
+   "y": 12,
+   "terrain": "beach"
+  },
+  {
+   "x": 22,
+   "y": 12,
+   "terrain": "beach"
+  },
+  {
+   "x": 24,
+   "y": 12,
+   "terrain": "pond"
+  },
+  {
+   "x": 1,
+   "y": 13,
+   "terrain": "beach"
+  },
+  {
+   "x": 3,
+   "y": 13,
+   "terrain": "beach"
+  },
+  {
+   "x": 5,
+   "y": 13,
+   "terrain": "beach"
+  },
+  {
+   "x": 7,
+   "y": 13,
+   "terrain": "beach"
+  },
+  {
+   "x": 9,
+   "y": 13,
+   "terrain": "beach"
+  },
+  {
+   "x": 11,
+   "y": 13,
+   "terrain": "beach"
+  },
+  {
+   "x": 13,
+   "y": 13,
+   "terrain": "beach"
+  },
+  {
+   "x": 15,
+   "y": 13,
+   "terrain": "beach"
+  },
+  {
+   "x": 17,
+   "y": 13,
+   "terrain": "beach"
+  },
+  {
+   "x": 19,
+   "y": 13,
+   "terrain": "beach"
+  },
+  {
+   "x": 21,
+   "y": 13,
+   "terrain": "beach"
+  },
+  {
+   "x": 23,
+   "y": 13,
+   "terrain": "beach"
+  },
+  {
+   "x": 0,
+   "y": 14,
+   "terrain": "sea"
+  },
+  {
+   "x": 2,
+   "y": 14,
+   "terrain": "sea"
+  },
+  {
+   "x": 4,
+   "y": 14,
+   "terrain": "sea"
+  },
+  {
+   "x": 6,
+   "y": 14,
+   "terrain": "sea"
+  },
+  {
+   "x": 8,
+   "y": 14,
+   "terrain": "sea"
+  },
+  {
+   "x": 10,
+   "y": 14,
+   "terrain": "sea"
+  },
+  {
+   "x": 12,
+   "y": 14,
+   "terrain": "sea"
+  },
+  {
+   "x": 14,
+   "y": 14,
+   "terrain": "sea"
+  },
+  {
+   "x": 16,
+   "y": 14,
+   "terrain": "sea"
+  },
+  {
+   "x": 18,
+   "y": 14,
+   "terrain": "sea"
+  },
+  {
+   "x": 20,
+   "y": 14,
+   "terrain": "sea"
+  },
+  {
+   "x": 22,
+   "y": 14,
+   "terrain": "sea"
+  },
+  {
+   "x": 24,
+   "y": 14,
+   "terrain": "sea"
+  },
+  {
+   "x": 1,
+   "y": 15,
+   "terrain": "sea"
+  },
+  {
+   "x": 3,
+   "y": 15,
+   "terrain": "sea"
+  },
+  {
+   "x": 5,
+   "y": 15,
+   "terrain": "sea"
+  },
+  {
+   "x": 7,
+   "y": 15,
+   "terrain": "sea"
+  },
+  {
+   "x": 9,
+   "y": 15,
+   "terrain": "sea"
+  },
+  {
+   "x": 11,
+   "y": 15,
+   "terrain": "sea"
+  },
+  {
+   "x": 13,
+   "y": 15,
+   "terrain": "sea"
+  },
+  {
+   "x": 15,
+   "y": 15,
+   "terrain": "sea"
+  },
+  {
+   "x": 17,
+   "y": 15,
+   "terrain": "sea"
+  },
+  {
+   "x": 19,
+   "y": 15,
+   "terrain": "sea"
+  },
+  {
+   "x": 21,
+   "y": 15,
+   "terrain": "sea"
+  },
+  {
+   "x": 23,
+   "y": 15,
+   "terrain": "sea"
+  },
+  {
+   "x": 0,
+   "y": 16,
+   "terrain": "sea"
+  },
+  {
+   "x": 2,
+   "y": 16,
+   "terrain": "sea"
+  },
+  {
+   "x": 4,
+   "y": 16,
+   "terrain": "sea"
+  },
+  {
+   "x": 6,
+   "y": 16,
+   "terrain": "sea"
+  },
+  {
+   "x": 8,
+   "y": 16,
+   "terrain": "sea"
+  },
+  {
+   "x": 10,
+   "y": 16,
+   "terrain": "sea"
+  },
+  {
+   "x": 12,
+   "y": 16,
+   "terrain": "sea"
+  },
+  {
+   "x": 14,
+   "y": 16,
+   "terrain": "sea"
+  },
+  {
+   "x": 16,
+   "y": 16,
+   "terrain": "sea"
+  },
+  {
+   "x": 18,
+   "y": 16,
+   "terrain": "sea"
+  },
+  {
+   "x": 20,
+   "y": 16,
+   "terrain": "sea"
+  },
+  {
+   "x": 22,
+   "y": 16,
+   "terrain": "sea"
+  },
+  {
+   "x": 24,
+   "y": 16,
+   "terrain": "sea"
+  }
+ ],
+ "units": [
+  {
+   "id": "g1",
+   "side": "axis",
+   "type": "infantry",
+   "x": 3,
+   "y": 1
+  },
+  {
+   "id": "g2",
+   "side": "axis",
+   "type": "infantry",
+   "x": 23,
+   "y": 1
+  },
+  {
+   "id": "g3",
+   "side": "axis",
+   "type": "infantry",
+   "x": 24,
+   "y": 2
+  },
+  {
+   "id": "g4",
+   "side": "axis",
+   "type": "infantry",
+   "x": 23,
+   "y": 3
+  },
+  {
+   "id": "g5",
+   "side": "axis",
+   "type": "infantry",
+   "x": 10,
+   "y": 4
+  },
+  {
+   "id": "g6",
+   "side": "axis",
+   "type": "infantry",
+   "x": 2,
+   "y": 6
+  },
+  {
+   "id": "g7",
+   "side": "axis",
+   "type": "infantry",
+   "x": 20,
+   "y": 8
+  },
+  {
+   "id": "g8",
+   "side": "axis",
+   "type": "infantry",
+   "x": 1,
+   "y": 9
+  },
+  {
+   "id": "g9",
+   "side": "axis",
+   "type": "infantry",
+   "x": 17,
+   "y": 9
+  },
+  {
+   "id": "g10",
+   "side": "axis",
+   "type": "infantry",
+   "x": 23,
+   "y": 9
+  },
+  {
+   "id": "g11",
+   "side": "axis",
+   "type": "artillery",
+   "x": 15,
+   "y": 7,
+   "medalValue": 2
+  },
+  {
+   "id": "g12",
+   "side": "axis",
+   "type": "artillery",
+   "x": 6,
+   "y": 8,
+   "medalValue": 2
+  },
+  {
+   "id": "g13",
+   "side": "axis",
+   "type": "artillery",
+   "x": 11,
+   "y": 9,
+   "medalValue": 2
+  },
+  {
+   "id": "a1",
+   "side": "allies",
+   "type": "infantry",
+   "x": 2,
+   "y": 14,
+   "badge": "elite"
+  },
+  {
+   "id": "a2",
+   "side": "allies",
+   "type": "infantry",
+   "x": 8,
+   "y": 14,
+   "badge": "elite"
+  },
+  {
+   "id": "a3",
+   "side": "allies",
+   "type": "infantry",
+   "x": 14,
+   "y": 14,
+   "badge": "elite"
+  },
+  {
+   "id": "a4",
+   "side": "allies",
+   "type": "infantry",
+   "x": 20,
+   "y": 14,
+   "badge": "elite"
+  },
+  {
+   "id": "a5",
+   "side": "allies",
+   "type": "infantry",
+   "x": 5,
+   "y": 15,
+   "badge": "elite"
+  },
+  {
+   "id": "a6",
+   "side": "allies",
+   "type": "infantry",
+   "x": 11,
+   "y": 15,
+   "badge": "elite"
+  },
+  {
+   "id": "a7",
+   "side": "allies",
+   "type": "infantry",
+   "x": 17,
+   "y": 15,
+   "badge": "elite"
+  },
+  {
+   "id": "a8",
+   "side": "allies",
+   "type": "infantry",
+   "x": 23,
+   "y": 15,
+   "badge": "elite"
+  },
+  {
+   "id": "a9",
+   "side": "allies",
+   "type": "artillery",
+   "x": 2,
+   "y": 16,
+   "badge": "destroyer"
+  },
+  {
+   "id": "a10",
+   "side": "allies",
+   "type": "artillery",
+   "x": 14,
+   "y": 16,
+   "badge": "destroyer"
+  }
+ ],
+ "paradrop": {
+  "side": "allies",
+  "count": 6,
+  "badge": "elite",
+  "figures": 4
+ },
+ "rows": 17,
+ "deck": "breakthrough"
+}

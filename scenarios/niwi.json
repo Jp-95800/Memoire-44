@@ -1,0 +1,515 @@
+{
+ "id": "niwi",
+ "name": "Opération Niwi — 10 mai 1940",
+ "source": "Mémoire 44 — Campaign Book vol. 1 (en anglais), scénario 17 / 3365, p. 51. Carte relevée sur une grille, comptes conformes à la légende.",
+ "board": "campagne",
+ "sides": {
+  "allies": {
+   "name": "Belges et Français",
+   "adj": "alliée"
+  },
+  "axis": {
+   "name": "Allemands",
+   "adj": "allemande"
+  }
+ },
+ "modules": {
+  "required": [],
+  "optional": []
+ },
+ "firstPlayer": "allies",
+ "medalsToWin": 5,
+ "handSize": {
+  "axis": 5,
+  "allies": 5
+ },
+ "homeEdge": {
+  "allies": "bottom",
+  "axis": "top"
+ },
+ "objectives": [
+  {
+   "id": "nives",
+   "name": "Nives",
+   "side": "allies",
+   "x": 4,
+   "y": 2,
+   "medals": 1,
+   "permanent": false
+  },
+  {
+   "id": "witry",
+   "name": "Witry",
+   "side": "allies",
+   "x": 10,
+   "y": 2,
+   "medals": 1,
+   "permanent": false
+  },
+  {
+   "id": "leglise",
+   "name": "Léglise",
+   "side": "allies",
+   "x": 20,
+   "y": 2,
+   "medals": 1,
+   "permanent": false
+  }
+ ],
+ "zoneObjectives": [],
+ "rules": {
+  "blitz": true,
+  "redrawCards": {
+   "side": "allies",
+   "effects": [
+    "airstrike"
+   ]
+  },
+  "airRaids": "axis",
+  "exit": {
+   "side": "axis",
+   "hexes": [
+    [
+     12,
+     8
+    ]
+   ],
+   "medals": 1,
+   "types": [
+    "armor"
+   ]
+  },
+  "armorBreak": {
+   "axis": {
+    "count": 2,
+    "after": 3,
+    "hexes": [
+     [
+      4,
+      0
+     ],
+     [
+      12,
+      0
+     ]
+    ]
+   }
+  }
+ },
+ "briefing": {
+  "axis": [
+   "De petits avions vous ont déposés derrière les lignes belges : tenez jusqu'à l'arrivée des blindés.",
+   "Vous prenez 5 cartes de Commandement.",
+   "Renforts : après 3 unités alliées éliminées, vous pouvez, pendant un seul de vos tours, utiliser des ordres pour faire arriver jusqu'à 2 blindés par votre bord.",
+   "Un blindé qui sort par l'hexagone marqué du bord allié rapporte 1 médaille.",
+   "Les trois petits blindés belges valent ensemble 1 médaille.",
+   "Ciel allemand : l'adversaire défausse l'Attaque aérienne s'il la pioche.",
+   "Blitz : une Reconnaissance peut se jouer en Attaque aérienne dans sa section (1 dé par hexagone).",
+   "Raids aériens : une Reconnaissance peut se jouer en Attaque aérienne dans sa section."
+  ],
+  "allies": [
+   "Chassez les Allemands de ces villages avant l'arrivée de leurs blindés.",
+   "Vous prenez 5 cartes de Commandement. Vous jouez en premier.",
+   "Nives, Witry et Léglise : 1 médaille chacun tant que vous les occupez.",
+   "Quand vous perdez 3 unités, l'ennemi peut faire arriver 2 blindés.",
+   "Vos trois petits blindés T13 (1 figurine) valent ensemble 1 médaille pour l'ennemi.",
+   "Ciel allemand : si vous piochez l'Attaque aérienne, elle est défaussée et remplacée.",
+   "Blitz : vos blindés ne se déplacent que de 2 hexagones."
+  ]
+ },
+ "victory": "5 médailles. Nives, Witry et Léglise : 1 médaille chacun pour les Alliés tant qu'ils les occupent. Blindé de l'Axe sorti par l'hexagone marqué : 1 médaille.",
+ "front": "ouest",
+ "year": 1940,
+ "hexes": [
+  {
+   "x": 2,
+   "y": 0,
+   "terrain": "hill"
+  },
+  {
+   "x": 6,
+   "y": 0,
+   "terrain": "hill"
+  },
+  {
+   "x": 8,
+   "y": 0,
+   "terrain": "forest"
+  },
+  {
+   "x": 10,
+   "y": 0,
+   "terrain": "forest"
+  },
+  {
+   "x": 14,
+   "y": 0,
+   "terrain": "hill"
+  },
+  {
+   "x": 18,
+   "y": 0,
+   "terrain": "hill"
+  },
+  {
+   "x": 20,
+   "y": 0,
+   "terrain": "forest"
+  },
+  {
+   "x": 1,
+   "y": 1,
+   "terrain": "hill"
+  },
+  {
+   "x": 15,
+   "y": 1,
+   "terrain": "forest"
+  },
+  {
+   "x": 19,
+   "y": 1,
+   "terrain": "forest"
+  },
+  {
+   "x": 4,
+   "y": 2,
+   "terrain": "village"
+  },
+  {
+   "x": 8,
+   "y": 2,
+   "terrain": "forest"
+  },
+  {
+   "x": 10,
+   "y": 2,
+   "terrain": "village"
+  },
+  {
+   "x": 14,
+   "y": 2,
+   "terrain": "forest"
+  },
+  {
+   "x": 20,
+   "y": 2,
+   "terrain": "village"
+  },
+  {
+   "x": 1,
+   "y": 3,
+   "obstacles": [
+    "sandbags"
+   ]
+  },
+  {
+   "x": 7,
+   "y": 3,
+   "terrain": "village"
+  },
+  {
+   "x": 9,
+   "y": 3,
+   "terrain": "forest"
+  },
+  {
+   "x": 13,
+   "y": 3,
+   "terrain": "village"
+  },
+  {
+   "x": 15,
+   "y": 3,
+   "terrain": "forest"
+  },
+  {
+   "x": 17,
+   "y": 3,
+   "terrain": "village"
+  },
+  {
+   "x": 23,
+   "y": 3,
+   "terrain": "village"
+  },
+  {
+   "x": 0,
+   "y": 4,
+   "terrain": "forest"
+  },
+  {
+   "x": 4,
+   "y": 4,
+   "terrain": "forest"
+  },
+  {
+   "x": 8,
+   "y": 4,
+   "terrain": "forest"
+  },
+  {
+   "x": 16,
+   "y": 4,
+   "terrain": "forest"
+  },
+  {
+   "x": 18,
+   "y": 4,
+   "terrain": "forest"
+  },
+  {
+   "x": 20,
+   "y": 4,
+   "obstacles": [
+    "sandbags"
+   ]
+  },
+  {
+   "x": 7,
+   "y": 5,
+   "terrain": "forest"
+  },
+  {
+   "x": 9,
+   "y": 5,
+   "terrain": "forest"
+  },
+  {
+   "x": 11,
+   "y": 5,
+   "obstacles": [
+    "sandbags"
+   ]
+  },
+  {
+   "x": 23,
+   "y": 5,
+   "terrain": "forest"
+  },
+  {
+   "x": 2,
+   "y": 6,
+   "terrain": "forest"
+  },
+  {
+   "x": 4,
+   "y": 6,
+   "terrain": "village"
+  },
+  {
+   "x": 14,
+   "y": 6,
+   "terrain": "forest"
+  },
+  {
+   "x": 18,
+   "y": 6,
+   "terrain": "forest"
+  },
+  {
+   "x": 20,
+   "y": 6,
+   "terrain": "forest"
+  },
+  {
+   "x": 1,
+   "y": 7,
+   "terrain": "forest"
+  },
+  {
+   "x": 7,
+   "y": 7,
+   "terrain": "hill"
+  },
+  {
+   "x": 9,
+   "y": 7,
+   "terrain": "forest"
+  },
+  {
+   "x": 13,
+   "y": 7,
+   "terrain": "forest"
+  },
+  {
+   "x": 15,
+   "y": 7,
+   "terrain": "hill"
+  },
+  {
+   "x": 21,
+   "y": 7,
+   "terrain": "hill"
+  },
+  {
+   "x": 4,
+   "y": 8,
+   "terrain": "forest"
+  },
+  {
+   "x": 10,
+   "y": 8,
+   "terrain": "forest"
+  }
+ ],
+ "units": [
+  {
+   "id": "g1",
+   "side": "axis",
+   "type": "infantry",
+   "x": 4,
+   "y": 2
+  },
+  {
+   "id": "g2",
+   "side": "axis",
+   "type": "infantry",
+   "x": 1,
+   "y": 3
+  },
+  {
+   "id": "g3",
+   "side": "axis",
+   "type": "infantry",
+   "x": 7,
+   "y": 3
+  },
+  {
+   "id": "g4",
+   "side": "axis",
+   "type": "infantry",
+   "x": 13,
+   "y": 3
+  },
+  {
+   "id": "g5",
+   "side": "axis",
+   "type": "infantry",
+   "x": 23,
+   "y": 3
+  },
+  {
+   "id": "g6",
+   "side": "axis",
+   "type": "infantry",
+   "x": 20,
+   "y": 4
+  },
+  {
+   "id": "g7",
+   "side": "axis",
+   "type": "infantry",
+   "x": 11,
+   "y": 5
+  },
+  {
+   "id": "a1",
+   "side": "allies",
+   "type": "infantry",
+   "x": 4,
+   "y": 8,
+   "nation": "be"
+  },
+  {
+   "id": "a2",
+   "side": "allies",
+   "type": "infantry",
+   "x": 6,
+   "y": 8,
+   "nation": "be"
+  },
+  {
+   "id": "a3",
+   "side": "allies",
+   "type": "infantry",
+   "x": 8,
+   "y": 8,
+   "nation": "be"
+  },
+  {
+   "id": "a4",
+   "side": "allies",
+   "type": "infantry",
+   "x": 14,
+   "y": 8,
+   "nation": "be"
+  },
+  {
+   "id": "a5",
+   "side": "allies",
+   "type": "infantry",
+   "x": 18,
+   "y": 8,
+   "nation": "be"
+  },
+  {
+   "id": "a6",
+   "side": "allies",
+   "type": "infantry",
+   "x": 20,
+   "y": 8,
+   "nation": "be"
+  },
+  {
+   "id": "a7",
+   "side": "allies",
+   "type": "infantry",
+   "x": 22,
+   "y": 8,
+   "nation": "be"
+  },
+  {
+   "id": "a8",
+   "side": "allies",
+   "type": "infantry",
+   "x": 0,
+   "y": 8,
+   "nation": "fr"
+  },
+  {
+   "id": "a9",
+   "side": "allies",
+   "type": "armor",
+   "x": 2,
+   "y": 8,
+   "nation": "fr"
+  },
+  {
+   "id": "a10",
+   "side": "allies",
+   "type": "armor",
+   "x": 10,
+   "y": 8,
+   "nation": "be",
+   "figs": 1,
+   "medalValue": 0,
+   "group": "t13",
+   "groupMedal": 1
+  },
+  {
+   "id": "a11",
+   "side": "allies",
+   "type": "armor",
+   "x": 16,
+   "y": 8,
+   "nation": "be",
+   "figs": 1,
+   "medalValue": 0,
+   "group": "t13",
+   "groupMedal": 1
+  },
+  {
+   "id": "a12",
+   "side": "allies",
+   "type": "armor",
+   "x": 24,
+   "y": 8,
+   "nation": "be",
+   "figs": 1,
+   "medalValue": 0,
+   "group": "t13",
+   "groupMedal": 1
+  }
+ ]
+}

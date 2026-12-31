@@ -1,0 +1,524 @@
+{
+ "id": "riviere-bug",
+ "name": "La rivière Bug — 22 juin 1941",
+ "source": "Mémoire 44 — Front de l'Est, scénario 45 (« memoire_44_front_est.pdf », p. 22-23). Carte relevée sur une grille, comptes conformes à la légende.",
+ "board": "campagne",
+ "sides": {
+  "allies": {
+   "name": "Soviétiques",
+   "adj": "soviétique"
+  },
+  "axis": {
+   "name": "Allemands",
+   "adj": "allemande"
+  }
+ },
+ "modules": {
+  "required": [],
+  "optional": []
+ },
+ "firstPlayer": "axis",
+ "medalsToWin": 5,
+ "handSize": {
+  "axis": 6,
+  "allies": 4
+ },
+ "homeEdge": {
+  "allies": "bottom",
+  "axis": "top"
+ },
+ "objectives": [
+  {
+   "id": "pont",
+   "name": "Pont",
+   "side": "axis",
+   "x": 9,
+   "y": 7,
+   "medals": 1,
+   "permanent": false
+  }
+ ],
+ "zoneObjectives": [],
+ "rules": {
+  "blitz": true,
+  "commissar": "allies",
+  "train": {
+   "side": "allies",
+   "line": [
+    [
+     1,
+     5
+    ],
+    [
+     3,
+     5
+    ],
+    [
+     5,
+     5
+    ],
+    [
+     7,
+     5
+    ],
+    [
+     9,
+     5
+    ],
+    [
+     11,
+     5
+    ],
+    [
+     13,
+     5
+    ],
+    [
+     15,
+     5
+    ],
+    [
+     16,
+     6
+    ],
+    [
+     18,
+     6
+    ],
+    [
+     20,
+     6
+    ],
+    [
+     22,
+     6
+    ],
+    [
+     24,
+     6
+    ]
+   ],
+   "station": [
+    9,
+    5
+   ],
+   "cargo": [
+    {
+     "type": "infantry"
+    },
+    {
+     "type": "infantry"
+    }
+   ]
+  }
+ },
+ "briefing": {
+  "axis": [
+   "Premier jour de l'invasion : prenez le pont avant que les renforts n'arrivent par le train.",
+   "Vous prenez 6 cartes de Commandement. Vous jouez en premier.",
+   "Le pont du bas : 1 médaille tant que vous l'occupez.",
+   "Blitz : une Reconnaissance peut se jouer en Attaque aérienne dans sa section (1 dé par hexagone)."
+  ],
+  "allies": [
+   "Surpris à l'aube, tenez les casemates et faites rouler le train jusqu'à la gare.",
+   "Vous prenez 4 cartes de Commandement.",
+   "Quand la locomotive atteint la gare, les deux infanteries transportées descendent à côté du train.",
+   "Commissaire politique : la carte jouée passe d'abord sous le commissaire et ne sert qu'au tour suivant (sauf Reconnaissance et Contre-attaque).",
+   "Blitz : vos blindés ne se déplacent que de 2 hexagones."
+  ]
+ },
+ "victory": "5 médailles. Le pont : 1 médaille pour l'Axe tant qu'il l'occupe.",
+ "note": "Le livret ne dit pas ce que devient l'infanterie du wagon s'il est détruit avant la gare : le jeu la considère comme perdue, sans médaille.",
+ "front": "est",
+ "year": 1941,
+ "hexes": [
+  {
+   "x": 0,
+   "y": 0,
+   "terrain": "river"
+  },
+  {
+   "x": 6,
+   "y": 0,
+   "terrain": "river"
+  },
+  {
+   "x": 8,
+   "y": 0,
+   "terrain": "river"
+  },
+  {
+   "x": 14,
+   "y": 0,
+   "terrain": "river"
+  },
+  {
+   "x": 16,
+   "y": 0,
+   "terrain": "river"
+  },
+  {
+   "x": 5,
+   "y": 1,
+   "terrain": "forest"
+  },
+  {
+   "x": 9,
+   "y": 1,
+   "terrain": "forest"
+  },
+  {
+   "x": 11,
+   "y": 1,
+   "terrain": "forest"
+  },
+  {
+   "x": 0,
+   "y": 2,
+   "terrain": "forest"
+  },
+  {
+   "x": 2,
+   "y": 2,
+   "terrain": "forest"
+  },
+  {
+   "x": 18,
+   "y": 2,
+   "terrain": "forest"
+  },
+  {
+   "x": 5,
+   "y": 3,
+   "obstacles": [
+    "casemate"
+   ]
+  },
+  {
+   "x": 15,
+   "y": 3,
+   "obstacles": [
+    "casemate"
+   ]
+  },
+  {
+   "x": 19,
+   "y": 3,
+   "terrain": "hill"
+  },
+  {
+   "x": 21,
+   "y": 3,
+   "terrain": "hill"
+  },
+  {
+   "x": 23,
+   "y": 3,
+   "terrain": "forest"
+  },
+  {
+   "x": 2,
+   "y": 4,
+   "terrain": "forest"
+  },
+  {
+   "x": 8,
+   "y": 4,
+   "terrain": "village"
+  },
+  {
+   "x": 12,
+   "y": 4,
+   "terrain": "village"
+  },
+  {
+   "x": 18,
+   "y": 4,
+   "terrain": "forest"
+  },
+  {
+   "x": 20,
+   "y": 4,
+   "terrain": "forest"
+  },
+  {
+   "x": 1,
+   "y": 5,
+   "terrain": "rail"
+  },
+  {
+   "x": 3,
+   "y": 5,
+   "terrain": "rail"
+  },
+  {
+   "x": 5,
+   "y": 5,
+   "terrain": "rail"
+  },
+  {
+   "x": 7,
+   "y": 5,
+   "terrain": "rail"
+  },
+  {
+   "x": 9,
+   "y": 5,
+   "terrain": "station",
+   "rail": true
+  },
+  {
+   "x": 11,
+   "y": 5,
+   "terrain": "rail"
+  },
+  {
+   "x": 13,
+   "y": 5,
+   "terrain": "rail"
+  },
+  {
+   "x": 15,
+   "y": 5,
+   "terrain": "rail"
+  },
+  {
+   "x": 8,
+   "y": 6,
+   "terrain": "village"
+  },
+  {
+   "x": 16,
+   "y": 6,
+   "terrain": "rail"
+  },
+  {
+   "x": 18,
+   "y": 6,
+   "terrain": "rail"
+  },
+  {
+   "x": 20,
+   "y": 6,
+   "terrain": "rail"
+  },
+  {
+   "x": 22,
+   "y": 6,
+   "terrain": "rail"
+  },
+  {
+   "x": 24,
+   "y": 6,
+   "terrain": "rail"
+  },
+  {
+   "x": 1,
+   "y": 7,
+   "terrain": "river"
+  },
+  {
+   "x": 3,
+   "y": 7,
+   "terrain": "river"
+  },
+  {
+   "x": 5,
+   "y": 7,
+   "terrain": "river"
+  },
+  {
+   "x": 7,
+   "y": 7,
+   "terrain": "river"
+  },
+  {
+   "x": 9,
+   "y": 7,
+   "terrain": "river",
+   "obstacles": [
+    "bridge"
+   ]
+  },
+  {
+   "x": 11,
+   "y": 7,
+   "terrain": "river"
+  },
+  {
+   "x": 13,
+   "y": 7,
+   "terrain": "river"
+  },
+  {
+   "x": 15,
+   "y": 7,
+   "terrain": "river"
+  },
+  {
+   "x": 17,
+   "y": 7,
+   "terrain": "forest"
+  },
+  {
+   "x": 19,
+   "y": 7,
+   "terrain": "forest"
+  },
+  {
+   "x": 16,
+   "y": 8,
+   "terrain": "river"
+  }
+ ],
+ "units": [
+  {
+   "id": "g1",
+   "side": "axis",
+   "type": "artillery",
+   "x": 2,
+   "y": 0
+  },
+  {
+   "id": "g2",
+   "side": "axis",
+   "type": "artillery",
+   "x": 20,
+   "y": 0
+  },
+  {
+   "id": "g3",
+   "side": "axis",
+   "type": "armor",
+   "x": 4,
+   "y": 0
+  },
+  {
+   "id": "g4",
+   "side": "axis",
+   "type": "armor",
+   "x": 10,
+   "y": 0
+  },
+  {
+   "id": "g5",
+   "side": "axis",
+   "type": "armor",
+   "x": 12,
+   "y": 0
+  },
+  {
+   "id": "g6",
+   "side": "axis",
+   "type": "armor",
+   "x": 22,
+   "y": 0
+  },
+  {
+   "id": "g7",
+   "side": "axis",
+   "type": "infantry",
+   "x": 3,
+   "y": 1
+  },
+  {
+   "id": "g8",
+   "side": "axis",
+   "type": "infantry",
+   "x": 5,
+   "y": 1
+  },
+  {
+   "id": "g9",
+   "side": "axis",
+   "type": "infantry",
+   "x": 11,
+   "y": 1
+  },
+  {
+   "id": "g10",
+   "side": "axis",
+   "type": "infantry",
+   "x": 13,
+   "y": 1
+  },
+  {
+   "id": "g11",
+   "side": "axis",
+   "type": "infantry",
+   "x": 21,
+   "y": 1
+  },
+  {
+   "id": "g12",
+   "side": "axis",
+   "type": "infantry",
+   "x": 23,
+   "y": 1
+  },
+  {
+   "id": "a1",
+   "side": "allies",
+   "type": "armor",
+   "x": 6,
+   "y": 8
+  },
+  {
+   "id": "a2",
+   "side": "allies",
+   "type": "infantry",
+   "x": 5,
+   "y": 3
+  },
+  {
+   "id": "a3",
+   "side": "allies",
+   "type": "infantry",
+   "x": 15,
+   "y": 3
+  },
+  {
+   "id": "a4",
+   "side": "allies",
+   "type": "infantry",
+   "x": 2,
+   "y": 4
+  },
+  {
+   "id": "a5",
+   "side": "allies",
+   "type": "infantry",
+   "x": 8,
+   "y": 4
+  },
+  {
+   "id": "a6",
+   "side": "allies",
+   "type": "infantry",
+   "x": 6,
+   "y": 6
+  },
+  {
+   "id": "a7",
+   "side": "allies",
+   "type": "infantry",
+   "x": 16,
+   "y": 6
+  },
+  {
+   "id": "a8",
+   "side": "allies",
+   "type": "infantry",
+   "x": 21,
+   "y": 7
+  },
+  {
+   "id": "train",
+   "side": "allies",
+   "type": "artillery",
+   "x": 22,
+   "y": 6,
+   "badge": "train"
+  }
+ ]
+}

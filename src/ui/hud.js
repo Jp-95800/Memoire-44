@@ -372,6 +372,7 @@ export class Hud {
       el.title = c.text ?? '';
       el.innerHTML = `<b>${c.air ? '✈ Aérien' : c.combat ? '⚡ Combat' : c.kind === 'tactic' ? 'Tactique' : 'Section'}</b><span></span>`;
       el.querySelector('span').textContent = c.name;
+      if (c.given) { el.classList.add('given'); el.querySelector('b').textContent = `➜ ${c.given}`; }
       el.onclick = choosing ? () => this.ctl.playCard(c.id) : c.combat ? () => this.toast(c.text, 7000) : () => { this.peek = false; this.update(d); };
       hand.appendChild(el);
     }

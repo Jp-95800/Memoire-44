@@ -7,7 +7,7 @@
   "medalsToWin": 8,
   "handSize": {"allies": 5, "axis": 5},
   "homeEdge": {"allies": "bottom", "axis": "top"},
-  "rules": {"japanese": "axis", "japaneseNation": "jp", "night": {"side": "allies", "start": 2}, "healing": ["hospital", "oasis"], "hq": {"allies": [2, 8], "axis": [4, 0]}, "spotting": {"side": "allies", "x": 23, "y": 3}, "sabotage": [{"side": "allies", "x": 8, "y": 0, "name": "Dépôt de ravitaillement", "slowArmor": true}, {"side": "allies", "x": 14, "y": 2, "name": "Centrale électrique"}], "damSabotage": {"side": "allies", "hexes": [[13, 3], [15, 3]], "stars": 4, "medals": 2}, "heroes": {"allies": "a11", "axis": "x4"}, "blowBridges": {"side": "axis", "hexes": [[12, 4], [11, 7]], "option": 2}, "floatBridge": {"side": "allies"}},
+  "rules": {"japanese": "axis", "japaneseNation": "jp", "night": {"side": "allies", "start": 2}, "healing": ["hospital", "oasis"], "hq": {"allies": [2, 8], "axis": [4, 0]}, "spotting": {"side": "allies", "x": 23, "y": 3}, "sabotage": [{"side": "allies", "x": 8, "y": 0, "name": "Dépôt de ravitaillement", "slowArmor": true}, {"side": "allies", "x": 14, "y": 2, "name": "Centrale électrique"}], "damSabotage": {"side": "allies", "hexes": [[13, 3], [15, 3]], "stars": 4, "medals": 2}, "heroes": {"allies": "a11", "axis": "x4"}, "blowBridges": {"side": "axis", "hexes": [[12, 4], [11, 7]], "option": 2}, "floatBridge": {"side": "allies"}, "smoke": "allies", "train": {"side": "allies", "line": [[14, 8], [16, 8], [18, 8], [20, 8], [22, 8], [24, 8]], "gun": true}},
   "hexes": [
     {"x": 0, "y": 0, "terrain": "hospital"},
     {"x": 4, "y": 0, "terrain": "hq"},
@@ -68,10 +68,16 @@
     {"x": 11, "y": 7, "terrain": "river", "obstacles": ["bridge"]},
     {"x": 19, "y": 7, "terrain": "flooded"},
     {"x": 2, "y": 8, "terrain": "hq"},
-    {"x": 12, "y": 8, "terrain": "river"}
+    {"x": 12, "y": 8, "terrain": "river"},
+    {"x": 14, "y": 8, "terrain": "rail"},
+    {"x": 16, "y": 8, "terrain": "rail"},
+    {"x": 18, "y": 8, "terrain": "rail"},
+    {"x": 20, "y": 8, "terrain": "rail"},
+    {"x": 22, "y": 8, "terrain": "rail"},
+    {"x": 24, "y": 8, "terrain": "rail"}
   ],
   "units": [
-    {"id": "a1", "side": "allies", "type": "infantry", "x": 2, "y": 6},
+    {"id": "a1", "side": "allies", "type": "infantry", "x": 2, "y": 6, "badge": "eliteAt"},
     {"id": "a2", "side": "allies", "type": "infantry", "x": 7, "y": 7},
     {"id": "a3", "side": "allies", "type": "infantry", "x": 9, "y": 5, "badge": "cavalry"},
     {"id": "a4", "side": "allies", "type": "infantry", "x": 6, "y": 6, "badge": "sniper"},
@@ -82,8 +88,9 @@
     {"id": "a9", "side": "allies", "type": "infantry", "x": 17, "y": 5},
     {"id": "a10", "side": "allies", "type": "armor", "x": 17, "y": 7},
     {"id": "a11", "side": "allies", "type": "infantry", "x": 22, "y": 6, "badge": "eliteEngineer"},
-    {"id": "a12", "side": "allies", "type": "artillery", "x": 20, "y": 8},
-    {"id": "a13", "side": "allies", "type": "infantry", "x": 22, "y": 4},
+    {"id": "a12", "side": "allies", "type": "artillery", "x": 21, "y": 7},
+    {"id": "a13", "side": "allies", "type": "artillery", "x": 18, "y": 8, "badge": "train"},
+    {"id": "a14", "side": "allies", "type": "infantry", "x": 22, "y": 4},
     {"id": "x1", "side": "axis", "type": "infantry", "x": 0, "y": 2, "nation": "jp"},
     {"id": "x2", "side": "axis", "type": "infantry", "x": 2, "y": 4, "nation": "jp"},
     {"id": "x3", "side": "axis", "type": "infantry", "x": 4, "y": 2},
@@ -98,6 +105,6 @@
     {"id": "x12", "side": "axis", "type": "infantry", "x": 4, "y": 0},
     {"id": "x13", "side": "axis", "type": "infantry", "x": 24, "y": 2}
   ],
-  "briefing": {"allies": ["Plateau d'essai des livrets : bâtiments, tranchées, cavernes, sabotages, soins, quartiers généraux, ponts à faire sauter.", "Attaque de nuit : on ne voit qu'à 2 hexagones au début ; les Alliés lancent 4 dés au début de chacun de leurs tours, chaque étoile ajoute 1 hexagone.", "Touchez un hexagone avec « Règles d'un hexagone » pour lire ses effets.", "Sabotez le dépôt et la centrale (1 médaille chacun) et les barrages (4 étoiles : 2 médailles). Une carte Attaque peut poser un pont flottant.", "La station radar sert de poste d'observation : tenue, elle rend votre artillerie plus puissante."], "axis": ["Plateau d'essai des livrets : bâtiments, tranchées, cavernes, sabotages, soins, quartiers généraux, ponts à faire sauter.", "Attaque de nuit : on ne voit qu'à 2 hexagones au début ; les Alliés lancent 4 dés au début de chacun de leurs tours, chaque étoile ajoute 1 hexagone.", "Touchez un hexagone avec « Règles d'un hexagone » pour lire ses effets.", "Une carte Section peut faire sauter un des deux ponts du bas (2 dés, une étoile). Vos Japonais passent d'une caverne à l'autre."]},
+  "briefing": {"allies": ["Plateau d'essai des livrets : bâtiments, tranchées, cavernes, sabotages, soins, quartiers généraux, ponts à faire sauter.", "Attaque de nuit : on ne voit qu'à 2 hexagones au début ; les Alliés lancent 4 dés au début de chacun de leurs tours, chaque étoile ajoute 1 hexagone.", "Touchez un hexagone avec « Règles d'un hexagone » pour lire ses effets.", "Sabotez le dépôt et la centrale (1 médaille chacun) et les barrages (4 étoiles : 2 médailles). Une carte Attaque peut poser un pont flottant.", "La station radar sert de poste d'observation : tenue, elle rend votre artillerie plus puissante.", "En bas à droite, un train blindé roule sur sa voie. Votre artillerie peut aussi tirer un écran de fumée au lieu de combattre."], "axis": ["Plateau d'essai des livrets : bâtiments, tranchées, cavernes, sabotages, soins, quartiers généraux, ponts à faire sauter.", "Attaque de nuit : on ne voit qu'à 2 hexagones au début ; les Alliés lancent 4 dés au début de chacun de leurs tours, chaque étoile ajoute 1 hexagone.", "Touchez un hexagone avec « Règles d'un hexagone » pour lire ses effets.", "Une carte Section peut faire sauter un des deux ponts du bas (2 dés, une étoile). Vos Japonais passent d'une caverne à l'autre."]},
   "victory": "8 médailles"
 }

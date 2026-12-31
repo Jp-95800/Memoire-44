@@ -1,0 +1,1058 @@
+{
+ "id": "eben-emael",
+ "name": "Le fort d'Eben-Emael — 10 mai 1940",
+ "source": "Mémoire 44 — Campaign Book vol. 1 (en anglais), scénario 16 / 3376, p. 50. Carte relevée sur une grille, comptes conformes à la légende.",
+ "board": "campagne",
+ "sides": {
+  "allies": {
+   "name": "Belges",
+   "adj": "belge"
+  },
+  "axis": {
+   "name": "Allemands",
+   "adj": "allemande"
+  }
+ },
+ "modules": {
+  "required": [],
+  "optional": []
+ },
+ "firstPlayer": "axis",
+ "medalsToWin": 6,
+ "handSize": {
+  "axis": 5,
+  "allies": 5
+ },
+ "homeEdge": {
+  "allies": "bottom",
+  "axis": "top"
+ },
+ "objectives": [],
+ "zoneObjectives": [],
+ "rules": {
+  "blitz": true,
+  "redrawCards": {
+   "side": "allies",
+   "effects": [
+    "airstrike"
+   ]
+  },
+  "hillWalls": [
+   {
+    "hills": [
+     [
+      3,
+      1
+     ],
+     [
+      4,
+      2
+     ],
+     [
+      5,
+      3
+     ],
+     [
+      6,
+      4
+     ],
+     [
+      7,
+      5
+     ],
+     [
+      8,
+      6
+     ],
+     [
+      9,
+      7
+     ],
+     [
+      12,
+      8
+     ],
+     [
+      15,
+      7
+     ],
+     [
+      16,
+      6
+     ],
+     [
+      17,
+      5
+     ],
+     [
+      18,
+      4
+     ],
+     [
+      19,
+      3
+     ],
+     [
+      20,
+      2
+     ]
+    ],
+    "from": [
+     [
+      0,
+      0
+     ],
+     [
+      2,
+      0
+     ],
+     [
+      4,
+      0
+     ],
+     [
+      6,
+      0
+     ],
+     [
+      8,
+      0
+     ],
+     [
+      10,
+      0
+     ],
+     [
+      12,
+      0
+     ],
+     [
+      14,
+      0
+     ],
+     [
+      16,
+      0
+     ],
+     [
+      18,
+      0
+     ],
+     [
+      20,
+      0
+     ],
+     [
+      22,
+      0
+     ],
+     [
+      24,
+      0
+     ],
+     [
+      1,
+      1
+     ],
+     [
+      21,
+      1
+     ],
+     [
+      23,
+      1
+     ],
+     [
+      0,
+      2
+     ],
+     [
+      2,
+      2
+     ],
+     [
+      22,
+      2
+     ],
+     [
+      24,
+      2
+     ],
+     [
+      1,
+      3
+     ],
+     [
+      3,
+      3
+     ],
+     [
+      21,
+      3
+     ],
+     [
+      23,
+      3
+     ],
+     [
+      0,
+      4
+     ],
+     [
+      2,
+      4
+     ],
+     [
+      4,
+      4
+     ],
+     [
+      20,
+      4
+     ],
+     [
+      22,
+      4
+     ],
+     [
+      24,
+      4
+     ],
+     [
+      1,
+      5
+     ],
+     [
+      3,
+      5
+     ],
+     [
+      5,
+      5
+     ],
+     [
+      19,
+      5
+     ],
+     [
+      21,
+      5
+     ],
+     [
+      23,
+      5
+     ],
+     [
+      0,
+      6
+     ],
+     [
+      2,
+      6
+     ],
+     [
+      4,
+      6
+     ],
+     [
+      6,
+      6
+     ],
+     [
+      18,
+      6
+     ],
+     [
+      20,
+      6
+     ],
+     [
+      22,
+      6
+     ],
+     [
+      24,
+      6
+     ],
+     [
+      1,
+      7
+     ],
+     [
+      3,
+      7
+     ],
+     [
+      5,
+      7
+     ],
+     [
+      7,
+      7
+     ],
+     [
+      17,
+      7
+     ],
+     [
+      19,
+      7
+     ],
+     [
+      21,
+      7
+     ],
+     [
+      23,
+      7
+     ],
+     [
+      0,
+      8
+     ],
+     [
+      2,
+      8
+     ],
+     [
+      4,
+      8
+     ],
+     [
+      6,
+      8
+     ],
+     [
+      8,
+      8
+     ],
+     [
+      10,
+      8
+     ],
+     [
+      14,
+      8
+     ],
+     [
+      16,
+      8
+     ],
+     [
+      18,
+      8
+     ],
+     [
+      20,
+      8
+     ],
+     [
+      22,
+      8
+     ],
+     [
+      24,
+      8
+     ]
+    ]
+   }
+  ],
+  "plateau": [
+   [
+    5,
+    1
+   ],
+   [
+    7,
+    1
+   ],
+   [
+    9,
+    1
+   ],
+   [
+    11,
+    1
+   ],
+   [
+    13,
+    1
+   ],
+   [
+    15,
+    1
+   ],
+   [
+    17,
+    1
+   ],
+   [
+    19,
+    1
+   ],
+   [
+    6,
+    2
+   ],
+   [
+    8,
+    2
+   ],
+   [
+    10,
+    2
+   ],
+   [
+    12,
+    2
+   ],
+   [
+    14,
+    2
+   ],
+   [
+    16,
+    2
+   ],
+   [
+    18,
+    2
+   ],
+   [
+    7,
+    3
+   ],
+   [
+    9,
+    3
+   ],
+   [
+    11,
+    3
+   ],
+   [
+    13,
+    3
+   ],
+   [
+    15,
+    3
+   ],
+   [
+    17,
+    3
+   ],
+   [
+    8,
+    4
+   ],
+   [
+    10,
+    4
+   ],
+   [
+    12,
+    4
+   ],
+   [
+    14,
+    4
+   ],
+   [
+    16,
+    4
+   ],
+   [
+    9,
+    5
+   ],
+   [
+    11,
+    5
+   ],
+   [
+    13,
+    5
+   ],
+   [
+    15,
+    5
+   ],
+   [
+    10,
+    6
+   ],
+   [
+    12,
+    6
+   ],
+   [
+    14,
+    6
+   ],
+   [
+    11,
+    7
+   ],
+   [
+    13,
+    7
+   ]
+  ],
+  "sabotage": [
+   {
+    "side": "axis",
+    "x": 15,
+    "y": 1,
+    "name": "Tourelle du fort",
+    "medals": 1,
+    "bunker": true
+   },
+   {
+    "side": "axis",
+    "x": 11,
+    "y": 5,
+    "name": "Tourelle du fort",
+    "medals": 1,
+    "bunker": true
+   },
+   {
+    "side": "axis",
+    "x": 15,
+    "y": 5,
+    "name": "Tourelle du fort",
+    "medals": 1,
+    "bunker": true
+   },
+   {
+    "side": "axis",
+    "x": 13,
+    "y": 7,
+    "name": "Tourelle du fort",
+    "medals": 1,
+    "bunker": true
+   }
+  ],
+  "riverBreaks": [
+   [
+    1,
+    1,
+    2,
+    0
+   ]
+  ]
+ },
+ "briefing": {
+  "axis": [
+   "Vos planeurs se posent sur le toit du fort : détruisez ses tourelles.",
+   "Vous prenez 5 cartes de Commandement. Vous jouez en premier.",
+   "Une unité sur une tourelle peut, au lieu de combattre, tenter de la faire sauter avec les dés d'un combat au contact : une étoile suffit. Chaque tourelle détruite rapporte 1 médaille définitive.",
+   "Les collines sont les murs du fort : infranchissables depuis l'extérieur, au niveau du sol depuis l'intérieur.",
+   "Ciel allemand : l'adversaire défausse l'Attaque aérienne s'il la pioche.",
+   "Blitz : une Reconnaissance peut se jouer en Attaque aérienne dans sa section (1 dé par hexagone).",
+   "Génie (écusson) : il ignore les protections au corps à corps et retire les mines."
+  ],
+  "allies": [
+   "Repoussez les soldats du génie descendus du ciel.",
+   "Vous prenez 5 cartes de Commandement.",
+   "Chaque tourelle que l'ennemi fait sauter lui rapporte 1 médaille définitive.",
+   "Les collines sont les murs du fort : infranchissables depuis l'extérieur, au niveau du sol depuis l'intérieur.",
+   "Ciel allemand : si vous piochez l'Attaque aérienne, elle est défaussée et remplacée.",
+   "Blitz : vos blindés ne se déplacent que de 2 hexagones."
+  ]
+ },
+ "victory": "Axe : 6 médailles ; Alliés : 5 médailles. Chaque tourelle détruite : 1 médaille définitive pour l'Axe.",
+ "note": "Les tourelles sont des bunkers vides ; le terrain en dessous est de la plaine.",
+ "front": "ouest",
+ "year": 1940,
+ "hexes": [
+  {
+   "x": 0,
+   "y": 0,
+   "terrain": "river"
+  },
+  {
+   "x": 2,
+   "y": 0,
+   "terrain": "river"
+  },
+  {
+   "x": 4,
+   "y": 0,
+   "terrain": "river"
+  },
+  {
+   "x": 6,
+   "y": 0,
+   "terrain": "river"
+  },
+  {
+   "x": 8,
+   "y": 0,
+   "terrain": "river"
+  },
+  {
+   "x": 10,
+   "y": 0,
+   "terrain": "river"
+  },
+  {
+   "x": 12,
+   "y": 0,
+   "terrain": "river"
+  },
+  {
+   "x": 14,
+   "y": 0,
+   "terrain": "river"
+  },
+  {
+   "x": 16,
+   "y": 0,
+   "terrain": "river"
+  },
+  {
+   "x": 18,
+   "y": 0,
+   "terrain": "river"
+  },
+  {
+   "x": 20,
+   "y": 0,
+   "terrain": "river"
+  },
+  {
+   "x": 22,
+   "y": 0,
+   "terrain": "river"
+  },
+  {
+   "x": 24,
+   "y": 0,
+   "terrain": "river"
+  },
+  {
+   "x": 1,
+   "y": 1,
+   "terrain": "river"
+  },
+  {
+   "x": 3,
+   "y": 1,
+   "terrain": "hill"
+  },
+  {
+   "x": 5,
+   "y": 1,
+   "terrain": "forest"
+  },
+  {
+   "x": 7,
+   "y": 1,
+   "obstacles": [
+    "barbed"
+   ]
+  },
+  {
+   "x": 9,
+   "y": 1,
+   "obstacles": [
+    "casemate"
+   ]
+  },
+  {
+   "x": 11,
+   "y": 1,
+   "terrain": "forest"
+  },
+  {
+   "x": 13,
+   "y": 1,
+   "terrain": "forest"
+  },
+  {
+   "x": 15,
+   "y": 1,
+   "obstacles": [
+    "bunker"
+   ]
+  },
+  {
+   "x": 21,
+   "y": 1,
+   "terrain": "fortress"
+  },
+  {
+   "x": 0,
+   "y": 2,
+   "terrain": "river"
+  },
+  {
+   "x": 4,
+   "y": 2,
+   "terrain": "hill"
+  },
+  {
+   "x": 6,
+   "y": 2,
+   "terrain": "forest"
+  },
+  {
+   "x": 8,
+   "y": 2,
+   "obstacles": [
+    "barbed"
+   ]
+  },
+  {
+   "x": 10,
+   "y": 2,
+   "obstacles": [
+    "barbed"
+   ]
+  },
+  {
+   "x": 20,
+   "y": 2,
+   "terrain": "hill"
+  },
+  {
+   "x": 1,
+   "y": 3,
+   "terrain": "river"
+  },
+  {
+   "x": 5,
+   "y": 3,
+   "terrain": "hill"
+  },
+  {
+   "x": 7,
+   "y": 3,
+   "terrain": "forest"
+  },
+  {
+   "x": 9,
+   "y": 3,
+   "obstacles": [
+    "casemate"
+   ]
+  },
+  {
+   "x": 11,
+   "y": 3,
+   "obstacles": [
+    "barbed"
+   ]
+  },
+  {
+   "x": 17,
+   "y": 3,
+   "obstacles": [
+    "sandbags"
+   ]
+  },
+  {
+   "x": 19,
+   "y": 3,
+   "terrain": "hill"
+  },
+  {
+   "x": 2,
+   "y": 4,
+   "terrain": "river"
+  },
+  {
+   "x": 6,
+   "y": 4,
+   "terrain": "hill"
+  },
+  {
+   "x": 8,
+   "y": 4,
+   "terrain": "forest"
+  },
+  {
+   "x": 10,
+   "y": 4,
+   "obstacles": [
+    "barbed"
+   ]
+  },
+  {
+   "x": 18,
+   "y": 4,
+   "terrain": "hill"
+  },
+  {
+   "x": 1,
+   "y": 5,
+   "terrain": "river"
+  },
+  {
+   "x": 7,
+   "y": 5,
+   "terrain": "hill"
+  },
+  {
+   "x": 9,
+   "y": 5,
+   "terrain": "forest"
+  },
+  {
+   "x": 11,
+   "y": 5,
+   "obstacles": [
+    "bunker"
+   ]
+  },
+  {
+   "x": 13,
+   "y": 5,
+   "terrain": "forest"
+  },
+  {
+   "x": 15,
+   "y": 5,
+   "obstacles": [
+    "bunker"
+   ]
+  },
+  {
+   "x": 17,
+   "y": 5,
+   "terrain": "hill"
+  },
+  {
+   "x": 19,
+   "y": 5,
+   "terrain": "fortress"
+  },
+  {
+   "x": 2,
+   "y": 6,
+   "terrain": "river"
+  },
+  {
+   "x": 8,
+   "y": 6,
+   "terrain": "hill"
+  },
+  {
+   "x": 10,
+   "y": 6,
+   "terrain": "forest"
+  },
+  {
+   "x": 12,
+   "y": 6,
+   "terrain": "forest"
+  },
+  {
+   "x": 14,
+   "y": 6,
+   "terrain": "forest"
+  },
+  {
+   "x": 16,
+   "y": 6,
+   "terrain": "hill"
+  },
+  {
+   "x": 3,
+   "y": 7,
+   "terrain": "river"
+  },
+  {
+   "x": 7,
+   "y": 7,
+   "obstacles": [
+    "sandbags"
+   ]
+  },
+  {
+   "x": 9,
+   "y": 7,
+   "terrain": "hill"
+  },
+  {
+   "x": 11,
+   "y": 7,
+   "terrain": "forest"
+  },
+  {
+   "x": 13,
+   "y": 7,
+   "obstacles": [
+    "bunker"
+   ]
+  },
+  {
+   "x": 15,
+   "y": 7,
+   "terrain": "hill"
+  },
+  {
+   "x": 2,
+   "y": 8,
+   "terrain": "river"
+  },
+  {
+   "x": 10,
+   "y": 8,
+   "terrain": "fortress"
+  },
+  {
+   "x": 12,
+   "y": 8,
+   "terrain": "hill"
+  },
+  {
+   "x": 14,
+   "y": 8,
+   "terrain": "fortress"
+  }
+ ],
+ "units": [
+  {
+   "id": "g1",
+   "side": "axis",
+   "type": "infantry",
+   "x": 5,
+   "y": 1,
+   "badge": "engineer"
+  },
+  {
+   "id": "g2",
+   "side": "axis",
+   "type": "infantry",
+   "x": 13,
+   "y": 1,
+   "badge": "engineer"
+  },
+  {
+   "id": "g3",
+   "side": "axis",
+   "type": "infantry",
+   "x": 4,
+   "y": 2,
+   "badge": "engineer"
+  },
+  {
+   "id": "g4",
+   "side": "axis",
+   "type": "infantry",
+   "x": 6,
+   "y": 2,
+   "badge": "engineer"
+  },
+  {
+   "id": "g5",
+   "side": "axis",
+   "type": "infantry",
+   "x": 18,
+   "y": 2,
+   "badge": "engineer"
+  },
+  {
+   "id": "g6",
+   "side": "axis",
+   "type": "infantry",
+   "x": 19,
+   "y": 3,
+   "badge": "engineer"
+  },
+  {
+   "id": "g7",
+   "side": "axis",
+   "type": "infantry",
+   "x": 6,
+   "y": 4,
+   "badge": "engineer"
+  },
+  {
+   "id": "g8",
+   "side": "axis",
+   "type": "infantry",
+   "x": 12,
+   "y": 4,
+   "badge": "engineer"
+  },
+  {
+   "id": "g9",
+   "side": "axis",
+   "type": "infantry",
+   "x": 14,
+   "y": 4,
+   "badge": "engineer"
+  },
+  {
+   "id": "a1",
+   "side": "allies",
+   "type": "infantry",
+   "x": 9,
+   "y": 1,
+   "nation": "be"
+  },
+  {
+   "id": "a2",
+   "side": "allies",
+   "type": "infantry",
+   "x": 21,
+   "y": 1,
+   "nation": "be"
+  },
+  {
+   "id": "a3",
+   "side": "allies",
+   "type": "infantry",
+   "x": 9,
+   "y": 3,
+   "nation": "be"
+  },
+  {
+   "id": "a4",
+   "side": "allies",
+   "type": "infantry",
+   "x": 17,
+   "y": 3,
+   "nation": "be"
+  },
+  {
+   "id": "a5",
+   "side": "allies",
+   "type": "infantry",
+   "x": 19,
+   "y": 5,
+   "nation": "be"
+  },
+  {
+   "id": "a6",
+   "side": "allies",
+   "type": "infantry",
+   "x": 10,
+   "y": 8,
+   "nation": "be"
+  },
+  {
+   "id": "a7",
+   "side": "allies",
+   "type": "infantry",
+   "x": 14,
+   "y": 8,
+   "nation": "be"
+  },
+  {
+   "id": "a8",
+   "side": "allies",
+   "type": "artillery",
+   "x": 7,
+   "y": 7,
+   "nation": "be"
+  }
+ ],
+ "medalsBySide": {
+  "axis": 6,
+  "allies": 5
+ }
+}

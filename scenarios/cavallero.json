@@ -1,0 +1,637 @@
+{
+ "id": "cavallero",
+ "name": "La contre-offensive de Cavallero — 25-30 janvier 1941",
+ "source": "Mémoire 44 — série Remembrance, scénario 3, de jdrommel (« 73-M44-RemembranceScenarios-19012021-3.pdf »). Carte relevée sur une grille, comptes conformes à la légende.",
+ "board": "hiver",
+ "sides": {
+  "allies": {
+   "name": "Grecs",
+   "adj": "grecque"
+  },
+  "axis": {
+   "name": "Italiens",
+   "adj": "italienne"
+  }
+ },
+ "modules": {
+  "required": [],
+  "optional": []
+ },
+ "firstPlayer": "axis",
+ "medalsToWin": 7,
+ "handSize": {
+  "axis": 6,
+  "allies": 5
+ },
+ "homeEdge": {
+  "allies": "bottom",
+  "axis": "top"
+ },
+ "objectives": [
+  {
+   "id": "klissoura",
+   "name": "Klissoura",
+   "side": "axis",
+   "x": 18,
+   "y": 8,
+   "medals": 1,
+   "permanent": false
+  },
+  {
+   "id": "cote-1620",
+   "name": "Cote 1620",
+   "side": "axis",
+   "x": 13,
+   "y": 5,
+   "medals": 1,
+   "permanent": false
+  },
+  {
+   "id": "cote-1923",
+   "name": "Cote 1923",
+   "side": "allies",
+   "x": 11,
+   "y": 1,
+   "medals": 1,
+   "permanent": false
+  }
+ ],
+ "zoneObjectives": [],
+ "rules": {
+  "italianArmy": "axis",
+  "removeCards": [
+   "airstrike"
+  ]
+ },
+ "briefing": {
+  "axis": [
+   "Vos Alpini mènent la reconquête de Klissoura à travers les montagnes.",
+   "Vous prenez 6 cartes de Commandement. Vous jouez en premier.",
+   "Klissoura et la cote 1620 : 1 médaille chacune tant que vous les occupez.",
+   "Montagnes : l'infanterie seule y monte, depuis une colline voisine ; l'artillerie qui s'y trouve tire plus loin.",
+   "Rivière gelée : 2 dés pour l'unité qui y entre, une perte par étoile. Les ponts sont sûrs.",
+   "Armée italienne : par drapeau, vous choisissez de reculer de 1, 2 ou 3 hexagones ; votre artillerie ignore un drapeau.",
+   "Pas d'aviation : la carte Attaque aérienne est retirée du paquet.",
+   "Élite (écusson) : infanterie, 2 hexagones et combat ; blindés, 4 chars."
+  ],
+  "allies": [
+   "Vous avez pris Klissoura : ne la rendez pas.",
+   "Vous prenez 5 cartes de Commandement.",
+   "La cote 1923, en haut : 1 médaille tant que vous l'occupez.",
+   "Montagnes : l'infanterie seule y monte, depuis une colline voisine ; l'artillerie qui s'y trouve tire plus loin.",
+   "Rivière gelée : 2 dés pour l'unité qui y entre, une perte par étoile. Les ponts sont sûrs.",
+   "Pas d'aviation : la carte Attaque aérienne est retirée du paquet."
+  ]
+ },
+ "victory": "7 médailles. Klissoura et cote 1620 : 1 médaille chacune pour l'Axe tant qu'il les occupe. Cote 1923 : 1 médaille pour les Alliés tant qu'ils l'occupent.",
+ "front": "mediterranee",
+ "year": 1941,
+ "noAir": true,
+ "hexes": [
+  {
+   "x": 6,
+   "y": 0,
+   "terrain": "hill"
+  },
+  {
+   "x": 10,
+   "y": 0,
+   "terrain": "hill"
+  },
+  {
+   "x": 12,
+   "y": 0,
+   "terrain": "mountain"
+  },
+  {
+   "x": 14,
+   "y": 0,
+   "terrain": "hill"
+  },
+  {
+   "x": 20,
+   "y": 0,
+   "terrain": "forest"
+  },
+  {
+   "x": 22,
+   "y": 0,
+   "terrain": "forest"
+  },
+  {
+   "x": 3,
+   "y": 1,
+   "terrain": "hill"
+  },
+  {
+   "x": 5,
+   "y": 1,
+   "terrain": "mountain"
+  },
+  {
+   "x": 9,
+   "y": 1,
+   "terrain": "hill"
+  },
+  {
+   "x": 11,
+   "y": 1,
+   "terrain": "mountain"
+  },
+  {
+   "x": 13,
+   "y": 1,
+   "terrain": "mountain"
+  },
+  {
+   "x": 15,
+   "y": 1,
+   "terrain": "hill"
+  },
+  {
+   "x": 21,
+   "y": 1,
+   "terrain": "forest"
+  },
+  {
+   "x": 23,
+   "y": 1,
+   "terrain": "hill"
+  },
+  {
+   "x": 4,
+   "y": 2,
+   "terrain": "hill"
+  },
+  {
+   "x": 6,
+   "y": 2,
+   "terrain": "hill"
+  },
+  {
+   "x": 10,
+   "y": 2,
+   "terrain": "hill"
+  },
+  {
+   "x": 12,
+   "y": 2,
+   "terrain": "mountain"
+  },
+  {
+   "x": 14,
+   "y": 2,
+   "terrain": "mountain"
+  },
+  {
+   "x": 16,
+   "y": 2,
+   "terrain": "hill"
+  },
+  {
+   "x": 24,
+   "y": 2,
+   "terrain": "hill"
+  },
+  {
+   "x": 1,
+   "y": 3,
+   "terrain": "forest"
+  },
+  {
+   "x": 5,
+   "y": 3,
+   "terrain": "hill"
+  },
+  {
+   "x": 7,
+   "y": 3,
+   "terrain": "village"
+  },
+  {
+   "x": 9,
+   "y": 3,
+   "terrain": "forestHill"
+  },
+  {
+   "x": 11,
+   "y": 3,
+   "terrain": "mountain"
+  },
+  {
+   "x": 13,
+   "y": 3,
+   "terrain": "mountain"
+  },
+  {
+   "x": 15,
+   "y": 3,
+   "terrain": "forestHill"
+  },
+  {
+   "x": 19,
+   "y": 3,
+   "terrain": "forest"
+  },
+  {
+   "x": 2,
+   "y": 4,
+   "terrain": "forest"
+  },
+  {
+   "x": 8,
+   "y": 4,
+   "terrain": "hill"
+  },
+  {
+   "x": 10,
+   "y": 4,
+   "terrain": "mountain",
+   "obstacles": [
+    "barbed"
+   ]
+  },
+  {
+   "x": 12,
+   "y": 4,
+   "terrain": "mountain",
+   "obstacles": [
+    "barbed"
+   ]
+  },
+  {
+   "x": 14,
+   "y": 4,
+   "terrain": "forestHill"
+  },
+  {
+   "x": 18,
+   "y": 4,
+   "terrain": "forest"
+  },
+  {
+   "x": 24,
+   "y": 4,
+   "terrain": "forest"
+  },
+  {
+   "x": 1,
+   "y": 5,
+   "terrain": "forest"
+  },
+  {
+   "x": 9,
+   "y": 5,
+   "terrain": "hill"
+  },
+  {
+   "x": 11,
+   "y": 5,
+   "terrain": "mountain",
+   "obstacles": [
+    "sandbags"
+   ]
+  },
+  {
+   "x": 13,
+   "y": 5,
+   "terrain": "mountain"
+  },
+  {
+   "x": 15,
+   "y": 5,
+   "terrain": "village"
+  },
+  {
+   "x": 17,
+   "y": 5,
+   "terrain": "trench"
+  },
+  {
+   "x": 19,
+   "y": 5,
+   "terrain": "forest"
+  },
+  {
+   "x": 21,
+   "y": 5,
+   "terrain": "trench"
+  },
+  {
+   "x": 23,
+   "y": 5,
+   "terrain": "trench"
+  },
+  {
+   "x": 2,
+   "y": 6,
+   "terrain": "trench"
+  },
+  {
+   "x": 4,
+   "y": 6,
+   "terrain": "frozenRiver"
+  },
+  {
+   "x": 6,
+   "y": 6,
+   "terrain": "frozenRiver"
+  },
+  {
+   "x": 8,
+   "y": 6,
+   "terrain": "trench"
+  },
+  {
+   "x": 10,
+   "y": 6,
+   "terrain": "hill"
+  },
+  {
+   "x": 12,
+   "y": 6,
+   "terrain": "mountain"
+  },
+  {
+   "x": 14,
+   "y": 6,
+   "terrain": "mountain"
+  },
+  {
+   "x": 16,
+   "y": 6,
+   "terrain": "hill"
+  },
+  {
+   "x": 3,
+   "y": 7,
+   "terrain": "frozenRiver"
+  },
+  {
+   "x": 5,
+   "y": 7,
+   "terrain": "hill",
+   "obstacles": [
+    "sandbags"
+   ]
+  },
+  {
+   "x": 7,
+   "y": 7,
+   "terrain": "frozenRiver"
+  },
+  {
+   "x": 11,
+   "y": 7,
+   "terrain": "hill"
+  },
+  {
+   "x": 13,
+   "y": 7,
+   "terrain": "hill"
+  },
+  {
+   "x": 15,
+   "y": 7,
+   "terrain": "hill"
+  },
+  {
+   "x": 17,
+   "y": 7,
+   "terrain": "village"
+  },
+  {
+   "x": 21,
+   "y": 7,
+   "terrain": "forest"
+  },
+  {
+   "x": 23,
+   "y": 7,
+   "terrain": "forest"
+  },
+  {
+   "x": 2,
+   "y": 8,
+   "terrain": "frozenRiver"
+  },
+  {
+   "x": 4,
+   "y": 8,
+   "terrain": "mountain",
+   "obstacles": [
+    "sandbags"
+   ]
+  },
+  {
+   "x": 6,
+   "y": 8,
+   "terrain": "hill"
+  },
+  {
+   "x": 8,
+   "y": 8,
+   "terrain": "frozenRiver"
+  },
+  {
+   "x": 10,
+   "y": 8,
+   "terrain": "frozenRiver"
+  },
+  {
+   "x": 12,
+   "y": 8,
+   "terrain": "frozenRiver"
+  },
+  {
+   "x": 14,
+   "y": 8,
+   "terrain": "frozenRiver"
+  },
+  {
+   "x": 16,
+   "y": 8,
+   "terrain": "village",
+   "obstacles": [
+    "sandbags"
+   ]
+  },
+  {
+   "x": 18,
+   "y": 8,
+   "terrain": "village"
+  },
+  {
+   "x": 22,
+   "y": 8,
+   "terrain": "forest"
+  }
+ ],
+ "units": [
+  {
+   "id": "g1",
+   "side": "axis",
+   "type": "artillery",
+   "x": 2,
+   "y": 0
+  },
+  {
+   "id": "g2",
+   "side": "axis",
+   "type": "artillery",
+   "x": 20,
+   "y": 0
+  },
+  {
+   "id": "g3",
+   "side": "axis",
+   "type": "infantry",
+   "x": 6,
+   "y": 0
+  },
+  {
+   "id": "g4",
+   "side": "axis",
+   "type": "infantry",
+   "x": 1,
+   "y": 1
+  },
+  {
+   "id": "g5",
+   "side": "axis",
+   "type": "infantry",
+   "x": 17,
+   "y": 1
+  },
+  {
+   "id": "g6",
+   "side": "axis",
+   "type": "infantry",
+   "x": 21,
+   "y": 1
+  },
+  {
+   "id": "g7",
+   "side": "axis",
+   "type": "infantry",
+   "x": 23,
+   "y": 1
+  },
+  {
+   "id": "g8",
+   "side": "axis",
+   "type": "infantry",
+   "x": 4,
+   "y": 2
+  },
+  {
+   "id": "g9",
+   "side": "axis",
+   "type": "infantry",
+   "x": 10,
+   "y": 0,
+   "badge": "elite"
+  },
+  {
+   "id": "g10",
+   "side": "axis",
+   "type": "infantry",
+   "x": 14,
+   "y": 0,
+   "badge": "elite"
+  },
+  {
+   "id": "g11",
+   "side": "axis",
+   "type": "infantry",
+   "x": 11,
+   "y": 1,
+   "badge": "elite"
+  },
+  {
+   "id": "g12",
+   "side": "axis",
+   "type": "infantry",
+   "x": 13,
+   "y": 1,
+   "badge": "elite"
+  },
+  {
+   "id": "a1",
+   "side": "allies",
+   "type": "infantry",
+   "x": 11,
+   "y": 5
+  },
+  {
+   "id": "a2",
+   "side": "allies",
+   "type": "infantry",
+   "x": 15,
+   "y": 5
+  },
+  {
+   "id": "a3",
+   "side": "allies",
+   "type": "infantry",
+   "x": 17,
+   "y": 5
+  },
+  {
+   "id": "a4",
+   "side": "allies",
+   "type": "infantry",
+   "x": 21,
+   "y": 5
+  },
+  {
+   "id": "a5",
+   "side": "allies",
+   "type": "infantry",
+   "x": 23,
+   "y": 5
+  },
+  {
+   "id": "a6",
+   "side": "allies",
+   "type": "infantry",
+   "x": 2,
+   "y": 6
+  },
+  {
+   "id": "a7",
+   "side": "allies",
+   "type": "infantry",
+   "x": 8,
+   "y": 6
+  },
+  {
+   "id": "a8",
+   "side": "allies",
+   "type": "infantry",
+   "x": 5,
+   "y": 7
+  },
+  {
+   "id": "a9",
+   "side": "allies",
+   "type": "infantry",
+   "x": 17,
+   "y": 7
+  },
+  {
+   "id": "a10",
+   "side": "allies",
+   "type": "artillery",
+   "x": 4,
+   "y": 8
+  },
+  {
+   "id": "a11",
+   "side": "allies",
+   "type": "artillery",
+   "x": 16,
+   "y": 8
+  }
+ ]
+}

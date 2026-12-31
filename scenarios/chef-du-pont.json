@@ -1,0 +1,556 @@
+{
+ "id": "chef-du-pont",
+ "name": "Chef-du-Pont — 6 juin 1944",
+ "source": "Mémoire 44 — 80e anniversaire du Débarquement (« 73-M44_Anniversary_Senario_20240603-1_compressed.pdf », p. 5). Carte relevée sur une grille, comptes conformes à la légende.",
+ "board": "campagne",
+ "sides": {
+  "allies": {
+   "name": "Américains",
+   "adj": "américaine"
+  },
+  "axis": {
+   "name": "Allemands",
+   "adj": "allemande"
+  }
+ },
+ "modules": {
+  "required": [],
+  "optional": []
+ },
+ "firstPlayer": "allies",
+ "medalsToWin": 6,
+ "handSize": {
+  "axis": 5,
+  "allies": 6
+ },
+ "homeEdge": {
+  "allies": "bottom",
+  "axis": "top"
+ },
+ "objectives": [
+  {
+   "id": "pont",
+   "name": "Pont du Merderet",
+   "side": "allies",
+   "x": 14,
+   "y": 2,
+   "medals": 1,
+   "permanent": false
+  },
+  {
+   "id": "port-filiolet",
+   "name": "Port-Filiolet",
+   "side": "axis",
+   "x": 21,
+   "y": 7,
+   "medals": 1,
+   "permanent": false
+  }
+ ],
+ "zoneObjectives": [],
+ "rules": {
+  "heroes": {
+   "allies": "a7"
+  }
+ },
+ "briefing": {
+  "axis": [
+   "Gardez la chaussée du Merderet et reprenez Port-Filiolet.",
+   "Vous prenez 5 cartes de Commandement.",
+   "Port-Filiolet, en bas à droite : 1 médaille tant que vous l'occupez."
+  ],
+  "allies": [
+   "Le pont du Merderet doit être pris intact avant l'arrivée des chars.",
+   "Vous prenez 6 cartes de Commandement. Vous jouez en premier.",
+   "Le pont : 1 médaille tant que vous l'occupez.",
+   "Port-Filiolet ne doit pas tomber.",
+   "Commandant héroïque : son unité lance 1 dé de plus et ignore un drapeau.",
+   "Troupes aéroportées (écusson) : 2 hexagones et combat."
+  ]
+ },
+ "victory": "6 médailles. Pont du Merderet : 1 médaille pour les Alliés tant qu'ils l'occupent. Port-Filiolet : 1 médaille pour l'Axe tant qu'il l'occupe.",
+ "front": "ouest",
+ "year": 1944,
+ "hexes": [
+  {
+   "x": 0,
+   "y": 0,
+   "terrain": "rail"
+  },
+  {
+   "x": 2,
+   "y": 0,
+   "terrain": "village"
+  },
+  {
+   "x": 8,
+   "y": 0,
+   "terrain": "forest"
+  },
+  {
+   "x": 12,
+   "y": 0,
+   "terrain": "industrial"
+  },
+  {
+   "x": 14,
+   "y": 0,
+   "terrain": "river"
+  },
+  {
+   "x": 16,
+   "y": 0,
+   "terrain": "marsh"
+  },
+  {
+   "x": 22,
+   "y": 0,
+   "terrain": "forest",
+   "obstacles": [
+    "sandbags"
+   ]
+  },
+  {
+   "x": 24,
+   "y": 0,
+   "terrain": "village"
+  },
+  {
+   "x": 1,
+   "y": 1,
+   "terrain": "station",
+   "rail": true
+  },
+  {
+   "x": 5,
+   "y": 1,
+   "terrain": "village"
+  },
+  {
+   "x": 9,
+   "y": 1,
+   "terrain": "village"
+  },
+  {
+   "x": 13,
+   "y": 1,
+   "terrain": "river"
+  },
+  {
+   "x": 15,
+   "y": 1,
+   "terrain": "marsh"
+  },
+  {
+   "x": 17,
+   "y": 1,
+   "obstacles": [
+    "sandbags"
+   ]
+  },
+  {
+   "x": 0,
+   "y": 2,
+   "terrain": "road"
+  },
+  {
+   "x": 2,
+   "y": 2,
+   "terrain": "railRoad"
+  },
+  {
+   "x": 4,
+   "y": 2,
+   "terrain": "road"
+  },
+  {
+   "x": 6,
+   "y": 2,
+   "terrain": "road"
+  },
+  {
+   "x": 8,
+   "y": 2,
+   "terrain": "road"
+  },
+  {
+   "x": 10,
+   "y": 2,
+   "terrain": "road"
+  },
+  {
+   "x": 12,
+   "y": 2,
+   "terrain": "road"
+  },
+  {
+   "x": 14,
+   "y": 2,
+   "terrain": "river",
+   "obstacles": [
+    "bridge"
+   ],
+   "road": true
+  },
+  {
+   "x": 16,
+   "y": 2,
+   "terrain": "road"
+  },
+  {
+   "x": 18,
+   "y": 2,
+   "terrain": "road"
+  },
+  {
+   "x": 20,
+   "y": 2,
+   "terrain": "road"
+  },
+  {
+   "x": 22,
+   "y": 2,
+   "terrain": "road"
+  },
+  {
+   "x": 24,
+   "y": 2,
+   "terrain": "road"
+  },
+  {
+   "x": 1,
+   "y": 3,
+   "terrain": "village"
+  },
+  {
+   "x": 3,
+   "y": 3,
+   "terrain": "rail"
+  },
+  {
+   "x": 5,
+   "y": 3,
+   "terrain": "village"
+  },
+  {
+   "x": 9,
+   "y": 3,
+   "terrain": "village"
+  },
+  {
+   "x": 13,
+   "y": 3,
+   "terrain": "bocage"
+  },
+  {
+   "x": 15,
+   "y": 3,
+   "terrain": "river"
+  },
+  {
+   "x": 17,
+   "y": 3,
+   "terrain": "marsh"
+  },
+  {
+   "x": 21,
+   "y": 3,
+   "terrain": "marsh"
+  },
+  {
+   "x": 23,
+   "y": 3,
+   "terrain": "bocage"
+  },
+  {
+   "x": 4,
+   "y": 4,
+   "terrain": "rail"
+  },
+  {
+   "x": 8,
+   "y": 4,
+   "terrain": "village"
+  },
+  {
+   "x": 14,
+   "y": 4,
+   "terrain": "bocage"
+  },
+  {
+   "x": 16,
+   "y": 4,
+   "terrain": "river"
+  },
+  {
+   "x": 18,
+   "y": 4,
+   "terrain": "marsh"
+  },
+  {
+   "x": 22,
+   "y": 4,
+   "terrain": "marsh"
+  },
+  {
+   "x": 3,
+   "y": 5,
+   "terrain": "bocage"
+  },
+  {
+   "x": 5,
+   "y": 5,
+   "terrain": "rail"
+  },
+  {
+   "x": 9,
+   "y": 5,
+   "terrain": "bocage"
+  },
+  {
+   "x": 13,
+   "y": 5,
+   "terrain": "village"
+  },
+  {
+   "x": 17,
+   "y": 5,
+   "terrain": "river"
+  },
+  {
+   "x": 19,
+   "y": 5,
+   "terrain": "marsh"
+  },
+  {
+   "x": 23,
+   "y": 5,
+   "terrain": "bocage"
+  },
+  {
+   "x": 0,
+   "y": 6,
+   "terrain": "forest"
+  },
+  {
+   "x": 2,
+   "y": 6,
+   "terrain": "bocage"
+  },
+  {
+   "x": 6,
+   "y": 6,
+   "terrain": "rail"
+  },
+  {
+   "x": 8,
+   "y": 6,
+   "terrain": "bocage"
+  },
+  {
+   "x": 16,
+   "y": 6,
+   "terrain": "river"
+  },
+  {
+   "x": 18,
+   "y": 6,
+   "terrain": "marsh"
+  },
+  {
+   "x": 20,
+   "y": 6,
+   "terrain": "marsh"
+  },
+  {
+   "x": 3,
+   "y": 7,
+   "terrain": "bocage"
+  },
+  {
+   "x": 5,
+   "y": 7,
+   "terrain": "forest"
+  },
+  {
+   "x": 7,
+   "y": 7,
+   "terrain": "rail"
+  },
+  {
+   "x": 11,
+   "y": 7,
+   "terrain": "bocage"
+  },
+  {
+   "x": 13,
+   "y": 7,
+   "terrain": "bocage"
+  },
+  {
+   "x": 15,
+   "y": 7,
+   "terrain": "river"
+  },
+  {
+   "x": 17,
+   "y": 7,
+   "terrain": "marsh"
+  },
+  {
+   "x": 21,
+   "y": 7,
+   "terrain": "village"
+  },
+  {
+   "x": 8,
+   "y": 8,
+   "terrain": "rail"
+  },
+  {
+   "x": 10,
+   "y": 8,
+   "terrain": "forest"
+  },
+  {
+   "x": 16,
+   "y": 8,
+   "terrain": "river"
+  },
+  {
+   "x": 20,
+   "y": 8,
+   "terrain": "bocage"
+  }
+ ],
+ "units": [
+  {
+   "id": "g1",
+   "side": "axis",
+   "type": "infantry",
+   "x": 2,
+   "y": 0
+  },
+  {
+   "id": "g2",
+   "side": "axis",
+   "type": "infantry",
+   "x": 8,
+   "y": 0
+  },
+  {
+   "id": "g3",
+   "side": "axis",
+   "type": "infantry",
+   "x": 24,
+   "y": 0
+  },
+  {
+   "id": "g4",
+   "side": "axis",
+   "type": "infantry",
+   "x": 17,
+   "y": 1
+  },
+  {
+   "id": "g5",
+   "side": "axis",
+   "type": "infantry",
+   "x": 1,
+   "y": 3
+  },
+  {
+   "id": "g6",
+   "side": "axis",
+   "type": "infantry",
+   "x": 9,
+   "y": 3
+  },
+  {
+   "id": "g7",
+   "side": "axis",
+   "type": "infantry",
+   "x": 13,
+   "y": 3
+  },
+  {
+   "id": "g8",
+   "side": "axis",
+   "type": "artillery",
+   "x": 22,
+   "y": 0
+  },
+  {
+   "id": "a1",
+   "side": "allies",
+   "type": "infantry",
+   "x": 11,
+   "y": 7,
+   "badge": "airborne"
+  },
+  {
+   "id": "a2",
+   "side": "allies",
+   "type": "infantry",
+   "x": 21,
+   "y": 7,
+   "badge": "airborne"
+  },
+  {
+   "id": "a3",
+   "side": "allies",
+   "type": "infantry",
+   "x": 2,
+   "y": 8,
+   "badge": "airborne"
+  },
+  {
+   "id": "a4",
+   "side": "allies",
+   "type": "infantry",
+   "x": 4,
+   "y": 8,
+   "badge": "airborne"
+  },
+  {
+   "id": "a5",
+   "side": "allies",
+   "type": "infantry",
+   "x": 6,
+   "y": 8,
+   "badge": "airborne"
+  },
+  {
+   "id": "a6",
+   "side": "allies",
+   "type": "infantry",
+   "x": 8,
+   "y": 8,
+   "badge": "airborne"
+  },
+  {
+   "id": "a7",
+   "side": "allies",
+   "type": "infantry",
+   "x": 10,
+   "y": 8,
+   "badge": "airborne"
+  },
+  {
+   "id": "a8",
+   "side": "allies",
+   "type": "infantry",
+   "x": 14,
+   "y": 8,
+   "badge": "airborne"
+  },
+  {
+   "id": "a9",
+   "side": "allies",
+   "type": "infantry",
+   "x": 20,
+   "y": 8,
+   "badge": "airborne"
+  }
+ ]
+}

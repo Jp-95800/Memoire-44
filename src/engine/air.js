@@ -33,7 +33,7 @@ const methods = {
     const sup = airSuperiority(this.scenario);
     const landing = this.scenario.landing ?? this.units.some((u) => !this.isNaval(u) && TERRAINS[this.cell(u.x, u.y)?.terrain]?.isSea); // des troupes partent de la mer
     for (const side of ['allies', 'axis']) { // 2 cartes, 1 de plus avec la supériorité aérienne, 1 de moins pour un débarquement
-      const n = 2 + (sup === side ? 1 : 0) - (landing ? 1 : 0);
+      const n = this.scenario.rules?.airCards?.[side] ?? 2 + (sup === side ? 1 : 0) - (landing ? 1 : 0); // airCards : nombre fixé par le livret
       for (let i = 0; i < n; i++) this._drawAir(side, true);
     }
   },
@@ -134,7 +134,7 @@ const methods = {
     if (!a || this.phase !== 'activate' || this.pending || a.planes[side] || a.act || a.withdrawn || a.played[side] || !a.hands[side].length || this.special?.visibility) return [];
     if (this.playedCard?.kind !== 'section' || this.playedCard.counterCard) return []; // jamais avec une carte Tactique
     if (!SECS.some((s) => this.orders[s] > 0) && !(this.orders.bonus > 0)) return [];
-    return PLANE_TYPES.filter((t) => !a.lost[side].includes(t));
+    return PLANE_TYPES.filter((t) => !a.lost[side].includes(t) && !this.scenario.rules?.airBan?.[side]?.includes(t)); // airBan : avions que ce camp n'a pas
   },
   airDeployHexes() { return this.airDeployTypes().length ? this.hexes.filter((h) => !this._planeBars(h.x, h.y, this.turn) && this._airOrder(h, true)) : []; },
   /** Déploie un avion : une carte Combat aérien défaussée et un ordre de la carte Section. (x, y) = premier hexagone du vol. */
